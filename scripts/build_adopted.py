@@ -920,6 +920,125 @@ def opendesign_go_rows() -> list[tuple]:
     ]
 
 
+# OpenKodo Go ($9.9/月, 共享池 $100, 5h $25, 7d $50) 与 OpenKodo Pro ($19.9/月, 共享池 $250, 5h $50, 7d $100)。
+# 每个模型另有独立月度上限（min(共享池, 单模型上限)）；三段价取官网 /api/public/models；
+# DeepSeek V4.1 Flash 1017 为全天固定价（无闲时半价）；DeepSeek V4.1 Flash Eco 与 DeepSeek V4 Pro 0813 含闲时半价（取闲时，高峰 2× 备注）。
+# 元组：(model, go_cap_usd, pro_cap_usd, cached, input, output, price_note_zh, price_note_en)
+# 证据全量快照：data/research/openkodo-catalog-round1-2026-12-01.json（29 个在售对话模型，27 个已映射至项目模型库）。
+OPENKODO_MODELS = (
+    ("deepseek-v4.1-flash-eco", 100, 200, 0.0024, 0.12, 0.48,
+     "官网闲时三段价 cached/input/output=$0.0024/$0.12/$0.48，高峰2×（01–04、06–10 UTC）；与 V4.1 Flash 同权重、生成略慢；2026-11-26~12-03 限时免费活动不作永久不计额度收录",
+     "official off-peak rates cached/input/output=$0.0024/$0.12/$0.48, 2× peak (01–04, 06–10 UTC); same weights as V4.1 Flash, slightly slower generation; temporary 2026-11-26~12-03 free campaign not adopted as permanent unmetered"),
+    ("deepseek-v4.1-flash", 100, 200, 0.006, 0.30, 1.20,
+     "官网全天固定价 cached/input/output=$0.006/$0.30/$1.20（无闲时半价；模型码 deepseek-v4.1-flash-1017）",
+     "official flat all-day rates cached/input/output=$0.006/$0.30/$1.20 (no off-peak half-price; model code deepseek-v4.1-flash-1017)"),
+    ("deepseek-v4-pro", 17, 34, 0.022, 0.66, 1.98,
+     "官网闲时三段价 cached/input/output=$0.022/$0.66/$1.98，高峰2×（模型码 deepseek-v4-pro-0813）",
+     "official off-peak rates cached/input/output=$0.022/$0.66/$1.98, 2× peak (model code deepseek-v4-pro-0813)"),
+    ("glm-5.3", 100, 200, 0.26, 1.40, 4.40,
+     "官网三段价 cached/input/output=$0.26/$1.40/$4.40",
+     "official three-part rates cached/input/output=$0.26/$1.40/$4.40"),
+    ("glm-5.3-flash", 66, 132, 0.03, 0.15, 0.50,
+     "官网三段价 cached/input/output=$0.03/$0.15/$0.50",
+     "official three-part rates cached/input/output=$0.03/$0.15/$0.50"),
+    ("glm-5.3-flashx", 66, 132, 0.075, 0.37, 1.25,
+     "官网三段价 cached/input/output=$0.075/$0.37/$1.25",
+     "official three-part rates cached/input/output=$0.075/$0.37/$1.25"),
+    ("glm-5.2", 66, 132, 0.26, 1.40, 4.40,
+     "官网三段价 cached/input/output=$0.26/$1.40/$4.40",
+     "official three-part rates cached/input/output=$0.26/$1.40/$4.40"),
+    ("qwen3.8-flash", 33, 66, 0.016, 0.16, 0.47,
+     "官网三段价 cached/input/output=$0.016/$0.16/$0.47",
+     "official three-part rates cached/input/output=$0.016/$0.16/$0.47"),
+    ("qwen3.8-max", 17, 34, 0.25, 2.00, 6.00,
+     "官网三段价 cached/input/output=$0.25/$2.00/$6.00",
+     "official three-part rates cached/input/output=$0.25/$2.00/$6.00"),
+    ("qwen3.7-plus", 66, 132, 0.08, 0.40, 1.60,
+     "官网三段价 cached/input/output=$0.08/$0.40/$1.60",
+     "official three-part rates cached/input/output=$0.08/$0.40/$1.60"),
+    ("qwen3.7-max", 17, 34, 0.50, 2.50, 7.50,
+     "官网三段价 cached/input/output=$0.50/$2.50/$7.50",
+     "official three-part rates cached/input/output=$0.50/$2.50/$7.50"),
+    ("qwen3.6-plus", 17, 34, 0.10, 0.50, 3.00,
+     "官网三段价 cached/input/output=$0.10/$0.50/$3.00",
+     "official three-part rates cached/input/output=$0.10/$0.50/$3.00"),
+    ("minimax-m3.1-flash", 22, 44, 0.015, 0.15, 0.60,
+     "官网三段价 cached/input/output=$0.015/$0.15/$0.60",
+     "official three-part rates cached/input/output=$0.015/$0.15/$0.60"),
+    ("minimax-m3", 66, 132, 0.12, 0.60, 2.40,
+     "官网三段价 cached/input/output=$0.12/$0.60/$2.40",
+     "official three-part rates cached/input/output=$0.12/$0.60/$2.40"),
+    ("minimax-m2.7", 17, 34, 0.06, 0.30, 1.20,
+     "官网三段价 cached/input/output=$0.06/$0.30/$1.20",
+     "official three-part rates cached/input/output=$0.06/$0.30/$1.20"),
+    ("kimi-k3.1-pro", 17, 34, 0.20, 2.00, 10.00,
+     "官网三段价 cached/input/output=$0.20/$2.00/$10.00",
+     "official three-part rates cached/input/output=$0.20/$2.00/$10.00"),
+    ("kimi-k3", 17, 34, 0.30, 3.00, 15.00,
+     "官网三段价 cached/input/output=$0.30/$3.00/$15.00",
+     "official three-part rates cached/input/output=$0.30/$3.00/$15.00"),
+    ("kimi-k2.7-code", 66, 132, 0.19, 0.95, 4.00,
+     "官网三段价 cached/input/output=$0.19/$0.95/$4.00",
+     "official three-part rates cached/input/output=$0.19/$0.95/$4.00"),
+    ("gpt-6.2-sol", 17, 34, 0.10, 2.00, 10.00,
+     "官网三段价 cached/input/output=$0.10/$2.00/$10.00",
+     "official three-part rates cached/input/output=$0.10/$2.00/$10.00"),
+    ("gpt-6.1-sol", 17, 34, 0.10, 2.00, 10.00,
+     "官网三段价 cached/input/output=$0.10/$2.00/$10.00",
+     "official three-part rates cached/input/output=$0.10/$2.00/$10.00"),
+    ("gpt-6-sol", 17, 34, 0.20, 2.00, 10.00,
+     "官网三段价 cached/input/output=$0.20/$2.00/$10.00",
+     "official three-part rates cached/input/output=$0.20/$2.00/$10.00"),
+    ("gpt-6.1-terra", 17, 34, 0.05, 1.00, 5.00,
+     "官网三段价 cached/input/output=$0.05/$1.00/$5.00（≤272K 档；>272K 档保留在 research）",
+     "official three-part rates cached/input/output=$0.05/$1.00/$5.00 (<=272K band; >272K band kept in research)"),
+    ("gpt-6.2-astra", 10, 20, 0.40, 8.00, 40.00,
+     "官网三段价 cached/input/output=$0.40/$8.00/$40.00",
+     "official three-part rates cached/input/output=$0.40/$8.00/$40.00"),
+    ("gpt-6-astra", 10, 20, 1.00, 10.00, 50.00,
+     "官网三段价 cached/input/output=$1.00/$10.00/$50.00",
+     "official three-part rates cached/input/output=$1.00/$10.00/$50.00"),
+    ("gpt-5.6-sol", 17, 34, 0.40, 4.00, 20.00,
+     "官网三段价 cached/input/output=$0.40/$4.00/$20.00",
+     "official three-part rates cached/input/output=$0.40/$4.00/$20.00"),
+    ("gpt-5.6-terra", 17, 34, 0.20, 2.00, 12.00,
+     "官网三段价 cached/input/output=$0.20/$2.00/$12.00",
+     "official three-part rates cached/input/output=$0.20/$2.00/$12.00"),
+    ("hy4", 60, 150, 0.30, 6.00, 18.00,
+     "官网三段价 cached/input/output=$0.30/$6.00/$18.00（Pro 单模型上限 $150 为 Go $60 的 2.5×）",
+     "official three-part rates cached/input/output=$0.30/$6.00/$18.00 (Pro per-model cap $150 is 2.5× Go $60)"),
+)
+
+OPENKODO_SOURCE = (
+    "https://openkodo.dev/pricing , https://openkodo.dev/models , https://openkodo.dev/docs/billing "
+    "official Go ($9.9/mo, $100 pool) & Pro ($19.9/mo, $250 pool) per-model caps and three-part rates; "
+    "openkodo-catalog-round1-2026-12-01.json"
+)
+
+
+def openkodo_rows() -> list[tuple]:
+    rows = []
+    plans = [
+        ("openkodo_go", "OpenKodo Go", 9.9, 100, 25, 50, 1, "首月邀请码 $4.9/年付 $99 均不采用，按常态月付 $9.9 收录"),
+        ("openkodo_pro", "OpenKodo Pro", 19.9, 250, 50, 100, 2, "年付 $199 不采用，按常态月付 $19.9 收录"),
+    ]
+    for pid, pname, price, pool, cap5h, cap7d, cap_idx, fee_note in plans:
+        for item in OPENKODO_MODELS:
+            model, go_cap, pro_cap, cached, inp, out, pnote_zh, _pnote_en = item
+            cap = go_cap if cap_idx == 1 else pro_cap
+            effective = min(pool, cap)
+            yi = round(effective / blended(cached, inp, out) / 100, 3)
+            note = (
+                f"新增{yi:g}亿：min(共享月池${pool:g}, 单模型月上限${cap:g}) = ${effective:g} ÷ 统一标准负载加权价；"
+                f"{pnote_zh}；{fee_note}；5小时上限${cap5h:g}、7天上限${cap7d:g}，同套餐各模型额度共享且不可相加"
+            )
+            rows.append((
+                pid, pname, price, "USD", model, yi, "medium",
+                OPENKODO_SOURCE, note,
+            ))
+    return rows
+
+
 # Command Code GOAT：共享月池 $70 + 每模型 monthly allowance；effective=min(70, allowance)。
 # 元组：(model, allowance USD, cached, input, output, 采用价档说明)
 # 证据：https://commandcode.ai/docs/plans/goat 完整两表（Every model + New models）；
@@ -1372,6 +1491,8 @@ SUBS = [
     *opencode_go_rows(),
     # OpenDesign Go —— 官方 Design Plan；首月$8/常态$10，DeepSeek V4.1 Flash 专项 2× 翻倍至 $120。
     *opendesign_go_rows(),
+    # OpenKodo Go ($9.9) & Pro ($19.9) —— 官方共享池 + 每模型独立月上限 + 三段价；按项目统一标准负载折算。
+    *openkodo_rows(),
     # Command Code GOAT —— 官网每模型 allowance + 三段价；effective=min($70, allowance)；不含 Muse Code（仅5h请求窗）。
     *command_code_goat_rows(),
     # Ollama Cloud Pro/Max —— 官方 credits × 官方价表；DeepSeek 用 off-peak。
@@ -1559,6 +1680,13 @@ MAIN_EXTRA = {
     ("opencode_go", "glm-5.3"),
     ("opendesign_go", "deepseek-v4.1-flash"),
     ("command_code_goat", "deepseek-v4.1-flash"),
+    ("openkodo_go", "deepseek-v4.1-flash-eco"),
+    ("openkodo_go", "deepseek-v4.1-flash"),
+    ("openkodo_go", "glm-5.3-flash"),
+    ("openkodo_go", "glm-5.3-flashx"),
+    ("openkodo_go", "glm-5.3"),
+    ("openkodo_go", "qwen3.8-flash"),
+    ("openkodo_go", "minimax-m3.1-flash"),
 }
 
 
@@ -1787,6 +1915,8 @@ def family_data_date(pid: str, model: str) -> str | None:
         return "2026-09-30"
     if pid == "command_code_goat":
         return "2026-09-30"
+    if pid.startswith("openkodo_"):
+        return "2026-12-01"
     return None
 
 
@@ -1830,7 +1960,7 @@ def workload_of(pid: str, billing: str, model: str = "") -> str:
     if (pid == "chatgpt_plus" and model in ("gpt-6-sol", "gpt-6-luna", "gpt-6.1-sol", "gpt-6.2-sol", "gpt-5.6-luna")) \
             or (pid in ("chatgpt_pro_10x", "chatgpt_pro_20x") and model == "gpt-5.6-luna"):
         return "standard"
-    if pid.startswith(("opencode_", "command_code_", "ollama_", "glm_coding_", "mimo_token_", "opendesign_", "qwen_token_", "tencent_token_")):
+    if pid.startswith(("opencode_", "command_code_", "ollama_", "glm_coding_", "mimo_token_", "opendesign_", "openkodo_", "qwen_token_", "tencent_token_")):
         return "standard"
     return "measured"
 

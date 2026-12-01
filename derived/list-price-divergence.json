@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-19",
+ "generatedAt": "2026-12-01",
  "rule": {
   "min": 0.5,
   "max": 2.0,
@@ -9,12 +9,32 @@
   "consistent": 91,
   "data_quality_suspect": 0,
   "no_curated_baseline": 8,
-  "cross_model_suspect": 1
+  "cross_model_suspect": 3
  },
  "suspect_models": [],
  "cross_model_cells": [
   {
    "point": "opendesign_go::deepseek-v4.1-flash-eco",
+   "board": "aa_intelligence_index",
+   "point_model": "deepseek-v4.1-flash-eco",
+   "configuration_model": "deepseek-v4.1-flash",
+   "benchmark_list_price": 0.01932,
+   "point_list_blended": 0.00966,
+   "ratio": 2.0,
+   "status": "data_quality_suspect"
+  },
+  {
+   "point": "openkodo_go::deepseek-v4.1-flash-eco",
+   "board": "aa_intelligence_index",
+   "point_model": "deepseek-v4.1-flash-eco",
+   "configuration_model": "deepseek-v4.1-flash",
+   "benchmark_list_price": 0.01932,
+   "point_list_blended": 0.00966,
+   "ratio": 2.0,
+   "status": "data_quality_suspect"
+  },
+  {
+   "point": "openkodo_pro::deepseek-v4.1-flash-eco",
    "board": "aa_intelligence_index",
    "point_model": "deepseek-v4.1-flash-eco",
    "configuration_model": "deepseek-v4.1-flash",

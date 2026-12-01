@@ -699,6 +699,206 @@
       "en": "Added 22.7743B: regular monthly fee $10 ($8 first month is promo, not adopted); monthly allowance $220 is official explicit DeepSeek V4.1 Flash Eco specific credit; converted via official off-peak three-part price cached/input/output=$0.003/$0.15/$0.60 and project standard workload (blended price $0.00966/MTok); self-hosted inference channel, parallel to \"Official API\" under the same plan, not a replacement, cannot be directly compared; Eco shares weights and price with V4.1 Flash, difference is inference speed (official positioning for non-urgent tasks), higher allowance does not mean cheaper unit compute"
     },
     {
+      "zh": "新增129.4亿：min(共享月池$100, 单模型月上限$100) = $100 ÷ 统一标准负载加权价；官网闲时三段价 cached/input/output=$0.0024/$0.12/$0.48，高峰2×（01–04、06–10 UTC）；与 V4.1 Flash 同权重、生成略慢；2026-11-26~12-03 限时免费活动不作永久不计额度收录；首月邀请码 $4.9/年付 $99 均不采用，按常态月付 $9.9 收录；5小时上限$25、7天上限$50，同套餐各模型额度共享且不可相加",
+      "en": "Added 12.94B: min(shared monthly pool $100, per-model monthly cap $100) = $100 ÷ project standard-workload blended price; official off-peak rates cached/input/output=$0.0024/$0.12/$0.48, 2× peak (01–04, 06–10 UTC); same weights as V4.1 Flash, slightly slower generation; temporary 2026-11-26~12-03 free campaign not adopted as permanent unmetered; first-month invite promo $4.9 and annual $99 excluded; adopted at standard $9.9/mo; 5h cap $25, 7d cap $50; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增51.76亿：min(共享月池$100, 单模型月上限$100) = $100 ÷ 统一标准负载加权价；官网全天固定价 cached/input/output=$0.006/$0.30/$1.20（无闲时半价；模型码 deepseek-v4.1-flash-1017）；首月邀请码 $4.9/年付 $99 均不采用，按常态月付 $9.9 收录；5小时上限$25、7天上限$50，同套餐各模型额度共享且不可相加",
+      "en": "Added 5.176B: min(shared monthly pool $100, per-model monthly cap $100) = $100 ÷ project standard-workload blended price; official flat all-day rates cached/input/output=$0.006/$0.30/$1.20 (no off-peak half-price; model code deepseek-v4.1-flash-1017); first-month invite promo $4.9 and annual $99 excluded; adopted at standard $9.9/mo; 5h cap $25, 7d cap $50; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增3.561亿：min(共享月池$100, 单模型月上限$17) = $17 ÷ 统一标准负载加权价；官网闲时三段价 cached/input/output=$0.022/$0.66/$1.98，高峰2×（模型码 deepseek-v4-pro-0813）；首月邀请码 $4.9/年付 $99 均不采用，按常态月付 $9.9 收录；5小时上限$25、7天上限$50，同套餐各模型额度共享且不可相加",
+      "en": "Added 356.1M: min(shared monthly pool $100, per-model monthly cap $17) = $17 ÷ project standard-workload blended price; official off-peak rates cached/input/output=$0.022/$0.66/$1.98, 2× peak (model code deepseek-v4-pro-0813); first-month invite promo $4.9 and annual $99 excluded; adopted at standard $9.9/mo; 5h cap $25, 7d cap $50; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增3.234亿：min(共享月池$100, 单模型月上限$100) = $100 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.26/$1.40/$4.40；首月邀请码 $4.9/年付 $99 均不采用，按常态月付 $9.9 收录；5小时上限$25、7天上限$50，同套餐各模型额度共享且不可相加",
+      "en": "Added 323.4M: min(shared monthly pool $100, per-model monthly cap $100) = $100 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.26/$1.40/$4.40; first-month invite promo $4.9 and annual $99 excluded; adopted at standard $9.9/mo; 5h cap $25, 7d cap $50; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增18.67亿：min(共享月池$100, 单模型月上限$66) = $66 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.03/$0.15/$0.50；首月邀请码 $4.9/年付 $99 均不采用，按常态月付 $9.9 收录；5小时上限$25、7天上限$50，同套餐各模型额度共享且不可相加",
+      "en": "Added 1.867B: min(shared monthly pool $100, per-model monthly cap $66) = $66 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.03/$0.15/$0.50; first-month invite promo $4.9 and annual $99 excluded; adopted at standard $9.9/mo; 5h cap $25, 7d cap $50; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增7.479亿：min(共享月池$100, 单模型月上限$66) = $66 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.075/$0.37/$1.25；首月邀请码 $4.9/年付 $99 均不采用，按常态月付 $9.9 收录；5小时上限$25、7天上限$50，同套餐各模型额度共享且不可相加",
+      "en": "Added 747.9M: min(shared monthly pool $100, per-model monthly cap $66) = $66 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.075/$0.37/$1.25; first-month invite promo $4.9 and annual $99 excluded; adopted at standard $9.9/mo; 5h cap $25, 7d cap $50; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增2.135亿：min(共享月池$100, 单模型月上限$66) = $66 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.26/$1.40/$4.40；首月邀请码 $4.9/年付 $99 均不采用，按常态月付 $9.9 收录；5小时上限$25、7天上限$50，同套餐各模型额度共享且不可相加",
+      "en": "Added 213.5M: min(shared monthly pool $100, per-model monthly cap $66) = $66 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.26/$1.40/$4.40; first-month invite promo $4.9 and annual $99 excluded; adopted at standard $9.9/mo; 5h cap $25, 7d cap $50; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增15.089亿：min(共享月池$100, 单模型月上限$33) = $33 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.016/$0.16/$0.47；首月邀请码 $4.9/年付 $99 均不采用，按常态月付 $9.9 收录；5小时上限$25、7天上限$50，同套餐各模型额度共享且不可相加",
+      "en": "Added 1.5089B: min(shared monthly pool $100, per-model monthly cap $33) = $33 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.016/$0.16/$0.47; first-month invite promo $4.9 and annual $99 excluded; adopted at standard $9.9/mo; 5h cap $25, 7d cap $50; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增0.527亿：min(共享月池$100, 单模型月上限$17) = $17 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.25/$2.00/$6.00；首月邀请码 $4.9/年付 $99 均不采用，按常态月付 $9.9 收录；5小时上限$25、7天上限$50，同套餐各模型额度共享且不可相加",
+      "en": "Added 52.7M: min(shared monthly pool $100, per-model monthly cap $17) = $17 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.25/$2.00/$6.00; first-month invite promo $4.9 and annual $99 excluded; adopted at standard $9.9/mo; 5h cap $25, 7d cap $50; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增6.904亿：min(共享月池$100, 单模型月上限$66) = $66 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.08/$0.40/$1.60；首月邀请码 $4.9/年付 $99 均不采用，按常态月付 $9.9 收录；5小时上限$25、7天上限$50，同套餐各模型额度共享且不可相加",
+      "en": "Added 690.4M: min(shared monthly pool $100, per-model monthly cap $66) = $66 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.08/$0.40/$1.60; first-month invite promo $4.9 and annual $99 excluded; adopted at standard $9.9/mo; 5h cap $25, 7d cap $50; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增0.291亿：min(共享月池$100, 单模型月上限$17) = $17 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.50/$2.50/$7.50；首月邀请码 $4.9/年付 $99 均不采用，按常态月付 $9.9 收录；5小时上限$25、7天上限$50，同套餐各模型额度共享且不可相加",
+      "en": "Added 29.1M: min(shared monthly pool $100, per-model monthly cap $17) = $17 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.50/$2.50/$7.50; first-month invite promo $4.9 and annual $99 excluded; adopted at standard $9.9/mo; 5h cap $25, 7d cap $50; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增1.365亿：min(共享月池$100, 单模型月上限$17) = $17 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.10/$0.50/$3.00；首月邀请码 $4.9/年付 $99 均不采用，按常态月付 $9.9 收录；5小时上限$25、7天上限$50，同套餐各模型额度共享且不可相加",
+      "en": "Added 136.5M: min(shared monthly pool $100, per-model monthly cap $17) = $17 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.10/$0.50/$3.00; first-month invite promo $4.9 and annual $99 excluded; adopted at standard $9.9/mo; 5h cap $25, 7d cap $50; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增10.329亿：min(共享月池$100, 单模型月上限$22) = $22 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.015/$0.15/$0.60；首月邀请码 $4.9/年付 $99 均不采用，按常态月付 $9.9 收录；5小时上限$25、7天上限$50，同套餐各模型额度共享且不可相加",
+      "en": "Added 1.0329B: min(shared monthly pool $100, per-model monthly cap $22) = $22 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.015/$0.15/$0.60; first-month invite promo $4.9 and annual $99 excluded; adopted at standard $9.9/mo; 5h cap $25, 7d cap $50; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增4.603亿：min(共享月池$100, 单模型月上限$66) = $66 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.12/$0.60/$2.40；首月邀请码 $4.9/年付 $99 均不采用，按常态月付 $9.9 收录；5小时上限$25、7天上限$50，同套餐各模型额度共享且不可相加",
+      "en": "Added 460.3M: min(shared monthly pool $100, per-model monthly cap $66) = $66 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.12/$0.60/$2.40; first-month invite promo $4.9 and annual $99 excluded; adopted at standard $9.9/mo; 5h cap $25, 7d cap $50; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增2.371亿：min(共享月池$100, 单模型月上限$17) = $17 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.06/$0.30/$1.20；首月邀请码 $4.9/年付 $99 均不采用，按常态月付 $9.9 收录；5小时上限$25、7天上限$50，同套餐各模型额度共享且不可相加",
+      "en": "Added 237.1M: min(shared monthly pool $100, per-model monthly cap $17) = $17 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.06/$0.30/$1.20; first-month invite promo $4.9 and annual $99 excluded; adopted at standard $9.9/mo; 5h cap $25, 7d cap $50; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增0.578亿：min(共享月池$100, 单模型月上限$17) = $17 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.20/$2.00/$10.00；首月邀请码 $4.9/年付 $99 均不采用，按常态月付 $9.9 收录；5小时上限$25、7天上限$50，同套餐各模型额度共享且不可相加",
+      "en": "Added 57.8M: min(shared monthly pool $100, per-model monthly cap $17) = $17 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.20/$2.00/$10.00; first-month invite promo $4.9 and annual $99 excluded; adopted at standard $9.9/mo; 5h cap $25, 7d cap $50; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增0.385亿：min(共享月池$100, 单模型月上限$17) = $17 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.30/$3.00/$15.00；首月邀请码 $4.9/年付 $99 均不采用，按常态月付 $9.9 收录；5小时上限$25、7天上限$50，同套餐各模型额度共享且不可相加",
+      "en": "Added 38.5M: min(shared monthly pool $100, per-model monthly cap $17) = $17 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.30/$3.00/$15.00; first-month invite promo $4.9 and annual $99 excluded; adopted at standard $9.9/mo; 5h cap $25, 7d cap $50; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增2.894亿：min(共享月池$100, 单模型月上限$66) = $66 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.19/$0.95/$4.00；首月邀请码 $4.9/年付 $99 均不采用，按常态月付 $9.9 收录；5小时上限$25、7天上限$50，同套餐各模型额度共享且不可相加",
+      "en": "Added 289.4M: min(shared monthly pool $100, per-model monthly cap $66) = $66 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.19/$0.95/$4.00; first-month invite promo $4.9 and annual $99 excluded; adopted at standard $9.9/mo; 5h cap $25, 7d cap $50; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增0.863亿：min(共享月池$100, 单模型月上限$17) = $17 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.10/$2.00/$10.00；首月邀请码 $4.9/年付 $99 均不采用，按常态月付 $9.9 收录；5小时上限$25、7天上限$50，同套餐各模型额度共享且不可相加",
+      "en": "Added 86.3M: min(shared monthly pool $100, per-model monthly cap $17) = $17 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.10/$2.00/$10.00; first-month invite promo $4.9 and annual $99 excluded; adopted at standard $9.9/mo; 5h cap $25, 7d cap $50; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增1.726亿：min(共享月池$100, 单模型月上限$17) = $17 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.05/$1.00/$5.00（≤272K 档；>272K 档保留在 research）；首月邀请码 $4.9/年付 $99 均不采用，按常态月付 $9.9 收录；5小时上限$25、7天上限$50，同套餐各模型额度共享且不可相加",
+      "en": "Added 172.6M: min(shared monthly pool $100, per-model monthly cap $17) = $17 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.05/$1.00/$5.00 (<=272K band; >272K band kept in research); first-month invite promo $4.9 and annual $99 excluded; adopted at standard $9.9/mo; 5h cap $25, 7d cap $50; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增0.127亿：min(共享月池$100, 单模型月上限$10) = $10 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.40/$8.00/$40.00；首月邀请码 $4.9/年付 $99 均不采用，按常态月付 $9.9 收录；5小时上限$25、7天上限$50，同套餐各模型额度共享且不可相加",
+      "en": "Added 12.7M: min(shared monthly pool $100, per-model monthly cap $10) = $10 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.40/$8.00/$40.00; first-month invite promo $4.9 and annual $99 excluded; adopted at standard $9.9/mo; 5h cap $25, 7d cap $50; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增0.068亿：min(共享月池$100, 单模型月上限$10) = $10 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$1.00/$10.00/$50.00；首月邀请码 $4.9/年付 $99 均不采用，按常态月付 $9.9 收录；5小时上限$25、7天上限$50，同套餐各模型额度共享且不可相加",
+      "en": "Added 6.8M: min(shared monthly pool $100, per-model monthly cap $10) = $10 ÷ project standard-workload blended price; official three-part rates cached/input/output=$1.00/$10.00/$50.00; first-month invite promo $4.9 and annual $99 excluded; adopted at standard $9.9/mo; 5h cap $25, 7d cap $50; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增0.289亿：min(共享月池$100, 单模型月上限$17) = $17 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.40/$4.00/$20.00；首月邀请码 $4.9/年付 $99 均不采用，按常态月付 $9.9 收录；5小时上限$25、7天上限$50，同套餐各模型额度共享且不可相加",
+      "en": "Added 28.9M: min(shared monthly pool $100, per-model monthly cap $17) = $17 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.40/$4.00/$20.00; first-month invite promo $4.9 and annual $99 excluded; adopted at standard $9.9/mo; 5h cap $25, 7d cap $50; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增0.559亿：min(共享月池$100, 单模型月上限$17) = $17 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.20/$2.00/$12.00；首月邀请码 $4.9/年付 $99 均不采用，按常态月付 $9.9 收录；5小时上限$25、7天上限$50，同套餐各模型额度共享且不可相加",
+      "en": "Added 55.9M: min(shared monthly pool $100, per-model monthly cap $17) = $17 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.20/$2.00/$12.00; first-month invite promo $4.9 and annual $99 excluded; adopted at standard $9.9/mo; 5h cap $25, 7d cap $50; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增1.13亿：min(共享月池$100, 单模型月上限$60) = $60 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.30/$6.00/$18.00（Pro 单模型上限 $150 为 Go $60 的 2.5×）；首月邀请码 $4.9/年付 $99 均不采用，按常态月付 $9.9 收录；5小时上限$25、7天上限$50，同套餐各模型额度共享且不可相加",
+      "en": "Added 113M: min(shared monthly pool $100, per-model monthly cap $60) = $60 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.30/$6.00/$18.00 (Pro per-model cap $150 is 2.5× Go $60); first-month invite promo $4.9 and annual $99 excluded; adopted at standard $9.9/mo; 5h cap $25, 7d cap $50; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增258.799亿：min(共享月池$250, 单模型月上限$200) = $200 ÷ 统一标准负载加权价；官网闲时三段价 cached/input/output=$0.0024/$0.12/$0.48，高峰2×（01–04、06–10 UTC）；与 V4.1 Flash 同权重、生成略慢；2026-11-26~12-03 限时免费活动不作永久不计额度收录；年付 $199 不采用，按常态月付 $19.9 收录；5小时上限$50、7天上限$100，同套餐各模型额度共享且不可相加",
+      "en": "Added 25.8799B: min(shared monthly pool $250, per-model monthly cap $200) = $200 ÷ project standard-workload blended price; official off-peak rates cached/input/output=$0.0024/$0.12/$0.48, 2× peak (01–04, 06–10 UTC); same weights as V4.1 Flash, slightly slower generation; temporary 2026-11-26~12-03 free campaign not adopted as permanent unmetered; annual $199 excluded; adopted at standard $19.9/mo; 5h cap $50, 7d cap $100; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增103.52亿：min(共享月池$250, 单模型月上限$200) = $200 ÷ 统一标准负载加权价；官网全天固定价 cached/input/output=$0.006/$0.30/$1.20（无闲时半价；模型码 deepseek-v4.1-flash-1017）；年付 $199 不采用，按常态月付 $19.9 收录；5小时上限$50、7天上限$100，同套餐各模型额度共享且不可相加",
+      "en": "Added 10.352B: min(shared monthly pool $250, per-model monthly cap $200) = $200 ÷ project standard-workload blended price; official flat all-day rates cached/input/output=$0.006/$0.30/$1.20 (no off-peak half-price; model code deepseek-v4.1-flash-1017); annual $199 excluded; adopted at standard $19.9/mo; 5h cap $50, 7d cap $100; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增7.122亿：min(共享月池$250, 单模型月上限$34) = $34 ÷ 统一标准负载加权价；官网闲时三段价 cached/input/output=$0.022/$0.66/$1.98，高峰2×（模型码 deepseek-v4-pro-0813）；年付 $199 不采用，按常态月付 $19.9 收录；5小时上限$50、7天上限$100，同套餐各模型额度共享且不可相加",
+      "en": "Added 712.2M: min(shared monthly pool $250, per-model monthly cap $34) = $34 ÷ project standard-workload blended price; official off-peak rates cached/input/output=$0.022/$0.66/$1.98, 2× peak (model code deepseek-v4-pro-0813); annual $199 excluded; adopted at standard $19.9/mo; 5h cap $50, 7d cap $100; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增6.468亿：min(共享月池$250, 单模型月上限$200) = $200 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.26/$1.40/$4.40；年付 $199 不采用，按常态月付 $19.9 收录；5小时上限$50、7天上限$100，同套餐各模型额度共享且不可相加",
+      "en": "Added 646.8M: min(shared monthly pool $250, per-model monthly cap $200) = $200 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.26/$1.40/$4.40; annual $199 excluded; adopted at standard $19.9/mo; 5h cap $50, 7d cap $100; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增37.341亿：min(共享月池$250, 单模型月上限$132) = $132 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.03/$0.15/$0.50；年付 $199 不采用，按常态月付 $19.9 收录；5小时上限$50、7天上限$100，同套餐各模型额度共享且不可相加",
+      "en": "Added 3.7341B: min(shared monthly pool $250, per-model monthly cap $132) = $132 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.03/$0.15/$0.50; annual $199 excluded; adopted at standard $19.9/mo; 5h cap $50, 7d cap $100; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增14.958亿：min(共享月池$250, 单模型月上限$132) = $132 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.075/$0.37/$1.25；年付 $199 不采用，按常态月付 $19.9 收录；5小时上限$50、7天上限$100，同套餐各模型额度共享且不可相加",
+      "en": "Added 1.4958B: min(shared monthly pool $250, per-model monthly cap $132) = $132 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.075/$0.37/$1.25; annual $199 excluded; adopted at standard $19.9/mo; 5h cap $50, 7d cap $100; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增4.269亿：min(共享月池$250, 单模型月上限$132) = $132 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.26/$1.40/$4.40；年付 $199 不采用，按常态月付 $19.9 收录；5小时上限$50、7天上限$100，同套餐各模型额度共享且不可相加",
+      "en": "Added 426.9M: min(shared monthly pool $250, per-model monthly cap $132) = $132 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.26/$1.40/$4.40; annual $199 excluded; adopted at standard $19.9/mo; 5h cap $50, 7d cap $100; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增30.178亿：min(共享月池$250, 单模型月上限$66) = $66 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.016/$0.16/$0.47；年付 $199 不采用，按常态月付 $19.9 收录；5小时上限$50、7天上限$100，同套餐各模型额度共享且不可相加",
+      "en": "Added 3.0178B: min(shared monthly pool $250, per-model monthly cap $66) = $66 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.016/$0.16/$0.47; annual $199 excluded; adopted at standard $19.9/mo; 5h cap $50, 7d cap $100; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增1.054亿：min(共享月池$250, 单模型月上限$34) = $34 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.25/$2.00/$6.00；年付 $199 不采用，按常态月付 $19.9 收录；5小时上限$50、7天上限$100，同套餐各模型额度共享且不可相加",
+      "en": "Added 105.4M: min(shared monthly pool $250, per-model monthly cap $34) = $34 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.25/$2.00/$6.00; annual $199 excluded; adopted at standard $19.9/mo; 5h cap $50, 7d cap $100; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增13.808亿：min(共享月池$250, 单模型月上限$132) = $132 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.08/$0.40/$1.60；年付 $199 不采用，按常态月付 $19.9 收录；5小时上限$50、7天上限$100，同套餐各模型额度共享且不可相加",
+      "en": "Added 1.3808B: min(shared monthly pool $250, per-model monthly cap $132) = $132 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.08/$0.40/$1.60; annual $199 excluded; adopted at standard $19.9/mo; 5h cap $50, 7d cap $100; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增0.581亿：min(共享月池$250, 单模型月上限$34) = $34 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.50/$2.50/$7.50；年付 $199 不采用，按常态月付 $19.9 收录；5小时上限$50、7天上限$100，同套餐各模型额度共享且不可相加",
+      "en": "Added 58.1M: min(shared monthly pool $250, per-model monthly cap $34) = $34 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.50/$2.50/$7.50; annual $199 excluded; adopted at standard $19.9/mo; 5h cap $50, 7d cap $100; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增2.731亿：min(共享月池$250, 单模型月上限$34) = $34 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.10/$0.50/$3.00；年付 $199 不采用，按常态月付 $19.9 收录；5小时上限$50、7天上限$100，同套餐各模型额度共享且不可相加",
+      "en": "Added 273.1M: min(shared monthly pool $250, per-model monthly cap $34) = $34 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.10/$0.50/$3.00; annual $199 excluded; adopted at standard $19.9/mo; 5h cap $50, 7d cap $100; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增20.657亿：min(共享月池$250, 单模型月上限$44) = $44 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.015/$0.15/$0.60；年付 $199 不采用，按常态月付 $19.9 收录；5小时上限$50、7天上限$100，同套餐各模型额度共享且不可相加",
+      "en": "Added 2.0657B: min(shared monthly pool $250, per-model monthly cap $44) = $44 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.015/$0.15/$0.60; annual $199 excluded; adopted at standard $19.9/mo; 5h cap $50, 7d cap $100; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增9.205亿：min(共享月池$250, 单模型月上限$132) = $132 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.12/$0.60/$2.40；年付 $199 不采用，按常态月付 $19.9 收录；5小时上限$50、7天上限$100，同套餐各模型额度共享且不可相加",
+      "en": "Added 920.5M: min(shared monthly pool $250, per-model monthly cap $132) = $132 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.12/$0.60/$2.40; annual $199 excluded; adopted at standard $19.9/mo; 5h cap $50, 7d cap $100; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增4.742亿：min(共享月池$250, 单模型月上限$34) = $34 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.06/$0.30/$1.20；年付 $199 不采用，按常态月付 $19.9 收录；5小时上限$50、7天上限$100，同套餐各模型额度共享且不可相加",
+      "en": "Added 474.2M: min(shared monthly pool $250, per-model monthly cap $34) = $34 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.06/$0.30/$1.20; annual $199 excluded; adopted at standard $19.9/mo; 5h cap $50, 7d cap $100; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增1.156亿：min(共享月池$250, 单模型月上限$34) = $34 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.20/$2.00/$10.00；年付 $199 不采用，按常态月付 $19.9 收录；5小时上限$50、7天上限$100，同套餐各模型额度共享且不可相加",
+      "en": "Added 115.6M: min(shared monthly pool $250, per-model monthly cap $34) = $34 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.20/$2.00/$10.00; annual $199 excluded; adopted at standard $19.9/mo; 5h cap $50, 7d cap $100; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增0.771亿：min(共享月池$250, 单模型月上限$34) = $34 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.30/$3.00/$15.00；年付 $199 不采用，按常态月付 $19.9 收录；5小时上限$50、7天上限$100，同套餐各模型额度共享且不可相加",
+      "en": "Added 77.1M: min(shared monthly pool $250, per-model monthly cap $34) = $34 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.30/$3.00/$15.00; annual $199 excluded; adopted at standard $19.9/mo; 5h cap $50, 7d cap $100; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增5.788亿：min(共享月池$250, 单模型月上限$132) = $132 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.19/$0.95/$4.00；年付 $199 不采用，按常态月付 $19.9 收录；5小时上限$50、7天上限$100，同套餐各模型额度共享且不可相加",
+      "en": "Added 578.8M: min(shared monthly pool $250, per-model monthly cap $132) = $132 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.19/$0.95/$4.00; annual $199 excluded; adopted at standard $19.9/mo; 5h cap $50, 7d cap $100; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增1.726亿：min(共享月池$250, 单模型月上限$34) = $34 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.10/$2.00/$10.00；年付 $199 不采用，按常态月付 $19.9 收录；5小时上限$50、7天上限$100，同套餐各模型额度共享且不可相加",
+      "en": "Added 172.6M: min(shared monthly pool $250, per-model monthly cap $34) = $34 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.10/$2.00/$10.00; annual $199 excluded; adopted at standard $19.9/mo; 5h cap $50, 7d cap $100; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增3.452亿：min(共享月池$250, 单模型月上限$34) = $34 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.05/$1.00/$5.00（≤272K 档；>272K 档保留在 research）；年付 $199 不采用，按常态月付 $19.9 收录；5小时上限$50、7天上限$100，同套餐各模型额度共享且不可相加",
+      "en": "Added 345.2M: min(shared monthly pool $250, per-model monthly cap $34) = $34 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.05/$1.00/$5.00 (<=272K band; >272K band kept in research); annual $199 excluded; adopted at standard $19.9/mo; 5h cap $50, 7d cap $100; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增0.254亿：min(共享月池$250, 单模型月上限$20) = $20 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.40/$8.00/$40.00；年付 $199 不采用，按常态月付 $19.9 收录；5小时上限$50、7天上限$100，同套餐各模型额度共享且不可相加",
+      "en": "Added 25.4M: min(shared monthly pool $250, per-model monthly cap $20) = $20 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.40/$8.00/$40.00; annual $199 excluded; adopted at standard $19.9/mo; 5h cap $50, 7d cap $100; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增0.136亿：min(共享月池$250, 单模型月上限$20) = $20 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$1.00/$10.00/$50.00；年付 $199 不采用，按常态月付 $19.9 收录；5小时上限$50、7天上限$100，同套餐各模型额度共享且不可相加",
+      "en": "Added 13.6M: min(shared monthly pool $250, per-model monthly cap $20) = $20 ÷ project standard-workload blended price; official three-part rates cached/input/output=$1.00/$10.00/$50.00; annual $199 excluded; adopted at standard $19.9/mo; 5h cap $50, 7d cap $100; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增0.578亿：min(共享月池$250, 单模型月上限$34) = $34 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.40/$4.00/$20.00；年付 $199 不采用，按常态月付 $19.9 收录；5小时上限$50、7天上限$100，同套餐各模型额度共享且不可相加",
+      "en": "Added 57.8M: min(shared monthly pool $250, per-model monthly cap $34) = $34 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.40/$4.00/$20.00; annual $199 excluded; adopted at standard $19.9/mo; 5h cap $50, 7d cap $100; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增1.118亿：min(共享月池$250, 单模型月上限$34) = $34 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.20/$2.00/$12.00；年付 $199 不采用，按常态月付 $19.9 收录；5小时上限$50、7天上限$100，同套餐各模型额度共享且不可相加",
+      "en": "Added 111.8M: min(shared monthly pool $250, per-model monthly cap $34) = $34 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.20/$2.00/$12.00; annual $199 excluded; adopted at standard $19.9/mo; 5h cap $50, 7d cap $100; per-model allowances share one pool and cannot be added"
+    },
+    {
+      "zh": "新增2.825亿：min(共享月池$250, 单模型月上限$150) = $150 ÷ 统一标准负载加权价；官网三段价 cached/input/output=$0.30/$6.00/$18.00（Pro 单模型上限 $150 为 Go $60 的 2.5×）；年付 $199 不采用，按常态月付 $19.9 收录；5小时上限$50、7天上限$100，同套餐各模型额度共享且不可相加",
+      "en": "Added 282.5M: min(shared monthly pool $250, per-model monthly cap $150) = $150 ÷ project standard-workload blended price; official three-part rates cached/input/output=$0.30/$6.00/$18.00 (Pro per-model cap $150 is 2.5× Go $60); annual $199 excluded; adopted at standard $19.9/mo; 5h cap $50, 7d cap $100; per-model allowances share one pool and cannot be added"
+    },
+    {
       "zh": "新增0.263亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；credits $70→$20（2026-10-20）。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
       "en": "Added 26.3M: min(shared monthly pool $70, model allowance $20) ÷ project standard-workload weighted price; official three-part pricing; credits $70→$20 (2026-10-20). Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },

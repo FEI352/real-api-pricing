@@ -26,6 +26,7 @@ const slugs: Record<string, string> = {
   Alibaba: "alibaba",
   OpenCode: "opencode",
   OpenDesign: "opendesign",
+  OpenKodo: "openkodo",
   DeepSeek: "deepseek",
   Google: "google",
   "Command Code": "command-code",
