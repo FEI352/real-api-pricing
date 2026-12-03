@@ -1,0 +1,270 @@
+{
+  "collectedAt": "2026-12-03",
+  "checkedAt": "2026-12-03T09:12:00+08:00",
+  "probeType": "daily-pricing-verification",
+  "scope": "2026-12-03 官方标价与采用值核查（Stage 2 Worker-Pricing）：1) 对照 /tmp/aa_models_raw.json（295 行）与 scores-aa-round6-2026-11-20.json（309 行）及新生成 scores-aa-round7-2026-12-03.json（279 条 scores）、现行 LIST_PRICE_FILES（22 份）与 data/adopted.csv（474 行 / 93 模型）核查新增/下架/改价 slug；2) 评估 /tmp/upstream.json 全部 117 个上游提交（重点复核 11-21 ~ 12-02 PR #252/#253/#254/#255/#257/#260/#261/#262/#264/#266/#270/#271/#272/#273/#274/#275/#276/#277/#278）；3) 实测拉取 OpenCode Go API/落地页/文档、Command Code GOAT、Google Gemini API、StepFun Step Plan 与开放平台价格页、OpenDesign 价格页核实；4) 新增 list-prices-dec2026-round1-2026-12-03.json 并精确更新 scripts/build_adopted.py（保留本地 OpenKodo 及 extra_subscriptions.json）。",
+  "summary": "2026-12-03 官方标价与采用值核查结论：1) 新建 data/research/list-prices-dec2026-round1-2026-12-03.json（5 模型）：Gemini 4 Carbon 与 Argon 12-01 恢复常设价 $4.00/$20.00/cached $0.20（覆盖旧 intro 档）、Step 5 正式版人民币价 ¥7.00/¥20.00/cached ¥0.70、OpenCode Go/GOAT 新增 LongCat 2.5（$0.30/$1.20/cached $0.006）与 Tencent Hy4 Flash（$0.07/$0.281/cached $0.003）。2) 精确更新 scripts/build_adopted.py（干跑 483 行 / 95 模型，0 重复键，完整保留本地 OpenKodo 与 extra_subscriptions.json）：同步 OpenCode Go 实时目录（GLM-5.3 $500→$200、Kimi K3.1 Pro $15→$60、新增 hy4-flash/longcat-2.5/step-5/gemini-4-argon、下架 glm-5.2/kimi-k2.7-code/longcat-2.0/mimo-v2.5/mimo-v2.5-pro）、Command Code GOAT 实时目录（step-5 替代 step-5-preview、glm-5.3 $20→$70、glm-5.3-flash $80→$100、qwen4-max $20→$15、新增 hy4-flash/kimi-k3.1-pro/minimax-m3.1-flash）、StepFun Step Plan 全套更新（在售 Plus ¥99/Pro ¥199/Max ¥399 + 老客 Mini ¥49/Max ¥699；step-5 迁回标准负载并拆闲时 1×/忙时 2×），并将 Gemini 4 Argon/Carbon 按量 API 切换为常设价 $0.20/$4.00/$20.00。3) 交 Lead 更新 scripts/compute.py（SCORE_FILES、LIST_PRICE_FILES、DISPLAY）并协调 Worker-AA 将 scores-aa-round7-2026-12-03.json 中 AA slug 'step-5' 由 'step-5-preview' 改映射为 'step-5'。4) 上游 117 提交维持不 merge，按渠道/公式逐项吸纳并单列保留分歧项供 Lead 拍板。",
+  "listPricesInventory": {
+    "existingRegisteredCount": 22,
+    "newFileToday": "data/research/list-prices-dec2026-round1-2026-12-03.json",
+    "newFileModels": [
+      {
+        "model": "gemini-4-carbon",
+        "currency": "USD",
+        "cachedInput": 0.2,
+        "input": 4.0,
+        "output": 20.0,
+        "blendedUsdPerMtok": 0.394,
+        "supersedes": "list-prices-gemini-4-carbon-round1-2026-10-29.json ($0.10/$2/$10 intro expired 2026-11-30)"
+      },
+      {
+        "model": "gemini-4-argon",
+        "currency": "USD",
+        "cachedInput": 0.2,
+        "input": 4.0,
+        "output": 20.0,
+        "blendedUsdPerMtok": 0.394,
+        "supersedes": "list-prices-gemini-4-argon-round1-2026-10-01.json ($0.10/$2/$10 intro expired 2026-12-01 08:00 UTC)"
+      },
+      {
+        "model": "step-5",
+        "currency": "CNY",
+        "cachedInput": 0.7,
+        "input": 7.0,
+        "output": 20.0,
+        "blendedCnyPerMtok": 0.954,
+        "blendedUsdPerMtok": 0.140735,
+        "note": "vs AA USD $0.10/$1.00/$2.70 (blended $0.1355/MTok), ratio 0.9628x within [0.5, 2.0]"
+      },
+      {
+        "model": "longcat-2.5",
+        "currency": "USD",
+        "cachedInput": 0.006,
+        "input": 0.3,
+        "output": 1.2,
+        "blendedUsdPerMtok": 0.01932
+      },
+      {
+        "model": "hy4-flash",
+        "currency": "USD",
+        "cachedInput": 0.003,
+        "input": 0.07,
+        "output": 0.281,
+        "blendedUsdPerMtok": 0.006065
+      }
+    ],
+    "dryRunAdoptedCheck": {
+      "adoptedRows": 483,
+      "uniqueServedModels": 95,
+      "duplicateKeys": 0,
+      "missingFromCuratedListPrices": [
+        "gpt-6-astra (intentionally uses AA fallback)",
+        "qwen3.8-27b-dflash-5090 (local hardware)",
+        "qwen3.8-27b-hyperqwen-3090 (local hardware)",
+        "qwen3.8-27b-rtx-pro-6000 (local hardware)",
+        "swe-2 (unmetered)"
+      ],
+      "missingFromDisplayBeforeComputeEdit": [
+        "hy4-flash",
+        "longcat-2.5",
+        "step-5"
+      ]
+    },
+    "aaDailyDiffCheck": {
+      "todayRawRows": 295,
+      "priorSnapshotRawRows": 309,
+      "newSlugs": [
+        "amazon-ergo (Amazon Ergo, idx=38.0206, $1/$3/$0.03, cost=1.6746)",
+        "ernie-5-5-flash (ERNIE 5.5 Flash Preview, idx=31.2872, $0.28/$1.13/$0.028)",
+        "glm-5-3-flash-max (GLM-5.3-Flash (max), idx=27.7430, $0.15/$0.50/$0.03)",
+        "inkling-2-mini (Inkling 2 Mini, idx=20.1315, $0.15/$0.50/$0.015)",
+        "ling-3-2-air",
+        "lingsante-3-1-flash-1119",
+        "midm-k-3-0-pro",
+        "nemotron-3-5-bolt-e4b-q4km-64k-context",
+        "quasar-1-2-358b-max-based-on-glm-5-3 (idx=23.0789, $0.11/$0.33/$0.006)"
+      ],
+      "removedSlugsCount": 23,
+      "priceDiffsAgainstNov20Snapshot": [
+        {
+          "slugs": ["gemini-4-argon", "gemini-4-argon-medium"],
+          "priorRates": {"input": 2, "output": 10, "cacheHitPrice": 0.1},
+          "todayRates": {"input": 4, "output": 20, "cacheHitPrice": 0.2},
+          "evaluation": "2026-12-01 08:00 UTC 导入价到期恢复常设价 $4/$20/$0.20，今日已建档并更新 METERED 与 OpenCode Go。"
+        },
+        {
+          "slug": "step-5",
+          "note": "AA 载荷中 slug 'step-5' 已由 'Step 5 Preview'(28.5283) 升为 'Step 5'(40.3986, $1/$2.70/$0.10)；当前 scores-aa-round7-2026-12-03.json 仍将该行映射为 step-5-preview，需 Lead 同步改映射。"
+        },
+        {
+          "slugs": ["gemma-4-26b-a4b", "gemma-4-26b-a4b-non-reasoning", "gemma-4-31b-non-reasoning", "gpt-oss-120b", "gpt-oss-120b-low", "gpt-oss-20b", "gpt-oss-20b-low", "joyvl2_v27", "llama-3-3-instruct-70b", "llama-4-maverick", "llama-4-scout", "muse-glimmer", "nemotron-3-5-lightning", "nemotron-3-5-super-vl", "nvidia-nemotron-3-nano-30b-a3b", "nvidia-nemotron-3-nano-30b-a3b-reasoning", "nvidia-nemotron-nano-9b-v2-reasoning"],
+          "evaluation": "均未收录于 data/adopted.csv，不影响现行标价。"
+        }
+      ]
+    }
+  },
+  "vendors": {
+    "Google": {
+      "sourceChecked": "https://ai.google.dev/gemini-api/docs/pricing",
+      "findings": [
+        "gemini-4-carbon: 标准付费档确认为 $4.00/$20.00/cached $0.20（隐式缓存），首发优惠已结束。",
+        "gemini-4-argon: 标准付费档确认为 $4.00/$20.00/cached $0.20（隐式缓存），且公告 2026-12-15 起停选并自动路由至 Carbon 同价计费。",
+        "gemini-4-neon ($3/$15/$0.15)、gemini-4-hydrogen ($1.50/$7.50/$0.075)、gemini-3.8-flash ($0.75/$3.75/$0.075 至 2026-12-31) 均无新变化。"
+      ],
+      "action": "在 list-prices-dec2026-round1-2026-12-03.json 覆盖更新 Carbon 与 Argon 标价；更新 build_adopted.py METERED 行（去除过期的 Intro 标签与冗余 _std 行）；额外提示 Lead 清理 data/extra_subscriptions.json 中已过期的 12 条 Argon/Carbon Intro 订阅行（只留 _std）。"
+    },
+    "OpenCode_Go": {
+      "sourcesChecked": [
+        "https://opencode.ai/inference/go/v1/models",
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go.md"
+      ],
+      "findings": [
+        "models API 共 35 条目，较本库原 28 模型新增 4 个在售编码模型：hy4-flash ($100, $0.003/$0.07/$0.281)、longcat-2.5 ($60, $0.006/$0.30/$1.20)、step-5 ($15, $0.10/$1.00/$2.70)、gemini-4-argon ($15, $0.20/$4.00/$20.00)。",
+        "限额变更：glm-5.3 11-22 $500 促销到期恢复常设 $200（Plus $400 / Teams $205）；kimi-k3.1-pro 由 $15 升至 $60（Plus $120 / Teams $65）。",
+        "下架确认（models API 与 console/go 落地页均已移除）：glm-5.2、kimi-k2.7-code、longcat-2.0、mimo-v2.5、mimo-v2.5-pro。",
+        "未采纳：beam-contributor（free, monthly_usage=null, training=true, limited_regions=true）、iceman-contributor-free（free, monthly_usage=null）、3 个 decision 模型（jev-1.14 / gemini-decision-1 / gpt-6-luna-decision）、3 个 embedding 模型。"
+      ],
+      "action": "已全部同步至 scripts/build_adopted.py OPENCODE_GO_MODELS 及 DATA_DATES。"
+    },
+    "Command_Code_GOAT": {
+      "sourcesChecked": [
+        "https://commandcode.ai/docs/plans/goat"
+      ],
+      "findings": [
+        "页面价目表共 68 行。",
+        "已采纳更新：step-5 替代 step-5-preview（缓存读 $0.05→$0.10，输入 $1.00/输出 $2.70/月额 $20）；glm-5.3 $20→$70；glm-5.3-flash $80→$100；qwen4-max $20→$15；新增 hy4-flash ($15, $0.003/$0.07/$0.281)、kimi-k3.1-pro ($20, $0.20/$2.00/$10.00)、minimax-m3.1-flash ($20, $0.015/$0.15/$0.60)。",
+        "留待观察（未入库/待 AA 映射或 DISPLAY）：Ergo 1.0 ($20, $0.03/$1.00/$3.00)、Inkling 2 Mini ($15, $0.015/$0.075/$0.30 vs AA $0.015/$0.15/$0.50 差 2×)、GLM-5.4 ($15, $0.26/$1.40/$4.40)、Muse Ember ($20, $0.004/$0.10/$0.50)、Mistral Large 4 ($20, $0.14/$1.36/$4.18 为官方近 2×)、Ling 3.1 Flash / 1019 ($100)、DeepSeek V4.1 Flash Ultrafast ($20)、Qwen 3.8 Max Prime ($20)、Ornith 1.5 122B ($20)、Nemotron 3.5 Super VL ($20)。"
+      ],
+      "action": "已更新既有模型的限额/改版并补入已有 DISPLAY 与 list-prices 的 hy4-flash / kimi-k3.1-pro / minimax-m3.1-flash。"
+    },
+    "StepFun": {
+      "sourcesChecked": [
+        "https://platform.stepfun.com/docs/zh/step-plan/pricing.md",
+        "https://platform.stepfun.com/docs/zh/guides/pricing/details.md",
+        "https://platform.stepfun.com/docs/zh/announcements/step-plan-tier-adjustment.md",
+        "https://platform.stepfun.com/docs/zh/announcements/step-plan-usage-adjustment.md",
+        "https://platform.stepfun.com/docs/zh/announcements/step-5-preview-price-adjustment.md"
+      ],
+      "findings": [
+        "2026-11-20 档位调整：在售 Plus ¥99 (1,600M) / Pro ¥199 (8,000M) / Max ¥399 (20,000M)；Mini ¥49 (400M) 与老 Max ¥699 (40,000M) 停售新购但保留老客续期权益。",
+        "2026-10-14 缓存命中价格调整：step-5 / step-5-preview 缓存命中输入 ¥0.35 → ¥0.70/M（未命中 ¥7 / 输出 ¥20 不变）。",
+        "2026-10-15 分时段扣减：Step 5 忙时（工作日 09:00–12:00、14:00–18:00 CST）2× 扣减，闲时 1× 常规扣减。",
+        "上游 #276 实测 Plus 账单 6 行 step-5 逐行验算误差 ≤0.01M、缓存命中率 97.6%，支持 step-5 迁回 standardTokenMix（混合价 ¥0.954/M）。"
+      ],
+      "action": "已全套更新 scripts/build_adopted.py STEPFUN_TIERS / STEPFUN_MODELS / stepfun_rows / workload_of / family_data_date / DATA_DATES。"
+    },
+    "OpenDesign_Go": {
+      "sourcesChecked": [
+        "https://open-design.ai/pricing/",
+        "https://open-design.ai/model-credits/"
+      ],
+      "findings": [
+        "官网实时列出 Go $10/月（Coding Plan 月上限 $220，7 天 $55，5 小时 $18），model-credits 表共有 13 个倍率行（含新增 Claude Haiku 5.5 4×、GPT-6 Luna 4×）。",
+        "本地既有 opendesign_go 仅录 2 行主力（deepseek-v4.1-flash 124.224 亿、deepseek-v4.1-flash-eco 227.743 亿），上游 PR #257 按 $60÷multiplier（封顶 $220）扩至 11 模型。"
+      ],
+      "action": "因涉及现行 2 行口径变更及需扩展通道模型（含 haiku-5.5/gpt-6-luna），本轮保留本地口径不变，交 Lead 决策是否采纳 PR #257 全量 11~13 模型口径。"
+    }
+  },
+  "upstreamEvaluation": {
+    "checkedAt": "2026-12-03T09:00:48+08:00",
+    "upstreamRef": "upstream/main",
+    "head": "d3fd1fba3420ebf56d33fcbbb2446988724aafc3",
+    "upstreamHead": "08037fffacfb3e8c09c61117fba9b15fd1c4c1c6",
+    "commitCount": 117,
+    "verdict": "do_not_merge",
+    "breakdown": {
+      "alreadyEvaluatedBeforeNov20": "前 61 个提交（截至 2026-11-20）已在 probe-pricing-2026-11-20.json 评估完毕。",
+      "adoptedInThisRound": [
+        "PR #277 / #276 (c6aa0c61): Gemini 4 Carbon/Argon 恢复常设 $4/$20/$0.20；StepFun Step 5 正式版 + 档位/缓存/峰谷 2× 全套更新；OpenCode Go 新增 longcat-2.5/hy4-flash/step-5、下架 glm-5.2/kimi-k2.7-code/longcat-2.0（并结合今日实测一并清理已下架的 mimo-v2.5/mimo-v2.5-pro 及补充 gemini-4-argon）；Command Code GOAT step-5 替代 step-5-preview。",
+        "PR #253 / #254 / #261 / #271 / #272 / #273 / #275: OpenCode Go GLM-5.3 $500→$200、LongCat-2.5、Kimi K3.1 Pro $15→$60、Argon 常设价、Hy4 Flash 付费化与 Step 5 转正。"
+      ],
+      "deferredForLeadDecisionOrPending": [
+        "PR #257 (8a00d39e): OpenDesign Go 11 模型口径（$60÷multiplier，封顶 $220）——与本地 opendesign_go 既有 2 行口径不同且官网现已含 Haiku 5.5 / GPT-6 Luna，交 Lead 拍板。",
+        "PR #262 / #264 / #266 (47d0ee92, 93c374ba, 8a00d39e): Google 90% geminiTokenMix 与 Devin Pro × Neon（1.55 亿）——需改动 data/conventions.json 与 data/extra_subscriptions.json（均在 Worker-Pricing 写作用域外），交 Lead 评估。",
+        "PR #252 (c461259e): Devin Max 改按 $200/周共享池重基准——会覆盖本地 cc usage 实测样本（gpt-6-astra 11.15 亿、claude-opus-5.5 66.92 亿），保留本地实测。",
+        "PR #270 (b1415bb0 + c6aa0c61): Kimi Allegretto 探针三模型（12.74/6.37/15.65 亿）——因 data/extra_subscriptions.json 已有 kimi_allegretto_cn::kimi-k3.1-pro (21.765 亿) 且 kimi-k2.8 缺标价档/DISPLAY/AA 分数，交 Lead 统一迁移清理。",
+        "PR #255 / #260 / #274 / #275 (research-only): GOAT Inkling 2 Mini、Ergo 1.0、OpenCode HungerG Free（已下架）、Beam Contributor（free+training，monthly_usage=null）。"
+      ],
+      "conflictRiskFiles": [
+        "scripts/build_adopted.py, scripts/compute.py, scripts/benchmark_configs.py, scripts/plot_svg.py, scripts/plot_quotas.py, scripts/checks/*, web/src/*, data/conventions.json",
+        "且上游删除了 data/research/openkodo-catalog-round1-2026-12-01.json、分拆的 list-prices-*.json 及 round6 历史快照，严禁直接 git merge。"
+      ]
+    }
+  },
+  "candidatesAndWatchlist": {
+    "adoptedToday": [
+      "gemini-4-carbon (list-prices $0.20/$4.00/$20.00 + METERED 常设价)",
+      "gemini-4-argon (list-prices $0.20/$4.00/$20.00 + METERED 常设价 + opencode_go $15)",
+      "step-5 (list-prices ¥0.70/¥7.00/¥20.00 + StepFun Plus/Pro/Max/Mini老客/Max老客 闲/忙时 + opencode_go $15 + command_code_goat $20)",
+      "longcat-2.5 (list-prices $0.006/$0.30/$1.20 + opencode_go $60，替代 longcat-2.0)",
+      "hy4-flash (list-prices $0.003/$0.07/$0.281 + opencode_go $100 + command_code_goat $15)",
+      "opencode_go::glm-5.3 ($500 promo expired → $200 standing)",
+      "opencode_go::kimi-k3.1-pro ($15 → $60)",
+      "command_code_goat::glm-5.3 ($20 → $70), glm-5.3-flash ($80 → $100), qwen4-max ($20 → $15), kimi-k3.1-pro ($20), minimax-m3.1-flash ($20)"
+    ],
+    "watchlistPending": [
+      {
+        "item": "amazon-ergo (Ergo 1.0)",
+        "details": "2026-12-03 AA 载荷首现（idx=38.0206, $1/$3/$0.03），Command Code GOAT 已列 $20（$0.03/$1.00/$3.00），待 Worker-AA 映射 slug 并建 list-prices 与 DISPLAY 后纳入。"
+      },
+      {
+        "item": "inkling-2-mini (Inkling 2 Mini)",
+        "details": "2026-12-03 AA 载荷首现（idx=20.1315, $0.15/$0.50/$0.015），Command Code GOAT 列 $15（$0.015/$0.075/$0.30，与 AA 标价差 2×），待 Worker-AA 映射并核实官方 API 标价。"
+      },
+      {
+        "item": "opencode_go::beam-contributor (Reflection Beam 1.0)",
+        "details": "AA 载荷有 reflection-beam (idx=17.6630, $0.40/$1.20/$0.04)，OpenCode Go 限区免费+训练条款（monthly_usage=null），按规则不作为永久不计额度，保持观察。"
+      },
+      {
+        "item": "kimi_allegretto_cn (PR #270: kimi-k3.1-pro / highspeed / kimi-k2.8)",
+        "details": "待 Lead 从 data/extra_subscriptions.json 撤下旧 21.765 亿并统一引入 PR #270 探针值（12.74 / 6.37 / 15.65 亿）。"
+      },
+      {
+        "item": "opendesign_go (PR #257 11~13 模型)、glm-5.4 (GOAT $15)、muse-ember (GOAT $20)、mistral-large-4 (GOAT $20 @ $1.36/$4.18/$0.14)",
+        "details": "留待 Lead 口径拍板或补齐 AA 榜分 / DISPLAY 后纳入。"
+      }
+    ],
+    "promoExpirationsVerified": [
+      {
+        "date": "2026-11-22",
+        "item": "OpenCode Go glm-5.3 $500 促销",
+        "status": "已到期并切换回常设 $200（6.468 亿）"
+      },
+      {
+        "date": "2026-11-30 / 2026-12-01",
+        "item": "Google Gemini 4 Carbon / Argon 首发优惠 ($2/$10/$0.10 -> $4/$20/$0.20)",
+        "status": "已到期，list-prices 与 METERED 已切换为常设 $4/$20/$0.20；需 Lead 同步清理 data/extra_subscriptions.json 中旧 Intro 订阅行"
+      },
+      {
+        "date": "2026-11-30",
+        "item": "OpenCode Go hy4-flash-free 免费窗口",
+        "status": "已于 2026-12-01 转为付费 hy4-flash（Go $100），已入库"
+      },
+      {
+        "date": "2026-11-30 (12-07 下线)",
+        "item": "Tencent Token Plan hy4-preview 限时优惠",
+        "status": "位于 data/extra_subscriptions.json（写作用域外），建议 Lead 12-07 下线前按官方规则复核/撤除"
+      },
+      {
+        "date": "2026-12-15",
+        "item": "Google Gemini 4 Argon AI Studio 停选并自动路由至 Carbon",
+        "status": "ai.google.dev 已挂 deprecation 公告，记入跟踪"
+      },
+      {
+        "date": "2026-12-31",
+        "item": "Google Gemini 3.8 Flash 首发优惠 ($0.75/$3.75/$0.075 -> $1.50/$7.50/$0.15)",
+        "status": "继续有效至 2026-12-31"
+      }
+    ]
+  },
+  "recommendationsForLead": {
+    "listPrices": "新增 data/research/list-prices-dec2026-round1-2026-12-03.json（含 gemini-4-carbon, gemini-4-argon, step-5, longcat-2.5, hy4-flash）。",
+    "computePy": {
+      "SCORE_FILES": "在 scripts/compute.py 第 92 行 'scores-aa-round6-2026-11-20.json', 之后、第 93 行 'scores-terminal-bench4-round3-2026-10-01.json', 之前插入 'scores-aa-round7-2026-12-03.json', （禁止放到末尾）。同时协调 Worker-AA 将 scores-aa-round7-2026-12-03.json 中 AA slug 'step-5'（label 'Step 5', score 40.3986）由 'step-5-preview' 改映射为 'step-5'。",
+      "LIST_PRICE_FILES": "在 scripts/compute.py 第 131 行 'list-prices-qwen4-hy4-round1-2026-11-19.json', 之后（元组末尾第 132 行前）追加 'list-prices-dec2026-round1-2026-12-03.json', （必须排在旧 Carbon/Argon 文件之后以覆盖其价格）。",
+      "DISPLAY": "在 scripts/compute.py 第 152 行补充 '\"longcat-2.5\": \"LongCat 2.5\",'，第 159 行补充 '\"step-5\": \"Step 5\",'（保留 'step-5-preview' 历史映射），第 160 行补充 '\"hy4-flash\": \"Hy4 Flash\",'。"
+    },
+    "extraSubscriptionsCleanup": "data/extra_subscriptions.json（Worker-Pricing 写作用域外）仍留有已过期（11-30/12-01 截止）的 gemini-4-argon / gemini-4-carbon Intro 订阅行与 hy4-preview 促销行，建议 Lead 按常设价 _std 行收拢并撤除重复 Intro 行。"
+  }
+}

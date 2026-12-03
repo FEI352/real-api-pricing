@@ -90,6 +90,7 @@ SCORE_FILES = (
     "scores-gemini-4-hydrogen-round1-2026-11-13.json",
     "scores-claude-fable-52-round1-2026-11-13.json",
     "scores-aa-round6-2026-11-20.json",
+    "scores-aa-round7-2026-12-03.json",
     "scores-terminal-bench4-round3-2026-10-01.json",
     "scores-terminal-bench4-selfreport-carry-2026-10-01.json",
     "scores-code-arena-round2-2026-10-01.json",
@@ -129,6 +130,7 @@ LIST_PRICE_FILES = (
     "list-prices-gpt-62-round1-2026-11-18.json",
     "list-prices-gemini-4-neon-round1-2026-11-19.json",
     "list-prices-qwen4-hy4-round1-2026-11-19.json",
+    "list-prices-dec2026-round1-2026-12-03.json",
 )
 
 
@@ -149,15 +151,15 @@ DISPLAY = {
     "deepseek-v4-flash-vision-exp": "DeepSeek V4 Flash Vision Exp",
     "gemini-3.1-pro": "Gemini 3.1 Pro", "gemini-3.6-flash": "Gemini 3.6 Flash", "gemini-3.7-flash": "Gemini 3.7 Flash", "gemini-3.8-flash": "Gemini 3.8 Flash", "gemini-4-argon": "Gemini 4 Argon", "gemini-4-carbon": "Gemini 4 Carbon", "gemini-4-hydrogen": "Gemini 4 Hydrogen", "gemini-4-neon": "Gemini 4 Neon",
     "mimo-v2.5": "MiMo V2.5", "mimo-v2.5-pro": "MiMo V2.5 Pro", "mimo-v2.6-pro": "MiMo V2.6 Pro", "mimo-v2.6-flash": "MiMo V2.6 Flash",
-    "mimo-v2.6-pro-ultraspeed": "MiMo V2.6 Pro UltraSpeed", "longcat-2.0": "LongCat 2.0",
+    "mimo-v2.6-pro-ultraspeed": "MiMo V2.6 Pro UltraSpeed", "longcat-2.0": "LongCat 2.0", "longcat-2.5": "LongCat 2.5",
     "muse-spark-1.3": "Muse Spark 1.3", "muse-spark-1.3-contributor": "Muse Spark 1.3 Contributor",
     "muse-spark-1.2": "Muse Spark 1.2", "muse-spark-1.2-contributor": "Muse Spark 1.2 Contributor",
     "glm-5.2-fast": "GLM 5.2 Fast", "inkling": "Inkling", "inkling-small": "Inkling Small", "mistral-medium-3.5": "Mistral Medium 3.5", "mistral-large-4": "Mistral Large 4",
     "kimi-k2.7-code-highspeed": "Kimi K2.7 Code HighSpeed", "nemotron-3-ultra": "Nemotron 3 Ultra",
     "qwen3.8-27b": "Qwen3.8 27B", "qwen3.8-max-0902": "Qwen3.8 Max 0902",
     "qwen3.8-27b-dflash-5090": "Qwen3.8 27B (5090 DFlash)", "qwen3.8-27b-hyperqwen-3090": "Qwen3.8 27B (3090 HyperQwen)", "qwen3.8-27b-rtx-pro-6000": "Qwen3.8 27B (RTX Pro 6000)",
-    "step-3.5-flash": "Step 3.5 Flash", "step-3.7-flash": "Step 3.7 Flash", "step-5-preview": "Step 5 Preview", "jev": "Jev",
-    "hy3": "Hy3", "hy4": "Hy4", "hy4-preview": "Hy4 Preview", "qwen4-max": "Qwen4 Max", "minimax-m3.1-flash": "MiniMax M3.1 Flash", "muse-wonder": "Muse Wonder", "omen-alpha": "Omen Alpha", "composer-2.5": "Composer 2.5",
+    "step-3.5-flash": "Step 3.5 Flash", "step-3.7-flash": "Step 3.7 Flash", "step-5-preview": "Step 5 Preview", "step-5": "Step 5", "jev": "Jev",
+    "hy3": "Hy3", "hy4": "Hy4", "hy4-preview": "Hy4 Preview", "hy4-flash": "Hy4 Flash", "qwen4-max": "Qwen4 Max", "minimax-m3.1-flash": "MiniMax M3.1 Flash", "muse-wonder": "Muse Wonder", "omen-alpha": "Omen Alpha", "composer-2.5": "Composer 2.5",
     "swe-2": "SWE-2",
 }
 VENDOR = {

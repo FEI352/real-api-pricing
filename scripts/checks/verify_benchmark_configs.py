@@ -107,8 +107,8 @@ assert all(c["mean_cost_usd_per_task"] is not None for c in open_design)
 assert indexed["deepseek_v41_flash_offpeak::deepseek-v4.1-flash"]["real_usd_per_mtok"] == 0.00966
 assert indexed["deepseek_v41_flash_peak::deepseek-v4.1-flash"]["real_usd_per_mtok"] == 0.01932
 assert indexed["deepseek_v41_flash_offpeak::deepseek-v4.1-flash"]["open_design_arena__score"] == 81.2
-# AA v5.0 (2026-10-28) 全量升级：DeepSeek V4.1 Flash 1017 历史为 32.4896，2026-11-04 官方微调为 32.5896，GPT-6 Astra 为 56.8539。
-assert indexed["opencode_go::deepseek-v4.1-flash"]["aa_intelligence_index__score"] == 32.5896
+# AA v5.0 (2026-10-28) 全量升级：DeepSeek V4.1 Flash 1017 历史为 32.4896，2026-11-04 为 32.5896，v5.0.2 (2026-12-03) 为 32.4042，GPT-6 Astra 为 56.8539。
+assert indexed["opencode_go::deepseek-v4.1-flash"]["aa_intelligence_index__score"] == 32.4042
 # 2026-10-20 的 terminal-bench4-selfreport-carry 档补了「Claude Code · DeepSeek V4.1 Flash 1017」
 # 自报 42.3，与原有「DeepSeek Harness Minimal 31.2」在同榜并存；highest_archived_reference
 # 口径取高者，故 31.2 → 42.3（configuration_count 1 → 2）。

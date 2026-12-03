@@ -1,0 +1,70 @@
+{
+  "collectedAt": "2026-12-03",
+  "usdPerCny": 6.7787,
+  "sourceType": "official pricing pages & live model catalog APIs",
+  "scope": "2026-12-03 官方按量标价更新：1) Gemini 4 Carbon 与 Gemini 4 Argon 首发导入价（$2/$10/cached $0.10）于 2026-11-30 / 2026-12-01 08:00 UTC 到期，恢复常设标准价 $4/$20/cached $0.20（覆盖 list-prices-gemini-4-carbon-round1-2026-10-29.json 与 list-prices-gemini-4-argon-round1-2026-10-01.json）；2) Step 5 正式版人民币按量价（输入 ¥7/M、缓存命中 ¥0.70/M、输出 ¥20/M）；3) OpenCode Go / Command Code GOAT 新增付费模型 LongCat 2.5（$0.30/$1.20/cached $0.006）与 Tencent Hy4 Flash（$0.07/$0.281/cached $0.003）。所有 models[].model 均为项目模型 ID。",
+  "models": [
+    {
+      "model": "gemini-4-carbon",
+      "vendor": "Google",
+      "input": 4.0,
+      "cachedInput": 0.2,
+      "output": 20.0,
+      "currency": "USD",
+      "source": "https://ai.google.dev/gemini-api/docs/pricing",
+      "checkedAt": "2026-12-03",
+      "note": "2026-11-30 首发导入价（$2/$10/cached $0.10）到期，2026-12-01 起恢复常设标准价 $4.00/$20.00/cached $0.20（隐式缓存，标准负载混合价 $0.394/MTok）；与 AA 实时载荷一致。"
+    },
+    {
+      "model": "gemini-4-argon",
+      "vendor": "Google",
+      "input": 4.0,
+      "cachedInput": 0.2,
+      "output": 20.0,
+      "currency": "USD",
+      "source": "https://ai.google.dev/gemini-api/docs/pricing ; https://opencode.ai/inference/go/v1/models",
+      "checkedAt": "2026-12-03",
+      "note": "2026-12-01 08:00 UTC 首发导入价（$2/$10/cached $0.10）到期，恢复常设标准价 $4.00/$20.00/cached $0.20（隐式缓存，标准负载混合价 $0.394/MTok）；官方公告将于 2026-12-15 起停选并自动路由至 Carbon 同价计费；与 AA 实时载荷及 OpenCode Go models API 一致。"
+    },
+    {
+      "model": "step-5",
+      "vendor": "StepFun",
+      "input": 7.0,
+      "cachedInput": 0.7,
+      "output": 20.0,
+      "currency": "CNY",
+      "variants": {
+        "intlChannelUsd": {
+          "input": 1.0,
+          "cachedInput": 0.1,
+          "output": 2.7
+        }
+      },
+      "source": "https://platform.stepfun.com/docs/zh/guides/pricing/details.md ; https://platform.stepfun.com/docs/zh/announcements/step-5-preview-price-adjustment.md",
+      "checkedAt": "2026-12-03",
+      "note": "Step 5 正式版人民币按量价：缓存未命中输入 ¥7/M、缓存命中 ¥0.70/M（2026-10-14 00:30 CST 起由 ¥0.35 调整）、输出 ¥20/M；按标准负载折算 ¥0.954/M（约 $0.1407/MTok），与 AA 实时载荷及 OpenCode Go / Command Code GOAT 美元渠道价（$0.10/$1.00/$2.70，混合 $0.1355/MTok）比值 0.963×。"
+    },
+    {
+      "model": "longcat-2.5",
+      "vendor": "Meituan",
+      "input": 0.3,
+      "cachedInput": 0.006,
+      "output": 1.2,
+      "currency": "USD",
+      "source": "https://opencode.ai/inference/go/v1/models",
+      "checkedAt": "2026-12-03",
+      "note": "OpenCode Go 实测在售三段价 $0.30/$1.20/cached $0.006（标准负载混合价 $0.01932/MTok），替代已下架的 longcat-2.0。"
+    },
+    {
+      "model": "hy4-flash",
+      "vendor": "Tencent",
+      "input": 0.07,
+      "cachedInput": 0.003,
+      "output": 0.281,
+      "currency": "USD",
+      "source": "https://opencode.ai/inference/go/v1/models ; https://commandcode.ai/docs/plans/goat",
+      "checkedAt": "2026-12-03",
+      "note": "OpenCode Go 与 Command Code GOAT 双渠道一致三段价：输入 $0.07/M、缓存读 $0.003/M、输出 $0.281/M（标准负载混合价 $0.006065/MTok）；2026-12-01 起 OpenCode Go 由限时免费转为 $100 月限额正式付费行。"
+    }
+  ]
+}

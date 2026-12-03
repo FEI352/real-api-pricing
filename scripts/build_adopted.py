@@ -777,16 +777,12 @@ OPENCODE_GO_MODELS = (
     ("claude-haiku-5.5", 15, 0.01, 0.1, 0.5, "new official row; <=100K list price; >100K band kept in research variants; goat-opencode-catalogs-round4-2026-10-20.json"),
     ("gpt-6-luna", 15, 0.01, 0.1, 0.5, "new official row; <=272K list price; >272K band kept in research variants; goat-opencode-catalogs-round3-2026-09-30.json"),
     ("glm-5.3-flash", 60, 0.03, 0.15, 0.5, "official Usage $15->$60 (reverified 2026-09-30); goat-opencode-catalogs-round3-2026-09-30.json"),
-    ("glm-5.3", 500, 0.26, 1.4, 4.4, "官网单档；限时促销至 2026-11-22（$15→$500）"),
-    ("glm-5.2", 60, 0.26, 1.4, 4.4, "官网单档"),
+    ("glm-5.3", 200, 0.26, 1.4, 4.4, "2026-11-22 $500 短期促销结束后回归常设月限额 $200（Go Plus $400 / Go Teams $205，2026-12-03 models API 与落地页双端实测确认）"),
     ("kimi-k3", 15, 0.3, 3.0, 15.0, "官网单档"),
-    ("kimi-k3.1-pro", 15, 0.2, 2.0, 10.0, "Official $15 per-model limit; cache write $2/MTok excluded from standard workload"),
-    ("kimi-k2.7-code", 60, 0.19, 0.95, 4.0, "官网单档"),
-    ("longcat-2.0", 60, 0.006, 0.3, 1.2, "官网单档"),
-    ("mimo-v2.5", 60, 0.0028, 0.14, 0.28, "官网单档"),
-    ("mimo-v2.5-pro", 15, 0.003625, 0.435, 0.87, "官网单档"),
+    ("kimi-k3.1-pro", 60, 0.2, 2.0, 10.0, "2026-11-25 models API 月限额 $15→$60，2026-12-02 落地页同步追平（Go $60 / Plus $120 / Teams $65）；cache write $2/MTok 不进标准负载"),
+    ("longcat-2.5", 60, 0.006, 0.3, 1.2, "2026-11-23 新增付费行（替代下架的 longcat-2.0）；Go 月限额 $60（Plus $240 / Teams $65），三段价 $0.006/$0.30/$1.20"),
     ("mimo-v2.6-flash", 60, 0.0028, 0.14, 0.28, "官网单档；Usage $60"),
-    ("mimo-v2.6-pro", 15, 0.003625, 0.435, 0.87, "官网单档；Usage $15；与 v2.5-pro 同 Usage 档"),
+    ("mimo-v2.6-pro", 15, 0.003625, 0.435, 0.87, "官网单档；Usage $15"),
     ("minimax-m3", 60, 0.06, 0.3, 1.2, "官网单档"),
     ("minimax-m3.1-flash", 20, 0.015, 0.15, 0.60, "Official $20 per-model limit; distinct from the previously adopted preview model"),
     ("muse-spark-1.3-contributor", 60, 0.002, 0.1, 0.2, "官网单档"),
@@ -797,9 +793,12 @@ OPENCODE_GO_MODELS = (
     ("deepseek-v4.1-flash", 100, 0.003, 0.15, 0.60, "官网 Monthly limit $80→$100（2026-11-06 用户控制台读数；$10 订阅换 $100 额度＝10×）；Off-Peak；Peak=2×保留在 research variants"),
     ("deepseek-v4-pro", 15, 0.022, 0.66, 1.98, "Off-Peak；Peak 额度为其一半，保留在 research variants；OpenCode 价表未改"),
     ("hy4", 60, 0.042, 0.834, 2.501, "官网单档（2026-11-19 models API monthly_usage $60）"),
+    ("hy4-flash", 100, 0.003, 0.07, 0.281, "2026-12-01 由限时免费转为正式付费行；Go 月限额 $100（Plus $200 / Teams $105），三段价 $0.003/$0.07/$0.281"),
     ("hy4-preview", 30, 0.042, 0.834, 2.501, "官网单档"),
     ("hy3", 60, 0.035, 0.14, 0.58, "官网单档"),
     ("qwen4-max", 15, 0.075, 1.5, 4.5, "官网单档（2026-11-19 models API monthly_usage $15）"),
+    ("step-5", 15, 0.10, 1.0, 2.7, "2026-12-01 Step 5 正式版上线 OpenCode Go（替代 step-5-preview）；Go 月限额 $15（Plus $60 / Teams $20），三段价 $0.10/$1.00/$2.70"),
+    ("gemini-4-argon", 15, 0.20, 4.0, 20.0, "2026-12-01 恢复常设目录价 $0.20/$4.00/$20.00；2026-12-03 models API 与落地页确认 Go 月限额 $15（Plus $60 / Teams $20）"),
 )
 
 OPENCODE_GO_OLD_YI = {
@@ -818,17 +817,13 @@ OPENCODE_GO_DEEPSEEK_SOURCE = (
     "opencode-go-deepseek-round7-2026-09-30.json"
 )
 OPENCODE_GO_GLM53_SOURCE = (
-    "https://opencode.ai/docs/go/ 与 https://opencode.ai/inference/go/v1/models 官方每模型 Usage 与三段价；"
-    "https://x.com/opencode/status/2122969474571583885 （2026-11-18 宣布 $10 得 $500 GLM 5.3，官网标注限时至 2026-11-22）；"
+    "https://opencode.ai/console/go 与 https://opencode.ai/inference/go/v1/models 官方每模型 Usage 与三段价（2026-12-03 实测确认常态 $200）；"
     "opencode-go-glm53-boost-round1-2026-11-19.json"
 )
 OPENCODE_GO_NOTES = {
     "kimi-k3.1-pro": (
-        "51 million monthly tokens: $15 per-model limit divided by the standard-workload "
-        "price $0.294/MTok, rounded to 0.510 hundred million tokens. This standard workload "
-        "excludes cache writes; the provider lists cache writes at $2/MTok, so actual usage "
-        "can be lower. Per-model allowances cannot be added. "
-        "Evidence: opencode-go-kimi-k31-pro-round1-2026-10-24.json"
+        "旧0.51亿（$15）→2.041亿：模型月Usage $60 ÷ 统一标准负载加权价 $0.294/MTok（2026-11-25 models API 月限额 $15→$60，2026-12-02 落地页同步追平至 Go $60 / Plus $120 / Teams $65）；"
+        "标准负载不含缓存写入，渠道标价缓存写入 $2/MTok，实际可用量可能略低；同套餐各模型额度不可相加。"
     ),
     "minimax-m3.1-flash": (
         "939 million monthly tokens: $20 per-model limit divided by the standard-workload "
@@ -843,9 +838,9 @@ OPENCODE_GO_NOTES = {
         "官网 Model ID 为 deepseek-v4.1-flash。官方请求数仅作交叉检查，不作为额度主值；同套餐各模型额度不可相加"
     ),
     "glm-5.3": (
-        "旧0.485亿（$15）→16.171亿：模型月Usage $500 ÷ 统一标准负载加权价 $0.3092（限时促销至 2026-11-22，到期须复核；原常态 $15）；"
+        "促销期16.171亿（$500，至11-22）→6.468亿（$200常设）：模型月Usage $200 ÷ 统一标准负载加权价 $0.3092（2026-12-03 models API 与落地页确认 Go $200 / Plus $400 / Teams $205）；"
         "三段价不变 cached/input/output=$0.26/$1.40/$4.40；"
-        "官网 Go 预估 6,600 请求/5h（5h=20%/$100、周=50%/$250，Go Plus $1,000、Go Teams $505）。"
+        "官网 Go 预估 2,640 请求/5h（5h=20%/$40、周=50%/$100）。"
         "官方请求数仅作交叉检查，不作为额度主值；同套餐各模型共享额度池，不可相加"
     ),
 }
@@ -860,9 +855,11 @@ def opencode_go_rows() -> list[tuple]:
         change = f"旧{old:g}亿（请求估算）→{yi:g}亿" if old is not None else f"新增{yi:g}亿"
         if model == "glm-5.3":
             source = OPENCODE_GO_GLM53_SOURCE
-        elif model in {"qwen4-max", "hy4"}:
-            source = "https://opencode.ai/inference/go/v1/models ; https://opencode.ai/docs/go/ ; opencode-go-catalog-round1-2026-11-19.json"
-        elif model in {"kimi-k3.1-pro", "minimax-m3.1-flash"}:
+        elif model in {"qwen4-max", "hy4", "hy4-flash", "longcat-2.5", "step-5", "gemini-4-argon"}:
+            source = "https://opencode.ai/inference/go/v1/models ; https://opencode.ai/console/go ; https://opencode.ai/docs/go/"
+        elif model == "kimi-k3.1-pro":
+            source = "https://opencode.ai/console/go ; https://opencode.ai/inference/go/v1/models ; https://opencode.ai/docs/console/go"
+        elif model == "minimax-m3.1-flash":
             source = "https://opencode.ai/v2/docs/console/go/"
         elif model.startswith("deepseek-"):
             source = OPENCODE_GO_DEEPSEEK_SOURCE
@@ -1055,7 +1052,7 @@ COMMAND_CODE_GOAT_MODELS = (
     ("deepseek-v4-flash", 60, 0.003, 0.15, 0.60, "back in official catalog as 'V4 Flash (latest)' at $60 (restored after the 9/10 removal); Off-Peak; Peak=2x kept in research variants; goat-opencode-catalogs-round3-2026-09-30.json"),
     ("deepseek-v4.1-flash-fast", 60, 0.016, 0.16, 0.58, "new official row 'V4.1 Flash Fast' at $60 (off-peak $0.016/$0.16/$0.58, 57,500 requests/mo); goat-opencode-catalogs-round3-2026-09-30.json"),
     ("minimax-m3", 47, 0.06, 0.3, 1.2, "官网页成交/折扣三段价（-50%类）"),
-    ("glm-5.3-flash", 80, 0.03, 0.15, 0.5, "官网三段价；credits $40→$80（$100 限时至10/17已结束，$80 常态）"),
+    ("glm-5.3-flash", 100, 0.03, 0.15, 0.5, "官网三段价；Every model 表常设 credits $100（高于共享池 $80 时直接取 $100）"),
     ("gemini-3.8-flash", 40, 0.15, 1.5, 7.5, "官网三段价"),
     ("qwen3.7-max", 33, 0.5, 2.5, 7.5, "官网三段价"),
     ("qwen3.7-plus", 33, 0.08, 0.4, 1.6, "官网三段价（本渠道 cache read=$0.08）"),
@@ -1071,13 +1068,16 @@ COMMAND_CODE_GOAT_MODELS = (
     ("qwen3.8-omni-flash", 20, 0.016, 0.15, 0.47, "official three-part price; New models table $20; goat-opencode-catalogs-round3-2026-09-30.json"),
     ("qwen3.8-max-0902", 20, 0.25, 2.0, 6.0, "官网三段价；New models 默认$20"),
     ("hy4", 20, 0.042, 0.834, 2.501, "official three-part price; $20 credits; goat-hy4-round1-2026-11-18.json"),
+    ("hy4-flash", 15, 0.003, 0.07, 0.281, "官网三段价 $0.003/$0.07/$0.281；2026-12-03 官网表列 $15 credits"),
     ("hy4-preview", 20, 0.042, 0.834, 2.501, "官网三段价；New models 默认$20"),
-    ("qwen4-max", 20, 0.075, 1.5, 4.5, "official three-part price; $20 credits; goat-qwen4-max-round1-2026-11-17.json"),
+    ("qwen4-max", 15, 0.075, 1.5, 4.5, "official three-part price; 2026-12-03 官网表列 $15 credits（原 $20；cache write $1.875 不进标准负载）"),
     ("qwen3.8-flash", 20, 0.016, 0.16, 0.47, "官网三段价（本渠道 input=$0.16）；New models 默认$20"),
     ("glm-5.3-flashx", 20, 0.075, 0.37, 1.25, "official three-part price; New models table $20; goat-opencode-catalogs-round3-2026-09-30.json"),
     ("deepseek-v4-flash-vision-exp", 20, 0.003, 0.15, 0.60, "back in official catalog as 'V4 Flash Vision (exp)' at $20 (restored after the 9/10 removal); Off-Peak; Peak=2x kept in research variants; goat-opencode-catalogs-round3-2026-09-30.json"),
     ("deepseek-v4-flash-fast", 20, 0.07, 0.28, 0.56, "官网三段价；New models 默认$20；与Flash额度分开"),
-    ("glm-5.3", 20, 0.26, 1.4, 4.4, "官网三段价；New models 默认$20"),
+    ("glm-5.3", 70, 0.26, 1.4, 4.4, "官网三段价；移入 Every model 表常设 $70 credits（原 $20）"),
+    ("kimi-k3.1-pro", 20, 0.20, 2.0, 10.0, "官网三段价 $0.20/$2.00/$10.00；$20 credits"),
+    ("minimax-m3.1-flash", 20, 0.015, 0.15, 0.60, "官网三段价 $0.015/$0.15/$0.60；$20 credits"),
     ("muse-spark-1.3", 20, 0.15, 1.25, 4.25, "官网标准档三段价；New models 默认$20"),
     ("muse-spark-1.3-contributor", 20, 0.002, 0.1, 0.2, "官网 contributor 三段价；New models 默认$20"),
     ("muse-spark-1.2", 20, 0.15, 1.25, 4.25, "官网标准档三段价；New models 默认$20"),
@@ -1093,7 +1093,7 @@ COMMAND_CODE_GOAT_MODELS = (
     ("glm-5.2-fast", 20, 0.5, 3.0, 10.25, "官网三段价；速度变体独立$20，不继承GLM-5.2的$70"),
     ("inkling", 20, 0.17, 1.0, 4.05, "官网三段价；New models 默认$20"),
     ("inkling-small", 20, 0.1, 0.5, 1.2, "官网三段价；New models 默认$20"),
-    ("step-5-preview", 20, 0.05, 1.0, 2.7, "official three-part price; New models table $20; goat-opencode-catalogs-round3-2026-09-30.json"),
+    ("step-5", 20, 0.10, 1.0, 2.7, "2026-12-01 正式版替代 step-5-preview，缓存读 $0.05→$0.10（输入 $1 / 输出 $2.70 与月额 $20 不变）"),
     ("step-3.7-flash", 20, 0.04, 0.2, 1.15, "官网三段价；New models 默认$20"),
     ("step-3.5-flash", 20, 0.02, 0.09, 0.3, "official three-part price, input $0.10->$0.09 (reverified 2026-09-30); New models default $20"),
     ("nemotron-3-ultra", 20, 0.12, 0.6, 2.4, "官网三段价；New models 默认$20"),
@@ -1205,66 +1205,84 @@ GLM_CREDIT_RATES = {"glm-5.3": (1.7, 6.9, 24), "glm-5.3-flash": (0.56, 2.3, 8)}
 
 
 # 阶跃 Step Plan 国内站：官方 Credit 月池，1M Credit = ¥1，按开放平台人民币三段价折 token。
-# 证据：platform.stepfun.com/docs/zh/step-plan/overview；pricing/details；
-#       data/research/stepfun-step-plan-round1-2026-09-10.json、round3-2026-09-10.json。
-# step-5-preview（round5）：维护者 Plus 面板 + 本机 210M token 实测互验成立；实测负载 cache 79.0%
-# 打不到标准口径 97%。2026-09-22 裁定：Step 全系统一套 conventions.lowCacheTokenMix
-# 「低缓存负载」85%/14.5%/0.5%（step5 实测 79% 留作 decision_note 对照），Gemini raw 实测属同族。
-STEPFUN_STEP5_TOKENS = (166_038_390, 43_410_633, 720_954)  # 本机实测 cache读/缓外输入/输出（79.0% mix，作对照保留）
-STEPFUN_STEP5_MEASURED_CNY = sum(t * p for t, p in zip(STEPFUN_STEP5_TOKENS, (0.35, 7.0, 20.0))) / sum(STEPFUN_STEP5_TOKENS)
+# 2026-12-02/03 更新（官网 2026-10-14/10-15/11-20 三份公告 + 实测）：
+#   - 2026-10-14 起 step-5 / step-5-preview 缓存命中价 ¥0.35 → ¥0.70/M（未命中 ¥7 / 输出 ¥20 不变）；
+#   - 2026-10-15 起调用 Step 5 / Step 5 Preview 实行分时段扣减：高峰（工作日 09:00–12:00、14:00–18:00 北京时间）2×，
+#     其余时段 1×（2026-10-15 前已付费老订阅续期保留 1× 全时段）；仿照 GLM 拆为闲时（1×）与忙时（2×）两独立情景点；
+#   - 2026-11-20 起在售档位调整为 Plus ¥99 (1,600M) / Pro ¥199 (8,000M) / Max ¥399 (20,000M)，
+#     Mini ¥49 (400M) 与老 Max ¥699 (40,000M) 停售新购但保留老客权益；
+#   - Plus 逐小时账单 6 行 step-5 验算误差 ≤0.01M、反推总池 1,583.6M≈1,600M（差 1.0%），且实测缓存命中率达 97.6%
+#     （92.16M/94.41M），故 step-5 迁回项目标准负载档 standardTokenMix（97%/2.5%/0.5%，混合价 ¥0.954/M）；
+#     step-3.5-flash / step-3.7-flash 无新缓存实测与峰谷规则，保持 lowCacheTokenMix（85%）单点。
 STEPFUN_TIERS = (
-    ("stepfun_mini_cn", "Step Plan Mini (¥49)", 49, 400),
-    ("stepfun_plus_cn", "Step Plan Plus (¥99)", 99, 1600),
-    ("stepfun_pro_cn", "Step Plan Pro (¥199)", 199, 8000),
-    ("stepfun_max_cn", "Step Plan Max (¥699)", 699, 40000),
+    ("stepfun_plus_cn", "Step Plan Plus (¥99)", 99, 1600, False),
+    ("stepfun_pro_cn", "Step Plan Pro (¥199)", 199, 8000, False),
+    ("stepfun_max_cn", "Step Plan Max (¥399)", 399, 20000, False),
+    ("stepfun_mini_cn", "Step Plan Mini (老客 ¥49)", 49, 400, True),
+    ("stepfun_max_old_cn", "Step Plan Max (老客 ¥699)", 699, 40000, True),
 )
 STEPFUN_MODELS = (
     ("step-3.5-flash", 0.14, 0.7, 2.1),
     ("step-3.7-flash", 0.27, 1.35, 8.1),
-    ("step-5-preview", 0.35, 7.0, 20.0),
+    ("step-5", 0.70, 7.0, 20.0),
 )
 STEPFUN_SOURCE = (
-    "https://platform.stepfun.com/docs/zh/step-plan/overview 官方 Credit 月池 1M Credit=¥1；"
-    "https://platform.stepfun.com/docs/zh/guides/pricing/details 人民币三段价；"
+    "https://platform.stepfun.com/docs/zh/step-plan/pricing.md 官方 Credit 月池 1M Credit=¥1；"
+    "https://platform.stepfun.com/docs/zh/guides/pricing/details.md 人民币三段价；"
     "stepfun-step-plan-round1-2026-09-10.json；stepfun-step-plan-round3-2026-09-10.json；"
     "stepfun-step-plan-round4-2026-09-10.json；stepfun-step5-panel-round5-2026-09-21.json"
+)
+STEPFUN_STEP5_SOURCE = (
+    "https://platform.stepfun.com/docs/zh/step-plan/pricing.md 官方 Credit 月池与峰谷 2× 扣减；"
+    "https://platform.stepfun.com/docs/zh/guides/pricing/details.md 人民币三段价（缓存 ¥0.70/M）；"
+    "https://platform.stepfun.com/docs/zh/announcements/step-plan-tier-adjustment.md ；"
+    "list-prices-dec2026-round1-2026-12-03.json"
 )
 
 
 def stepfun_rows() -> list[tuple]:
     rows = []
-    for pid, name, price, credit_m in STEPFUN_TIERS:
+    for pid, name, price, credit_m, is_legacy in STEPFUN_TIERS:
+        legacy_tag = "（2026-11-20 停止新购，老客续期保留原价与原额度）" if is_legacy else ""
         for model, cached, inp, out in STEPFUN_MODELS:
-            if model == "step-5-preview":
-                blended_cny = blended_low(cached, inp, out)
-                yi = round(credit_m / blended_cny / 100, 3)
+            if model == "step-5":
+                blended_cny = blended(cached, inp, out)
                 conf = "high" if pid == "stepfun_plus_cn" else "medium"
-                note = (
-                    f"新增{yi:g}亿：国内站月度{credit_m:g}M Credit÷低缓存统一负载混合价¥{blended_cny:.3f}/M"
-                    f"（conventions.lowCacheTokenMix {LOW_CACHE_MIX['cache']:.0%}/{LOW_CACHE_MIX['input']:.1%}/{LOW_CACHE_MIX['output']:.1%}，2026-09-22裁定Step全系统一口径）。"
-                    f"对照：本机实测79.0% mix混合价¥{STEPFUN_STEP5_MEASURED_CNY:.3f}/M，对应{credit_m / STEPFUN_STEP5_MEASURED_CNY / 100:.3f}亿"
-                    "（210.17M tokens大样本，OpenCode+DSH同窗）。"
-                    + ("Plus面板双向验证：控制台Credit消耗378.15M 与本机token×官方三段价期望376.41M 差+0.46%；"
-                       "378.15÷1600=23.63%≈面板剩余77%，官方1600M月池与1M Credit=¥1计费均成立。"
-                       if pid == "stepfun_plus_cn" else
-                       "借用Plus验证过的Credit计费口径，池额为官方表值、本档未面板验证。")
-                    + "分数：AA index 44（维护者截图整数读数，疑为 v4.3 后新版 index）；TB4 33.3% 为 AA 独立实测（非自报）。"
-                )
+                for band, band_label, burn_mult in (("offpeak", "闲时", 1), ("peak", "忙时", 2)):
+                    yi = round(credit_m / (blended_cny * burn_mult) / 100, 3)
+                    period_desc = (
+                        "闲时 1× 常规扣减（非工作日或工作日非 09:00–12:00 / 14:00–18:00 北京时间；2026-10-15 前已付费老订阅全时段同 1×）"
+                        if burn_mult == 1 else
+                        "忙时 2× 扣减（周一至周五 09:00–12:00、14:00–18:00 北京时间，同等用量扣 2 倍 Credit）"
+                    )
+                    verify_desc = (
+                        "Plus 账单实测闭环（上游 issue #276）：6 行 step-5 逐行验算误差 ≤0.01M Credit，面板 94%→90% 反推总池 1,583.6M≈官方 1,600M（差 1.0%），"
+                        "实测缓存命中率 97.6%（92.16M/94.41M）；对照：旧低缓存 85% 档混合价 ¥1.710/M。"
+                        if pid == "stepfun_plus_cn" else
+                        "借用 Plus (#276) 实测验证的 Credit 扣减公式与 97.6% 缓存口径，本档池额取官方表值、未独立面板验证。"
+                    )
+                    note = (
+                        f"2026-12-03 更新为 Step 5 正式版 {yi:g}亿（{band_label}）：国内站月度 {credit_m:g}M Credit{legacy_tag} ÷ "
+                        f"标准负载混合价 ¥{blended_cny:.3f}/M × {burn_mult}×（cached/input/output=¥{cached:g}/{inp:g}/{out:g}，"
+                        f"conventions.standardTokenMix {STANDARD_MIX['cache']:.0%}/{STANDARD_MIX['input']:.1%}/{STANDARD_MIX['output']:.1%}，"
+                        f"依据 #276 实测 97.6% 缓存命中由 lowCache 迁回标准档）。{period_desc}。{verify_desc}"
+                    )
+                    rows.append((f"{pid}_{band}", f"{name} {band_label}", price, "CNY", model, yi, conf, STEPFUN_STEP5_SOURCE, note))
             else:
                 blended_cny = blended_low(cached, inp, out)
                 yi = round(credit_m / blended_cny / 100, 3)
                 conf = "medium"
                 note = (
                     f"{round(credit_m / blended(cached, inp, out) / 100, 3):g}→{yi:g}亿："
-                    "Step实测负载打不到标准97% cache（2026-09-22裁定），改套低缓存统一负载"
+                    "Step 3.5/3.7 Flash 暂无新缓存实测，维持低缓存统一负载"
                     f"（conventions.lowCacheTokenMix {LOW_CACHE_MIX['cache']:.0%}/{LOW_CACHE_MIX['input']:.1%}/{LOW_CACHE_MIX['output']:.1%}）混合价¥{blended_cny:.3f}/M；"
-                    f"国内站月度{credit_m:g}M Credit÷该价，1M Credit=¥1，cached/input/output=¥{cached:g}/{inp:g}/{out:g}。"
+                    f"国内站月度{credit_m:g}M Credit{legacy_tag}÷该价，1M Credit=¥1，cached/input/output=¥{cached:g}/{inp:g}/{out:g}，不适用 Step 5 峰谷 2× 扣减。"
                     "英文 $1≈7M 与人民币口径对 3.5 差 0%、对 3.7 因美元价四舍五入少 3.2%，采用中文精确口径。"
                     "未采用旧 Coding Plan Prompt/5h 表；未加 Studio 40% 创作额度；"
                     "step-3.5-flash-2603 与 3.5 同价不单列；step-router-v1 不画独立点。"
                     "无面板 token+% 或打满实测，按官方绝对 Credit+价表+统一低缓存口径"
                 )
-            rows.append((pid, name, price, "CNY", model, yi, conf, STEPFUN_SOURCE, note))
+                rows.append((pid, name, price, "CNY", model, yi, conf, STEPFUN_SOURCE, note))
     return rows
 
 
@@ -1650,9 +1668,8 @@ METERED = [
     ("anthropic_opus55_api", "Claude Opus 5.5 API", "claude-opus-5.5", 0.2, 4.0, 20.0, "platform.claude.com/docs/en/about-claude/pricing；cache read $0.20=base input×0.05（其他模型0.1×）、写 $5/5m $8/1h、Fast $8/$40；claude-opus55-round1-2026-09-23.json"),
     ("anthropic_sonnet55_api", "Claude Sonnet 5.5 API", "claude-sonnet-5.5", 0.2, 2.0, 10.0, "platform.claude.com/docs/en/about-claude/pricing；2026-09-28发布保持Sonnet 5定价$2/$10（cache read 0.1×）、写 $2.5/5m $4/1h、Batch $1/$5；list-prices-claude-sonnet55-round1-2026-09-30.json"),
     ("anthropic_haiku55_api", "Claude Haiku 5.5 API", "claude-haiku-5.5", 0.01, 0.10, 0.50, "https://www.anthropic.com/claude-haiku-5-5；2026-10-07发布，≤100k 档 cache read $0.01(输入0.1×)/cache write $0.125(输入1.25×)/输入 $0.10/输出 $0.50；官方称 90% 请求落在 ≤100k 档，>100k 档为 5×($0.05/$0.50/$2.50、写$0.625)；较 Haiku 4.5 降 90%"),
-    ("google_gemini4_argon_api", "Gemini 4 Argon API (Intro)", "gemini-4-argon", 0.10, 2.0, 10.0, "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/ 官方首发50%优惠目录价；list-prices-gemini-4-argon-round1-2026-10-01.json"),
-    ("google_gemini4_carbon_api", "Gemini 4 Carbon API (Intro)", "gemini-4-carbon", 0.10, 2.0, 10.0, "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/ 官方首发优惠目录价；list-prices-gemini-4-carbon-round1-2026-10-29.json"),
-    ("google_gemini4_carbon_api_std", "Gemini 4 Carbon API (Standard)", "gemini-4-carbon", 0.20, 4.0, 20.0, "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/ 官方标准目录价；list-prices-gemini-4-carbon-round1-2026-10-29.json"),
+    ("google_gemini4_argon_api", "Gemini 4 Argon API", "gemini-4-argon", 0.20, 4.0, 20.0, "https://ai.google.dev/gemini-api/docs/pricing ；2026-12-01 08:00 UTC 首发优惠（$0.10/$2/$10）到期，恢复常设 $0.20/$4/$20；list-prices-dec2026-round1-2026-12-03.json"),
+    ("google_gemini4_carbon_api", "Gemini 4 Carbon API", "gemini-4-carbon", 0.20, 4.0, 20.0, "https://ai.google.dev/gemini-api/docs/pricing ；2026-11-30 首发优惠（$0.10/$2/$10）到期，2026-12-01 起恢复常设 $0.20/$4/$20；list-prices-dec2026-round1-2026-12-03.json"),
     ("google_gemini4_neon_api", "Gemini 4 Neon API", "gemini-4-neon", 0.15, 3.0, 15.0, "https://ai.google.dev/gemini-api/docs/pricing 官方目录价（2026-11-18 发布，无首发促销）；list-prices-gemini-4-neon-round1-2026-11-19.json"),
     ("hyperqwen_local_qwen38_27b", "Qwen3.8 27B · Single RTX 5090 (SGLang + DFlash2)", "qwen3.8-27b-dflash-5090", 0.001, 0.01, 0.05, "https://github.com/shiftedx/Qwen3.8-27B-RTX5090-SGLang-DFlash；单卡 RTX 5090 (32GB) 本地实测：Qwen3.8-27B NVFP4 配合 SGLang 运行时与 DFlash2 投机加速，端到端 Task Time 14.8s，满血 155K~256K 上下文实测吞吐 193 tok/s"),
     ("hyperqwen_local_qwen38_27b_3090", "Qwen3.8 27B · Single RTX 3080/3090/4090 (HyperQwen 24GB)", "qwen3.8-27b-hyperqwen-3090", 0.001, 0.01, 0.05, "https://github.com/syv-ai/HyperQwen；单卡 24GB 本地实测：Qwen3.8-27B W4A16 AutoRound 配合打补丁 vLLM 与 KVarN INT4 KV Cache 压缩，端到端 Task Time 27.7s，单用户吞吐 127 tok/s，满 256k 长文本约为 96~105 tok/s"),
@@ -1727,9 +1744,8 @@ DATA_DATES = {
     ("google_ai_pro_us", "gemini-4-neon"): ("2026-09-12~2026-09-27", "derived", "Google AI Pro"),
     # 2026-11-17：Carbon / Argon / Hydrogen 的额度各自来自同一条 Pro 池，不再由 3.8-flash 派生，
     # 所以日期锚点写「Google AI Pro」本身，不再点出与额度无关的具体模型。
-    ("google_gemini4_argon_api", "gemini-4-argon"): ("2026-09-30", "official"),
-    ("google_gemini4_carbon_api", "gemini-4-carbon"): ("2026-10-28", "official"),
-    ("google_gemini4_carbon_api_std", "gemini-4-carbon"): ("2026-10-28", "official"),
+    ("google_gemini4_argon_api", "gemini-4-argon"): ("2026-12-01", "official"),
+    ("google_gemini4_carbon_api", "gemini-4-carbon"): ("2026-12-01", "official"),
     ("google_gemini4_neon_api", "gemini-4-neon"): ("2026-11-18", "official"),
     ("anthropic_sonnet55_api", "claude-sonnet-5.5"): ("2026-09-28", "official"),
     ("openai_61_terra_api", "gpt-6.1-terra"): ("2026-10-26", "official"),
@@ -1737,11 +1753,15 @@ DATA_DATES = {
     ("openai_62_sol_api", "gpt-6.2-sol"): ("2026-11-17", "official"),
     ("anthropic_haiku55_api", "claude-haiku-5.5"): ("2026-10-07", "official"),
     ("opendesign_go", "deepseek-v4.1-flash"): ("2026-10-10", "official"),
-    ("opencode_go", "glm-5.3"): ("2026-11-18", "official"),
-    ("opencode_go", "kimi-k3.1-pro"): ("2026-10-30", "official"),
+    ("opencode_go", "glm-5.3"): ("2026-11-23", "official"),
+    ("opencode_go", "kimi-k3.1-pro"): ("2026-12-02", "official"),
     ("opencode_go", "minimax-m3.1-flash"): ("2026-10-30", "official"),
     ("opencode_go", "hy4"): ("2026-11-19", "official"),
+    ("opencode_go", "hy4-flash"): ("2026-12-01", "official"),
     ("opencode_go", "qwen4-max"): ("2026-11-19", "official"),
+    ("opencode_go", "longcat-2.5"): ("2026-11-23", "official"),
+    ("opencode_go", "step-5"): ("2026-12-01", "official"),
+    ("opencode_go", "gemini-4-argon"): ("2026-12-01", "official"),
     ("qwen_token_plan_standard", "qwen4-max"): ("2026-11-16", "sample"),
     ("tencent_token_plan_lite", "hy4"): ("2026-11-19", "official"),
     ("tencent_token_plan_standard", "hy4"): ("2026-11-19", "official"),
@@ -1752,7 +1772,15 @@ DATA_DATES = {
     ("tencent_token_plan_pro", "hy4-preview"): ("2026-11-19", "official"),
     ("tencent_token_plan_max", "hy4-preview"): ("2026-11-19", "official"),
     ("command_code_goat", "hy4"): ("2026-11-18", "official"),
-    ("command_code_goat", "qwen4-max"): ("2026-11-17", "official"),
+    ("command_code_goat", "hy4-flash"): ("2026-12-03", "official"),
+    ("command_code_goat", "qwen4-max"): ("2026-12-03", "official"),
+    ("command_code_goat", "glm-5.3"): ("2026-12-03", "official"),
+    ("command_code_goat", "glm-5.3-flash"): ("2026-12-03", "official"),
+    ("command_code_goat", "kimi-k3.1-pro"): ("2026-12-03", "official"),
+    ("command_code_goat", "minimax-m3.1-flash"): ("2026-12-03", "official"),
+    ("command_code_goat", "step-5"): ("2026-12-01", "official"),
+    ("stepfun_plus_cn_offpeak", "step-5"): ("2026-12-01~2026-12-02", "sample"),
+    ("stepfun_plus_cn_peak", "step-5"): ("2026-12-01~2026-12-02", "sample"),
     ("command_code_max_10x", "muse-wonder"): ("2026-11-19", "official"),
     ("devin_pro", "claude-sonnet-5.5"): ("2026-10-31", "sample"),
     ("devin_pro", "claude-haiku-5.5"): ("2026-10-31", "sample"),
@@ -1908,7 +1936,11 @@ def family_data_date(pid: str, model: str) -> str | None:
     if pid.startswith("mimo_token_"):
         return "2026-09-22"
     if pid.startswith("stepfun_"):
-        return "2026-09-21" if model == "step-5-preview" else "2026-09-10"
+        if model == "step-5":
+            return "2026-12-02"
+        if pid in ("stepfun_max_cn", "stepfun_max_old_cn", "stepfun_mini_cn"):
+            return "2026-11-20"
+        return "2026-09-10"
     if pid in ("ollama_pro", "ollama_max"):
         return "2026-09-11" if model == "deepseek-v4.1-flash" else "2026-09-06"
     if pid == "opencode_go":
@@ -1951,6 +1983,8 @@ def workload_of(pid: str, billing: str, model: str = "") -> str:
             or pid in ("claude_pro_over100k", "claude_pro_mix5050",
                        "claude_max_20x_over100k", "claude_max_20x_mix5050"):
         return "anthropic"
+    if pid.startswith("stepfun_") and model == "step-5":
+        return "standard"
     if pid.startswith(("google_", "stepfun_")):
         return "lowCache"
     if pid in ("supergrok", "supergrok_plus", "supergrok_heavy"):

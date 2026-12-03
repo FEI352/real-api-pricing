@@ -1,0 +1,792 @@
+{
+  "date": "2026-12-03",
+  "probeDate": "2026-12-03",
+  "checkedDate": "2026-12-03",
+  "checkedAt": "2026-12-03T09:10:00+08:00",
+  "collectedAt": "2026-12-03T09:10:00+08:00",
+  "scannedAt": "2026-12-03T09:10:00+08:00",
+  "collector": "Worker-Search (real-api-pricing automated daily sync agent team)",
+  "sourcesChecked": [
+    "Artificial Analysis Leaderboards (artificialanalysis.ai/leaderboards/models & /agents/coding-agents: Intelligence Index 已从 v5.0.1 升级至 v5.0.2 [Terminal-Bench 4.1 替换 4.0、FrontierCode-AA 2.0 重评分]，新增 Step 5 [40.3986]、Amazon Ergo [38.0206]、ERNIE 5.5 Flash Preview [31.2872]、Inkling 2 Mini [20.1315]、Quasar 1.2 358B [23.0789]、Ling-3.2-air [23.4383] 等 10 个条目；Coding Agent Index v2.1 由 Devin Fusion CLI [Opus 5.5 Max + GPT-6 Luna High] 0.5840 登顶)",
+    "Terminal-Bench 4.1 (tbench.ai: 维持 GitHub Copilot Fusion [max] 71.2% #1、Claude Opus 5.5 / Fable 5.2 [max] 65.8% 并列 #2、Gemini 4 Carbon [high] 64.5% #4、Sonnet 5.5 [max] 63.9% #5、GPT-6.2 Astra [max] 62.1% #6、GPT-6.2 Sol [max] 61.5% #7、Gemini 4 Neon [xhigh] 61.2% #8)",
+    "OpenRouter Catalog API (openrouter.ai/api/v1/models: 469 款模型；11-21 至 12-02 新上架 z-ai/glm-5.4 [12-02, $1.40/$4.40/$0.26]、amazon/ergo-1.0 [12-01, $1.00/$3.00/$0.03]、stepfun/step-5 [11-30, $1.00/$2.70/$0.10]、recursive/flint-v1.1:free [12-02]、scaledown/toolcall:free [12-01]、inclusionai/ling-3.2-air [11-25, $0.50/$1.00]、upstage/solar-pro-4-contributor & solar-mini-4-5 [11-24]、xiaomi/mimo-v2.6-flash-mopd [11-23, $0.25/$0.50]、thinkingmachines/inkling-2-mini [11-21, $0.06/$0.24])",
+    "Google Gemini API Pricing & Developer Forums (ai.google.dev/pricing: 11-30 到期后 12-01 起 Gemini 4 Carbon 与 Argon 正式恢复标准价 $4.00/$20.00/缓存 $0.20 [较首发 $2/$10 翻倍]；Google AI Pro Student SKU 在 Antigravity 的 'Unavailable'/403/'Starter Quota' 权限脱节故障截至 12-03 仍未获官方自动修复，且 11 月底至 12 月初并发部分学生账号异常自动退款/降级反馈)",
+    "OpenAI Official Help Center & Releases (2026-12 起 Plus/Pro/Business 合并 ChatGPT 推理/Work 与 Codex 为单一共享 Token 池 [Instant chat 不扣额]，12-02 前后配合实施全局额度重置并由 Pro 100/500 前置缓冲；11-23 发布医疗专用配置；GPT-6.2 Astra/Sol 标价不变)",
+    "Anthropic, xAI, DeepSeek, Mistral, Meta Muse, Z.ai, Alibaba, Tencent, Meituan, StepFun, Amazon (Anthropic 11-30 宣布暂停下一代模型早期预训练 6 周至 1 月以强化安全；Z.ai 11-23 上线 GLM-5.4 Coding Plan 并于 12-02 开放按量 API [$1.40/$4.40/$0.26]；Amazon 12-01 re:Invent 发布开放权重模型 Ergo 1.0 [$1.00/$3.00/$0.03]；StepFun 11-30 揭晓神秘模型 HungerG 即为 Step 5 [$1.00/$2.70/$0.10]；Alibaba Qwen4-Max 预览窗口 11-25 关闭、百炼优惠 11-30 结束；DeepSeek 12-01 开源 DeepInfer，V4.1 Flash/Pro 标价不变；Mistral 11-30/12-01 发布 Clipstral；Meta Muse 11-23 拓展至英国)",
+    "Coding Agent Subscriptions (opencode.ai/inference/go/v1/models 实测 35 模型：glm-5.3 结束 $500 促销回落至 $200/$400/$205，hy4-flash 11-30 结束免费期转为 $100/$200/$105 [$0.07/$0.281]，gemini-4-argon 12-01 额度减半 [$30->$15] 且价翻倍 [$4/$20]，kimi-k3.1-pro 月额获 4 倍上调 [$15->$60]，新增 beam-contributor 免费/step-5/longcat-2.5 等并移除 glm-5.2/kimi-k2.7-code/longcat-2.0/step-5-preview；Command Code GOAT 纳入 Ergo 1.0 [$20]、Step 5 [$20]、Inkling 2 Mini [$15]、GLM-5.4 [$15] 并推 MOAT $10/mo 最高 7 折会员；GitHub Copilot Fusion 30% 折扣官方文档确认延至 2026-12-31；OpenDesign Go $8/$10 推 GLM-5.4 黑五促销；OpenKodo 11-26~12-03 Flash Eco 7 天免费促销今日到期)",
+    "Community Dispatches (Reddit r/LocalLLaMA / r/OpenAI / r/ClaudeAI、Hacker News、V2EX、LINUX DO：热议 GLM-5.4 Loop Transformer 在 Max 档思考耗时与高 Token 消耗、Amazon Ergo 1.0 1.1T/55B 开源推理性价比、HungerG 揭晓为 Step 5、Google AI Pro Student 403/误退款以及 OpenAI 12 月共享额度池全局重置)"
+  ],
+  "searchScope": [
+    "Artificial Analysis Intelligence Index v5.0.2, Coding Agent Index v2.1, Terminal-Bench 4.1 & OpenRouter Catalog (Nov 21 - Dec 3, 2026)",
+    "New Frontier & Open-Weight Releases: Z.ai GLM-5.4, Amazon Ergo 1.0, StepFun Step 5 (ex-HungerG), Reflection Beam 1.0, Meituan LongCat 2.5, Thinking Machines Inkling 2 Mini, Mistral Clipstral, DeepSeek DeepInfer",
+    "Nov 22 / Nov 25 / Nov 30 / Dec 1 Price & Quota Transitions: Gemini 4 Carbon/Argon Price Doubling, Google AI Pro Student SKU Bug Status, OpenAI Dec 2026 Shared Token Pool Rollout, Qwen4-Max & Bailian Promos",
+    "Coding Agent Subscriptions: OpenCode Go (live /v1/models diff), Command Code GOAT & MOAT, GitHub Copilot Fusion, Cursor (Grok Build / The X Subscription), Devin, Factory Droids, OpenDesign Go, OpenKodo",
+    "Community Firsthand Reports: Reddit, Hacker News, V2EX, LINUX DO (Nov 21 - Dec 3, 2026)"
+  ],
+  "summary": "2026-11-21 至 2026-12-03 期间迎来密集模型发布潮与 11 月底/12 月初多节点到期兑现，但无新增低价高分模型直接突破现有双帕累托前沿；主要冲击来自 AA 榜单升级至 v5.0.2、多个到期调价兑现以及 OpenAI/Google 双前沿底座的政策与资格风险：\n1) 【新模型集中发布（暂未改写前沿包络）】Z.ai 发布 Loop Transformer 架构的 GLM-5.4（11-23 Coding Plan，12-02 开放 API $1.40/$4.40/$0.26，尚未上 AA 榜）；Amazon re:Invent 12-01 发布开放权重 MoE 模型 Ergo 1.0（1.1T/55B active，$1.00/$3.00/$0.03，AA v5.0.2 38.0206 分）；StepFun 于 11-30 揭晓神秘编码模型 HungerG 即为 Step 5 正式版（600B/27B，$1.00/$2.70/$0.10，AA v5.0.2 40.3986 分）；Thinking Machines 发布 Inkling 2 Mini（20.1315 分，$0.075~$0.15）；Reflection 上线 Beam 1.0（17.6630 分，$0.40/$1.20，OpenCode Go 提供限区训练免费端点 beam-contributor）；Meituan LongCat 2.5（$0.30/$1.20，暂未有 AA 总分）接入 OpenCode Go。上述已获 AA 评分的新模型得分均低于 GPT-6.1 Terra (51.39) 或成本高于 Muse Spark 1.3 Contributor ($0.0032/task)，在双前沿上均被严格支配。\n2) 【AA Intelligence Index 升级至 v5.0.2】AA 智力榜以 Terminal-Bench 4.1 替换 4.0 并重评 FrontierCode-AA 2.0，导致在库前沿模型分数出现小幅重算（Fable 5.2 Max 64.5636->64.7656、Astra Max 62.1388->62.1893、Neon xhigh 61.3982->61.5498、Hydrogen xhigh 53.9192->54.0707、Terra Max 51.3265->51.3908、Haiku 5.5 Max 36.4845->36.5350），且 Muse Spark 1.3 (max) 从主榜隐退，Worker-AA 刷新快照时需跑 aa_recover_deprecated.py。\n3) 【11-22 / 11-25 / 11-30 / 12-01 关键价格与配额兑现】① Gemini 4 Carbon & Argon 11-30 首发优惠结束，12-01 起翻倍恢复至 $4.00/$20.00/$0.20（OpenCode Go 同期将 Argon 月额度从 $30 减半至 $15）；② OpenCode Go 上 GLM-5.3 结束 11-22 $500 促销回落至 $200/$400/$205，Hy4 Flash 11-30 结束两周免费期转为 $100/$200/$105（$0.07/$0.281/$0.003），Kimi K3.1 Pro 月额度反向获 4 倍上调（$15 -> $60）；③ Qwen4-Max 预览窗口（11-25）与百炼双十一优惠（11-30）均已结束；④ 重要纠偏：GitHub 官方文档确认 Copilot Fusion 30% 折扣延至 2026-12-31 到期（而非 11-30）。\n4) 【双前沿 P0 资格/配额风险持续升级】Google AI Pro Student SKU 的 Antigravity 'Unavailable'/403/'Starter Quota' 脱节故障截至 12-03 仍未修复且伴随异常退款潮；OpenAI 12 月 ChatGPT + Codex 共享 Token 池政策伴随 12-02 全局重置启动落地，需 Worker-Pricing 与 Lead 重点重估。",
+  "frontierThreatEvaluation": "NO_NEW_MODEL_FRONTIER_BREAKTHROUGH_BUT_REFRESH_REQUIRED (2026-11-21 至 2026-12-03 期间，Step 5 [AA 40.3986, $1/$2.70]、Amazon Ergo 1.0 [AA 38.0206, $1/$3]、Inkling 2 Mini [AA 20.1315, $0.075~$0.15] 与 Beam 1.0 [AA 17.6630, $0.40/$1.20; OpenCode Go 限区免费 contributor 端点] 均无法突破当前 Cost 前沿 [muse-spark-1.3-contributor 36.6172 @ $0.0032/task -> gpt-6.1-terra 51.3908 @ $0.0253/task] 或 Price 前沿 [claude-haiku-5.5 36.5350 @ $0.000237/MTok -> muse-spark-1.3-contributor 36.6172 -> gemini-4-hydrogen 54.0707]；GLM-5.4 [$1.40/$4.40] 与 LongCat 2.5 [$0.30/$1.20] 尚无 AA Intelligence Index 公开总分。但有 4 项事件要求 Worker-AA / Worker-Pricing 立即跟进：(1) AA Intelligence Index 已从 v5.0.1 升至 v5.0.2 且 Muse Spark 1.3 需走 deprecated 恢复，需刷新快照并重算前沿微调；(2) Gemini 4 Carbon/Argon 12-01 翻倍至 $4/$20/$0.20，OpenCode Go 同步下调 Argon/GLM-5.3/Hy4 Flash 并上调 Kimi K3.1 Pro 至 4x ($60)；(3) Google AI Pro Student SKU 故障至 12-03 仍未解且现退款异常，直接威胁双前沿支柱 google_ai_pro_student::{gemini-4-neon,gemini-4-hydrogen}；(4) OpenAI 12 月 ChatGPT+Codex 共享 Token 池进入实施期，需重估 chatgpt_pro_20x 与 chatgpt_plus 有效编码额度。)",
+  "frontierThreatAssessment": {
+    "assessmentDate": "2026-12-03",
+    "verdict": "REFRESH_REQUIRED_NO_NEW_MODEL_BREACH",
+    "rationale": "过去两周（2026-11-21 至 2026-12-03）虽出现 GLM-5.4、Amazon Ergo 1.0、Step 5、Beam 1.0、LongCat 2.5、Inkling 2 Mini 等多款新模型与渠道上新，但尚未对现有双前沿构成低价高分突破：\n1) 【新模型逐一包络校验（全部被既有前沿支配或暂缺 AA 总分）】\n   - Step 5 (AA v5.0.2 = 40.3986, list $1.00/$2.70/$0.10, AA cost/task $1.4779)：即便按 OpenCode Go (0.667x -> ~$0.985/task) 或 Command Code GOAT (0.50x -> ~$0.739/task) 折算，仍远贵于 chatgpt_pro_20x::gpt-6.1-terra (51.3908 分 @ $0.0253/task) 与 opencode_go::muse-spark-1.3-contributor (36.6172 分 @ $0.0032/task)。\n   - Amazon Ergo 1.0 (AA v5.0.2 = 38.0206, list $1.00/$3.00/$0.03, AA cost/task $1.6746)：在 Command Code GOAT ($20 额度, 0.50x) 下折算约 $0.837/task，同样被 Terra 与 Muse Spark 1.3 严格支配。\n   - Inkling 2 Mini (AA v5.0.2 = 20.1315, list $0.15/$0.50 on AA / $0.075/$0.30 on Command Code)：分数显著低于 Claude Haiku 5.5 (36.5350) 且任务成本 ($0.5865 原价) 更高。\n   - Beam 1.0 (AA v5.0.2 = 17.6630, list $0.40/$1.20/$0.04)：OpenCode Go 提供限区训练免费端点 beam-contributor ($0/$0)，按项目政策临时/训练免费促销端点不纳入永久 $0 前沿，且按标准价计分远低于 Haiku 5.5。\n   - GLM-5.4 ($1.40/$4.40/$0.26) 与 LongCat 2.5 ($0.30/$1.20/$0.006)：截至 12-03 尚无 AA Intelligence Index v5.0.2 总分，暂不入榜；其中 GLM-5.4 上市标价继承 GLM-5.3，待 AA 评测出分后复核。\n2) 【必须立即处理的基准与定价变更】\n   - AA v5.0.2 重评分微调全榜分数，且 Muse Spark 1.3 (max) 需由 scripts/aa_recover_deprecated.py 兜底恢复。\n   - 11-30/12-01 到期事件已全部兑现：Gemini 4 Carbon/Argon 翻倍至 $4/$20/$0.20；OpenCode Go 同步更新 Argon/GLM-5.3/Hy4 Flash 额度并 4x 提升 Kimi K3.1 Pro；Qwen4-Max 预览与百炼优惠关闭。\n   - Google Student SKU Bug 持续未修与 OpenAI 12 月共享池启动，构成现有前沿点最紧迫的资格/折算重估风险。",
+    "costFrontierStatus": "REQUIRES_AA_V5_0_2_REFRESH_AND_ENTITLEMENT_AUDIT (当前 7 点基线中 Claude Fable 5.2 [64.7656]、GPT-6.2 Astra [62.1893]、Gemini 4 Neon [61.5498]、Gemini 4 Hydrogen [54.0707]、GPT-6.1 Terra [51.3908] 在 AA v5.0.2 下小幅上调；Muse Spark 1.3 需跑 deprecated 恢复；google_ai_pro_student 与 chatgpt_pro_20x/plus 带 P0 资格/配额风险。)",
+    "priceFrontierStatus": "REQUIRES_AA_V5_0_2_REFRESH_AND_ENTITLEMENT_AUDIT (当前 7 点基线中 Haiku 5.5 [36.5350]、Sonnet 5.5 [54.7282]、Opus 5.5 [59.1250] 等在 v5.0.2 微调；google_ai_pro_student::{hydrogen,neon} 仍悬置 Student SKU 权限风险。)",
+    "criticalRisksAndCountdowns": [
+      {
+        "risk": "Google AI Pro Student SKU 'Unavailable' / 403 / Starter Quota 故障及突发自动退款潮（12-03 仍未解决）",
+        "deadline": "Ongoing (自 11-17 延续至 12-03，暂无官方全量自动修复)",
+        "consequence": "直接威胁双前沿点位 google_ai_pro_student::{gemini-4-neon,gemini-4-hydrogen}；若确认学生/促销通道长期受限或缩水，需切至标准付费 Google AI Pro ($19.99/mo)。"
+      },
+      {
+        "risk": "OpenAI 2026 年 12 月起合并 ChatGPT 与 Codex 为单一共享 Token 池（12-02 前后启动全局重置）",
+        "deadline": "2026-12 月已进入实施窗口",
+        "consequence": "Plus/Pro/Business 的推理与 Codex 共用同一 Token 池（Instant chat 除外），需由 Worker-Pricing 跟踪官方最终公布的池上限并重估 chatgpt_pro_20x / chatgpt_plus 编码可用额度。"
+      },
+      {
+        "risk": "Google Gemini 4 Carbon / Argon 11-30 首发优惠到期（12-01 已翻倍）",
+        "deadline": "2026-12-01 已兑现",
+        "consequence": "list-prices 需由 Worker-Pricing 将 Carbon/Argon 从 $2/$10/$0.10 升至 $4.00/$20.00/$0.20；OpenCode Go 同步将 Argon 月额从 $30 降至 $15。"
+      },
+      {
+        "risk": "OpenCode Go 11-22 / 11-30 到期调整与目录大更新",
+        "deadline": "2026-11-22 & 11-30 已兑现",
+        "consequence": "GLM-5.3 从 $500 促销回到 $200；Hy4 Flash 结束免费期转为 $100 月额 ($0.07/$0.281)；Kimi K3.1 Pro 月额从 $15 飙升 4x 至 $60；Step 5 替换 Step 5 Preview；新增 LongCat 2.5 与限区免费 Beam Contributor。"
+      },
+      {
+        "risk": "年底到期倒计时：GitHub Copilot Fusion 30% 折扣、Tencent Hy4 5 折优惠、Gemini 3.8 Flash 首发优惠、Kimi K2 系列退役",
+        "deadline": "2026-12-31 集中截止（Tencent hy4-preview 另于 12-07 退役；OpenKodo Flash Eco 7 天免费促销今日 12-03 到期）",
+        "consequence": "12-07 起 hy4-preview 下线；12-31 起 Copilot Fusion AI Credits 30% 折扣结束、Tencent Hy4 恢复标准价 ($0.834/$2.501)、Gemini 3.8 Flash 翻倍至 $1.50/$7.50、Kimi K2.x 全系退役。"
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "name": "Z.ai GLM-5.4 发布（Loop Transformer 架构，11-23 Coding Plan / 12-02 开放 API $1.40/$4.40/$0.26）",
+      "provider": "Z.ai (Zhipu AI)",
+      "vendor": "Z.ai (Zhipu AI)",
+      "category": "frontier_model",
+      "eventType": "new_model_release",
+      "event_type": "new_model_release",
+      "date": "2026-12-02",
+      "summary": "智谱（Z.ai）于 2026-11-23 率先在 GLM Coding Plan 上线旗舰模型 GLM-5.4，并于 12-02 在 OpenRouter（z-ai/glm-5.4）及官方平台全面开放按量 API。采用 750B 基座结合 Loop Transformer 循环层架构（等效 2T-3T 深度推理），支持原生多模态与 1M 上下文（128K 输出）。API 标价沿用 GLM-5.3 口径：$1.40/$4.40/缓存 $0.26 per MTok。King Bench 4 获 33.2/60 (55.3%, 开源权重第一，较 GLM-5.3 的 27.5 大幅提升)，但截至 12-03 尚未在 AA Intelligence Index v5.0.2 出分。Command Code GOAT 已纳入（$15 月额），OpenDesign 推出黑五促销。",
+      "evidenceUrl": "https://openrouter.ai/models",
+      "sourceUrl": "https://z.ai",
+      "source_url": "https://commandcode.ai/docs/plans/goat",
+      "impact": "暂缺 AA Intelligence Index 分值，需待 AA 评测入库后建档评估。",
+      "impactAssessment": "按 $1.40/$4.40/$0.26 标价及循环思考高 Token 消耗特征，即便上线 AA 亦需极高分值才可能冲击现有订阅前沿；OpenDesign Go 黑五广告称 GLM-5.4 无限畅用需待 Pricing 实测验证。",
+      "impactOnFrontier": "暂不影响当前前沿（待 AA 出分）。",
+      "impact_on_frontier": "暂不影响当前前沿。",
+      "recommendation": "add_list_price_and_monitor_aa_score",
+      "model": "glm-5.4",
+      "modelOrPlan": "Z.ai API / GLM Coding Plan ($18+/mo) / Command Code GOAT ($15/mo cap) / OpenDesign",
+      "priceOrQuota": "API $1.40 / $4.40 (缓存读 $0.26) per MTok；GLM Coding Plan Lite $18/mo 起；GOAT $15 月额",
+      "publishedPrice": "$1.40 / $4.40 (Cached $0.26) per MTok",
+      "quotaOrLimits": "1M 上下文 / 128K 输出；Coding Plan Lite 2,000 credits/5h & 10,000/周",
+      "status": "API Live 2026-12-02 (Pending AA Score)",
+      "activeStatus": "pending_benchmark_evaluation",
+      "satisfiesInclusion": false,
+      "rejectionReason": "截至 2026-12-03 尚未在 Artificial Analysis Intelligence Index v5.0.2 或 Terminal-Bench 4.1 公布分数。",
+      "factSummary": "GLM-5.4 11-23 上线订阅、12-02 开放 API ($1.40/$4.40/$0.26)，暂缺 AA 评分。",
+      "currentRepoState": "not yet in repo.",
+      "priority": "P1",
+      "rationale": "国产头部开源权重编码旗舰，需跟踪 AA 首次出分。"
+    },
+    {
+      "name": "Amazon Ergo 1.0 发布（12-01 re:Invent 开放权重 1.1T/55B MoE，$1.00/$3.00/$0.03，AA 38.0206）",
+      "provider": "Amazon Frontier Model Research",
+      "vendor": "Amazon (AWS Bedrock)",
+      "category": "open_weight_and_cloud_ecosystem",
+      "eventType": "new_model_release",
+      "event_type": "new_model_release",
+      "date": "2026-12-01",
+      "summary": "Amazon Frontier Model Research 于 12-01 AWS re:Invent 正式发布开放权重推理编码模型 Amazon Ergo (amazon/ergo-1.0)，总参数 1.1T、激活 55B、1M 上下文（纯文本），以 Amazon Ergo Open-Weights License 开源权重并基于 Trainium 加速推理。官方 Bedrock 标价 $1.00/$3.00/缓存 $0.03（OpenRouter 路由约 $0.90~$1.00 / $2.70~$3.00），已上线 Command Code GOAT（$20 月额）并入选 AA Intelligence Index v5.0.2，得分 38.0206（标准任务成本 $1.6746）。",
+      "evidenceUrl": "https://openrouter.ai/models",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "source_url": "https://commandcode.ai/docs/plans/goat",
+      "impact": "AA 得分 38.0206、任务成本 $1.6746，在双前沿上被现有订阅点位严格支配。",
+      "impactAssessment": "即使经 Command Code GOAT (0.50x) 折算，任务成本约 $0.837 仍远高于 chatgpt_pro_20x::gpt-6.1-terra (51.3908 分 @ $0.0253/task) 与 muse-spark-1.3-contributor (36.6172 分 @ $0.0032/task)；建议 Worker-Pricing 补建 list-prices 档后按常规入库。",
+      "impactOnFrontier": "不改写 Cost 或 Price 前沿。",
+      "impact_on_frontier": "无前沿冲击（被严格支配）。",
+      "recommendation": "ingest_aa_score_and_list_price_dominated",
+      "model": "amazon-ergo-1.0",
+      "modelOrPlan": "AWS Bedrock / OpenRouter / Command Code GOAT ($20/mo cap)",
+      "priceOrQuota": "Bedrock $1.00/$3.00/缓存 $0.03；GOAT 月额 $20 (~6,900 req/月)",
+      "publishedPrice": "$1.00 / $3.00 (Cached $0.03) per MTok",
+      "quotaOrLimits": "1M 上下文；Open-Weights 许可",
+      "status": "GA 2026-12-01 & AA v5.0.2 Scored (38.0206)",
+      "activeStatus": "active_dominated",
+      "satisfiesInclusion": true,
+      "rejectionReason": null,
+      "factSummary": "Amazon Ergo 1.0 于 12-01 发布，AA v5.0.2 得分 38.0206，标价 $1.00/$3.00/$0.03。",
+      "currentRepoState": "not yet in repo.",
+      "priority": "P1",
+      "rationale": "重大美国开放权重模型发布且已上 AA 榜，应补录标价与快照。"
+    },
+    {
+      "name": "StepFun Step 5 正式版上线（11-30 揭晓 HungerG 即为 Step 5，$1.00/$2.70/$0.10，AA 40.3986）",
+      "provider": "StepFun",
+      "vendor": "StepFun",
+      "category": "frontier_model",
+      "eventType": "new_model_release",
+      "event_type": "new_model_release",
+      "date": "2026-11-30",
+      "summary": "StepFun 于 11-30 正式发布 Step 5 旗舰 MoE 模型（600B 总参 / 27B 激活，1M 上下文，64K 输出，文本/图像/视频原生输入），并确认此前 11-23~30 在 Qoder 与 OpenCode Go 限免走红的神秘编码模型 HungerG 即为其早期预览版。OpenRouter (stepfun/step-5)、OpenCode Go（替换 step-5-preview，$15/$60/$20 月额）及 Command Code GOAT（$20 月额）均已上线，标价 $1.00/$2.70/缓存 $0.10。AA Intelligence Index v5.0.2 得分 40.3986（高于 Preview 的 ~29 分），任务成本 $1.4779。",
+      "evidenceUrl": "https://openrouter.ai/models",
+      "sourceUrl": "https://opencode.ai/docs/console/go/",
+      "source_url": "https://artificialanalysis.ai/leaderboards/models",
+      "impact": "AA 40.3986 分在 OpenCode Go 与 Command Code GOAT 下均被 Terra / Muse Spark 1.3 严格支配，不入前沿。",
+      "impactAssessment": "OpenCode Go ($10/$15=0.667x) 与 GOAT ($10/$20=0.50x) 折算成本约 $0.74~$0.99/task，显著高于 gpt-6.1-terra ($0.0253, 51.39分)；但已接入 OpenCode Go 与 Command Code 目录，建议 Worker-Pricing 补录标价与订阅点。",
+      "impactOnFrontier": "不改写 Cost 或 Price 前沿。",
+      "impact_on_frontier": "无前沿冲击（被严格支配）。",
+      "recommendation": "ingest_aa_score_and_opencode_goat_points",
+      "model": "step-5",
+      "modelOrPlan": "StepFun API / OpenRouter / OpenCode Go ($15 cap) / Command Code GOAT ($20 cap)",
+      "priceOrQuota": "$1.00/$2.70/缓存 $0.10；OpenCode Go $15 月额；GOAT $20 月额 (~3,150 req/月)",
+      "publishedPrice": "$1.00 / $2.70 (Cached $0.10) per MTok",
+      "quotaOrLimits": "1M 上下文 / 64K 输出；OpenCode 0 天数据保留",
+      "status": "GA 2026-11-30 (Replacing HungerG / Step 5 Preview)",
+      "activeStatus": "active_dominated",
+      "satisfiesInclusion": true,
+      "rejectionReason": null,
+      "factSummary": "Step 5 11-30 正式发布（前身 HungerG），AA v5.0.2 40.3986 分，$1.00/$2.70/$0.10。",
+      "currentRepoState": "not yet in repo (previously tracked step-5-preview).",
+      "priority": "P1",
+      "rationale": "已进入 OpenCode Go 与 Command Code 正式目录且 AA 出分 40.40。"
+    },
+    {
+      "name": "Google Gemini 4 Carbon & Argon 12-01 优惠到期翻倍 ($4/$20/$0.20) 及 Student SKU 权限故障/异常退款",
+      "provider": "Google DeepMind",
+      "vendor": "Google DeepMind",
+      "category": "frontier_model_entitlement_risk",
+      "eventType": "promo_expiration_and_entitlement_bug",
+      "event_type": "promo_expiration_and_entitlement_bug",
+      "date": "2026-12-01",
+      "summary": "1) 按原定时间表，Gemini 4 Carbon 与 Gemini 4 Argon 的 $2/$10/$0.10 首发优惠于 11-30 到期，12-01 起官方 ai.google.dev/pricing 与 OpenCode Go 均已恢复标准标价 $4.00/$20.00/缓存 $0.20（Batch $2/$10），且 OpenCode Go 上 Argon 月额度同步减半（$30->$15 / $120->$60）；2) Google AI Pro Student SKU 在 Antigravity 的 'Unavailable'/HTTP 403/降级 'Starter Quota' 故障截至 12-03 仍无自动修复，且 11 月底至 12 月初在 Reddit / Android Authority 出现大量学生订户遭遇未主动申请的自动退订退款潮（多触发于 AI Plus/Pro 升级与 SheerID 区域校验）。",
+      "evidenceUrl": "https://ai.google.dev/pricing",
+      "sourceUrl": "https://opencode.ai/inference/go/v1/models",
+      "source_url": "https://artificialanalysis.ai/leaderboards/models",
+      "impact": "Carbon/Argon 需立即刷新 list-prices；Student SKU 持续故障与退款潮对当前双前沿支柱 google_ai_pro_student::{gemini-4-neon,gemini-4-hydrogen} 构成 P0 资格危机。",
+      "impactAssessment": "Carbon/Argon 翻倍后本身不在双前沿上；核心威胁在于若 Google 对 Student 渠道实施实质收缩或长期权限不稳，Lead 需评估是否从 google_ai_pro_student 切换至标准付费 google_ai_pro ($19.99/mo)。",
+      "impactOnFrontier": "Carbon/Argon 无前沿变动；Student SKU 列为 P0 前沿资格风险。",
+      "impact_on_frontier": "P0 既有前沿资格审计风险。",
+      "recommendation": "update_carbon_argon_list_prices_and_audit_student_sku",
+      "model": "gemini-4-carbon / gemini-4-argon / gemini-4-neon / gemini-4-hydrogen",
+      "modelOrPlan": "Google Developer API & Google AI Pro / Student Offer",
+      "priceOrQuota": "Carbon/Argon 12-01 起 $4.00/$20.00/$0.20；Pro $19.99/mo 5h 刷新 + 周上限",
+      "publishedPrice": "Carbon/Argon $4.00 / $20.00 (Cached $0.20) per MTok",
+      "quotaOrLimits": "Student SKU 403/Starter Quota 脱节及误退款问题截至 12-03 未彻底解决",
+      "status": "Promo Expired 2026-12-01; Student Bug Unresolved",
+      "activeStatus": "active_admitted_with_entitlement_risk",
+      "satisfiesInclusion": true,
+      "rejectionReason": null,
+      "factSummary": "Carbon/Argon 12-01 恢复 $4/$20/$0.20；Student SKU 403 故障与误退款至 12-03 未解。",
+      "currentRepoState": "list-prices for carbon/argon need round2 update; student points on frontier.",
+      "priority": "P0",
+      "rationale": "既定翻倍到期已兑现，且涉及双前沿核心锚点的订阅合规性。"
+    },
+    {
+      "name": "OpenAI 2026 年 12 月 ChatGPT + Codex 共享 Token 池进入实施期（12-02 全局重置）",
+      "provider": "OpenAI",
+      "vendor": "OpenAI",
+      "category": "subscription_policy_change",
+      "eventType": "quota_pool_merge_rollout",
+      "event_type": "quota_pool_merge_rollout",
+      "date": "2026-12-02",
+      "summary": "OpenAI 官方帮助中心确认 Plus、Pro 与 Business 套餐自 2026 年 12 月起将 ChatGPT（推理/Work）与 Codex 合并为单一共享 Token 额度池（Instant chat 除外，可在 Settings -> Usage 与 Codex /status 查看统一进度条）。配合过渡，OpenAI 于 12-02 前后对付费用户实施了全局额度重置，此前 Pro 100 与新设 Pro 500 ($500/mo) 亦已将 Work/Codex 额度翻倍作为缓冲；GPT-6.2 Astra ($8/$40) 与 Sol ($2/$10) API 标价维持不变。",
+      "evidenceUrl": "https://help.openai.com",
+      "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+      "source_url": "https://openai.com",
+      "impact": "直接影响 Cost 前沿三大 OpenAI 订阅点位（chatgpt_pro_20x::gpt-6.2-astra, chatgpt_pro_20x::gpt-6.1-terra, chatgpt_plus::gpt-6.2-sol）的实际可用 Codex 折算配额。",
+      "impactAssessment": "合并池使同时使用 ChatGPT 深度推理与 Codex 的用户互相消耗同一 Token 余额，需由 Worker-Pricing 实测或核对官方 Settings->Usage 最终 Token 池数值后评估是否调整采用倍率。",
+      "impactOnFrontier": "待 Worker-Pricing 重测新共享池容量后判定是否影响 3 个 Cost 前沿点。",
+      "impact_on_frontier": "P0 订阅折算重估风险。",
+      "recommendation": "measure_december_shared_token_pool_and_reevaluate_openai_subs",
+      "model": "gpt-6.2-astra / gpt-6.2-sol / gpt-6.1-terra",
+      "modelOrPlan": "ChatGPT Plus ($20) / Pro 100 ($100) / Pro 20x ($200) / Pro 500 ($500) / Business",
+      "priceOrQuota": "ChatGPT(推理/Work) + Codex 合并为统一 Token 池（Instant chat 不计入）；12-02 全局重置",
+      "publishedPrice": "Plus $20 / Pro $100-$500；Astra $8/$40 / Sol $2/$10",
+      "quotaOrLimits": "Settings -> Usage / Codex /status 实时查看合并 Token 余额",
+      "status": "Rolling Out Dec 2026 (Global Reset ~Dec 2)",
+      "activeStatus": "active_admitted_policy_changed",
+      "satisfiesInclusion": true,
+      "rejectionReason": null,
+      "factSummary": "OpenAI 12 月共享 Token 池伴随 12-02 全局重置进入实施期，Instant chat 除外。",
+      "currentRepoState": "3 OpenAI subscription points active on Cost frontier.",
+      "priority": "P0",
+      "rationale": "直接改变现有 Cost 前沿上多个 OpenAI 订阅点位的底层计量架构。"
+    },
+    {
+      "name": "Artificial Analysis Intelligence Index 升级至 v5.0.2 & Coding Agent Index v2.1 更新",
+      "provider": "Artificial Analysis",
+      "vendor": "Artificial Analysis",
+      "category": "benchmark_version_bump",
+      "eventType": "leaderboard_version_update",
+      "event_type": "leaderboard_version_update",
+      "date": "2026-12-03",
+      "summary": "Artificial Analysis 已将主榜从 Intelligence Index v5.0.1 升级至 v5.0.2（以 Terminal-Bench 4.1 替换 4.0，并对 FrontierCode-AA 2.0 重新评分）。在库前沿模型分值小幅变动：Fable 5.2 Max 64.5636->64.7656、Astra Max 62.1388->62.1893、Neon xhigh 61.3982->61.5498、Opus 5.5 Max 59.1060->59.1250、Hydrogen xhigh 53.9192->54.0707、Terra Max 51.3265->51.3908、Haiku 5.5 Max 36.4845->36.5350、Sonnet 5.5 Max 54.5413->54.7282；同时新增 Step 5、Amazon Ergo、Inkling 2 Mini 等 10 个条目，而 Muse Spark 1.3 (max) 从主榜隐退需跑 aa_recover_deprecated.py。Coding Agent Index v2.1 目前由 Devin Fusion CLI (Opus 5.5 Max + GPT-6 Luna High) 0.5840 领跑。",
+      "evidenceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "sourceUrl": "https://artificialanalysis.ai/agents/coding-agents",
+      "source_url": "https://www.tbench.ai/",
+      "impact": "需由 Worker-AA 刷新最新 AA round6 快照并核对 v5.0.2 常量/守卫，确保前端分值与排名同步。",
+      "impactAssessment": "属常规指数版本小幅重算（+0.02~+0.20 分），未改变现有前沿点相对排位。",
+      "impactOnFrontier": "刷新分值但不改变前沿点集合本身。",
+      "impact_on_frontier": "微调在榜分数，不改集合结构。",
+      "recommendation": "refresh_aa_snapshot_to_v5_0_2_with_deprecated_recovery",
+      "model": "all-aa-models",
+      "modelOrPlan": "Artificial Analysis v5.0.2 & Coding Agent Index v2.1",
+      "priceOrQuota": "N/A (Benchmark)",
+      "publishedPrice": "N/A",
+      "quotaOrLimits": "9 项子评测等权；TB 4.1 替换 TB 4.0",
+      "status": "Live v5.0.2",
+      "activeStatus": "active",
+      "satisfiesInclusion": true,
+      "rejectionReason": null,
+      "factSummary": "AA 升级至 v5.0.2（TB 4.1 + FC 2.0 重评），新增 10 行，Devin Fusion 居 Coding Agent v2.1 #1。",
+      "currentRepoState": "repo currently holds 2026-11-20 v5.0.1 snapshot.",
+      "priority": "P1",
+      "rationale": "全库横轴/纵轴评分数据源已更新至新版本。"
+    },
+    {
+      "name": "OpenCode Go 目录大调整（Kimi K3.1 Pro 提额 4x、GLM-5.3/Hy4 Flash/Argon 促销兑现、新增 Beam/Step 5/LongCat 2.5）",
+      "provider": "OpenCode",
+      "vendor": "OpenCode",
+      "category": "developer_tool_ecosystem",
+      "eventType": "catalog_and_quota_update",
+      "event_type": "catalog_and_quota_update",
+      "date": "2026-12-03",
+      "summary": "对比 11-19 快照，OpenCode Go (/inference/go/v1/models) 已扩展至 35 款模型：1) GLM-5.3 $500 促销于 11-22 到期后回落至 $200(Go)/$400(Go Plus)/$205(Go Teams)；2) Hy4 Flash 11-30 结束两周免费窗后纳入付费目录（$0.07/$0.281/$0.003，月额 $100/$200/$105）；3) Gemini 4 Argon 12-01 起翻倍至 $4/$20 且月额减半（$30->$15 / $120->$60）；4) Kimi K3.1 Pro (AA 46.5536) 月额度获 4 倍大幅上调（$15->$60 / $60->$120 / $20->$65）；5) 新增 step-5 (取代 step-5-preview)、longcat-2.5 (取代 longcat-2.0，$0.30/$1.20，月额 $60/$240)、beam-contributor (Reflection Beam 1.0，AA 17.6630，12-01 上线，限区训练免费 $0/$0)、iceman-contributor-free 及 6 款 Decision/Embedding 模型；6) 移除 glm-5.2 与 kimi-k2.7-code。",
+      "evidenceUrl": "https://opencode.ai/inference/go/v1/models",
+      "sourceUrl": "https://opencode.ai/docs/console/go/",
+      "source_url": "https://artificialanalysis.ai/leaderboards/models",
+      "impact": "Kimi K3.1 Pro 4x 提额（0.1667x 折算）与 Step 5/Hy4 Flash 入列需更新 OpenCode Go 采用行；Beam Contributor 因限区免费训练性质及 17.66 低分不入永久前沿。",
+      "impactAssessment": "Kimi K3.1 Pro 在 $60 月额下约 $0.61/task（46.55 分），仍被 Terra ($0.0253, 51.39 分) 支配；Hy4 Flash ($100 月额，0.10x) 尚无 AA 总分。",
+      "impactOnFrontier": "不改写双前沿，但需更新 OpenCode Go 订阅矩阵。",
+      "impact_on_frontier": "无前沿突破，需更新目录与额度。",
+      "recommendation": "update_opencode_go_catalog_and_adopted_quotas",
+      "model": "kimi-k3.1-pro / glm-5.3 / hy4-flash / gemini-4-argon / step-5 / longcat-2.5 / beam-contributor",
+      "modelOrPlan": "OpenCode Go ($10) / Go Plus ($40) / Go Teams ($20/人)",
+      "priceOrQuota": "Kimi K3.1 Pro $60/$120；GLM-5.3 $200/$400；Hy4 Flash $100/$200；Argon $15/$60；Step 5 $15/$60；LongCat 2.5 $60/$240；Beam Contributor $0 (训练/限区)",
+      "publishedPrice": "Go $10/mo / Go Plus $40/mo / Go Teams $20/member/mo",
+      "quotaOrLimits": "5h 限月额 20%，周限 50% (周一 00:00 UTC 重置)",
+      "status": "Live Diff Verified 2026-12-03",
+      "activeStatus": "active_admitted",
+      "satisfiesInclusion": true,
+      "rejectionReason": null,
+      "factSummary": "OpenCode Go 增至 35 模型：Argon/GLM-5.3/Hy4 Flash 到期回调，Kimi K3.1 Pro 提额 4x。",
+      "currentRepoState": "repo opencode-go snapshot is from 2026-11-19 (28 models).",
+      "priority": "P1",
+      "rationale": "OpenCode Go 是当前双前沿重要支柱渠道，目录与月额多处发生实际变化。"
+    },
+    {
+      "name": "Command Code GOAT 新增 Ergo 1.0 / Step 5 / Inkling 2 Mini / GLM-5.4，并推出 MOAT $10/mo 会员",
+      "provider": "Command Code",
+      "vendor": "Command Code",
+      "category": "developer_tool_ecosystem",
+      "eventType": "plan_expansion_and_new_tier",
+      "event_type": "plan_expansion_and_new_tier",
+      "date": "2026-12-03",
+      "summary": "Command Code 订阅扩展至 111 款模型（GOAT $10/mo 含 78 款）：1) 新增 Ergo 1.0 ($1.00/$3.00/$0.03, 月额 $20)、Step 5 ($1.00/$2.70/$0.10, 月额 $20)、GLM-5.4 ($1.40/$4.40/$0.26, 月额 $15)、Inkling 2 Mini ($0.075/$0.30/$0.015, 月额 $15)；2) 新增 MOAT 会员（$10/mo 或 $60/yr）：按量付费无 5h/周窗口限制，最高享 70% 折扣（GLM-5.3 Flash 7 折 off、GLM-5.3 6.5 折 off、DeepSeek V4.1 Flash 6 折 off）；3) 维持 glyph-cluster:free 与 flint-v1.0:free 每日 1,000 次免费预览及 deepseek-v4.1-flash / glm-5.3-flash / ling-3.1-flash $100 GOAT 加成。",
+      "evidenceUrl": "https://commandcode.ai/pricing",
+      "sourceUrl": "https://commandcode.ai/docs/plans/goat",
+      "source_url": "https://commandcode.ai/docs/resources/pricing-limits",
+      "impact": "新接入模型与 MOAT 按量会员均未打破现有前沿点位，但 MOAT 最高 70% 折扣值得 Pricing 建档对比。",
+      "impactAssessment": "Ergo 1.0 与 Step 5 在 GOAT $20 月额下为 0.50x 成本，远贵于前沿订阅点；Inkling 2 Mini (AA 20.13) 性能被 Haiku 5.5 支配；MOAT 的 GLM-5.3 Flash (AA 27.74) 亦低于 Haiku 5.5。",
+      "impactOnFrontier": "不改写双前沿。",
+      "impact_on_frontier": "无前沿冲击。",
+      "recommendation": "track_command_code_moat_and_new_goat_models",
+      "model": "ergo-1.0 / step-5 / inkling-2-mini / glm-5.4 / flint-v1.0:free",
+      "modelOrPlan": "Command Code Go ($1) / GOAT ($10) / Pro ($20) / Max ($100/$200) / MOAT ($10/mo or $60/yr)",
+      "priceOrQuota": "GOAT $10/mo 含高达 $100 月额（5h $20 / 周 $50）；MOAT $10/mo 无窗口限制最高省 70%",
+      "publishedPrice": "Go $1 / GOAT $10 / Pro $20 / Max $100/$200 / MOAT $10",
+      "quotaOrLimits": "5h 窗口 $20 / 周 $50 (GOAT)；MOAT 纯余额无滚动窗口限制",
+      "status": "Active & Expanded (111 Models)",
+      "activeStatus": "active_dominated",
+      "satisfiesInclusion": true,
+      "rejectionReason": null,
+      "factSummary": "Command Code GOAT 纳入 Ergo 1.0/Step 5/Inkling 2 Mini/GLM-5.4 并上线 MOAT 折扣会员。",
+      "currentRepoState": "Command Code GOAT baseline in repo; MOAT and new models unrecorded.",
+      "priority": "P2",
+      "rationale": "低价订阅渠道重点新模型与商业模式演进。"
+    },
+    {
+      "name": "Inkling 2 Mini (11-21)、Beam 1.0 (12-01)、LongCat 2.5 与其他 OpenRouter / AA 新上架模型盘点",
+      "provider": "Thinking Machines / Reflection / Meituan / Baidu / Upstage / Xiaomi / Recursive",
+      "vendor": "Multi-Vendor",
+      "category": "open_weight_and_cloud_ecosystem",
+      "eventType": "new_model_catalog_tracking",
+      "event_type": "new_model_catalog_tracking",
+      "date": "2026-12-02",
+      "summary": "11-21 至 12-02 期间多家二线与开源实验室上架新模型：1) Thinking Machines Inkling 2 Mini (11-21, 26B/3.4B 循环 MoE，OR $0.06/$0.24，Command Code $0.075/$0.30，AA v5.0.2 20.1315)；2) Reflection Beam 1.0 (12-01, 501B/23B，AA 17.6630，$0.40/$1.20，OpenCode Go 提供限区免费端点)；3) Meituan LongCat 2.5 (1.6T/48B 1M 原生多模态，$0.30/$1.20/$0.006，已入 OpenCode Go 但暂缺 AA 总分)；4) Baidu ERNIE 5.5 Flash Preview (AA 31.2872, $0.28/$1.13)；5) inclusionAI Ling 3.2 Air (11-25, AA 23.4383, $0.50/$1.00) 与 LingSante 3.1 Air VL (11-26, $0.06/$0.18)；6) Upstage Solar Pro 4 Contributor ($0.09/$0.36) & Solar Mini 4.5 Preview ($0.01/$0.04)；7) Xiaomi MiMo-V2.6-Flash-MOPD (11-23, $0.25/$0.50)；8) Recursive Flint 1.1:free (12-02)。",
+      "evidenceUrl": "https://openrouter.ai/models",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "source_url": "https://opencode.ai/inference/go/v1/models",
+      "impact": "所有已获 AA 评分模型均低于 36.5 分或单位任务成本显著高于现有前沿，不构成冲击。",
+      "impactAssessment": "全面核查确认无漏网黑马模型进入双前沿包络。",
+      "impactOnFrontier": "无前沿冲击。",
+      "impact_on_frontier": "无前沿冲击。",
+      "recommendation": "catalog_track_only_dominated_or_unscored",
+      "model": "inkling-2-mini / beam-1.0 / longcat-2.5 / ernie-5.5-flash-preview / ling-3.2-air / solar-mini-4.5 / flint-v1.1",
+      "modelOrPlan": "OpenRouter / OpenCode Go / Command Code",
+      "priceOrQuota": "Inkling 2 Mini $0.06~$0.15/$0.24~$0.50；Beam 1.0 $0.40/$1.20 (Go 限区免费)；LongCat 2.5 $0.30/$1.20；ERNIE 5.5 Flash $0.28/$1.13",
+      "publishedPrice": "多档低价区间 ($0.01~$0.50 / MTok)",
+      "quotaOrLimits": "按量或限免/限区预览",
+      "status": "Catalog Updated Nov 21 - Dec 2",
+      "activeStatus": "active_dominated",
+      "satisfiesInclusion": false,
+      "rejectionReason": "已评测者得分均低于既有前沿最低锚点（Haiku 5.5 36.54 / Muse Spark 1.3 36.62）或成本更高；LongCat 2.5 暂缺 AA 总分。",
+      "factSummary": "Inkling 2 Mini/Beam 1.0/ERNIE 5.5 Flash/Ling 3.2 Air 等均被既有前沿严格支配。",
+      "currentRepoState": "unadmitted catalog entries.",
+      "priority": "P2",
+      "rationale": "确保全网新发布模型排查无遗漏。"
+    },
+    {
+      "name": "Alibaba Qwen4-Max、GitHub Copilot Fusion、OpenDesign Go、OpenKodo、Cursor/Devin/Factory 及主流实验室对账",
+      "provider": "Alibaba / GitHub / OpenDesign / OpenKodo / Anthropic / DeepSeek / Mistral / Tencent / xAI / Cursor / Devin / Factory",
+      "vendor": "Multi-Vendor",
+      "category": "ecosystem_and_subscription_reconciliation",
+      "eventType": "countdown_verification_and_steady_state",
+      "event_type": "countdown_verification_and_steady_state",
+      "date": "2026-12-03",
+      "summary": "1) Alibaba：qwen4-max-preview 预览窗口如期于 11-25 结束、百炼双十一优惠于 11-30 结束，Qwen4-Max 维持标准国际价 $1.50/$4.50/$0.075（国内/东京/法兰克福 $1.413/$4.24）；2) GitHub Copilot：官方 Changelog/文档确认 Copilot Fusion 30% AI Credits 折扣有效期至 2026-12-31（纠偏此前 11-30 到期预期），Fusion max 维持 TB 4.1 #1 (71.2%)；3) OpenDesign Go：推黑五首月 $8（次月 $10/mo、年付 $7/mo）最高 $220 Coding Plan 额度，并宣传 MAGI-2/GLM-5.4 促销与 DeepSeek V4.1 Flash 闲时价周活动；4) OpenKodo：12-01 首建快照（Go $9.9/$100 池、Pro $19.9/$250 池），11-26~12-03 Flash Eco 7 天免费促销今日结束；5) Anthropic (11-30 推迟下一代模型早期预训练 6 周，Claude 5.2/5.5 零调价)、DeepSeek (12-01 开源 DeepInfer，Token 标价与峰谷价不变)、Tencent (Hy4 5 折至 12-31，hy4-preview 12-07 退役)、Mistral (11-30 发布 Clipstral 1.2B)、xAI/Cursor (Grok Build / The X Subscription $8-$200 周池)、Devin ($20/$200, Fusion CLI 居 AA Coding Agent v2.1 #1)、Factory Droids ($20/$100/$200) 均无新 LLM 标价下探。",
+      "evidenceUrl": "https://github.com/features/copilot/plans",
+      "sourceUrl": "https://open-design.ai/pricing",
+      "source_url": "https://openkodo.dev/pricing",
+      "impact": "均不改写当前双前沿；需留意 OpenDesign Go 与 OpenKodo 的后续定标采信，以及 12-07 hy4-preview 退役、12-31 多项年底优惠截止。",
+      "impactAssessment": "Copilot Fusion 30% 折扣延至 12-31 对 Copilot 透传点位保持稳定支撑；Qwen4-Max 与百炼到期后归于标准价；OpenDesign Go 首月 $8 属新订阅通道候选待 Pricing 评估。",
+      "impactOnFrontier": "无即时前沿变动。",
+      "impact_on_frontier": "无前沿变动。",
+      "recommendation": "maintain_baselines_update_dec31_countdowns",
+      "model": "qwen4-max / github-copilot-fusion / opendesign-go / openkodo / claude-fable-5.2 / deepseek-v4.1-flash / hy4",
+      "modelOrPlan": "Commercial APIs & Coding Subscriptions",
+      "priceOrQuota": "Qwen4-Max $1.50/$4.50；Copilot Fusion -30% 至 12-31；OpenDesign Go $8/$10 (至 $220)；OpenKodo Go $9.9 ($100) / Pro $19.9 ($250)",
+      "publishedPrice": "各自既定或促销结束标准价",
+      "quotaOrLimits": "OpenKodo Flash Eco 7 天限免 12-03 到期；hy4-preview 12-07 退役；Copilot -30% / Hy4 5 折 / Gemini 3.8 Flash 优惠 / Kimi K2.x 退役均为 12-31",
+      "status": "Verified Steady / Dec 31 Countdown Active",
+      "activeStatus": "active",
+      "satisfiesInclusion": false,
+      "rejectionReason": "核对对账确认无打破前沿的新增降价。",
+      "factSummary": "Qwen4 优惠按期结束，Copilot Fusion 30% 折扣确认延续至 12-31，OpenDesign/OpenKodo 跟进对账。",
+      "currentRepoState": "OpenKodo 12-01 catalog already recorded in repo; others aligned.",
+      "priority": "P1",
+      "rationale": "完成 11-25/11-30 到期闭环验证并校正 12-31 截止日期。"
+    }
+  ],
+  "benchmarkUpdates": {
+    "artificialAnalysis": {
+      "version": "AA Intelligence Index v5.0.2 / Coding Agent Index v2.1 / Terminal-Bench 4.1",
+      "status": "UPGRADED_TO_V5_0_2 (Terminal-Bench 4.1 replaces 4.0 & FrontierCode-AA 2.0 regraded; 10 new model rows added since Nov 20 including Step 5, Amazon Ergo, Inkling 2 Mini; Muse Spark 1.3 max dropped off main table requiring aa_recover_deprecated.py)",
+      "topModels": [
+        {
+          "name": "Claude Fable 5.2 (max)",
+          "score": 64.7656,
+          "status": "SOTA #1 (Intelligence Index v5.0.2; up from 64.5636 in v5.0.1)"
+        },
+        {
+          "name": "Claude Fable 5.2 (xhigh)",
+          "score": 62.2167,
+          "status": "#2 variant"
+        },
+        {
+          "name": "GPT-6.2 Astra (max)",
+          "score": 62.1893,
+          "status": "#2 model overall (up from 62.1388)"
+        },
+        {
+          "name": "Claude Fable 5.2 (high)",
+          "score": 61.8724,
+          "status": "variant"
+        },
+        {
+          "name": "GPT-6.2 Astra (xhigh)",
+          "score": 61.7623,
+          "status": "variant"
+        },
+        {
+          "name": "Gemini 4 Neon (xhigh)",
+          "score": 61.5498,
+          "status": "#3 model overall (up from 61.3982; cost/task $6.4448)"
+        },
+        {
+          "name": "GPT-6.2 Astra (high)",
+          "score": 60.2902,
+          "status": "variant"
+        },
+        {
+          "name": "Gemini 4 Carbon (high)",
+          "score": 60.1267,
+          "status": "#4 model tier (standard API $4/$20 effective Dec 1)"
+        },
+        {
+          "name": "Claude Opus 5.5 (max)",
+          "score": 59.125,
+          "status": "core frontier baseline (up from 59.1060)"
+        },
+        {
+          "name": "GPT-6.2 Sol (max)",
+          "score": 57.2576,
+          "status": "cost frontier active (unchanged)"
+        },
+        {
+          "name": "Claude Sonnet 5.5 (max)",
+          "score": 54.7282,
+          "status": "price frontier active (up from 54.5413)"
+        },
+        {
+          "name": "Gemini 4 Hydrogen (xhigh)",
+          "score": 54.0707,
+          "status": "cost+price frontier active (up from 53.9192)"
+        },
+        {
+          "name": "GPT-6.1 Terra (max)",
+          "score": 51.3908,
+          "status": "cost frontier active (up from 51.3265)"
+        },
+        {
+          "name": "Kimi K3.1 Pro",
+          "score": 46.5536,
+          "status": "OpenCode Go 4x quota boost ($15->$60)"
+        },
+        {
+          "name": "Qwen4 Max",
+          "score": 42.7904,
+          "status": "post-preview steady ($1.50/$4.50)"
+        },
+        {
+          "name": "Step 5",
+          "score": 40.3986,
+          "status": "NEW (Nov 30 GA, $1.00/$2.70, cost/task $1.4779)"
+        },
+        {
+          "name": "Amazon Ergo",
+          "score": 38.0206,
+          "status": "NEW (Dec 1 open-weights, $1.00/$3.00, cost/task $1.6746)"
+        },
+        {
+          "name": "Claude Haiku 5.5 (max)",
+          "score": 36.535,
+          "status": "price frontier bottom anchor (up from 36.4845)"
+        },
+        {
+          "name": "Tencent Hy4",
+          "score": 34.5714,
+          "status": "50% promo through Dec 31"
+        },
+        {
+          "name": "Inkling 2 Mini",
+          "score": 20.1315,
+          "status": "NEW (Nov 21, cost/task $0.5865)"
+        },
+        {
+          "name": "Beam 1.0",
+          "score": 17.663,
+          "status": "NEW on OpenCode Go contributor free (Dec 1, list $0.40/$1.20)"
+        }
+      ],
+      "codingAgentIndexV21Top": [
+        {
+          "rank": 1,
+          "label": "Devin Fusion CLI - Claude Opus 5.5 Max + GPT-6 Luna High",
+          "score": 0.584031
+        },
+        {
+          "rank": 2,
+          "label": "Claude Code - Claude Fable 5.2 (High, Default Fallback)",
+          "score": 0.582357
+        },
+        {
+          "rank": 3,
+          "label": "Claude Code - Claude Opus 5.5 (Max, Default Fallback)",
+          "score": 0.581586
+        },
+        {
+          "rank": 4,
+          "label": "Claude Code - Claude Sonnet 5.5 (Max, Default Fallback)",
+          "score": 0.563315
+        },
+        {
+          "rank": 5,
+          "label": "Claude Code - Claude Fable 5.2 (Max, Default Fallback)",
+          "score": 0.557395
+        },
+        {
+          "rank": 6,
+          "label": "Antigravity CLI - Gemini 4 Carbon (High)",
+          "score": 0.554659
+        }
+      ],
+      "details": "AA 已从 v5.0.1 升至 v5.0.2（295 行公开榜），Coding Agent Index v2.1 纳入 60 个公开配对；GLM-5.4 与 LongCat 2.5 截至 12-03 尚未在主榜公布 Intelligence Index 分数。"
+    },
+    "terminalBench4": {
+      "version": "Terminal-Bench 4.1 (tbench.ai)",
+      "status": "STEADY (Copilot Fusion max 71.2% #1; Opus 5.5 / Fable 5.2 max 65.8% #2 tie; Carbon high 64.5% #4; Sonnet 5.5 max 63.9% #5; GPT-6.2 Astra max 62.1% #6; GPT-6.2 Sol max 61.5% #7; Neon xhigh 61.2% #8)",
+      "details": "TB 4.1 前排格局稳定，暂无 GLM-5.4 / Ergo 1.0 / Step 5 挤入前十。"
+    },
+    "openDesignArena": {
+      "version": "DesignArena / WebDev Arena / OpenRouter (2026-12)",
+      "status": "Active Releases",
+      "details": "OpenRouter 11-21 至 12-02 新增 17 款条目，核心关注 z-ai/glm-5.4、amazon/ergo-1.0、stepfun/step-5、thinkingmachines/inkling-2-mini 与 inclusionai/ling-3.2-air。"
+    }
+  },
+  "providerUpdates": {
+    "Google_DeepMind": {
+      "vendor": "Google DeepMind",
+      "updateSummary": "12-01 起 Gemini 4 Carbon/Argon 优惠到期翻倍至 $4.00/$20.00/$0.20；Student SKU 'Unavailable'/403 故障及异常退款潮至 12-03 仍未解决",
+      "details": "Gemini 4 Neon ($3/$15/$0.15) 与 Hydrogen ($1.50/$7.50/$0.075) 保持不变；Gemini 3.8 Flash 优惠维持至 12-31。"
+    },
+    "OpenAI": {
+      "vendor": "OpenAI",
+      "updateSummary": "2026-12 ChatGPT + Codex 共享 Token 池政策配合 12-02 全局额度重置落地；11-23 发布医疗专用配置；API 标价稳态",
+      "details": "Plus/Pro/Business 共享推理与 Codex Token 池（Instant chat 不计入），Pro 100/500 前置缓冲；GPT-6.2 Astra ($8/$40) 与 Sol ($2/$10) 不变。"
+    },
+    "Anthropic": {
+      "vendor": "Anthropic",
+      "updateSummary": "11-30 宣布暂停下一代模型早期预训练 6 周至 1 月强化安全与权重防护，12-01 发布后量子密码研究；Claude 5.2/5.5 标价与配额零变动",
+      "details": "Fable 5.2 ($8/$40)、Opus 5.5 ($4/$20)、Sonnet 5.5 ($2/$10)、Haiku 5.5 ($0.10/$0.50) 全系维持稳态。"
+    },
+    "Z_ai_Zhipu": {
+      "vendor": "Z.ai (Zhipu AI)",
+      "updateSummary": "11-23 上线 GLM-5.4 Coding Plan 并于 12-02 开放按量 API（$1.40/$4.40/$0.26）",
+      "details": "Loop Transformer 750B 架构，1M 上下文；King Bench 4 获 33.2/60 居开源首位，但 Max 模式耗时与 Token 消耗高，暂缺 AA v5.0.2 评分。"
+    },
+    "Amazon_AWS": {
+      "vendor": "Amazon Frontier Model Research",
+      "updateSummary": "12-01 re:Invent 发布开放权重模型 Ergo 1.0（1.1T/55B MoE，1M 上下文，Bedrock $1.00/$3.00/$0.03）",
+      "details": "AA v5.0.2 得分 38.0206，已接入 OpenRouter 与 Command Code GOAT ($20 月额)。"
+    },
+    "StepFun_And_Meituan": {
+      "vendor": "StepFun / Meituan",
+      "updateSummary": "StepFun 11-30 揭晓 HungerG 即为 Step 5 正式版（$1.00/$2.70/$0.10，AA 40.3986）；Meituan LongCat 2.5（$0.30/$1.20）上线 OpenCode Go",
+      "details": "Step 5 替换 OpenCode Go 上的 step-5-preview；LongCat 2.5 替换 longcat-2.0（暂缺 AA 总分）。"
+    },
+    "DeepSeek_Alibaba_Tencent_Kimi_MiniMax_Mistral_Meta_xAI": {
+      "vendor": "Other Major Labs",
+      "updateSummary": "DeepSeek 12-01 开源 DeepInfer；Qwen4-Max 11-25 预览及 11-30 百炼优惠结束；Hy4 5 折至 12-31（hy4-preview 12-07 退役）；Kimi K2.x 12-31 退役；Mistral 发布 Clipstral；Meta Muse 扩展英国",
+      "details": "上述厂商核心文本 LLM API 标价在 11-21~12-03 期间均保持稳定。"
+    },
+    "Coding_Tools_And_Platforms": {
+      "vendor": "OpenCode / Command Code / GitHub Copilot / OpenDesign / OpenKodo / Cursor / Devin / Factory",
+      "updateSummary": "OpenCode Go 更新至 35 模型（Kimi K3.1 Pro 4x 提额、Argon/GLM-5.3/Hy4 Flash 优惠兑现、新增 Beam/Step 5/LongCat 2.5）；Command Code 推 MOAT 会员与 GOAT 新模型；Copilot Fusion 30% 折扣延至 12-31",
+      "details": "OpenDesign Go 推首月 $8/$10 黑五促销；OpenKodo Flash Eco 7 天限免 12-03 到期；Cursor (Grok Build / The X Subscription)、Devin、Factory Droids 保持既定结构。"
+    }
+  },
+  "subscriptionAndPlatformUpdates": {
+    "googleCarbonArgonDoubledAndStudentBug": {
+      "status": "Carbon/Argon 12-01 已翻倍；Student SKU Bug 至 12-03 未解",
+      "description": "Carbon/Argon 恢复 $4/$20/$0.20；Google AI Pro Student 'Unavailable'/403 及突发异常退款潮持续威胁双前沿 Student 点位。"
+    },
+    "openaiDecemberSharedPoolLive": {
+      "status": "2026-12 实施中（12-02 全局重置）",
+      "description": "Plus/Pro/Business 合并 ChatGPT 推理与 Codex 为共享 Token 池（Instant chat 除外），Pro 100/500 前置缓冲。"
+    },
+    "openCodeGoMajorCatalogShift": {
+      "status": "11-22 / 11-30 / 12-01 变动全部落地（35 模型）",
+      "description": "GLM-5.3 回落 $200、Hy4 Flash 结束免费转 $100 月额、Argon 翻倍且月额减半至 $15、Kimi K3.1 Pro 升至 $60 (4x)、新增 Step 5 / LongCat 2.5 / Beam Contributor ($0 限区训练)。"
+    },
+    "commandCodeMoatAndCopilotExtension": {
+      "status": "Command Code MOAT 上线；Copilot Fusion 延至 12-31",
+      "description": "Command Code 新增 $10/mo MOAT 按量最高 7 折；GitHub Copilot Fusion 30% AI Credits 折扣官方文档明确有效期至 2026-12-31。"
+    }
+  },
+  "toolAndIDEPlans": {
+    "googleAntigravityAndAIPro": {
+      "pricing": "Google AI Pro $19.99/mo / Ultra $99.99-$199.99/mo",
+      "features": "5h 滚动算力 + 周限额；Student/促销 SKU Unavailable/403 故障及自动退款问题截至 12-03 仍未消除",
+      "frontierStatus": "google_ai_pro_student::{gemini-4-neon,gemini-4-hydrogen} 暂居双前沿，P0 资格风险升级"
+    },
+    "openCodeGo": {
+      "pricing": "Go $10/mo / Go Plus $40/mo / Go Teams $20/member/mo",
+      "features": "35 模型：GLM-5.3 $200/$400、DeepSeek V4.1 Flash $100/$200、Hy4 Flash $100/$200、Kimi K3.1 Pro $60/$120、LongCat 2.5 $60/$240、Step 5 $15/$60、Argon $15/$60、Beam Contributor 免费(限区训练)",
+      "frontierStatus": "muse-spark-1.3-contributor 稳居双前沿；Kimi K3.1 Pro 提额与促销到期需同步更新"
+    },
+    "commandCodeGoatAndMoat": {
+      "pricing": "Go $1 / GOAT $10 (up to $100) / Pro $20 / Max $100-$200 / MOAT $10/mo ($60/yr)",
+      "features": "GOAT 含 78 款模型，新增 Ergo 1.0 ($20)、Step 5 ($20)、Inkling 2 Mini ($15)、GLM-5.4 ($15)，flint-v1.0:free & glyph-cluster:free 1000 req/day",
+      "frontierStatus": "无突破性前沿冲击，建议跟进 MOAT 与新模型对账"
+    },
+    "githubCopilot": {
+      "pricing": "Pro $10 / Pro+ $39 / Max $100",
+      "features": "Copilot Fusion (max) 维持 TB 4.1 #1 (71.2%)；30% 模型成本折扣官方确认延至 2026-12-31",
+      "frontierStatus": "稳态（11-30 到期预警解除，延至 12-31）"
+    },
+    "openDesignGoAndOpenKodo": {
+      "pricing": "OpenDesign Go $10/mo (首月 $8, 年付 $7/mo) ~ Max $200；OpenKodo Go $9.9/mo ($100 池) / Pro $19.9/mo ($250 池)",
+      "features": "OpenDesign 推 GLM-5.4/MAGI-2 黑五促销及 DeepSeek V4.1 Flash 全天闲时活动；OpenKodo Flash Eco 7 天免费活动 12-03 到期",
+      "frontierStatus": "OpenKodo 12-01 目录已采集；OpenDesign Go 待 Worker-Pricing 评估"
+    },
+    "cursorDevinFactory": {
+      "pricing": "Cursor (The X Subscription) $8/$30/$100/$200；Devin $20/$200；Factory $20/$100/$200",
+      "features": "Devin Fusion CLI (Opus 5.5 Max + GPT-6 Luna High) 登顶 AA Coding Agent Index v2.1 (0.5840)；Cursor / Factory 保持既定周/滚动池结构",
+      "frontierStatus": "无底层模型单价冲击"
+    }
+  },
+  "communitySignals": [
+    "【社区焦点 1：GLM-5.4 Loop Transformer 实测与消耗争议（V2EX / Reddit r/LocalLLaMA）】开发者确认 GLM-5.4 Max 档代码能力跃升（King Bench 4 开源第一），但循环迭代架构导致思考延迟显著拉长且 Token 消耗偏高，容易快速消耗订阅月额；同时 V2EX 与 LINUX DO 讨论中转站与官方全血版在工具调用稳定性上的差异。",
+    "【社区焦点 2：Amazon Ergo 1.0 开源权重与 Step 5 (前 HungerG) 揭晓（Reddit / HN）】r/LocalLLaMA 与 Hacker News 热议 AWS re:Invent 发布的 1.1T/55B 开源推理模型 Ergo 1.0 及 Trainium 推理速度，并复盘 Qoder/OpenCode 神秘模型 HungerG 11-30 揭晓为 StepFun Step 5 的实测表现。",
+    "【社区焦点 3：Google AI Pro Student 403/Starter Quota 持续发酵与突发退款潮（Google Dev Forum / Reddit）】11 月底至 12 月初学生用户集中反馈除了 Antigravity 持续 403/Unavailable 外，部分升级或跨区校验账户收到未授权退款通知并回退免费版。",
+    "【社区焦点 4：OpenAI 12 月共享 Token 池与 12-02 全局重置（Reddit r/OpenAI / r/ClaudeAI）】用户密切关注 12 月合并 ChatGPT 推理与 Codex 用量池后对高频编码用户额度的实际稀释程度。"
+  ],
+  "coreConclusionsForLead": [
+    "【前沿判定：REFRESH_REQUIRED_NO_NEW_MODEL_BREACH】11-21 至 12-03 发布的所有已获 AA 评分新模型（Step 5 40.40、Amazon Ergo 38.02、Inkling 2 Mini 20.13、Beam 1.0 17.66）在 Cost 与 Price 双前沿上均被既有底座严格支配；GLM-5.4 与 LongCat 2.5 尚缺 AA 总分。",
+    "【Worker-AA 必跑动作】AA Intelligence Index 已升级至 v5.0.2（TB 4.1 替换 4.0，FrontierCode 2.0 重评），需刷新快照并务必执行 scripts/aa_recover_deprecated.py（因 Muse Spark 1.3 max 已退出主榜）。",
+    "【Worker-Pricing 必跑动作】① Carbon & Argon 12-01 已翻倍至 $4.00/$20.00/$0.20，需发 list-prices round2；② 更新 OpenCode Go 变更（GLM-5.3 回 $200、Hy4 Flash 转 $100、Argon 减半 $15、Kimi K3.1 Pro 提额 4x 至 $60、新增 Step 5 / LongCat 2.5）；③ 补录 Step 5、Amazon Ergo 1.0、GLM-5.4 标价档。",
+    "【P0 风险盯防】① Google AI Pro Student SKU 'Unavailable'/403 及退款潮至 12-03 仍未解决，直接悬置双前沿 Student 点位；② OpenAI 12 月 ChatGPT+Codex 共享 Token 池伴随 12-02 全局重置进入实施窗口。",
+    "【日期纠偏与年底节点】GitHub Copilot Fusion 30% 折扣延至 2026-12-31（非 11-30）；12-03 OpenKodo Flash Eco 7 天免费结束；12-07 Tencent hy4-preview 退役；12-31 Copilot 折扣/Hy4 5 折/Gemini 3.8 Flash 优惠/Kimi K2.x 退役集中到来。"
+  ],
+  "items": [
+    {
+      "name": "Z.ai GLM-5.4 发布（11-23 Coding Plan / 12-02 API $1.40/$4.40/$0.26）",
+      "provider": "Z.ai (Zhipu AI)",
+      "vendor": "Z.ai (Zhipu AI)",
+      "category": "frontier_model",
+      "eventType": "new_model_release",
+      "event_type": "new_model_release",
+      "date": "2026-12-02",
+      "summary": "Loop Transformer 750B MoE 架构，1M 上下文；12-02 开放 OpenRouter 与按量 API ($1.40/$4.40/$0.26)，King Bench 4 获 33.2/60 开源第一，暂缺 AA v5.0.2 总分。",
+      "evidenceUrl": "https://openrouter.ai/models",
+      "sourceUrl": "https://z.ai",
+      "source_url": "https://commandcode.ai/docs/plans/goat",
+      "impact": "暂缺 AA 分数，待出分后评估。",
+      "impactAssessment": "待 AA 出分，暂不改写前沿。",
+      "impactOnFrontier": "暂不影响当前前沿。",
+      "impact_on_frontier": "暂不影响当前前沿。",
+      "recommendation": "add_list_price_and_monitor_aa_score",
+      "model": "glm-5.4",
+      "modelOrPlan": "Z.ai API / Coding Plan / Command Code GOAT / OpenDesign",
+      "priceOrQuota": "$1.40/$4.40/缓存 $0.26",
+      "publishedPrice": "$1.40 / $4.40 (Cached $0.26) per MTok",
+      "quotaOrLimits": "1M 上下文 / 128K 输出",
+      "status": "API Live 2026-12-02 (Pending AA Score)",
+      "activeStatus": "pending_benchmark_evaluation",
+      "satisfiesInclusion": false,
+      "rejectionReason": "截至 12-03 尚未出 AA Intelligence Index v5.0.2 分数。",
+      "factSummary": "GLM-5.4 开放 API ($1.40/$4.40/$0.26)，待 AA 评分。",
+      "currentRepoState": "not yet in repo.",
+      "priority": "P1",
+      "rationale": "重点关注国产旗舰开源权重编码模型。"
+    },
+    {
+      "name": "Amazon Ergo 1.0 (12-01, $1.00/$3.00/$0.03, AA 38.0206) 与 StepFun Step 5 (11-30, $1.00/$2.70/$0.10, AA 40.3986)",
+      "provider": "Amazon / StepFun",
+      "vendor": "Amazon / StepFun",
+      "category": "frontier_model",
+      "eventType": "new_model_release",
+      "event_type": "new_model_release",
+      "date": "2026-12-01",
+      "summary": "Amazon Ergo 1.0 (1.1T/55B 开源权重, $1.00/$3.00/$0.03, AA 38.0206) 于 12-01 发布；StepFun Step 5 (前 HungerG, 600B/27B, $1.00/$2.70/$0.10, AA 40.3986) 于 11-30 正式发布并接入 OpenCode Go 与 Command Code GOAT。",
+      "evidenceUrl": "https://openrouter.ai/models",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "source_url": "https://opencode.ai/inference/go/v1/models",
+      "impact": "均在双前沿上被现有底座严格支配，需补建标价档并入库。",
+      "impactAssessment": "任务成本 $0.74~$1.67 显著高于 Terra ($0.0253, 51.39分) 与 Muse Spark 1.3 ($0.0032, 36.62分)。",
+      "impactOnFrontier": "无前沿变动。",
+      "impact_on_frontier": "无前沿变动。",
+      "recommendation": "ingest_aa_scores_and_list_prices",
+      "model": "amazon-ergo-1.0 / step-5",
+      "modelOrPlan": "Bedrock / OpenRouter / OpenCode Go / Command Code GOAT",
+      "priceOrQuota": "Ergo $1.00/$3.00/$0.03；Step 5 $1.00/$2.70/$0.10",
+      "publishedPrice": "$1.00 / $2.70-$3.00 per MTok",
+      "quotaOrLimits": "1M 上下文",
+      "status": "GA & AA v5.0.2 Scored",
+      "activeStatus": "active_dominated",
+      "satisfiesInclusion": true,
+      "rejectionReason": null,
+      "factSummary": "Ergo 1.0 (38.02) 与 Step 5 (40.40) 已入 AA v5.0.2，均被前沿严格支配。",
+      "currentRepoState": "not yet in repo.",
+      "priority": "P1",
+      "rationale": "已上 AA 榜且进入主力订阅目录。"
+    },
+    {
+      "name": "Google Carbon/Argon 12-01 翻倍 ($4/$20/$0.20) 与 Student SKU 403/退款风险",
+      "provider": "Google DeepMind",
+      "vendor": "Google DeepMind",
+      "category": "frontier_model_entitlement_risk",
+      "eventType": "promo_expiration_and_entitlement_bug",
+      "event_type": "promo_expiration_and_entitlement_bug",
+      "date": "2026-12-01",
+      "summary": "Carbon/Argon 11-30 优惠到期并于 12-01 恢复 $4/$20/$0.20；Google AI Pro Student SKU 'Unavailable'/403 及异常退款至 12-03 仍未解决。",
+      "evidenceUrl": "https://ai.google.dev/pricing",
+      "sourceUrl": "https://opencode.ai/inference/go/v1/models",
+      "source_url": "https://ai.google.dev",
+      "impact": "需更新 Carbon/Argon list-prices，并持续对 google_ai_pro_student 双前沿点进行资格审计。",
+      "impactAssessment": "P0 既有前沿资格风险。",
+      "impactOnFrontier": "列为 P0 资格审计风险。",
+      "impact_on_frontier": "P0 风险。",
+      "recommendation": "update_carbon_argon_list_prices_and_audit_student_sku",
+      "model": "gemini-4-carbon / gemini-4-argon / gemini-4-neon / gemini-4-hydrogen",
+      "modelOrPlan": "Google Developer API & Google AI Pro Student",
+      "priceOrQuota": "Carbon/Argon $4/$20/$0.20",
+      "publishedPrice": "$4.00 / $20.00 (Cached $0.20) per MTok",
+      "quotaOrLimits": "Student SKU 故障未修复",
+      "status": "Promo Expired; Bug Unresolved",
+      "activeStatus": "active_admitted_with_entitlement_risk",
+      "satisfiesInclusion": true,
+      "rejectionReason": null,
+      "factSummary": "Carbon/Argon 12-01 翻倍；Student SKU Bug 至 12-03 未解。",
+      "currentRepoState": "carbon/argon list-prices need update; student points on frontier.",
+      "priority": "P0",
+      "rationale": "已兑现翻倍且关联前沿支柱资格。"
+    },
+    {
+      "name": "OpenAI 12 月 ChatGPT + Codex 共享 Token 池实施与 12-02 全局重置",
+      "provider": "OpenAI",
+      "vendor": "OpenAI",
+      "category": "subscription_policy_change",
+      "eventType": "quota_pool_merge_rollout",
+      "event_type": "quota_pool_merge_rollout",
+      "date": "2026-12-02",
+      "summary": "Plus/Pro/Business 合并 ChatGPT(推理/Work) 与 Codex Token 池（Instant chat 除外），12-02 前后实施全局额度重置。",
+      "evidenceUrl": "https://help.openai.com",
+      "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+      "source_url": "https://openai.com",
+      "impact": "需重测并重估 chatgpt_pro_20x 与 chatgpt_plus 在 Cost 前沿的折算额度。",
+      "impactAssessment": "P0 订阅政策落地重估。",
+      "impactOnFrontier": "待实测共享池容量后重估。",
+      "impact_on_frontier": "P0 重估风险。",
+      "recommendation": "measure_december_shared_token_pool_and_reevaluate_openai_subs",
+      "model": "gpt-6.2-astra / gpt-6.2-sol / gpt-6.1-terra",
+      "modelOrPlan": "ChatGPT Plus / Pro / Business & Codex",
+      "priceOrQuota": "合并共享 Token 池（Instant chat 除外）",
+      "publishedPrice": "Plus $20 / Pro $100-$500",
+      "quotaOrLimits": "2026-12 实施",
+      "status": "Rolling Out Dec 2026",
+      "activeStatus": "active_admitted_policy_changed",
+      "satisfiesInclusion": true,
+      "rejectionReason": null,
+      "factSummary": "OpenAI 12 月共享池伴随 12-02 全局重置进入实施窗口。",
+      "currentRepoState": "3 OpenAI points on Cost frontier.",
+      "priority": "P0",
+      "rationale": "影响现存 3 个 OpenAI 前沿订阅点。"
+    },
+    {
+      "name": "AA v5.0.2 升级 + OpenCode Go 35 模型变更 + Command Code MOAT / Copilot 延至 12-31",
+      "provider": "Artificial Analysis / OpenCode / Command Code / GitHub",
+      "vendor": "Multi-Vendor",
+      "category": "benchmark_and_subscription_updates",
+      "eventType": "benchmark_bump_and_catalog_sync",
+      "event_type": "benchmark_bump_and_catalog_sync",
+      "date": "2026-12-03",
+      "summary": "AA 升至 v5.0.2（Muse Spark 1.3 需跑 deprecated 恢复）；OpenCode Go 上 Kimi K3.1 Pro 提额 4x ($60)、GLM-5.3 回 $200、Hy4 Flash 转 $100、Argon 减半 $15、新增 Beam Contributor ($0 限区训练)/Step 5/LongCat 2.5；Command Code 推 MOAT 会员；Copilot Fusion 30% 折扣确认延至 12-31。",
+      "evidenceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "sourceUrl": "https://opencode.ai/inference/go/v1/models",
+      "source_url": "https://github.com/features/copilot/plans",
+      "impact": "需刷新 AA 快照与 OpenCode Go 采用行。",
+      "impactAssessment": "未突破前沿但必须同步基准与目录数据。",
+      "impactOnFrontier": "刷新分值与目录，不改集合。",
+      "impact_on_frontier": "常规同步。",
+      "recommendation": "refresh_aa_v5_0_2_and_sync_opencode_go",
+      "model": "kimi-k3.1-pro / glm-5.3 / hy4-flash / beam-contributor / longcat-2.5 / github-copilot-fusion",
+      "modelOrPlan": "AA v5.0.2 & OpenCode Go / Command Code / GitHub Copilot",
+      "priceOrQuota": "Kimi K3.1 Pro $60；GLM-5.3 $200；Hy4 Flash $100；Copilot -30% 至 12-31",
+      "publishedPrice": "OpenCode Go $10/$40 / Command Code MOAT $10",
+      "quotaOrLimits": "按各平台月/5h 窗口",
+      "status": "Verified Live 2026-12-03",
+      "activeStatus": "active",
+      "satisfiesInclusion": true,
+      "rejectionReason": null,
+      "factSummary": "AA v5.0.2 升级、OpenCode Go 目录与额度更新、Copilot 折扣延至 12-31。",
+      "currentRepoState": "needs AA v5.0.2 & OpenCode Go sync.",
+      "priority": "P1",
+      "rationale": "核心榜单版本与主力订阅渠道目录发生实际变化。"
+    }
+  ]
+}

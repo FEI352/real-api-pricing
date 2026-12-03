@@ -1,21 +1,21 @@
 # 模型 × 榜 可见性矩阵 / Model-by-board visibility
 
 > 由 `python scripts/visibility_matrix.py --write-docs` 生成，请勿手改。
-> 生成时间：2026-11-20 09:13 UTC+08:00；数据：`web/public/data/site.json`（generatedAt=2026-11-19）。
+> 生成时间：2026-12-03 09:42 UTC+08:00；数据：`web/public/data/site.json`（generatedAt=2026-12-03）。
 > 口径：mappings 与 configurations 的 join 与 `web/src/loadData.ts` 的 `unpackData()` 完全一致；可见性判据与 `web/src/domain.ts` 一致。
 
 ## 1. 榜覆盖统计
 
 | 榜 | 名称 | 快照 | 配置数 | 映射数 | 有分模型 | 最高分 |
 | --- | --- | --- | ---: | ---: | ---: | --- |
-| `aa_intelligence_index` | Artificial Analysis Intelligence Index v5.0.1 | 2026-11-20 | 88 | 490 | 40 | 64.5636 · `claude-fable-5.2` |
-| `terminal_bench_4` | Terminal-Bench 4.0 | 2026-10-06 | 38 | 236 | 25 | 64.85 · `claude-opus-5.5` |
-| `aa_terminal_bench_4` | Terminal-Bench 4.0 (AA) | 2026-11-20 | 85 | 492 | 37 | 67.1717 · `kimi-k3.1-pro` |
-| `arena_code` | Code Arena \| WebDev Overall | 2026-10-19 | 66 | 363 | 55 | 1807 · `claude-opus-5.5` |
-| `arena_agent_mode` | Agent Arena · Overall (Ranking / Pareto) | 2026-11-12 | 55 | 321 | 47 | 30.48 · `claude-fable-5.2` |
-| `aa_coding_agent_index` | Artificial Analysis Coding Agent Index v1.5 | 2026-11-20 | 26 | 150 | 17 | 58.6396 · `gemini-4-neon` |
-| `open_design_arena` | OpenDesign Arena · Quality ranking | 2026-10-01 | 16 | 94 | 16 | 90.1 · `gpt-6.1-sol` |
-| `deepswe_1_1` | DeepSWE v1.1 | 2026-09-03 | 71 | 441 | 28 | 77 · `deepseek-v4.1-flash` |
+| `aa_intelligence_index` | Artificial Analysis Intelligence Index v5.0.1 | 2026-12-03 | 109 | 729 | 41 | 64.7656 · `claude-fable-5.2` |
+| `terminal_bench_4` | Terminal-Bench 4.0 | 2026-10-06 | 38 | 266 | 25 | 64.85 · `claude-opus-5.5` |
+| `aa_terminal_bench_4` | Terminal-Bench 4.0 (AA) | 2026-12-03 | 105 | 719 | 37 | 67.1717 · `kimi-k3.1-pro` |
+| `arena_code` | Code Arena \| WebDev Overall | 2026-10-19 | 65 | 398 | 54 | 1807 · `claude-opus-5.5` |
+| `arena_agent_mode` | Agent Arena · Overall (Ranking / Pareto) | 2026-11-12 | 54 | 356 | 46 | 30.48 · `claude-fable-5.2` |
+| `aa_coding_agent_index` | Artificial Analysis Coding Agent Index v1.5 | 2026-12-03 | 64 | 635 | 24 | 58.6396 · `gemini-4-neon` |
+| `open_design_arena` | OpenDesign Arena · Quality ranking | 2026-10-01 | 16 | 112 | 16 | 90.1 · `gpt-6.1-sol` |
+| `deepswe_1_1` | DeepSWE v1.1 | 2026-09-03 | 71 | 491 | 28 | 77 · `deepseek-v4.1-flash` |
 
 ## 2. 全模型 × 榜 可见性总表
 
@@ -25,7 +25,7 @@
 | --- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | ---: |
 | `claude-fable-5` | — | ✓ | — | ✓ | ✓ | — | — | ✓ | 4 |
 | `claude-fable-5.1` | ✓ | ✓ | — | ✓ | ✓ | ✓ | ✓ | — | 6 |
-| `claude-fable-5.2` | ✓ | — | ✓ | — | ✓ | — | — | — | 3 |
+| `claude-fable-5.2` | ✓ | — | ✓ | — | ✓ | ✓ | — | — | 4 |
 | `claude-haiku-5.5` | ✓ | — | ✓ | ✓ | ✓ | ✓ | — | — | 5 |
 | `claude-opus-4.8` | — | ✓ | — | ✓ | — | — | — | ✓ | 3 |
 | `claude-opus-5` | — | ✓ | — | ✓ | ✓ | — | — | ✓ | 4 |
@@ -44,15 +44,15 @@
 | `gemini-3.7-flash` | — | ✓ | — | ✓ | ✓ | — | — | ✓ | 4 |
 | `gemini-3.8-flash` | — | ✓ | — | ✓ | ✓ | — | ✓ | ✓ | 5 |
 | `gemini-4-argon` | ✓ | — | ✓ | — | ✓ | ✓ | — | — | 4 |
-| `gemini-4-carbon` | ✓ | — | ✓ | — | ✓ | — | — | — | 3 |
-| `gemini-4-hydrogen` | ✓ | — | ✓ | — | ✓ | — | — | — | 3 |
+| `gemini-4-carbon` | ✓ | — | ✓ | — | ✓ | ✓ | — | — | 4 |
+| `gemini-4-hydrogen` | ✓ | — | ✓ | — | ✓ | ✓ | — | — | 4 |
 | `gemini-4-neon` | ✓ | — | ✓ | — | — | ✓ | — | — | 3 |
 | `glm-5` | — | — | — | ✓ | — | — | — | — | 1 |
 | `glm-5.1` | — | — | — | ✓ | — | — | — | — | 1 |
 | `glm-5.2` | — | — | — | ✓ | ✓ | — | — | ✓ | 3 |
 | `glm-5.2-fast` | — | — | — | — | — | — | — | — | 0 |
 | `glm-5.3` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | 7 |
-| `glm-5.3-flash` | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | 6 |
+| `glm-5.3-flash` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | 7 |
 | `glm-5.3-flashx` | — | — | — | — | — | — | ✓ | — | 1 |
 | `gpt-5.5` | — | — | — | ✓ | — | — | — | ✓ | 2 |
 | `gpt-5.6-luna` | — | ✓ | — | ✓ | — | — | — | ✓ | 3 |
@@ -62,7 +62,7 @@
 | `gpt-6-luna` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | 7 |
 | `gpt-6-sol` | — | ✓ | — | ✓ | ✓ | — | ✓ | — | 4 |
 | `gpt-6.1-sol` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | 7 |
-| `gpt-6.1-terra` | ✓ | — | ✓ | — | ✓ | — | — | — | 3 |
+| `gpt-6.1-terra` | ✓ | — | ✓ | — | ✓ | ✓ | — | — | 4 |
 | `gpt-6.2-astra` | ✓ | — | ✓ | — | — | ✓ | — | — | 3 |
 | `gpt-6.2-sol` | ✓ | — | ✓ | — | — | ✓ | — | — | 3 |
 | `grok-4.5` | — | ✓ | — | ✓ | — | — | — | ✓ | 3 |
@@ -70,6 +70,7 @@
 | `grok-4.7` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 8 |
 | `hy3` | — | — | — | ✓ | ✓ | — | — | — | 2 |
 | `hy4` | ✓ | — | ✓ | — | — | — | — | — | 2 |
+| `hy4-flash` | — | — | — | — | — | — | — | — | 0 |
 | `hy4-preview` | — | — | — | ✓ | ✓ | — | ✓ | — | 3 |
 | `inkling` | ✓ | — | ✓ | ✓ | ✓ | — | — | — | 4 |
 | `inkling-small` | ✓ | — | — | ✓ | ✓ | — | — | — | 3 |
@@ -78,8 +79,9 @@
 | `kimi-k2.7-code` | — | — | ✓ | ✓ | — | — | — | ✓ | 3 |
 | `kimi-k2.7-code-highspeed` | — | — | — | — | — | — | — | — | 0 |
 | `kimi-k3` | — | — | — | ✓ | ✓ | — | ✓ | ✓ | 4 |
-| `kimi-k3.1-pro` | ✓ | — | ✓ | — | ✓ | — | — | — | 3 |
+| `kimi-k3.1-pro` | ✓ | — | ✓ | — | ✓ | ✓ | — | — | 4 |
 | `longcat-2.0` | — | — | ✓ | — | — | — | — | — | 1 |
+| `longcat-2.5` | — | — | — | — | — | — | — | — | 0 |
 | `mimo-v2.5` | — | — | — | ✓ | — | — | — | — | 1 |
 | `mimo-v2.5-pro` | — | — | — | ✓ | — | — | — | ✓ | 2 |
 | `mimo-v2.6-flash` | ✓ | — | ✓ | ✓ | ✓ | — | ✓ | ✓ | 6 |
@@ -90,13 +92,13 @@
 | `minimax-m3` | ✓ | — | ✓ | ✓ | ✓ | — | — | — | 4 |
 | `minimax-m3.1-flash` | — | — | — | — | — | — | — | — | 0 |
 | `minimax-m3.1-flash-preview` | ✓ | — | ✓ | — | ✓ | — | — | — | 3 |
-| `mistral-large-4` | ✓ | — | ✓ | — | ✓ | — | — | — | 3 |
+| `mistral-large-4` | ✓ | — | ✓ | — | ✓ | ✓ | — | — | 4 |
 | `mistral-medium-3.5` | ✓ | — | ✓ | ✓ | ✓ | — | — | — | 4 |
 | `muse-spark-1.2` | — | — | — | ✓ | ✓ | — | — | ✓ | 3 |
 | `muse-spark-1.2-contributor` | — | — | — | — | — | — | — | — | 0 |
 | `muse-spark-1.3` | ✓ | ✓ | — | ✓ | ✓ | ✓ | ✓ | — | 6 |
 | `muse-spark-1.3-contributor` | — | — | — | — | — | — | — | — | 0 |
-| `muse-wonder` | ✓ | — | ✓ | — | — | — | — | — | 2 |
+| `muse-wonder` | ✓ | — | ✓ | — | — | ✓ | — | — | 3 |
 | `nemotron-3-ultra` | ✓ | — | ✓ | — | ✓ | — | — | — | 3 |
 | `qwen3.6-max-preview` | — | — | — | ✓ | — | — | — | — | 1 |
 | `qwen3.6-plus` | — | — | — | ✓ | — | — | — | — | 1 |
@@ -107,14 +109,14 @@
 | `qwen3.8-27b-dflash-5090` | ✓ | — | — | — | — | — | — | — | 1 |
 | `qwen3.8-27b-hyperqwen-3090` | ✓ | — | — | — | — | — | — | — | 1 |
 | `qwen3.8-27b-rtx-pro-6000` | ✓ | — | — | — | — | — | — | — | 1 |
-| `qwen3.8-flash` | — | — | — | — | ✓ | — | — | — | 1 |
+| `qwen3.8-flash` | ✓ | — | ✓ | — | ✓ | — | — | — | 3 |
 | `qwen3.8-max` | — | — | — | ✓ | ✓ | ✓ | ✓ | ✓ | 5 |
 | `qwen3.8-max-0902` | — | ✓ | — | ✓ | — | — | — | — | 2 |
 | `qwen3.8-omni-flash` | — | — | — | — | — | — | — | — | 0 |
 | `qwen4-max` | ✓ | — | ✓ | — | — | — | — | — | 2 |
 | `step-3.5-flash` | — | — | — | — | — | — | — | — | 0 |
 | `step-3.7-flash` | — | — | — | — | — | — | — | — | 0 |
-| `step-5-preview` | ✓ | — | ✓ | ✓ | ✓ | ✓ | — | — | 5 |
+| `step-5` | ✓ | — | — | — | — | — | — | — | 1 |
 | `swe-2` | — | ✓ | — | — | — | — | — | — | 1 |
 
 ## 3. 无分也能看到的位置
@@ -148,4 +150,4 @@
 python3 -c "import json;d=json.load(open('web/public/data/site.json'));c={x['configuration_id']:x for x in d['configurations']};print(sorted({c[m['configuration_id']]['board'] for m in d['mappings'] if c[m['configuration_id']]['model']=='claude-haiku-5.5' and c[m['configuration_id']]['score'] is not None}))"
 ```
 
-（当前快照：93 个模型 / 8 个榜 / 2587 条映射；其中 14 个模型在所有榜均无分。）
+（当前快照：95 个模型 / 8 个榜 / 3706 条映射；其中 16 个模型在所有榜均无分。）
