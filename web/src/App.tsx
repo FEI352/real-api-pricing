@@ -911,18 +911,18 @@ function Explorer({
                         patch({ configuration: e.target.value as State["configuration"] })
                       }
                     >
-                      <option value="all">
-                        {t("All configurations", "全部评测配置")}
-                      </option>
                       <option value="summary">
                         {t("Best score per model", "每个模型取最高分")}
+                      </option>
+                      <option value="all">
+                        {t("All configurations", "全部评测配置")}
                       </option>
                     </select>
                   </label>
                 )}
                 <label className="toggle" title={t(
-                  "Show hidden reference rows: deprecated models and derived (non-measured) rows, e.g. Step 3.5/3.7 and the Claude Haiku 5.5 subscription tiers, plus local single-GPU hardware reference points. Default off.",
-                  "显示隐藏参考项：已弃用模型与推算项（如 Step 3.5/3.7、Claude Haiku 5.5 订阅档），以及本地单卡硬件参考点。默认关闭。",
+                  "Show hidden reference rows: deprecated models, derived rows (Claude Haiku 5.5 subscriptions), local single-GPU hardware points, and delisted regional plans (e.g. Google AI Ultra 5x Turkey). Default off.",
+                  "显示隐藏参考项：已弃用模型、推算项（如 Claude Haiku 5.5 订阅档）、本地单卡硬件参考点，以及已下架的跨区套餐（如土区 Ultra 5x）。默认关闭。",
                 )}>
                   <input
                     type="checkbox"
@@ -1168,6 +1168,7 @@ function Explorer({
                   totalCount={data.points.length}
                   isCustomSelection={state.selected3d !== null}
                   onOpenModelPicker={() => setPanel("models3d")}
+                  onConfigurationChange={(configuration) => patch({ configuration })}
                 />
               ) : (
                 <Chart
@@ -2272,8 +2273,8 @@ function Method({
           </h2>
           <p>
             {t(
-              "Each leaderboard uses one selected snapshot; different benchmark versions are never mixed. Code Arena refers to WebDev Overall, not general coding ability. The default view shows all archived configurations (reasoning-effort levels and harnesses); a per-model highest-score summary view and the reasoning-effort filter remain available. Harness, reasoning effort, service mode, and known score intervals are retained.",
-              "每张榜单使用一份选定快照，不混合不同版本的分数。Code Arena 指 WebDev Overall，不代表通用编程能力。默认展示全部存档评测配置（含各推理强度与框架）；仍可切换为每模型最高分汇总或按推理强度筛选。保留框架、推理强度、模式与已知分数区间。",
+              "Each leaderboard uses one selected snapshot; different benchmark versions are never mixed. Code Arena refers to WebDev Overall, not general coding ability. The default view shows each model’s highest-scoring configuration to avoid cloning the same model across every effort tier; switching to all archived configurations (all reasoning-effort levels and harnesses) and the reasoning-effort filter remain available. Harness, reasoning effort, service mode, and known score intervals are retained.",
+              "每张榜单使用一份选定快照，不混合不同版本的分数。Code Arena 指 WebDev Overall，不代表通用编程能力。默认展示每个模型的最高分配置，避免同一模型按各推理强度拆出多个分身挤占前沿；仍可一键切换为全部存档评测配置（含各推理强度与框架）或按推理强度筛选。保留框架、推理强度、模式与已知分数区间。",
             )}
           </p>
           <p>

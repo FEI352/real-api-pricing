@@ -22,5 +22,15 @@
       "reason": "Qwen3.8 27B 单卡 RTX PRO 6000 96GB 本地硬件吞吐参考点，同上不属于可购 API 报价；2026-11-13 用户裁定默认隐藏，数据保留。"
     }
   ],
+  "planIds": [
+    {
+      "plan_id": "google_ai_ultra_5x_tr",
+      "reason": "2026-12-04 用户裁定从默认榜下架：土耳其区 Ultra 5x 常规直开已不可用，目前仅可尝试靠 SKU 方式开通但不稳定；降为 full 档并在站点默认隐藏，数据保留供参考。"
+    },
+    {
+      "plan_id": "google_ai_ultra_5x_tr_std",
+      "reason": "2026-12-04 用户裁定从默认榜下架：同 google_ai_ultra_5x_tr（标准价情景档），目前仅可尝试靠 SKU 方式开通但不稳定；降为 full 档并在站点默认隐藏，数据保留供参考。"
+    }
+  ],
   "notes": "已弃用模型走 config/deprecated-models.json（同一份数据同时驱动站点的 deprecated 标记），不在此重复登记。"
 }

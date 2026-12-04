@@ -1415,8 +1415,8 @@
       "en": "Google official Turkey pricing feed ( https://one.google.com/intl/ALL_tr/about/feeds/pricing_2026_07_28.json ): Ultra 5x tier = 5 times the Google AI Pro worth, i.e. 5x the Pro allowance at 12.905B tokens per month on gemini-3.8-flash; direct website purchase TRY 1479.99, equal to USD 29.73 at the PriceAI 2026-10-26 rate ( https://priceai.cc/official-prices/gemini__ai-ultra-5x )."
     },
     {
-      "zh": "土耳其区 Ultra 5x：价格 TRY 1,479.99 ≈ $29.73，额度与美国版同为 129.05 亿/月（额度与地区无关）。real_usd_per_mtok = 29.73 ÷ 12,905 MTok × 1e6 = $0.0023034/MTok，为美国版 $99.99（$0.0077482/MTok）的 29.7%，即同额度下便宜 3.36 倍。在 PriceAI 收录的 93 个地区中为全球最低价，比美国便宜 70%，且明显偏离正常地区折算（Plus/Pro 最低价在玻利维亚，仅 41% 折扣；Ultra 20x 土区 TRY 8,999.99 与 5x 差 6 倍而非 2 倍）。价格置信度高、额度为派生值非独立实测 → 综合 medium。跨区开通需土耳其账号与当地付款方式，标价不含 VAT（土区 20%），实际扣款高于此值。",
-      "en": "Turkey Ultra 5x: TRY 1479.99 ~= $29.73, same 12.905B per month allowance as the US tier. real_usd_per_mtok = 29.73 / 12905 MTok x 1e6 = $0.0023034/MTok, which is 29.7% of the US $99.99 ($0.0077482/MTok), so 3.36x cheaper for the same allowance. It is the lowest of the 93 regions tracked by PriceAI, 70% under the US; Plus/Pro bottoms out in Bolivia at a 41% discount; Turkey's Ultra 20x is TRY 8999.99, a 6x gap from 5x rather than 2x. Price confidence is high while the allowance is derived rather than measured, so overall medium. Cross-region signup needs a Turkey account and a local payment method; the list price excludes 20% VAT."
+      "zh": "土耳其区 Ultra 5x：价格 TRY 1,479.99 ≈ $29.73，额度与美国版同为 129.05 亿/月（额度与地区无关）。real_usd_per_mtok = 29.73 ÷ 12,905 MTok × 1e6 = $0.0023034/MTok，为美国版 $99.99（$0.0077482/MTok）的 29.7%，即同额度下便宜 3.36 倍。在 PriceAI 收录的 93 个地区中为全球最低价，比美国便宜 70%，且明显偏离正常地区折算（Plus/Pro 最低价在玻利维亚，仅 41% 折扣；Ultra 20x 土区 TRY 8,999.99 与 5x 差 6 倍而非 2 倍）。价格置信度高、额度为派生值非独立实测 → 综合 medium。跨区开通需土耳其账号与当地付款方式，标价不含 VAT（土区 20%），实际扣款高于此值。【2026-12-04 已从默认榜下架】目前土区直开已不可用，仅可尝试靠 SKU 方式开通但不稳定，故先从默认榜单下架（数据保留在隐藏参考项）。",
+      "en": "Turkey Ultra 5x: TRY 1479.99 ~= $29.73, same 12.905B per month allowance as the US tier. real_usd_per_mtok = 29.73 / 12905 MTok x 1e6 = $0.0023034/MTok, which is 29.7% of the US $99.99 ($0.0077482/MTok), so 3.36x cheaper for the same allowance. It is the lowest of the 93 regions tracked by PriceAI, 70% under the US; Plus/Pro bottoms out in Bolivia at a 41% discount; Turkey's Ultra 20x is TRY 8999.99, a 6x gap from 5x rather than 2x. Price confidence is high while the allowance is derived rather than measured, so overall medium. Cross-region signup needs a Turkey account and a local payment method; the list price excludes 20% VAT. [Delisted from default leaderboard 2026-12-04] Direct Turkey signup is no longer available; can still be attempted via SKU workarounds, but is unstable. Retained under hidden reference rows."
     },
     {
       "zh": "Kimi 官方 API 三段价 https://www.kimi.ai/resources/kimi-k3-1-pro-pricing 与 https://www.kimi.ai/resources/kimi-k3-pricing；会员档位与 credits 倍率 https://www.kimi.ai/membership/pricing；额度以项目既有 K3 实测点为锚点，按 blended 价比换算（项目标准负载 cache 97% / input 2.5% / output 0.5%）",
@@ -1467,8 +1467,8 @@
       "en": "New 8.122B tokens: same $3200/month pool / $0.394/MTok, half of the promo basis 16.244B. Pure multiplier extrapolation, no 20x-side measurement."
     },
     {
-      "zh": "新增 20.30 亿：土区额度池与美国版相同（与地区无关），标准价折算后与 google_ai_ultra_5x_us_std 同值。real = 29.73 ÷ 2,030 MTok = $0.014645/MTok，仍为美国标准价口径 $99.99 的 29.7%。",
-      "en": "New 2.03B tokens: Turkey allowance pool equals the US one (region-independent), so after standard-price conversion it matches google_ai_ultra_5x_us_std. real = 29.73 / 2030 MTok = $0.014645/MTok, still 29.7% of the US standard basis $99.99."
+      "zh": "新增 20.30 亿：土区额度池与美国版相同（与地区无关），标准价折算后与 google_ai_ultra_5x_us_std 同值。real = 29.73 ÷ 2,030 MTok = $0.014645/MTok，仍为美国标准价口径 $99.99 的 29.7%。【2026-12-04 已从默认榜下架】目前土区直开已不可用，仅可尝试靠 SKU 方式开通但不稳定，故先从默认榜单下架（数据保留在隐藏参考项）。",
+      "en": "New 2.03B tokens: Turkey allowance pool equals the US one (region-independent), so after standard-price conversion it matches google_ai_ultra_5x_us_std. real = 29.73 / 2030 MTok = $0.014645/MTok, still 29.7% of the US standard basis $99.99. [Delisted from default leaderboard 2026-12-04] Direct Turkey signup is no longer available; can still be attempted via SKU workarounds, but is unstable. Retained under hidden reference rows."
     },
     {
       "zh": "社区预估基准：Keeper 统计 Ultra 5x 的 Gemini 4 Carbon 额度为 5h $50 / 7d $200（非官方数字）；官方档位倍率 Pro 1× / Ultra 5x 5× / Ultra 20x 20×（https://one.google.com/about/google-ai-plans/）；Carbon 三段价见 list-prices-gemini-4-carbon-round1-2026-10-29.json（促销 $2/$10/$0.1，12-01 后标准价 $4/$20/$0.2）；按项目标准负载 cache 97% / input 2.5% / output 0.5% 折算，月池按 4 周计",
@@ -1479,8 +1479,8 @@
       "en": "New 4.061B tokens: 7d $200 (Keeper baseline) x4 weeks = $800/month / $0.197/MTok. The same-tier flash point is 12.905B, so the Carbon basis is only 31% of it, which quantifies the complaint that the Carbon allowance is small. After 12-01 the standard price cuts it to 2.03B. Standard basis is filed as the google_ai_*_std points."
     },
     {
-      "zh": "新增 40.61 亿：额度与美国版同池（与地区无关），价格取土耳其官网直购 TRY 1,479.99 ≈ $29.73。real = 29.73 ÷ 4,061 MTok = $0.007321/MTok，为美国版 $99.99 的 29.7%。即土区用 30% 的价格买同样的 Carbon 额度，但绝对量仍只有同档 flash 点的 31%。标准价口径另立 google_ai_*_std 点（额度减半），见同批录入。",
-      "en": "New 4.061B tokens: allowance shares the US pool (region-independent); price is Turkey direct purchase TRY 1479.99 ~= $29.73. real = 29.73 / 4061 MTok = $0.007321/MTok, which is 29.7% of the US $99.99. Turkey thus pays 30% of the price for the same Carbon allowance, but the absolute volume is still only 31% of the same-tier flash point. A separate standard-price point (half the allowance) is filed as google_ai_*_std."
+      "zh": "新增 40.61 亿：额度与美国版同池（与地区无关），价格取土耳其官网直购 TRY 1,479.99 ≈ $29.73。real = 29.73 ÷ 4,061 MTok = $0.007321/MTok，为美国版 $99.99 的 29.7%。即土区用 30% 的价格买同样的 Carbon 额度，但绝对量仍只有同档 flash 点的 31%。标准价口径另立 google_ai_*_std 点（额度减半），见同批录入。【2026-12-04 已从默认榜下架】目前土区直开已不可用，仅可尝试靠 SKU 方式开通但不稳定，故先从默认榜单下架（数据保留在隐藏参考项）。",
+      "en": "New 4.061B tokens: allowance shares the US pool (region-independent); price is Turkey direct purchase TRY 1479.99 ~= $29.73. real = 29.73 / 4061 MTok = $0.007321/MTok, which is 29.7% of the US $99.99. Turkey thus pays 30% of the price for the same Carbon allowance, but the absolute volume is still only 31% of the same-tier flash point. A separate standard-price point (half the allowance) is filed as google_ai_*_std. [Delisted from default leaderboard 2026-12-04] Direct Turkey signup is no longer available; can still be attempted via SKU workarounds, but is unstable. Retained under hidden reference rows."
     },
     {
       "zh": "社区预估基准：Keeper 统计 Ultra 5x 的 Gemini 4 Carbon 额度为 5h $50 / 7d $200（非官方数字）；官方档位倍率 Pro 1× / Ultra 5x 5× / Ultra 20x 20×（https://one.google.com/about/google-ai-plans/）；Carbon 三段价见 list-prices-gemini-4-carbon-round1-2026-10-29.json；按项目标准负载 cache 97% / input 2.5% / output 0.5% 折算，月池按 4 周计",
@@ -1491,8 +1491,8 @@
       "en": "Multiple: Google's official Antigravity note (Ultra $100 = 5x Pro token worth); quota basis is the community Keeper count for Ultra 5x Gemini 4 Argon at 5h $50 / 7d $200 (unofficial); list price is the Gemini 4 Argon intro rate $2.00/$10.00 (cached read $0.10 until 2026-11-30) per https://ai.google.dev/gemini-api/docs/pricing and list-prices-gemini-4-argon-round1-2026-10-01.json; Turkey price TRY 1,479.99 ÷ 49.78 = $29.73 per probe-pricing-2026-11-03.json"
     },
     {
-      "zh": "40.61 亿 = 周池 $200 × 4 周 ÷ blended $0.197/MTok；额度与地区无关，土区只改价格。real = 29.73 ÷ 4,061 MTok = $0.007321/MTok，为美区同档 $0.024622 的 29.7%。此前该行 main=false 只进全量图，本次并入精选主图与同套餐的 3.8 Flash 并列。纯倍率外推、无面板实测 → low。",
-      "en": "4.061B = weekly pool $200 x 4 weeks / blended $0.197 per MTok; the quota is region-independent, Turkey only changes the price. real = 29.73 / 4,061 MTok = $0.007321/MTok, 29.7% of the US row's $0.024622. This row was main=false (full chart only); it is now promoted to the curated chart alongside the same plan's 3.8 Flash point. Pure multiple extrapolation, no panel measurement -> low."
+      "zh": "40.61 亿 = 周池 $200 × 4 周 ÷ blended $0.197/MTok；额度与地区无关，土区只改价格。real = 29.73 ÷ 4,061 MTok = $0.007321/MTok，为美区同档 $0.024622 的 29.7%。此前该行 main=false 只进全量图，本次并入精选主图与同套餐的 3.8 Flash 并列。纯倍率外推、无面板实测 → low。【2026-12-04 已从默认榜下架】目前土区直开已不可用，仅可尝试靠 SKU 方式开通但不稳定，故先从默认榜单下架（数据保留在隐藏参考项）。",
+      "en": "4.061B = weekly pool $200 x 4 weeks / blended $0.197 per MTok; the quota is region-independent, Turkey only changes the price. real = 29.73 / 4,061 MTok = $0.007321/MTok, 29.7% of the US row's $0.024622. This row was main=false (full chart only); it is now promoted to the curated chart alongside the same plan's 3.8 Flash point. Pure multiple extrapolation, no panel measurement -> low. [Delisted from default leaderboard 2026-12-04] Direct Turkey signup is no longer available; can still be attempted via SKU workarounds, but is unstable. Retained under hidden reference rows."
     },
     {
       "zh": "订阅价格与额度：Mistral 官方定价页 https://mistral.ai/pricing（Pro 14.99 美元/月含 25.5 美元/月 API credits；学生教育版为 15 美元/月 API credits，最长 12 个月，仅限未用过 Vibe/Le Chat 的在校生）；Vibe coding 额度池拆分（coding 150 + Studio API 15）来自维护者提供的 X @sahenjpn 2026-11-05 https://x.com/sahenjpn/status/2118299279538426174 与 X @Somme4096 https://x.com/Somme4096/status/2118294746385014796。模型价沿用 list-prices-mistral-large-4-round1-2026-11-04.json。",
@@ -1567,8 +1567,8 @@
       "en": "Allowance matches the 3.8 Flash tier (Antigravity measures the same 2B/month, so 51.62B is reused); $199.99/mo over 51620 MTok gives real = $0.003874/MTok. During the promo Flash costs half of Hydrogen; from 2027-01-01 both are the same price."
     },
     {
-      "zh": "额度与 3.8 Flash 同档（Antigravity 实测同为 20 亿/月，故沿用 129.05 亿）；29.73 美元/月 ÷ 12905 MTok → real = $0.002304/MTok。促销期内 Flash 现价只有氢的一半，2027-01-01 起两者同价。",
-      "en": "Allowance matches the 3.8 Flash tier (Antigravity measures the same 2B/month, so 12.905B is reused); $29.73/mo over 12905 MTok gives real = $0.002304/MTok. During the promo Flash costs half of Hydrogen; from 2027-01-01 both are the same price."
+      "zh": "额度与 3.8 Flash 同档（Antigravity 实测同为 20 亿/月，故沿用 129.05 亿）；29.73 美元/月 ÷ 12905 MTok → real = $0.002304/MTok。促销期内 Flash 现价只有氢的一半，2027-01-01 起两者同价。【2026-12-04 已从默认榜下架】目前土区直开已不可用，仅可尝试靠 SKU 方式开通但不稳定，故先从默认榜单下架（数据保留在隐藏参考项）。",
+      "en": "Allowance matches the 3.8 Flash tier (Antigravity measures the same 2B/month, so 12.905B is reused); $29.73/mo over 12905 MTok gives real = $0.002304/MTok. During the promo Flash costs half of Hydrogen; from 2027-01-01 both are the same price. [Delisted from default leaderboard 2026-12-04] Direct Turkey signup is no longer available; can still be attempted via SKU workarounds, but is unstable. Retained under hidden reference rows."
     },
     {
       "zh": "额度与 3.8 Flash 同档（Antigravity 实测同为 20 亿/月，故沿用 25.81 亿）；5 美元/月 ÷ 2581 MTok → real = $0.001937/MTok。促销期内 Flash 现价只有氢的一半，2027-01-01 起两者同价。",
@@ -1663,8 +1663,8 @@
       "en": "Google official API pricing https://ai.google.dev/gemini-api/docs/pricing and announcement https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/ (low-cache blended price $0.6375/MTok); Turkey Ultra 5x (TRY 1,479.99 approx $29.73) shares US pool; list-prices-gemini-4-neon-round1-2026-11-19.json"
     },
     {
-      "zh": "64.525→38.715亿：土耳其区 Ultra 5x 与美国版同池（5× Pro = 38.715 亿）；29.73 美元/月 ÷ 3871.5 MTok → real = $0.007679/MTok；标价不含土区 20% VAT，非独立实测。",
-      "en": "6.4525B->3.8715B: Turkey Ultra 5x shares US pool (5x Pro = 3.8715B); $29.73/mo / 3871.5 MTok -> real = $0.007679/MTok; list excludes 20% Turkey VAT, not independently measured."
+      "zh": "64.525→38.715亿：土耳其区 Ultra 5x 与美国版同池（5× Pro = 38.715 亿）；29.73 美元/月 ÷ 3871.5 MTok → real = $0.007679/MTok；标价不含土区 20% VAT，非独立实测。【2026-12-04 已从默认榜下架】目前土区直开已不可用，仅可尝试靠 SKU 方式开通但不稳定，故先从默认榜单下架（数据保留在隐藏参考项）。",
+      "en": "6.4525B->3.8715B: Turkey Ultra 5x shares US pool (5x Pro = 3.8715B); $29.73/mo / 3871.5 MTok -> real = $0.007679/MTok; list excludes 20% Turkey VAT, not independently measured. [Delisted from default leaderboard 2026-12-04] Direct Turkey signup is no longer available; can still be attempted via SKU workarounds, but is unstable. Retained under hidden reference rows."
     },
     {
       "zh": "Google 官方 API 定价页 https://ai.google.dev/gemini-api/docs/pricing 与发布公告 https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/ （2026-11-18 发布，低缓存档混合价 $0.6375/MTok）；$5 学生版与标准 Pro 同池（$493.66/月 ÷ $0.6375/MTok）；list-prices-gemini-4-neon-round1-2026-11-19.json",

@@ -89,21 +89,30 @@ test("Packed website mappings restore every original field without data loss", (
   const raw = JSON.parse(readFileSync(new URL("../../derived/benchmark-points.json", import.meta.url), "utf8"));
   // Website-only display fields (translations, provenance inherited from the
   // shared configuration) are added on top of the original mapping records.
-  assert.deepEqual(
-    data.mappings.map(
-      ({
-        source_en: _se,
-        archive: _a,
-        archive_url: _au,
-        checked_at: _c,
-        board_label: _b,
-        record_note_zh: _rz,
-        record_note_en: _re,
-        ...m
-      }) => m,
-    ),
-    raw,
+  const unpacked = data.mappings.map(
+    ({
+      source_en: _se,
+      archive: _a,
+      archive_url: _au,
+      checked_at: _c,
+      board_label: _b,
+      record_note_zh: _rz,
+      record_note_en: _re,
+      speed_source: _ss,
+      speed_detail: _sd,
+      ...m
+    }) => m,
   );
+  // Compare length and each row individually so any future schema mismatch fails
+  // in <10ms instead of triggering Node assert's O(N^2) Myers diff on 3700+ rows.
+  assert.equal(unpacked.length, raw.length);
+  for (let i = 0; i < raw.length; i++) {
+    assert.deepEqual(
+      unpacked[i],
+      raw[i],
+      `mapping[${i}] (${unpacked[i]?.point_id ?? "?"} / ${unpacked[i]?.configuration_id ?? "?"})`,
+    );
+  }
 });
 test("Anthropic workload line prices the input share as cache writes", () => {
   const p = { workload: "anthropic" } as Point;

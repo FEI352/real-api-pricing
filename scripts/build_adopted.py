@@ -1761,7 +1761,7 @@ DATA_DATES = {
     ("opencode_go", "qwen4-max"): ("2026-11-19", "official"),
     ("opencode_go", "longcat-2.5"): ("2026-11-23", "official"),
     ("opencode_go", "step-5"): ("2026-12-01", "official"),
-    ("opencode_go", "gemini-4-argon"): ("2026-12-01", "official"),
+    ("opencode_go", "gemini-4-argon"): ("2026-12-03", "official"),
     ("qwen_token_plan_standard", "qwen4-max"): ("2026-11-16", "sample"),
     ("tencent_token_plan_lite", "hy4"): ("2026-11-19", "official"),
     ("tencent_token_plan_standard", "hy4"): ("2026-11-19", "official"),

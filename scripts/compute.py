@@ -91,6 +91,7 @@ SCORE_FILES = (
     "scores-claude-fable-52-round1-2026-11-13.json",
     "scores-aa-round6-2026-11-20.json",
     "scores-aa-round7-2026-12-03.json",
+    "scores-aa-round7-2026-12-04.json",
     "scores-terminal-bench4-round3-2026-10-01.json",
     "scores-terminal-bench4-selfreport-carry-2026-10-01.json",
     "scores-code-arena-round2-2026-10-01.json",

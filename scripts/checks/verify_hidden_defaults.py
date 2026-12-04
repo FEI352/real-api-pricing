@@ -39,26 +39,30 @@ def load_json(path: Path) -> dict:
 hidden_cfg = load_json(ROOT / "config" / "hidden-by-default.json")
 dep_cfg = load_json(ROOT / "config" / "deprecated-models.json")
 model_billing = {(r.get("model"), r.get("billing", "subscription")) for r in hidden_cfg.get("modelBilling", [])}
+hidden_plan_ids = {r.get("plan_id") for r in hidden_cfg.get("planIds", []) if r.get("plan_id")}
 deprecated_models = set((dep_cfg.get("models") or {}).keys())
 
 
-def should_hide(model: str, billing: str) -> bool:
-    return model in deprecated_models or (model, billing) in model_billing
+def should_hide(plan_id: str, model: str, billing: str) -> bool:
+    return model in deprecated_models or plan_id in hidden_plan_ids or (model, billing) in model_billing
 
 
 rows = list(csv.DictReader(ADOPTED.open(encoding="utf-8-sig")))
-hidden_rows = [r for r in rows if should_hide(r["served_model"], r["billing"])]
+hidden_rows = [r for r in rows if should_hide(r["plan_id"], r["served_model"], r["billing"])]
 
 if not hidden_rows:
     problems.append("没有命中任何应隐藏的行——配置或模型名八成写错了，让守卫空转比误报更糟")
 
-# 倒推/情景行（hidden-by-default 的 modelBilling）必须同时降到 full 档；
+# 倒推/情景行与已下架套餐行（hidden-by-default 的 modelBilling / planIds）必须同时降到 full 档；
 # 已弃用模型只要求站点标记 hiddenByDefault（它们可能仍留在历史图表 tier 里）。
-derived_rows = [r for r in hidden_rows if (r["served_model"], r["billing"]) in model_billing]
+derived_rows = [
+    r for r in hidden_rows
+    if (r["served_model"], r["billing"]) in model_billing or r["plan_id"] in hidden_plan_ids
+]
 for r in derived_rows:
     if r.get("chart_tier") != "full":
         problems.append(
-            f"{r['plan_id']}::{r['served_model']} 是倒推/情景行，但 chart_tier={r.get('chart_tier')!r}（应为 full）"
+            f"{r['plan_id']}::{r['served_model']} 命中默认隐藏规则，但 chart_tier={r.get('chart_tier')!r}（应为 full）"
         )
 
 if SITE.is_file():

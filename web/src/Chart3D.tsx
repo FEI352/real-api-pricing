@@ -134,6 +134,7 @@ export default function Chart3D({
   totalCount,
   isCustomSelection,
   onOpenModelPicker,
+  onConfigurationChange,
 }: {
   rows: Row[];
   state: State;
@@ -148,6 +149,7 @@ export default function Chart3D({
   totalCount?: number;
   isCustomSelection?: boolean;
   onOpenModelPicker?: () => void;
+  onConfigurationChange?: (cfg: State["configuration"]) => void;
 }) {
   const zh = state.lang === "zh";
   const dark = theme === "dark";
@@ -458,6 +460,27 @@ export default function Chart3D({
                 <span style={{ color: dark ? "#F5B301" : "#B45309", fontWeight: 700 }}>•</span>
               )}
             </button>
+          )}
+          {onConfigurationChange && (
+            <>
+              <span className="fee-label">{zh ? "推理档" : "Efforts"}</span>
+              <div className="segmented">
+                <button
+                  type="button"
+                  aria-pressed={state.configuration === "summary"}
+                  onClick={() => onConfigurationChange("summary")}
+                >
+                  {zh ? "每模型最高分" : "Top per model"}
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={state.configuration === "all"}
+                  onClick={() => onConfigurationChange("all")}
+                >
+                  {zh ? "全推理档位" : "All efforts"}
+                </button>
+              </div>
+            </>
           )}
           <span className="fee-label">{zh ? "粒度" : "Scope"}</span>
           <div className="segmented">

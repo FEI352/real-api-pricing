@@ -42,7 +42,7 @@ export const defaultState = (): State => ({
   effort: [],
   modes: [],
   scoreState: [],
-  configuration: "all",
+  configuration: "summary",
   frontier: true,
   labels: "frontier",
   find: "",

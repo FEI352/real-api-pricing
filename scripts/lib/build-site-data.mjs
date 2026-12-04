@@ -76,6 +76,9 @@ export async function buildSiteData({ repo, parseCsv }) {
   const channelPrefixes = channelColors.channels;
   const channel = (p) =>
     channelPrefixes.find(([prefix]) => p.id.startsWith(prefix))?.[1] || p.vendor;
+  const hiddenPlanIds = new Set(
+    (hiddenByDefault.planIds || []).map((r) => r.plan_id).filter(Boolean),
+  );
   const data = {
     version: 1,
     generatedAt: points.generatedAt,
@@ -114,6 +117,7 @@ export async function buildSiteData({ repo, parseCsv }) {
         deprecated: Boolean((deprecatedModels.models || {})[p.model]),
         hiddenByDefault:
           Boolean((deprecatedModels.models || {})[p.model]) ||
+          hiddenPlanIds.has(a.plan_id) ||
           (hiddenByDefault.modelBilling || []).some(
             (r) => r.model === p.model && r.billing === (p.billing || "subscription"),
           ),
