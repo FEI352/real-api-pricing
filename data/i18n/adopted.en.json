@@ -603,6 +603,10 @@
       "en": "Promo 1.6171B ($500, through 11-22) -> 646.8M ($200 regular): model monthly Usage $200 ÷ project standard-workload weighted price $0.3092 (2026-12-03 models API and landing page confirmed Go $200 / Plus $400 / Teams $205); three-part pricing unchanged at cached/input/output=$0.26/$1.40/$4.40; official Go estimate 2,640 requests/5h (5h=20%/$40, weekly=50%/$100). Official request counts serve only as a cross-check, not the primary allowance figure; models on the same plan share one allowance pool and are not additive"
     },
     {
+      "zh": "新增0.485亿：模型月Usage $15 ÷ 统一标准负载加权价；2026-12-04 上线 OpenCode Go 付费目录；Go 月限额 $15（Plus $60 / Teams $20），三段价 $0.26/$1.40/$4.40。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
+      "en": "Added 48.5M: model monthly Usage $15 ÷ project standard-workload weighted price; 2026-12-04 launched on OpenCode Go paid catalog; Go monthly limit $15 (Plus $60 / Teams $20), three-part price $0.26/$1.40/$4.40. Official request counts serve only as a cross-check and are no longer the primary allowance figure; allowances of different models in the same plan are not additive"
+    },
+    {
       "zh": "旧0.381亿（请求估算）→0.34亿：模型月Usage $15 ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
       "en": "Old: 38.1M (request estimate)→34M: model monthly Usage $15 ÷ project standard-workload weighted price; single official tier. The official request counts serve only as a cross-check and are no longer the primary allowance figure; allowances of different models in the same plan are not additive"
     },
@@ -625,6 +629,10 @@
     {
       "zh": "旧9.072亿（请求估算）→8.368亿：模型月Usage $60 ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
       "en": "Old: 907.2M (request estimate)→836.8M: model monthly Usage $60 ÷ project standard-workload weighted price; single official tier. The official request counts serve only as a cross-check and are no longer the primary allowance figure; allowances of different models in the same plan are not additive"
+    },
+    {
+      "zh": "新增1.786亿：模型月Usage $15 ÷ 统一标准负载加权价；2026-12-04 上线 OpenCode Go 付费目录；Go 月限额 $15（Plus $60 / Teams $20），三段价 $0.05/$0.80/$3.10。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
+      "en": "Added 178.6M: model monthly Usage $15 ÷ project standard-workload weighted price; 2026-12-04 launched on OpenCode Go paid catalog; Go monthly limit $15 (Plus $60 / Teams $20), three-part price $0.05/$0.80/$3.10. Official request counts serve only as a cross-check and are no longer the primary allowance figure; allowances of different models in the same plan are not additive"
     },
     {
       "zh": "新增110.294亿：模型月Usage $60 ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
@@ -1023,12 +1031,20 @@
       "en": "Added 226.4M: min(shared monthly pool $70, model allowance $70) ÷ project standard-workload weighted price; official three-part price; moved to Every model table with regular $70 credits (previously $20). Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
     {
+      "zh": "新增0.485亿：min(共享月池$70, 模型allowance $15) ÷ 统一标准负载加权价；官网三段价 $0.26/$1.40/$4.40；2026-12-03 官网表列 $15 credits。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "en": "Added 48.5M: min(shared monthly pool $70, model allowance $15) ÷ project standard-workload weighted price; official three-part price $0.26/$1.40/$4.40; 2026-12-03 official table lists $15 credits. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
+    },
+    {
       "zh": "新增0.68亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价 $0.20/$2.00/$10.00；$20 credits。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
       "en": "Added 68M: min(shared monthly pool $70, model allowance $20) ÷ project standard-workload weighted price; official three-part price $0.20/$2.00/$10.00; $20 credits. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
     {
       "zh": "新增9.39亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价 $0.015/$0.15/$0.60；$20 credits。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
       "en": "Added 939M: min(shared monthly pool $70, model allowance $20) ÷ project standard-workload weighted price; official three-part price $0.015/$0.15/$0.60; $20 credits. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
+    },
+    {
+      "zh": "新增2.381亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价 $0.05/$0.80/$3.10；2026-12-04 官网表列 $20 credits。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "en": "Added 238.1M: min(shared monthly pool $70, model allowance $20) ÷ project standard-workload weighted price; official three-part price $0.05/$0.80/$3.10; 2026-12-04 official table lists $20 credits. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
     {
       "zh": "新增1.01亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网标准档三段价；New models 默认$20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",

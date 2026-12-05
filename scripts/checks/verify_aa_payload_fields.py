@@ -31,7 +31,8 @@ MIN_TIMED_ROWS = 150
 # 2026-11-18：新增 GPT-6.2 Astra / Sol 各 effort 档后顺移至 40。
 # 2026-11-19：新增 Gemini 4 Neon 4 档后顺移至 44。
 # 2026-12-03：v5.0.2 + 新增 Muse Wonder / Step 5 / Ergo 顺移至 46。
-EXPECTED_HAIKU_RANK = 46
+# 2026-12-05：新增 MiniMax M4 / GLM-5.4 顺移至 48。
+EXPECTED_HAIKU_RANK = 48
 SCORE_TOLERANCE = 1e-9     # score 是 round(raw, 4) 的精确副本，只留浮点比较余量
 
 failures = []

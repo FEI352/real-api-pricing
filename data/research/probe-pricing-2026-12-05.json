@@ -1,0 +1,271 @@
+{
+  "collectedAt": "2026-12-05",
+  "checkedAt": "2026-12-05T09:05:00+08:00",
+  "probeType": "daily-pricing-verification",
+  "scope": "2026-12-05 官方标价与采用值核查（Stage 2 Worker-Pricing）：1) 在内存中解析 /tmp/aa_models.html（293 行）及 /tmp/aa_agents.html 并对照 scores-aa-round7-2026-12-04.json（320 raw 行）核查新增/改价/改分 slug；2) 评估 /tmp/upstream.json 全部 128 个上游提交（重点评估 2026-12-04 新增的 PR #284 与 PR #285，以及延续待决的 #280 / #281 / #252 / #257 / #262 / #264 / #266 / #270）；3) 核实 OpenCode Go、Command Code GOAT 与 OpenRouter 官方实时 API/页面后新建标价档并更新 scripts/build_adopted.py。",
+  "summary": "2026-12-05 官方标价与采用值核查结论：1) 今日 AA /tmp/aa_models.html 新增 glm-5-4-max（GLM-5.4 (Max), idx=41.6819, $1.40/$4.40/cached $0.26）与 minimax-m4（MiniMax-M4, idx=46.6983, $0.80/$3.10/cached $0.05），另有未进订阅的 qwen4-35b-a3b-xhigh（idx=24.7146, $0.06/$0.36/cached $0.003）；290 个重叠 slug 零调价、零改分；30 个旧 slug 从实时榜撤下需由 Worker-AA 跑 aa_recover_deprecated.py 探测恢复。2) 新建标价档 data/research/list-prices-glm54-minimax-m4-round1-2026-12-05.json（glm-5.4 $0.3092/MTok, minimax-m4 $0.084/MTok，AA / OpenCode Go / Command Code GOAT / OpenRouter 四端完全一致）。3) 更新 scripts/build_adopted.py 纳入 opencode_go 与 command_code_goat 下的 glm-5.4（双端均 $15 -> 0.485 亿/月）与 minimax-m4（Go $15 -> 1.786 亿/月，GOAT $20 -> 2.381 亿/月），补齐 source 路由与 DATA_DATES；py_compile 与独立目录干跑 487 行 / 97 模型 / 0 重复键 / 0 缺失 list-prices（除已有 5 个豁免/本地模型外）通过。4) 提示 Lead 需在 scripts/compute.py 更新 SCORE_FILES、LIST_PRICE_FILES（加 list-prices-glm54-minimax-m4-round1-2026-12-05.json）及 DISPLAY（加 glm-5.4 与 minimax-m4），并确保 Worker-AA 带 --slug-map glm-5-4-max=glm-5.4 与 --slug-map minimax-m4=minimax-m4；同时列出 4 条新增中文 decision_note 供 Worker-Verify 跑 verify_i18n.py --sync 翻译。",
+  "listPricesInventory": {
+    "existingRegisteredCount": 23,
+    "newFileToday": "data/research/list-prices-glm54-minimax-m4-round1-2026-12-05.json",
+    "newModelsCovered": [
+      {
+        "model": "glm-5.4",
+        "vendor": "Z.AI / Zhipu",
+        "input": 1.4,
+        "cachedInput": 0.26,
+        "output": 4.4,
+        "currency": "USD",
+        "standardBlendedUsdPerMtok": 0.3092,
+        "crossVerifiedSources": [
+          "AA /tmp/aa_models.html (slug=glm-5-4-max): $1.40/$4.40/cached $0.26",
+          "OpenCode Go live API (glm-5.4): $1.40/$4.40/cached $0.26",
+          "Command Code GOAT live pricing-limits (glm-5.4): $1.40/$4.40/cached $0.26",
+          "OpenRouter live API (z-ai/glm-5.4): $1.40/$4.40/cached $0.26"
+        ]
+      },
+      {
+        "model": "minimax-m4",
+        "vendor": "MiniMax",
+        "input": 0.8,
+        "cachedInput": 0.05,
+        "output": 3.1,
+        "currency": "USD",
+        "standardBlendedUsdPerMtok": 0.084,
+        "crossVerifiedSources": [
+          "AA /tmp/aa_models.html (slug=minimax-m4): $0.80/$3.10/cached $0.05",
+          "OpenCode Go live API (minimax-m4): $0.80/$3.10/cached $0.05",
+          "Command Code GOAT live pricing-limits (minimax-m4): $0.80/$3.10/cached $0.05",
+          "OpenRouter live API (minimax/minimax-m4): $0.80/$3.10/cached $0.05"
+        ]
+      }
+    ],
+    "dryRunAdoptedCheck": {
+      "adoptedRows": 487,
+      "uniqueServedModels": 97,
+      "duplicateKeys": 0,
+      "missingFromCuratedListPrices": [
+        "gpt-6-astra (intentionally uses AA fallback)",
+        "qwen3.8-27b-dflash-5090 (local hardware)",
+        "qwen3.8-27b-hyperqwen-3090 (local hardware)",
+        "qwen3.8-27b-rtx-pro-6000 (local hardware)",
+        "swe-2 (unmetered)"
+      ],
+      "missingFromDisplayBeforeLeadEdit": [
+        "glm-5.4",
+        "minimax-m4"
+      ],
+      "vendorOther": [
+        "inkling",
+        "inkling-small",
+        "nemotron-3-ultra"
+      ]
+    },
+    "aaDailyDiffCheck": {
+      "todayHtmlSha256": "f958da47f35d6c46ed4727489fdabc314e833b3d850c7b99d8d8f6ccc8a02137",
+      "priorSnapshotSha256": "8d5cbc875da159e99d3025a755476320a07508f18198b13408a290fc62b8e115",
+      "todayRawRows": 293,
+      "priorSnapshotRawRows": 320,
+      "overlappingCount": 290,
+      "overlappingPriceDiffs": 0,
+      "overlappingScoreDiffs": 0,
+      "newSlugsInTodayHtml": [
+        {
+          "slug": "glm-5-4-max",
+          "name": "GLM-5.4 (Max)",
+          "intelligenceIndex": 41.6819477980116,
+          "terminalBench40": null,
+          "prices": {
+            "input": 1.4,
+            "output": 4.4,
+            "cacheHitPrice": 0.26
+          },
+          "costPerTaskUsd": 5.082486405093092,
+          "evaluation": "新上榜主力模型，已入 OpenCode Go ($15) 与 Command Code GOAT ($15)，四端三段价完全一致；已建标价档与 build_adopted.py 行，需 Worker-AA 传 --slug-map glm-5-4-max=glm-5.4。"
+        },
+        {
+          "slug": "minimax-m4",
+          "name": "MiniMax-M4",
+          "intelligenceIndex": 46.6982704751241,
+          "terminalBench40": null,
+          "prices": {
+            "input": 0.8,
+            "output": 3.1,
+            "cacheHitPrice": 0.05
+          },
+          "costPerTaskUsd": 1.7372760684669335,
+          "evaluation": "新上榜主力模型，已入 OpenCode Go ($15) 与 Command Code GOAT ($20)，四端三段价完全一致；已建标价档与 build_adopted.py 行，需 Worker-AA 传 --slug-map minimax-m4=minimax-m4。"
+        },
+        {
+          "slug": "qwen4-35b-a3b-xhigh",
+          "name": "Qwen4 35B A3B (Xhigh)",
+          "intelligenceIndex": 24.714610711491,
+          "terminalBench40": null,
+          "prices": {
+            "input": 0.06,
+            "output": 0.36,
+            "cacheHitPrice": 0.003
+          },
+          "costPerTaskUsd": 0.5523201843163653,
+          "evaluation": "开源小模型且未被任何订阅或按量点收录，无需建标价档。"
+        }
+      ],
+      "removedFromLiveLeaderboardCount": 30,
+      "removedNote": "claude-fable-5-1、gpt-6-astra、gpt-6-1-sol、glm-5-3、glm-5-3-flash、minimax-m3、qwen3-8-27b 等 30 个旧 slug 不在今日 /tmp/aa_models.html 实时榜中，需由 Worker-AA 运行 aa_recover_deprecated.py 探测详情页恢复。",
+      "aaAgentsHtmlCheck": "coding-agents 阵列（8 + 69 行）无 glm-5.4 / minimax-m4 / inkling-2-small / ergo / savant。"
+    }
+  },
+  "buildAdoptedChanges": [
+    {
+      "line": 782,
+      "section": "OPENCODE_GO_MODELS",
+      "old": null,
+      "new": "    (\"glm-5.4\", 15, 0.26, 1.4, 4.4, \"2026-12-04 上线 OpenCode Go 付费目录；Go 月限额 $15（Plus $60 / Teams $20），三段价 $0.26/$1.40/$4.40\"),"
+    },
+    {
+      "line": 790,
+      "section": "OPENCODE_GO_MODELS",
+      "old": null,
+      "new": "    (\"minimax-m4\", 15, 0.05, 0.8, 3.1, \"2026-12-04 上线 OpenCode Go 付费目录；Go 月限额 $15（Plus $60 / Teams $20），三段价 $0.05/$0.80/$3.10\"),"
+    },
+    {
+      "line": 861,
+      "section": "opencode_go_rows",
+      "old": "        elif model in {\"qwen4-max\", \"hy4\", \"hy4-flash\", \"longcat-2.5\", \"step-5\", \"gemini-4-argon\"}:",
+      "new": "        elif model in {\"qwen4-max\", \"hy4\", \"hy4-flash\", \"longcat-2.5\", \"step-5\", \"gemini-4-argon\", \"glm-5.4\", \"minimax-m4\"}:"
+    },
+    {
+      "line": 1082,
+      "section": "COMMAND_CODE_GOAT_MODELS",
+      "old": null,
+      "new": "    (\"glm-5.4\", 15, 0.26, 1.4, 4.4, \"官网三段价 $0.26/$1.40/$4.40；2026-12-03 官网表列 $15 credits\"),"
+    },
+    {
+      "line": 1085,
+      "section": "COMMAND_CODE_GOAT_MODELS",
+      "old": null,
+      "new": "    (\"minimax-m4\", 20, 0.05, 0.8, 3.1, \"官网三段价 $0.05/$0.80/$3.10；2026-12-04 官网表列 $20 credits\"),"
+    },
+    {
+      "line": "1770-1771",
+      "section": "DATA_DATES",
+      "old": null,
+      "new": "    (\"opencode_go\", \"glm-5.4\"): (\"2026-12-04\", \"official\"),\n    (\"opencode_go\", \"minimax-m4\"): (\"2026-12-04\", \"official\"),"
+    },
+    {
+      "line": "1789-1790",
+      "section": "DATA_DATES",
+      "old": null,
+      "new": "    (\"command_code_goat\", \"glm-5.4\"): (\"2026-12-03\", \"official\"),\n    (\"command_code_goat\", \"minimax-m4\"): (\"2026-12-04\", \"official\"),"
+    }
+  ],
+  "newI18nStrings": [
+    "新增0.485亿：模型月Usage $15 ÷ 统一标准负载加权价；2026-12-04 上线 OpenCode Go 付费目录；Go 月限额 $15（Plus $60 / Teams $20），三段价 $0.26/$1.40/$4.40。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
+    "新增1.786亿：模型月Usage $15 ÷ 统一标准负载加权价；2026-12-04 上线 OpenCode Go 付费目录；Go 月限额 $15（Plus $60 / Teams $20），三段价 $0.05/$0.80/$3.10。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
+    "新增0.485亿：min(共享月池$70, 模型allowance $15) ÷ 统一标准负载加权价；官网三段价 $0.26/$1.40/$4.40；2026-12-03 官网表列 $15 credits。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+    "新增2.381亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价 $0.05/$0.80/$3.10；2026-12-04 官网表列 $20 credits。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表"
+  ],
+  "upstreamEvaluation": {
+    "checkedAt": "2026-12-05T09:00:51+08:00",
+    "upstreamRef": "upstream/main",
+    "head": "72fb35876bd4b8849a23e10dcd30a5eedcda64ed",
+    "upstreamHead": "aa240bbdc3be7ef1abd2df44f018fa03c3ab0240",
+    "commitCount": 128,
+    "upstreamCheckVerdict": "mergeable",
+    "localOverlap": [],
+    "assessmentNote": "虽 localOverlap 为空，但全量 128 提交含 scripts/ / web/ / docs/ 及与本地 OpenKodo / extra_subscriptions.json 口径差异，仍维持不盲目整枝 merge，按需择优采纳。",
+    "newCommitsSinceDec4": [
+      {
+        "pr": "#285",
+        "commits": ["aa240bbd", "13804583"],
+        "date": "2026-12-04",
+        "file": "data/research/opencode-go-glm54-m4-round1-2026-12-04.json",
+        "subject": "Research: OpenCode Go adds GLM-5.4 and MiniMax M4 (2026-12-04, research-only)",
+        "assessment": "实测核对 OpenCode Go 实时 API 完全一致：glm-5.4（$0.26/$1.40/$4.40，Go $15 / Plus $60 / Teams $20）与 minimax-m4（$0.05/$0.80/$3.10，Go $15 / Plus $60 / Teams $20）。因两者今日已登上 AA 榜，今日一并纳入 build_adopted.py（0.485 亿与 1.786 亿）及新建标价档。"
+      },
+      {
+        "pr": "#284",
+        "commits": ["8407e051", "013d4841"],
+        "date": "2026-12-04",
+        "file": "data/research/goat-inkling-m4-savant-round1-2026-12-04.json",
+        "subject": "Research: Command Code GOAT adds Inkling 2 Small, MiniMax M4, and SubQ Savant 1.4 (2026-12-04, research-only)",
+        "assessment": "Command Code GOAT 新增三款付费模型（及免费档 Flint 1.1 / Beam 1.0 Contributor）：1) minimax-m4（$0.05/$0.80/$3.10，$20 credits）今日已随 AA 上榜采纳（2.381 亿）；2) inkling-2-small（$0.03/$0.30/$1.00，$20 credits）AA 虽已有分（idx=30.6792, tb4=13.1313）但尚未在 AA 快照建 slug 映射，且 OpenRouter 标价为 $0.03/$0.15/$0.50（in/out 差 2×），列入高优先级待映射候选；3) subq-savant-1.4（$0.01/$0.10/$0.50，$15 credits）AA 与 OpenRouter 均无记录，保持观察。"
+      }
+    ],
+    "carryOverPending": [
+      {
+        "pr": "#281",
+        "commits": ["2d448a71", "8befd167"],
+        "assessment": "Command Code GOAT GLM-5.4（$0.26/$1.40/$4.40，$15 credits）——随着今日 AA 上榜，已正式采纳进 build_adopted.py（0.485 亿）与新标价档。"
+      },
+      {
+        "pr": "#280",
+        "commits": ["0acdd58b", "51546668"],
+        "assessment": "Google AI Pro × Gemini 4 Neon 72pp（7.20 亿按 90% mix vs 本地 extra_subscriptions.json 7.743 亿）——属 conventions.json / extra_subscriptions.json 作用域，继续交 Lead 统筹。"
+      },
+      {
+        "pr": "#252 / #257 / #262 / #264 / #266 / #270 / #274 / #255",
+        "assessment": "延续既有观察与 Lead 口径裁定。"
+      }
+    ]
+  },
+  "candidatesAndWatchlist": {
+    "adoptedTodayAndReadyToScore": [
+      {
+        "model": "glm-5.4",
+        "aaSlug": "glm-5-4-max",
+        "aaScore": 41.6819,
+        "plansAdded": ["opencode_go (0.485 亿)", "command_code_goat (0.485 亿)"],
+        "note": "需 Worker-AA 携带 --slug-map glm-5-4-max=glm-5.4，Lead 更新 compute.py。"
+      },
+      {
+        "model": "minimax-m4",
+        "aaSlug": "minimax-m4",
+        "aaScore": 46.6983,
+        "plansAdded": ["opencode_go (1.786 亿)", "command_code_goat (2.381 亿)"],
+        "note": "需 Worker-AA 携带 --slug-map minimax-m4=minimax-m4，Lead 更新 compute.py。"
+      }
+    ],
+    "watchlistPending": [
+      {
+        "item": "inkling-2-small (Inkling 2 Small)",
+        "details": "AA 已收录（idx=30.6792, tb4=13.1313, $0.30/$1.00/$0.03），PR #284 GOAT 列 $20 credits（$0.30/$1.00/$0.03，折算约 4.808 亿/月）；OpenRouter 标价 $0.15/$0.50/$0.03（输入/输出差 2×）。待 Lead 决定是否由 Worker-AA 映射并核实官方标价。"
+      },
+      {
+        "item": "amazon-ergo (Ergo 1.0)",
+        "details": "AA 已收录（idx=38.0206, $1/$3/$0.03），OpenRouter (amazon/ergo-1.0) 与 GOAT (ergo-1.0, $20 credits) 三段价一致（折算约 2.894 亿/月），待 Worker-AA 映射 slug 并补 DISPLAY/VENDOR 后纳入。"
+      },
+      {
+        "item": "inkling-2-mini (Inkling 2 Mini)",
+        "details": "AA 已收录（idx=20.1315, $0.15/$0.50/$0.015），GOAT 列 $15（$0.015/$0.075/$0.30 与 AA 差 2×），OpenRouter 列 $0.012/$0.06/$0.24，三方标价分歧待核实。"
+      },
+      {
+        "item": "subq-savant-1.4 (SubQ Savant 1.4, PR #284)",
+        "details": "GOAT $15 credits（$0.01/$0.10/$0.50，折算约 10.714 亿/月），AA 与 OpenRouter 均尚无记录，保持观察。"
+      }
+    ],
+    "upcomingDeadlines": [
+      {
+        "date": "2026-12-07",
+        "item": "Tencent Token Plan hy4-preview 下线",
+        "status": "位于 data/extra_subscriptions.json，提醒 Lead 下线前清理。"
+      },
+      {
+        "date": "2026-12-15",
+        "item": "Google Gemini 4 Argon AI Studio 停选并自动路由至 Carbon",
+        "status": "监控中。"
+      }
+    ]
+  },
+  "recommendationsForLead": {
+    "workerAaSlugMaps": [
+      "--slug-map glm-5-4-max=glm-5.4",
+      "--slug-map minimax-m4=minimax-m4"
+    ],
+    "computePy": {
+      "SCORE_FILES": "在 scripts/compute.py 第 94 行 '\"scores-aa-round7-2026-12-04.json\",' 之后、第 95 行 '\"scores-terminal-bench4-round3-2026-10-01.json\",' 之前插入今日新快照 '\"scores-aa-round7-2026-12-05.json\",'（严禁放到元组末尾）。",
+      "LIST_PRICE_FILES": "在 scripts/compute.py 第 134 行 '\"list-prices-dec2026-round1-2026-12-03.json\",' 之后插入 '\"list-prices-glm54-minimax-m4-round1-2026-12-05.json\",'。",
+      "DISPLAY": "在 scripts/compute.py 第 147 行 '\"glm-5.3\": \"GLM 5.3\",' 附近加入 '\"glm-5.4\": \"GLM 5.4\",'；在第 163 行 '\"minimax-m3.1-flash\": \"MiniMax M3.1 Flash\",' 附近加入 '\"minimax-m4\": \"MiniMax M4\",'。",
+      "VENDOR": "无需新增（第 167 行已有 \"glm\": \"Zhipu\", \"minimax\": \"MiniMax\"）。"
+    }
+  }
+}

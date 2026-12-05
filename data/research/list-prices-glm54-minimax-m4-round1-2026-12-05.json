@@ -1,0 +1,31 @@
+{
+  "collectedAt": "2026-12-05",
+  "sourceType": "official pricing & model catalog APIs (AA, OpenCode Go, Command Code GOAT, OpenRouter)",
+  "source": "https://artificialanalysis.ai/leaderboards/models ; https://opencode.ai/inference/go/v1/models ; https://commandcode.ai/docs/plans/goat ; https://openrouter.ai/api/v1/models",
+  "checkedAt": "2026-12-05",
+  "scope": "Official three-part USD list prices for GLM-5.4 (glm-5.4: $1.40/$4.40/cached $0.26, blended $0.3092/MTok) and MiniMax M4 (minimax-m4: $0.80/$3.10/cached $0.05, blended $0.084/MTok). Verified identical across Artificial Analysis live models payload, OpenCode Go models API, Command Code GOAT pricing-limits, and OpenRouter models API on 2026-12-05.",
+  "models": [
+    {
+      "model": "glm-5.4",
+      "vendor": "Z.AI / Zhipu",
+      "input": 1.4,
+      "cachedInput": 0.26,
+      "output": 4.4,
+      "currency": "USD",
+      "source": "https://opencode.ai/inference/go/v1/models ; https://commandcode.ai/docs/plans/goat ; https://openrouter.ai/api/v1/models",
+      "checkedAt": "2026-12-05",
+      "note": "Z.ai GLM-5.4 官方三段价：输入 $1.40/M、缓存读 $0.26/M、输出 $4.40/M（标准负载混合价 $0.3092/MTok）；AA 实时载荷 (glm-5-4-max)、OpenCode Go、Command Code GOAT 与 OpenRouter (z-ai/glm-5.4) 四端完全一致。"
+    },
+    {
+      "model": "minimax-m4",
+      "vendor": "MiniMax",
+      "input": 0.8,
+      "cachedInput": 0.05,
+      "output": 3.1,
+      "currency": "USD",
+      "source": "https://opencode.ai/inference/go/v1/models ; https://commandcode.ai/docs/plans/goat ; https://openrouter.ai/api/v1/models",
+      "checkedAt": "2026-12-05",
+      "note": "MiniMax M4 官方三段价：输入 $0.80/M、缓存读 $0.05/M、输出 $3.10/M（标准负载混合价 $0.084/MTok）；AA 实时载荷 (minimax-m4)、OpenCode Go、Command Code GOAT 与 OpenRouter (minimax/minimax-m4) 四端完全一致。"
+    }
+  ]
+}

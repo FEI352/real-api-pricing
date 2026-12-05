@@ -778,6 +778,7 @@ OPENCODE_GO_MODELS = (
     ("gpt-6-luna", 15, 0.01, 0.1, 0.5, "new official row; <=272K list price; >272K band kept in research variants; goat-opencode-catalogs-round3-2026-09-30.json"),
     ("glm-5.3-flash", 60, 0.03, 0.15, 0.5, "official Usage $15->$60 (reverified 2026-09-30); goat-opencode-catalogs-round3-2026-09-30.json"),
     ("glm-5.3", 200, 0.26, 1.4, 4.4, "2026-11-22 $500 短期促销结束后回归常设月限额 $200（Go Plus $400 / Go Teams $205，2026-12-03 models API 与落地页双端实测确认）"),
+    ("glm-5.4", 15, 0.26, 1.4, 4.4, "2026-12-04 上线 OpenCode Go 付费目录；Go 月限额 $15（Plus $60 / Teams $20），三段价 $0.26/$1.40/$4.40"),
     ("kimi-k3", 15, 0.3, 3.0, 15.0, "官网单档"),
     ("kimi-k3.1-pro", 60, 0.2, 2.0, 10.0, "2026-11-25 models API 月限额 $15→$60，2026-12-02 落地页同步追平（Go $60 / Plus $120 / Teams $65）；cache write $2/MTok 不进标准负载"),
     ("longcat-2.5", 60, 0.006, 0.3, 1.2, "2026-11-23 新增付费行（替代下架的 longcat-2.0）；Go 月限额 $60（Plus $240 / Teams $65），三段价 $0.006/$0.30/$1.20"),
@@ -785,6 +786,7 @@ OPENCODE_GO_MODELS = (
     ("mimo-v2.6-pro", 15, 0.003625, 0.435, 0.87, "官网单档；Usage $15"),
     ("minimax-m3", 60, 0.06, 0.3, 1.2, "官网单档"),
     ("minimax-m3.1-flash", 20, 0.015, 0.15, 0.60, "Official $20 per-model limit; distinct from the previously adopted preview model"),
+    ("minimax-m4", 15, 0.05, 0.8, 3.1, "2026-12-04 上线 OpenCode Go 付费目录；Go 月限额 $15（Plus $60 / Teams $20），三段价 $0.05/$0.80/$3.10"),
     ("muse-spark-1.3-contributor", 60, 0.002, 0.1, 0.2, "官网单档"),
     ("muse-spark-1.2-contributor", 60, 0.002, 0.1, 0.2, "官网单档"),
     ("qwen3.8-max", 15, 0.25, 2.0, 6.0, "官网单档"),
@@ -855,7 +857,7 @@ def opencode_go_rows() -> list[tuple]:
         change = f"旧{old:g}亿（请求估算）→{yi:g}亿" if old is not None else f"新增{yi:g}亿"
         if model == "glm-5.3":
             source = OPENCODE_GO_GLM53_SOURCE
-        elif model in {"qwen4-max", "hy4", "hy4-flash", "longcat-2.5", "step-5", "gemini-4-argon"}:
+        elif model in {"qwen4-max", "hy4", "hy4-flash", "longcat-2.5", "step-5", "gemini-4-argon", "glm-5.4", "minimax-m4"}:
             source = "https://opencode.ai/inference/go/v1/models ; https://opencode.ai/console/go ; https://opencode.ai/docs/go/"
         elif model == "kimi-k3.1-pro":
             source = "https://opencode.ai/console/go ; https://opencode.ai/inference/go/v1/models ; https://opencode.ai/docs/console/go"
@@ -1076,8 +1078,10 @@ COMMAND_CODE_GOAT_MODELS = (
     ("deepseek-v4-flash-vision-exp", 20, 0.003, 0.15, 0.60, "back in official catalog as 'V4 Flash Vision (exp)' at $20 (restored after the 9/10 removal); Off-Peak; Peak=2x kept in research variants; goat-opencode-catalogs-round3-2026-09-30.json"),
     ("deepseek-v4-flash-fast", 20, 0.07, 0.28, 0.56, "官网三段价；New models 默认$20；与Flash额度分开"),
     ("glm-5.3", 70, 0.26, 1.4, 4.4, "官网三段价；移入 Every model 表常设 $70 credits（原 $20）"),
+    ("glm-5.4", 15, 0.26, 1.4, 4.4, "官网三段价 $0.26/$1.40/$4.40；2026-12-03 官网表列 $15 credits"),
     ("kimi-k3.1-pro", 20, 0.20, 2.0, 10.0, "官网三段价 $0.20/$2.00/$10.00；$20 credits"),
     ("minimax-m3.1-flash", 20, 0.015, 0.15, 0.60, "官网三段价 $0.015/$0.15/$0.60；$20 credits"),
+    ("minimax-m4", 20, 0.05, 0.8, 3.1, "官网三段价 $0.05/$0.80/$3.10；2026-12-04 官网表列 $20 credits"),
     ("muse-spark-1.3", 20, 0.15, 1.25, 4.25, "官网标准档三段价；New models 默认$20"),
     ("muse-spark-1.3-contributor", 20, 0.002, 0.1, 0.2, "官网 contributor 三段价；New models 默认$20"),
     ("muse-spark-1.2", 20, 0.15, 1.25, 4.25, "官网标准档三段价；New models 默认$20"),
@@ -1762,6 +1766,8 @@ DATA_DATES = {
     ("opencode_go", "longcat-2.5"): ("2026-11-23", "official"),
     ("opencode_go", "step-5"): ("2026-12-01", "official"),
     ("opencode_go", "gemini-4-argon"): ("2026-12-03", "official"),
+    ("opencode_go", "glm-5.4"): ("2026-12-04", "official"),
+    ("opencode_go", "minimax-m4"): ("2026-12-04", "official"),
     ("qwen_token_plan_standard", "qwen4-max"): ("2026-11-16", "sample"),
     ("tencent_token_plan_lite", "hy4"): ("2026-11-19", "official"),
     ("tencent_token_plan_standard", "hy4"): ("2026-11-19", "official"),
@@ -1779,6 +1785,8 @@ DATA_DATES = {
     ("command_code_goat", "kimi-k3.1-pro"): ("2026-12-03", "official"),
     ("command_code_goat", "minimax-m3.1-flash"): ("2026-12-03", "official"),
     ("command_code_goat", "step-5"): ("2026-12-01", "official"),
+    ("command_code_goat", "glm-5.4"): ("2026-12-03", "official"),
+    ("command_code_goat", "minimax-m4"): ("2026-12-04", "official"),
     ("stepfun_plus_cn_offpeak", "step-5"): ("2026-12-01~2026-12-02", "sample"),
     ("stepfun_plus_cn_peak", "step-5"): ("2026-12-01~2026-12-02", "sample"),
     ("command_code_max_10x", "muse-wonder"): ("2026-11-19", "official"),
