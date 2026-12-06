@@ -1,0 +1,493 @@
+{
+  "date": "2026-12-06",
+  "probeDate": "2026-12-06",
+  "checkedDate": "2026-12-06",
+  "checkedAt": "2026-12-06T09:05:00+08:00",
+  "collectedAt": "2026-12-06T09:05:00+08:00",
+  "scannedAt": "2026-12-06T09:05:00+08:00",
+  "collector": "Worker-Search (real-api-pricing automated daily sync agent team)",
+  "sourcesChecked": [
+    "Artificial Analysis Leaderboards (artificialanalysis.ai/leaderboards/models & /agents/coding-agents: 12-06 公开模型榜维持 293 行与 Intelligence Index v5.0.2 / Coding Agent Index v2.1 / Terminal-Bench 4.1；与 12-05 快照公开列表相比模型集零增减、总分与 cost/task 零变动，仅 110 行运行延迟/吞吐指标随实时评测滚动刷新；Amazon Ergo 1.0 [38.0206, $1.6746/task]、Inkling 2 Small [30.6792, $1.1784/task]、Inkling 2 Mini [20.1315, $0.5865/task]、Reflection Beam 1.0 [17.6630, $0.2844/task]、MiniMax M4 [46.6983]、GLM-5.4 Max [41.6819]、Qwen4 35B A3B Xhigh [24.7146] 均在列，SubQ Savant 1.4 与 Step 5 Pro / Tinsel Alpha 暂未上榜；Coding Agent Index v2.1 维持 69 行，GitHub Copilot - Copilot Fusion (max) 以 0.601444 稳居 #1)",
+    "OpenRouter Catalog API (openrouter.ai/api/v1/models: 12-06 实测 464 款模型 [较 12-05 471 款净调减 7 个旧/临时条目]；最新上线仍为 12-04 02:40 UTC 的 stealth/tinsel-alpha [1M ctx, $0/$0 限时免费] 与 12-04 02:21 UTC 的 qwen/qwen4-35b-a3b [$0.06/$0.36/cached $0.003]，12-03 minimax/minimax-m4、12-02 z-ai/glm-5.4、12-01 amazon/ergo-1.0 均稳定在线；stepfun/step-5-pro 仍未上架)",
+    "OpenCode Go Live API & Console (opencode.ai/inference/go/v1/models & opencode.ai/console/go: 12-06 由 37 扩至 38 模型，今日新增 subq-savant-1.4-free [SubQ Savant 1.4 Free, release_date 2026-12-06, canonical subquadratic/subq-savant-1.4, 4.19M ctx/out, 限时免费 ∞]；minimax-m4 与 glm-5.4 维持 $15/$60/$20 月额；hy4-preview [$30/$120/$35] 在 12-07 退役前夜仍在线)",
+    "Command Code GOAT Live Docs (commandcode.ai/docs/plans/goat: 12-06 由 GOAT 82 / All 113 扩至 GOAT 83 / All 114 [Deals 5 / Free 4]，置顶收录 Tinsel Alpha Free [1M, Free, +1 GOAT]、Inkling 2 Small [$0.30/$1.00/$0.03]、MiniMax M4 [$0.80/$3.10/$0.05]、Flint 1.1 Free [262K, Free]、SubQ Savant 1.4 [4.2M, $0.10/$0.50/$0.01]、Beam 1.0 Contributor Free [1M, Free]、Ergo 1.0 [$1.00/$3.00/$0.03]、GLM-5.4 [$1.40/$4.40/$0.26]、Step 5 [$1.00/$2.70/$0.10]、Inkling 2 Mini [$0.075/$0.30/$0.015])",
+    "OpenKodo & OpenDesign & Factory Droid (openkodo.dev/pricing & /models: 目录总计 40 款 [16 Chat / 24 Video]，Go $9.9/$100 共享池页展示 11 款模型含 MiniMax-M4 [$15 月额，预估 1,353 req/5h]；open-design.ai/pricing: 延续 'OpenDesign Motion Week · DS off-peak rates' 限时一周促销，DeepSeek V4.1 Flash 1017 Official API 全天闲时计费，Go 首月 $8 / 次月 $10 / Coding Plan $220/mo 含 MiniMax M4 与 hy4-preview；docs.factory.ai/pricing: Individual 套餐规则稳态，新发布开源 migrate-post-quantum 技能)",
+    "Anthropic / OpenAI / Google DeepMind / xAI-Grok Build / DeepSeek / StepFun (12-05 OpenAI 与 Anthropic 发布联合加密安全声明，加速 2027 H1 后量子密码迁移，不涉及 API 调价；OpenAI 12-11 旧模型 [gpt-5/o3 系列] API 停服进入 T-5 天，12 月 ChatGPT+Codex 共享 Token 池延续 P0 观察；Google Gemini 4 Neon 全球推送至 Search AI Mode，Antigravity 修订 ToS 将封号/限制与核心 Google 账号隔离，但 Student SKU 403/Starter Quota 与地区错配在 Google Dev Forum & Reddit 仍无全局修复；Grok Build 12-07 @Cursor->@Build 切换与 Tencent hy4-preview 12-07 停服进入 T-1 天；GitHub Copilot 12-14 批量退役进入 T-8 天；Step 5 Pro 仍在后训练)"
+  ],
+  "searchScope": [
+    "Artificial Analysis v5.0.2 & Coding Agent Index v2.1 Live Diff (Dec 5 vs Dec 6): 293 public rows steady (0 score/cost diffs, 110 latency/speed refreshes); Amazon Ergo 1.0 (38.0206), Inkling 2 Small (30.6792), Inkling 2 Mini (20.1315), Reflection Beam 1.0 (17.6630) verified",
+    "OpenCode Go & Command Code GOAT & OpenRouter Live Catalog Diffs (Dec 6): OpenCode Go 37 -> 38 (adding subq-savant-1.4-free 4.19M ctx); GOAT 82 -> 83 / All 113 -> 114 (Tinsel Alpha Free / SubQ Savant 1.4); OpenRouter 471 -> 464 (stealth/tinsel-alpha)",
+    "OpenKodo / OpenDesign / Factory Droid Catalog & Promo Watch (Dec 6): OpenKodo Go 11-model chart MiniMax-M4 1,353 req/5h; OpenDesign Motion Week ongoing",
+    "Major Lab Announcements & T-1 / T-5 / T-8 Countdowns: OpenAI+Anthropic Dec 5 PQC joint statement, OpenAI Dec 11 sunset (T-5d), Grok Build @Build & Tencent hy4-preview Dec 7 cutoff (T-1d), GitHub Copilot Dec 14 batch deprecation (T-8d), Google AI Pro Student SKU 403 & OpenAI Dec Shared Pool P0 watch",
+    "Community Dispatches: Google Dev Forum, Reddit, V2EX, Hacker News (Dec 5-6, 2026)"
+  ],
+  "summary": "2026-12-06 每日全网搜索核查确认：**今日 Artificial Analysis 榜单分数与前日（12-05）完全持平，OpenCode Go 与 Command Code GOAT 各新增 1 款免费/长上下文通道模型，但所有候选均不改写 Cost 21 / Price 7 双帕累托前沿**；同时两项 **12-07 切换/退役倒计时已进入 T-1 天（明日执行）**：\n1) 【AA v5.0.2 与 Coding Agent v2.1 稳态】12-06 AA 公开榜维持 293 行（与 `scores-aa-round7-2026-12-05.json` 相比：新增 0、移出 0、总分与 cost/task 变动 0，仅 110 行实时延迟/吞吐值刷新）；Coding Agent Index v2.1 维持 69 行，`GitHub Copilot - Copilot Fusion (max)`（0.601444）稳居 #1。`SubQ Savant 1.4`、`Tinsel Alpha` 与 `Step 5 Pro` 仍未入 AA 榜。\n2) 【订阅渠道今日增量（12-06）：OpenCode Go 37→38（新增 SubQ Savant 1.4 Free）& GOAT 82→83】① OpenCode Go 今日（`release_date: 2026-12-06`）上线第 38 个模型 `subq-savant-1.4-free`（`subquadratic/subq-savant-1.4`，4.19M 上下文与输出，限时免费 `$0/$0`），官方商业 API 价为 `$0.10/$0.50/cached $0.01`（混合价 `$0.01470/MTok`），因尚无 AA 分数且属限时免费试跑，暂不触发建点；② Command Code GOAT 由 82 增至 83（All 113→114），置顶列有 `Tinsel Alpha Free`（1M, Free, +1 GOAT）、`SubQ Savant 1.4`、`Amazon Ergo 1.0`（AA 38.0206, $1.6746/task, 混合 $0.06910/MTok）、`Inkling 2 Small`（AA 30.6792, 混合 $0.04160/MTok）、`Inkling 2 Mini`（AA 20.1315, 混合 $0.02080/MTok）、`Beam 1.0 Contributor Free`（AA 17.6630）；经实算，以上有 AA 分数的未入库模型在 GOAT 0.50× 下仍严格被 `gpt-6.1-terra (medium)` / `muse-spark-1.3` / `deepseek-v4.1-flash-eco` / `gemini-4-hydrogen` 支配，不破双前沿；③ OpenKodo `/pricing` 展示 Go 11 款共享池模型，其中 `MiniMax-M4`（$15 月额）预估 5h 请求数已调优为 `1,353 req/5h`；OpenDesign 延续 Motion Week（DS V4.1 Flash 1017 一周全天闲时促销）。\n3) 【T-1 天倒计时预警（2026-12-07 明日到期）】① **Tencent `hy4-preview` 退役（T-1 天）**：截至 12-06 仍在 OpenCode Go（`$30/$120`）、OpenDesign Go 与 GOAT 在线，明日需核查各平台下线与迁移状态；② **Grok Build `@Cursor -> @Build` 强制切换（T-1 天）**；③ **OpenAI `gpt-5` / `o3` API 停服（12-11，T-5 天）** 与 **GitHub Copilot 批量模型退役（12-14，T-8 天）**。\n4) 【延续 P0 前沿风险与官方动态】Google Antigravity 修订 ToS 将封禁隔离于核心 Google 账号之外且 Gemini 4 Neon 全球推送至 Search AI Mode，但 **Google AI Pro Student SKU 403 / Starter Quota** 与 **OpenAI 12 月 ChatGPT+Codex 共享 Token 池** 截至 12-06 均无容量修复，继续维持 P0 审计标记。",
+  "frontierThreatEvaluation": "NO_FRONTIER_BREACH_ON_2026_12_06 (截至 2026-12-06 09:05 CST：1) AA v5.0.2 公开榜 293 行与 12-05 相比总分与任务成本零变化，Cost 21 / Price 7 帕累托前沿保持稳态；2) 今日 OpenCode Go 新增 subq-savant-1.4-free [4.19M ctx, 限时免费] 与 GOAT 新增 Tinsel Alpha Free [1M, 免费] 均无 AA Intelligence Index v5.0.2 评分且属限时免费试跑通道，不满足前沿入榜条件；3) GOAT 在列但尚未进 site.json 的有分模型 [Amazon Ergo 1.0 (38.0206, list blended $0.06910/MTok), Inkling 2 Small (30.6792, $0.04160/MTok), Inkling 2 Mini (20.1315, $0.02080/MTok), Reflection Beam 1.0 (17.6630, $0.05480/MTok), Qwen4 35B A3B Xhigh (24.7146, $0.00621/MTok)] 经按 0.50× 折扣折算后，在 Cost 与 Price 双轴均被现有前沿点严格支配；4) P0 既有前沿风险持续锁定 google_ai_pro_student::{neon,hydrogen} [403/Starter Quota] 与 chatgpt_pro_20x/plus [12月共享池]，且明日 12-07 迎来 hy4-preview 退役与 Grok @Build 切换。)",
+  "frontierThreatAssessment": {
+    "assessmentDate": "2026-12-06",
+    "verdict": "NO_FRONTIER_BREACH_AA_STEADY_AND_CANDIDATES_DOMINATED",
+    "rationale": "对照 2026-12-05 基线（487 点，Cost 前沿 21 配置 / Price 前沿 7 点），2026-12-06 全网核查确认双帕累托前沿无突破：\n1) 【AA 榜单零变动】12-06 AA v5.0.2 公开榜 293 行与昨日（12-05）模型集完全一致，0 新增、0 剔除、0 分数变化、0 cost/task 变化（仅 110 行实时延迟/吞吐刷新）；Coding Agent Index v2.1 维持 69 行，Copilot Fusion (max) (0.601444) 续居 #1。\n2) 【12-06 渠道新增模型评估】\n   - `subq-savant-1.4-free`（12-06 新增于 OpenCode Go 37→38，4.19M ctx，限时免费；商业 API 价 $0.10/$0.50/$0.01 -> blended $0.01470/MTok）：尚无 AA v5.0.2 官方分数（仅厂商自报 DeepSWE 66.4%），不参与前沿竞争。\n   - `stealth/tinsel-alpha`（OpenRouter 12-04 上线 & GOAT 12-06 置顶 82→83，1M ctx，Free）：匿名灰度免费测试模型，无 AA 分数，不入库。\n3) 【GOAT/OpenRouter 已获 AA 分但未入库模型支配检验】\n   - Amazon Ergo 1.0 (AA 38.0206, cost/task $1.6746, $1.00/$3.00/$0.03 -> blended $0.06910/MTok)：在 GOAT (0.50×) 为 $0.03455/MTok & $0.8373/task，严格弱于 `chatgpt_pro_20x::gpt-6.1-terra (medium)` (38.1147, $0.00445/task) 与 `opencode_go::muse-spark-1.3-contributor` (36.6172, $0.003189/task, $0.000907/MTok)。\n   - Inkling 2 Small (30.6792, $1.1784/task, blended $0.04160/MTok) / Inkling 2 Mini (20.1315, $0.5865/task, blended $0.02080/MTok) / Qwen4 35B A3B Xhigh (24.7146, $0.5523/task, blended $0.00621/MTok) / Reflection Beam 1.0 (17.6630, $0.2844/task, blended $0.05480/MTok)：均严格被 `opendesign_go::deepseek-v4.1-flash-eco` (32.4042, $0.000439/MTok) 与 `gpt-6.1-terra (low)` (29.4169, $0.00188/task) 支配。\n4) 【T-1 天与 P0 风险提示】\n   - 2026-12-07（明日）Tencent `hy4-preview` 正式退役，今日其在 OpenCode Go / OpenDesign / GOAT 仍在线，明日需第一时间核验下线。\n   - Google AI Pro Student SKU 403/Starter Quota 与 OpenAI 12 月共享 Token 池延续 P0 前沿风险。",
+    "costFrontierStatus": "STABLE_WITH_P0_ENTITLEMENT_WATCH (12-06 AA 分数与任务成本零变动；487 点中 Cost 21 点保持不变，chatgpt_pro_20x/plus 与 google_ai_pro_student 维持 P0 审计风险。)",
+    "priceFrontierStatus": "STABLE_WITH_P0_ENTITLEMENT_WATCH (12-06 新上线的 subq-savant-1.4-free 与 tinsel-alpha 均无 AA 分数，已评分候选 Ergo 1.0 / Inkling 2 / Qwen4 35B A3B / Beam 1.0 均被 Price 7 点前沿严格支配；google_ai_pro_student::{neon,hydrogen} 维持 P0 资格审计。)",
+    "criticalRisksAndCountdowns": [
+      {
+        "risk": "[Imminent T-1d] Tencent hy4-preview 停服退役（明日到期）",
+        "deadline": "2026-12-07",
+        "consequence": "截至 12-06 仍在线的 OpenCode Go ($30/$120) / OpenDesign Go / GOAT hy4-preview 通道面临明日停服迁至 hy4，Lead/Worker-Pricing 明日需核对目录移除。"
+      },
+      {
+        "risk": "[Imminent T-1d] Grok Build (原 Cursor) @Cursor -> @Build 强制切换（明日到期）",
+        "deadline": "2026-12-07",
+        "consequence": "Slack/GitHub/Linear/Jira 集成明日强制切换为 @Build（GPT-6.2/6.1 协议已保留可用）。"
+      },
+      {
+        "risk": "[Carry-over P0] Google AI Pro Student SKU 403 / Starter Quota 故障及地区/账单错配（12-06 仍延续）",
+        "deadline": "Ongoing (自 11-17 延续至今)",
+        "consequence": "Antigravity 虽修订 ToS 将限制与核心 Google 账号隔离，但 Student/APAC 403 与 Starter Quota 降级尚未修复，直接威胁 google_ai_pro_student::{gemini-4-neon,gemini-4-hydrogen} 双前沿资格。"
+      },
+      {
+        "risk": "[Carry-over P0] OpenAI 2026-12 ChatGPT + Codex 共享 Token 池（12-02 生效）",
+        "deadline": "Ongoing (2026-12-02 已生效)",
+        "consequence": "需持续审计 GPT-6.2 Astra/Sol 重推理与 Codex 共用池对 chatgpt_pro_20x 与 chatgpt_plus 有效倍率的压缩。"
+      },
+      {
+        "risk": "[Countdown T-5d] OpenAI 旧版 API 模型停服（gpt-5 / gpt-5-mini / gpt-5-nano / gpt-5-pro / o3 / o3-pro）",
+        "deadline": "2026-12-11",
+        "consequence": "遗留硬编码调用将于 12-11 失败，官方建议迁移至 GPT-6 系列（不影响当前前沿主点）。"
+      },
+      {
+        "risk": "[Countdown T-8d] GitHub Copilot 批量模型退役（Fable 5 / Haiku 4.5 / Gemini 3.8 Flash / Argon / Grok 4.6 / Kimi K3）",
+        "deadline": "2026-12-14（Google API 侧 Argon 12-15 自动路由至 Carbon；Copilot MAI-Code-1.1-Flash 12-18 退役）",
+        "consequence": "各渠道旧版模型迁移至 Fable 5.2 / Haiku 5.5 / Hydrogen / Carbon / Grok 4.7。"
+      },
+      {
+        "risk": "[Carry-over] 年底集中到期：Copilot Fusion 30% 折扣、Tencent Hy4 5 折、Gemini 3.8 Flash 优惠、Kimi K2.x 退役、Google Student 12 月免费领取窗口",
+        "deadline": "2026-12-31",
+        "consequence": "多项跨年价格与折扣集中变更节点。"
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "name": "[NEW 12-06] OpenCode Go 扩至 38 模型（新增 subq-savant-1.4-free，4.19M 上下文限时免费）",
+      "provider": "OpenCode Go / Subquadratic",
+      "vendor": "Subquadratic",
+      "category": "developer_tool_ecosystem",
+      "eventType": "subscription_catalog_addition",
+      "event_type": "subscription_catalog_addition",
+      "date": "2026-12-06",
+      "summary": "2026-12-06 OpenCode Go 公开模型接口（opencode.ai/inference/go/v1/models）由 37 扩至 38 款，当日正式上线 `subq-savant-1.4-free`（SubQ Savant 1.4 Free，canonical_id `subquadratic/subq-savant-1.4`，release_date `2026-12-06`），支持 4,194,304（4.2M）超长上下文与输出，基于 Subquadratic Sparse Attention (SSA) 线性扩展架构。在 OpenCode Go / Go Plus 属限时免费通道（cost $0/$0，monthly_usage null，∞ 额度）；其商业 API 标价为 $0.10/$0.50/cached $0.01 per MTok（标准 97/2.5/0.5 混合价 $0.01470/MTok，已在 Command Code GOAT 上线）。",
+      "evidenceUrl": "https://opencode.ai/inference/go/v1/models",
+      "sourceUrl": "https://opencode.ai/console/go",
+      "source_url": "https://commandcode.ai/docs/plans/goat",
+      "impact": "因 SubQ Savant 1.4 尚无 Artificial Analysis v5.0.2 官方分数（仅厂商自报 DeepSWE 66.4% / RULER 4M 92.6%），暂不符合项目 AA 主榜入库门槛，建议纳入重点 AA 上榜跟踪清单。",
+      "impactAssessment": "暂无 AA 分数，不进入 Cost/Price 双前沿竞选。",
+      "impactOnFrontier": "无前沿变动（缺 AA 评分）。",
+      "impact_on_frontier": "无前沿变动。",
+      "recommendation": "watch_for_aa_scoring_no_adoption_yet",
+      "model": "subq-savant-1.4",
+      "modelOrPlan": "OpenCode Go (subq-savant-1.4-free) & Command Code GOAT",
+      "priceOrQuota": "OpenCode Go 限时免费 (∞)；商业 API / GOAT 标价 $0.10/$0.50/cached $0.01 per MTok",
+      "publishedPrice": "$0.10 / $0.50 (Cached $0.01) per MTok (OpenCode Go 限时 $0)",
+      "quotaOrLimits": "4,194,304 tokens 上下文与输出；4M 场景 TTFT 约 45s",
+      "status": "Live on OpenCode Go Dec 6 & GOAT (Unscored on AA)",
+      "activeStatus": "active_unscored",
+      "satisfiesInclusion": false,
+      "rejectionReason": "尚无 Artificial Analysis v5.0.2 评分且 OpenCode Go 为限时免费试跑通道。",
+      "factSummary": "12-06 OpenCode Go 新增第 38 款模型 subq-savant-1.4-free (4.19M ctx, 限时免费)，暂无 AA 分数。",
+      "currentRepoState": "not in repo.",
+      "priority": "P1",
+      "rationale": "12-06 当日唯一在订阅网关明确新增上线的超长上下文新模型。"
+    },
+    {
+      "name": "[NEW 12-06] Command Code GOAT 扩至 83/114（置顶 Tinsel Alpha Free）& OpenRouter 调至 464 模型",
+      "provider": "Command Code / OpenRouter / Stealth",
+      "vendor": "Multi-Vendor",
+      "category": "developer_tool_ecosystem",
+      "eventType": "catalog_update",
+      "event_type": "catalog_update",
+      "date": "2026-12-06",
+      "summary": "1) Command Code GOAT 文档页（commandcode.ai/docs/plans/goat）12-06 由 GOAT 82 / All 113 增至 GOAT 83 / All 114（Deals 5 / Free 4），置顶收录 `Tinsel Alpha Free`（1M 上下文，Free，+1 GOAT）；此前于 12-04 02:40 UTC 在 OpenRouter 上线的 `stealth/tinsel-alpha`（1M ctx, 524K max output, $0/$0）同为匿名高频编程与工具调用预览模型。2) OpenRouter 全站模型数由 12-05 的 471 调至 464（清理部分旧/临时条目）。3) GOAT 与 AA 交叉在列的多款已获 AA 分模型——Amazon Ergo 1.0（AA 38.0206, $1.00/$3.00/$0.03 -> 混合 $0.06910/MTok）、Inkling 2 Small（AA 30.6792, $0.30/$1.00/$0.03 -> 混合 $0.04160/MTok）、Inkling 2 Mini（AA 20.1315, $0.15/$0.50/$0.015 -> 混合 $0.02080/MTok）、Reflection Beam 1.0（AA 17.6630, $0.40/$1.20/$0.04 -> 混合 $0.05480/MTok）、Qwen4 35B A3B Xhigh（AA 24.7146, $0.06/$0.36/$0.003 -> 混合 $0.00621/MTok）——均严格受现有双前沿支配，不构成前沿冲击。",
+      "evidenceUrl": "https://commandcode.ai/docs/plans/goat",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "source_url": "https://artificialanalysis.ai/leaderboards/models",
+      "impact": "Tinsel Alpha 属匿名免费测试模型且无 AA 分数，不入库；Ergo 1.0 / Inkling 2 / Qwen4 35B A3B / Beam 1.0 如后续补齐按量/GOAT 采用行，对前沿均零影响。",
+      "impactAssessment": "所有新增及待补候选均严格被现有双前沿支配。",
+      "impactOnFrontier": "无前沿变动。",
+      "impact_on_frontier": "无前沿变动。",
+      "recommendation": "track_tinsel_alpha_and_optional_admit_ergo_inkling2_qwen4_35b",
+      "model": "tinsel-alpha / amazon-ergo / inkling-2-small / inkling-2-mini / qwen4-35b-a3b / reflection-beam",
+      "modelOrPlan": "Command Code GOAT (83 models) & OpenRouter (464 models)",
+      "priceOrQuota": "Tinsel Alpha Free $0/$0；Ergo 1.0 $1/$3/$0.03；Inkling 2 Small $0.30/$1/$0.03；Inkling 2 Mini $0.075-$0.15/$0.30-$0.50/$0.015",
+      "publishedPrice": "见上（Tinsel Alpha 限时免费）",
+      "quotaOrLimits": "Tinsel Alpha 1M ctx / 524K output；存在地区可用性限制",
+      "status": "Verified Live 2026-12-06",
+      "activeStatus": "active_dominated",
+      "satisfiesInclusion": false,
+      "rejectionReason": "Tinsel Alpha 无 AA 分且属匿名临时免费模型；Ergo/Inkling2/Beam/Qwen4-35B 均被双前沿严格支配。",
+      "factSummary": "GOAT 12-06 扩至 83 模型收录 Tinsel Alpha Free；OpenRouter 464 模型；已出分未入库候选均不破前沿。",
+      "currentRepoState": "tinsel-alpha, ergo-1.0, inkling-2, qwen4-35b-a3b, reflection-beam not in site.json.",
+      "priority": "P1",
+      "rationale": "主流聚合目录实时差异与多款待入库有分模型的前沿支配核验。"
+    },
+    {
+      "name": "[VERIFIED 12-06] AA v5.0.2 & Coding Agent v2.1 稳态（0 得分变动）+ OpenKodo / OpenDesign 跟踪",
+      "provider": "Artificial Analysis / OpenKodo / OpenDesign",
+      "vendor": "Multi-Vendor",
+      "category": "benchmark_version_bump",
+      "eventType": "daily_baseline_steady_and_promo_watch",
+      "event_type": "daily_baseline_steady_and_promo_watch",
+      "date": "2026-12-06",
+      "summary": "1) 12-06 实测 AA Intelligence Index v5.0.2 公开榜维持 293 行，与 `scores-aa-round7-2026-12-05.json` 相比模型集合、总分及 `intelligenceIndexCostPerTask` 均 0 变动（仅 110 行实时延迟/吞吐指标随日内测速滚动刷新）；Coding Agent Index v2.1 维持 69 行，Copilot Fusion (max) (0.601444) 续居 #1。2) OpenKodo (`/models` 40 款；`/pricing` Go $9.9/$100 共享池页展示 11 款) 仍包含 `MiniMax-M4`（$15 月额），Go 池 5h 预估请求数由昨日 177 调整显示为 `1,353 req/5h`（以 100K 输入 90% 缓存 + 500 输出口径测算）。3) OpenDesign Go 延续 'OpenDesign Motion Week · DS off-peak rates' 限时一周促销（DeepSeek V4.1 Flash 1017 Official API 全天闲时计费），不改常规采用基线。",
+      "evidenceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "sourceUrl": "https://openkodo.dev/pricing",
+      "source_url": "https://open-design.ai/pricing",
+      "impact": "今日 AA 主榜无新模型或分数变动，Lead/Worker-AA 可决定维持 12-05 快照或仅按需刷新时延字段；OpenKodo MiniMax-M4 预估请求数口径更新可供 Worker-Pricing 建档参考。",
+      "impactAssessment": "无前沿变动。",
+      "impactOnFrontier": "无前沿变动。",
+      "impact_on_frontier": "无前沿变动。",
+      "recommendation": "optional_skip_aa_refresh_or_sync_openkodo_minimax_m4_estimate",
+      "model": "minimax-m4 / deepseek-v4.1-flash",
+      "modelOrPlan": "AA v5.0.2 / OpenKodo Go ($9.9) / OpenDesign Go ($8/$10)",
+      "priceOrQuota": "OpenKodo MiniMax-M4 $15 月额 / 1,353 req per 5h；OpenDesign Motion Week 一周全天闲时",
+      "publishedPrice": "OpenKodo $9.9/$19.9/$99; OpenDesign $8/$10",
+      "quotaOrLimits": "OpenKodo Go $100/mo ($50/7d, $25/5h)",
+      "status": "Verified Live 2026-12-06",
+      "activeStatus": "active",
+      "satisfiesInclusion": true,
+      "rejectionReason": null,
+      "factSummary": "12-06 AA v5.0.2 得分与任务成本零变动；OpenKodo M4 5h 预估调至 1,353 次；OpenDesign 促销延续。",
+      "currentRepoState": "round7-2026-12-05 already includes minimax-m4 and glm-5.4; openkodo minimax-m4 pending optional sync.",
+      "priority": "P1",
+      "rationale": "确认 AA 日内无分值漂移，同时修正 OpenKodo MiniMax-M4 实时配额显示数字。"
+    },
+    {
+      "name": "[T-1d & Carry-over P0] 12-07 明日 hy4-preview 退役与 @Build 切换；Google Student 403 / OpenAI 共享池 P0 延续",
+      "provider": "Tencent / SpaceX-xAI / Google DeepMind / OpenAI / Anthropic / GitHub",
+      "vendor": "Multi-Vendor",
+      "category": "frontier_model_entitlement_risk",
+      "eventType": "imminent_t1_deprecation_and_p0_watch",
+      "event_type": "imminent_t1_deprecation_and_p0_watch",
+      "date": "2026-12-06",
+      "summary": "1) **T-1 天（2026-12-07 明日）两项硬节点**：Tencent `hy4-preview` 预计 12-07 停服下线（截至 12-06 仍在 OpenCode Go $30/$120、OpenDesign Go 与 GOAT 在线），同时 Grok Build `@Cursor -> @Build` 强制切换倒计时仅余 1 天。2) **Google Antigravity & Student SKU P0**：Google DeepMind 12-05~06 修订 Antigravity ToS 将账号限制与核心 Google 服务隔离，且 Gemini 4 Neon 全球推送至 Search AI Mode，但 Google Dev Forum 与 Reddit 仍持续反馈 Student SKU / APAC / 账单错配导致的 HTTP 403 与 Starter Quota 降级，无全局修复。3) **OpenAI & Anthropic P0/T-5d**：12 月 ChatGPT + Codex 共享 Token 池延续 P0 观察；OpenAI 与 Anthropic 12-05 发布联合加密安全声明加速 2027 H1 后量子密码迁移（不改定价）；OpenAI `gpt-5` / `o3` 系列 API 停服（12-11）进入 T-5 天，GitHub Copilot 批量退役（12-14）进入 T-8 天。",
+      "evidenceUrl": "https://discuss.ai.google.dev",
+      "sourceUrl": "https://openai.com",
+      "source_url": "https://github.com",
+      "impact": "维持对 5 个现役双前沿订阅点（`chatgpt_pro_20x::astra/terra`、`chatgpt_plus::sol`、`google_ai_pro_student::neon/hydrogen`）的 P0 审计风险，并在明日（12-07）第一时间核验 `hy4-preview` 是否已从 OpenCode Go / OpenDesign / GOAT 下线。",
+      "impactAssessment": "P0 既有前沿资格/容量风险延续，明日有直接影响订阅目录的下线切换事件。",
+      "impactOnFrontier": "P0 既有前沿审计风险延续。",
+      "impact_on_frontier": "P0 风险延续。",
+      "recommendation": "verify_hy4_preview_removal_on_dec7_and_continue_p0_audit",
+      "model": "hy4-preview / gpt-6.2-astra / gpt-6.2-sol / gpt-6.1-terra / gemini-4-neon / gemini-4-hydrogen",
+      "modelOrPlan": "Tencent Hy4, Grok Build, Google AI Pro Student, ChatGPT Plus/Pro, GitHub Copilot",
+      "priceOrQuota": "12-07 hy4-preview 退役 & @Build 切换；12-11 OpenAI gpt-5/o3 停服；12-14 Copilot 批量退役",
+      "publishedPrice": "Plus $20 / Pro $100-$500; Google AI Pro $19.99 (Student $0)",
+      "quotaOrLimits": "截至 12-06 无 Student SKU 403 全局修复或共享池扩容",
+      "status": "T-1d Dec 7 Watch & Ongoing P0 Risk",
+      "activeStatus": "active_admitted_with_entitlement_risk",
+      "satisfiesInclusion": true,
+      "rejectionReason": null,
+      "factSummary": "12-07 hy4-preview 退役与 @Build 切换进入 T-1 天；OpenAI 12-11 退役 T-5 天；Copilot 12-14 退役 T-8 天；P0 风险延续。",
+      "currentRepoState": "hy4-preview still in opencode_go; 5 active frontier points on P0 watch.",
+      "priority": "P0",
+      "rationale": "距离 12-07 停服/切换仅剩 24 小时，且双前沿两大支柱订阅风险均未解除。"
+    }
+  ],
+  "benchmarkUpdates": {
+    "artificialAnalysis": {
+      "version": "AA Intelligence Index v5.0.2 / Coding Agent Index v2.1 / Terminal-Bench 4.1",
+      "status": "STEADY_DEC_6 (293 public rows unchanged vs Dec 5: +0/-0 slugs, 0 score diffs, 0 cost/task diffs; 110 latency/speed rows refreshed; Coding Agent Index v2.1 steady at 69 rows led by Copilot Fusion max 0.601444)",
+      "topModels": [
+        {
+          "name": "Claude Fable 5.2 (max)",
+          "score": 64.7656,
+          "status": "SOTA #1 (unchanged)"
+        },
+        {
+          "name": "GPT-6.2 Astra (max)",
+          "score": 62.1893,
+          "status": "#2 model overall (cost frontier active)"
+        },
+        {
+          "name": "Gemini 4 Neon (xhigh)",
+          "score": 61.5498,
+          "status": "#3 model overall (price+cost frontier active)"
+        },
+        {
+          "name": "Claude Opus 5.5 (max)",
+          "score": 59.125,
+          "status": "price frontier active"
+        },
+        {
+          "name": "GPT-6.2 Sol (max)",
+          "score": 57.2576,
+          "status": "cost frontier active"
+        },
+        {
+          "name": "Claude Sonnet 5.5 (max)",
+          "score": 54.7282,
+          "status": "price frontier active"
+        },
+        {
+          "name": "Gemini 4 Hydrogen (xhigh)",
+          "score": 54.0707,
+          "status": "cost+price frontier active"
+        },
+        {
+          "name": "GPT-6.1 Terra (max)",
+          "score": 51.3908,
+          "status": "cost frontier active"
+        },
+        {
+          "name": "MiniMax-M4",
+          "score": 46.6983,
+          "status": "admitted Dec 5 (cost/task $1.7373, $0.80/$3.10/$0.05, dominated)"
+        },
+        {
+          "name": "GLM-5.4 (Max)",
+          "score": 41.6819,
+          "status": "admitted Dec 5 (cost/task $5.0825, $1.40/$4.40/$0.26, dominated)"
+        },
+        {
+          "name": "Step 5",
+          "score": 40.3986,
+          "status": "active in site.json (cost/task $1.4779, $1.00/$2.70/$0.10)"
+        },
+        {
+          "name": "Amazon Ergo 1.0",
+          "score": 38.0206,
+          "status": "AA scored, on OpenRouter/GOAT, not in site.json (dominated)"
+        },
+        {
+          "name": "Claude Haiku 5.5 (max)",
+          "score": 36.535,
+          "status": "price frontier bottom anchor"
+        },
+        {
+          "name": "Inkling 2 Small",
+          "score": 30.6792,
+          "status": "AA scored, on GOAT, dominated"
+        },
+        {
+          "name": "Qwen4 35B A3B (Xhigh)",
+          "score": 24.7146,
+          "status": "AA scored Dec 5, on OpenRouter, dominated"
+        },
+        {
+          "name": "Inkling 2 Mini",
+          "score": 20.1315,
+          "status": "AA scored, on GOAT, dominated"
+        },
+        {
+          "name": "Reflection Beam 1.0",
+          "score": 17.663,
+          "status": "AA scored, on GOAT/OpenCode Go contributor, dominated"
+        }
+      ],
+      "codingAgentIndexV21Top": [
+        {
+          "rank": 1,
+          "label": "GitHub Copilot - Copilot Fusion (max)",
+          "score": 0.601444,
+          "status": "#1 (unchanged vs Dec 5)"
+        },
+        {
+          "rank": 2,
+          "label": "Antigravity CLI - Gemini 4 Neon (Xhigh)",
+          "score": 0.586396
+        },
+        {
+          "rank": 3,
+          "label": "Claude Code - Claude Fable 5.2 (Xhigh, Default Fallback)",
+          "score": 0.584719
+        }
+      ],
+      "details": "12-06 AA 公开榜 293 行与 12-05 完全一致，仅 110 行运行延迟/吞吐滚动更新；Coding Agent Index v2.1 维持 69 行。SubQ Savant 1.4、Tinsel Alpha、Step 5 Pro 仍未上榜。"
+    },
+    "terminalBench4": {
+      "version": "Terminal-Bench 4.1 (tbench.ai / AA)",
+      "status": "STEADY_DEC_6",
+      "details": "头部排名与昨日一致（Copilot Fusion max 71.2% 领跑）。"
+    },
+    "openDesignArena": {
+      "version": "OpenRouter / OpenDesign / OpenCode / OpenKodo / GOAT (2026-12-06)",
+      "status": "OpenCode Go 37->38 (subq-savant-1.4-free); GOAT 82->83 (Tinsel Alpha Free)",
+      "details": "OpenCode Go 今日新增第 38 款模型 subq-savant-1.4-free (4.19M ctx, 限时免费)；Command Code GOAT 扩至 83/114 (新增 Tinsel Alpha Free)；OpenRouter 471->464；OpenKodo Go 页 11 模型更新 MiniMax-M4 预估 1,353 req/5h；OpenDesign 延续 Motion Week 一周全天闲时促销。"
+    }
+  },
+  "providerUpdates": {
+    "Subquadratic_And_Stealth": {
+      "vendor": "Subquadratic / Stealth (OpenRouter)",
+      "updateSummary": "OpenCode Go 12-06 新增 subq-savant-1.4-free (4.19M ctx 限时免费)；GOAT 置顶新增 Tinsel Alpha Free (1M ctx)",
+      "details": "SubQ Savant 1.4 商业价 $0.10/$0.50/$0.01，Tinsel Alpha 为匿名免费测试模型，两者均尚无 AA v5.0.2 分数。"
+    },
+    "OpenAI_And_Anthropic": {
+      "vendor": "OpenAI / Anthropic",
+      "updateSummary": "12-05 发布联合加密安全声明加速 2027 H1 后量子迁移；OpenAI 12-11 API 旧模型停服进入 T-5 天，12 月共享池 P0 延续",
+      "details": "两者均无 API 调价；gpt-5 / o3 系列将于 12-11 正式停服；ChatGPT + Codex 共享 Token 池保持 P0 审计。"
+    },
+    "Google_DeepMind": {
+      "vendor": "Google DeepMind",
+      "updateSummary": "Gemini 4 Neon 推送至 Search AI Mode；Antigravity 修订 ToS 隔离账号限制，但 Student SKU 403 / Starter Quota P0 仍存",
+      "details": "API 标价稳态；Gemini 4 Argon 12-15 自动路由至 Carbon；Google Dev Forum 与 Reddit 仍在反馈 Student 与地区验证导致的 403。"
+    },
+    "Tencent_And_GrokBuild": {
+      "vendor": "Tencent / SpaceX-xAI (Grok Build)",
+      "updateSummary": "Tencent hy4-preview 下线与 Grok Build @Cursor->@Build 切换均进入 T-1 天（明日 12-07 到期）",
+      "details": "截至 12-06 hy4-preview 仍在 OpenCode Go ($30/$120) / OpenDesign / GOAT 在线；Grok Build 新协议保留 GPT-6 系列可用。"
+    },
+    "GitHub_Copilot": {
+      "vendor": "GitHub",
+      "updateSummary": "Copilot Fusion (max) 续居 AA Coding Agent Index v2.1 #1 (0.601444)；12-14 批量模型退役进入 T-8 天",
+      "details": "Fusion 30% 折扣延至 12-31；12-14 退役 Fable 5 / Haiku 4.5 / Gemini 3.8 Flash / Argon / Grok 4.6 / Kimi K3，12-18 退役 MAI-Code-1.1-Flash。"
+    },
+    "Chinese_And_OpenWeight_Labs": {
+      "vendor": "MiniMax / Z.ai / Alibaba / StepFun / DeepSeek / Amazon / Thinking Machines / Reflection",
+      "updateSummary": "MiniMax M4、GLM-5.4、Qwen4 35B A3B、Ergo 1.0、Inkling 2、Beam 1.0 稳定在线；Step 5 Pro 仍在后训练",
+      "details": "OpenKodo 调整显示 MiniMax-M4 Go 池 5h 预估 1,353 次请求；DeepSeek 12-03 系统性风险政策持续引发开源社区关注。"
+    },
+    "Coding_Subscriptions": {
+      "vendor": "OpenCode Go / Command Code GOAT / OpenKodo / OpenDesign / Factory Droid",
+      "updateSummary": "OpenCode Go 37->38 模型；GOAT 82->83 模型；OpenDesign Motion Week 延续；Factory Droid 上线 migrate-post-quantum 技能",
+      "details": "所有在售订阅套餐价格未变，明日重点核验 hy4-preview 从各聚合目录移除情况。"
+    }
+  },
+  "communitySignals": [
+    "【社区焦点 1：Google Antigravity 修订 ToS 隔离账号风险与 403/Starter Quota 持续反馈（Google Dev Forum / Reddit）】官方明确 Antigravity 限制不会波及核心 Google 账号，但 Student SKU 与部分地区（含 APAC）的 403 PERMISSION_DENIED 与 Starter Quota 滞留仍未彻底解决。",
+    "【社区焦点 2：SubQ Savant 1.4 4.2M 超长上下文与 OpenCode Go 免费上线（Reddit / 技术博客）】关注其 SSA 线性稀疏注意力架构在 4M 上下文下的低输入成本（$0.10/MTok）及约 45 秒首字延迟的工程权衡。",
+    "【社区焦点 3：OpenRouter 匿名免费模型 Tinsel Alpha 实测（Reddit / X）】社区实测 stealth/tinsel-alpha 在 1M 上下文多工具编码与文档抽取中的表现，并关注其地区限制。",
+    "【社区焦点 4：OpenAI/Anthropic 后量子安全联合声明与 12-11/12-14 迁移提醒（HN / GitHub）】开发者开始检查旧版 gpt-5/o3 与 GitHub Copilot 6 款旧模型硬编码调用，迎接未来 8 天连续退役潮。"
+  ],
+  "coreConclusionsForLead": [
+    "【前沿判定：NO_FRONTIER_BREACH_ON_2026_12_06】12-06 AA 公开榜 293 行与 12-05 完全一致（0 分数/成本改动），今日新增订阅渠道模型（OpenCode Go `subq-savant-1.4-free`、GOAT `Tinsel Alpha Free`）均无 AA 分数且为限时免费通道，既有已出分未入库候选（Ergo 1.0 / Inkling 2 / Qwen4 35B A3B / Beam 1.0）亦均被现有 Cost 21 / Price 7 帕累托前沿严格支配。",
+    "【Worker-AA / Worker-Pricing 参考】今日 AA 主榜零分值变动（仅 110 行实时延迟/吞吐微调），若无需刷时延可复用 12-05 快照或常规刷新；OpenKodo Go 页 MiniMax-M4 预估 5h 请求数已更新为 1,353 req/5h（$15 月额），可供后续同步参考；`subq-savant-1.4` 暂不建点，持续盯防 AA 上榜。",
+    "【明日（2026-12-07）T-1 天必检清单】① 核查 `hy4-preview` 是否已从 OpenCode Go（当前 $30/$120）、OpenDesign Go 与 Command Code GOAT 正式下线；② 核查 Grok Build `@Build` 切换后的可用协议与订阅说明。",
+    "【P0 与近期倒计时】维持 Google Student SKU 403 与 OpenAI 12 月共享 Token 池的 P0 审计；同步倒计时 12-11 OpenAI gpt-5/o3 API 停服（T-5d）与 12-14 GitHub Copilot 批量退役（T-8d）。"
+  ],
+  "items": [
+    {
+      "name": "[NEW 12-06] OpenCode Go 扩至 38 模型：上线 subq-savant-1.4-free (4.19M ctx 限时免费)",
+      "provider": "OpenCode Go / Subquadratic",
+      "vendor": "Subquadratic",
+      "category": "developer_tool_ecosystem",
+      "eventType": "subscription_catalog_addition",
+      "event_type": "subscription_catalog_addition",
+      "date": "2026-12-06",
+      "summary": "OpenCode Go 今日（release_date 2026-12-06）由 37 增至 38 模型，新增 subq-savant-1.4-free（4.19M 上下文与输出，限时免费 $0/$0），商业 API / GOAT 标价 $0.10/$0.50/cached $0.01。",
+      "evidenceUrl": "https://opencode.ai/inference/go/v1/models",
+      "sourceUrl": "https://opencode.ai/console/go",
+      "source_url": "https://commandcode.ai/docs/plans/goat",
+      "impact": "尚无 AA v5.0.2 官方评分且属限时免费通道，暂不入库，列入 AA 上榜重点跟踪。",
+      "impactAssessment": "无 AA 评分，不影响现有 Cost/Price 双前沿。",
+      "impactOnFrontier": "无前沿变动。",
+      "impact_on_frontier": "无前沿变动。",
+      "recommendation": "watch_for_aa_scoring_no_adoption_yet",
+      "model": "subq-savant-1.4",
+      "modelOrPlan": "OpenCode Go (subq-savant-1.4-free) & GOAT",
+      "priceOrQuota": "OpenCode Go 限时免费 (∞)；商业价 $0.10/$0.50/cached $0.01",
+      "publishedPrice": "$0.10 / $0.50 (Cached $0.01) per MTok",
+      "quotaOrLimits": "4,194,304 tokens 上下文与输出",
+      "status": "Live Dec 6 (Unscored on AA)",
+      "activeStatus": "active_unscored",
+      "satisfiesInclusion": false,
+      "rejectionReason": "尚无 AA v5.0.2 评分且为限时免费通道。",
+      "factSummary": "OpenCode Go 12-06 上线第 38 款模型 subq-savant-1.4-free (4.19M ctx, 限时免费)，暂无 AA 分。",
+      "currentRepoState": "not in repo.",
+      "priority": "P1",
+      "rationale": "12-06 当日订阅网关唯一实质新增模型。"
+    },
+    {
+      "name": "[NEW 12-06] Command Code GOAT 扩至 83/114 (Tinsel Alpha Free) & OpenRouter 464 模型",
+      "provider": "Command Code / OpenRouter / Stealth",
+      "vendor": "Multi-Vendor",
+      "category": "developer_tool_ecosystem",
+      "eventType": "catalog_update",
+      "event_type": "catalog_update",
+      "date": "2026-12-06",
+      "summary": "GOAT 12-06 由 82/113 增至 83/114，置顶 Tinsel Alpha Free (1M, $0/$0)；OpenRouter 调至 464 款；GOAT 在列已获 AA 分的 Ergo 1.0 / Inkling 2 / Qwen4 35B A3B / Beam 1.0 均被双前沿严格支配。",
+      "evidenceUrl": "https://commandcode.ai/docs/plans/goat",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "source_url": "https://artificialanalysis.ai/leaderboards/models",
+      "impact": "Tinsel Alpha 无 AA 分不入库；已出分未入库候选对双前沿无影响。",
+      "impactAssessment": "全部严格受现有双前沿支配。",
+      "impactOnFrontier": "无前沿变动。",
+      "impact_on_frontier": "无前沿变动。",
+      "recommendation": "track_tinsel_alpha_and_dominated_candidates",
+      "model": "tinsel-alpha / amazon-ergo / inkling-2-small / inkling-2-mini / qwen4-35b-a3b / reflection-beam",
+      "modelOrPlan": "Command Code GOAT (83) & OpenRouter (464)",
+      "priceOrQuota": "Tinsel Alpha Free $0/$0；Ergo $1/$3/$0.03；Inkling 2 Small $0.30/$1/$0.03",
+      "publishedPrice": "Tinsel Alpha Free $0/$0",
+      "quotaOrLimits": "Tinsel Alpha 1M ctx / 524K output",
+      "status": "Verified Live 2026-12-06",
+      "activeStatus": "active_dominated",
+      "satisfiesInclusion": false,
+      "rejectionReason": "Tinsel Alpha 无 AA 分；其余已出分候选均被现有双前沿支配。",
+      "factSummary": "GOAT 扩至 83 模型新增 Tinsel Alpha Free；OpenRouter 464；已评分待选均不破前沿。",
+      "currentRepoState": "not in site.json.",
+      "priority": "P1",
+      "rationale": "主流聚合目录每日增量及在榜候选支配性核验。"
+    },
+    {
+      "name": "[VERIFIED 12-06] AA v5.0.2 零分值变动 (293 行) + OpenKodo MiniMax-M4 预估更新 (1,353 req/5h)",
+      "provider": "Artificial Analysis / OpenKodo / OpenDesign",
+      "vendor": "Multi-Vendor",
+      "category": "benchmark_version_bump",
+      "eventType": "daily_baseline_steady_and_promo_watch",
+      "event_type": "daily_baseline_steady_and_promo_watch",
+      "date": "2026-12-06",
+      "summary": "12-06 AA 公开榜 293 行与 12-05 分数和 cost/task 完全一致（仅 110 行延迟/吞吐滚动更新），Coding Agent v2.1 维持 69 行 (#1 Copilot Fusion max 0.601444)；OpenKodo Go 页 MiniMax-M4 5h 预估调至 1,353 次；OpenDesign Motion Week 延续。",
+      "evidenceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "sourceUrl": "https://openkodo.dev/pricing",
+      "source_url": "https://open-design.ai/pricing",
+      "impact": "今日 AA 分数无变动；OpenKodo M4 新预估供 Worker-Pricing 备查。",
+      "impactAssessment": "无前沿变动。",
+      "impactOnFrontier": "无前沿变动。",
+      "impact_on_frontier": "无前沿变动。",
+      "recommendation": "steady_aa_baseline_note_openkodo_m4_estimate",
+      "model": "minimax-m4 / deepseek-v4.1-flash",
+      "modelOrPlan": "AA v5.0.2 / OpenKodo Go / OpenDesign Go",
+      "priceOrQuota": "OpenKodo M4 $15 月额 / 1,353 req/5h；OpenDesign Motion Week 一周全天闲时",
+      "publishedPrice": "OpenKodo $9.9/$19.9; OpenDesign $8/$10",
+      "quotaOrLimits": "OpenKodo Go $100/mo ($25/5h)",
+      "status": "Verified Live 2026-12-06",
+      "activeStatus": "active",
+      "satisfiesInclusion": true,
+      "rejectionReason": null,
+      "factSummary": "12-06 AA 分数与任务成本零变动；OpenKodo M4 预估调至 1,353 req/5h。",
+      "currentRepoState": "round7-2026-12-05 steady.",
+      "priority": "P1",
+      "rationale": "每日 AA 与订阅通道基线比对确认。"
+    },
+    {
+      "name": "[T-1d & Carry-over P0] 12-07 明日 hy4-preview 退役与 @Build 切换；Google Student 403 / OpenAI 共享池 P0",
+      "provider": "Tencent / SpaceX-xAI / Google DeepMind / OpenAI / Anthropic / GitHub",
+      "vendor": "Multi-Vendor",
+      "category": "frontier_model_entitlement_risk",
+      "eventType": "imminent_t1_deprecation_and_p0_watch",
+      "event_type": "imminent_t1_deprecation_and_p0_watch",
+      "date": "2026-12-06",
+      "summary": "Tencent hy4-preview 下线与 Grok Build @Build 切换明日（12-07）到期；OpenAI gpt-5/o3 12-11 退役（T-5d）；GitHub Copilot 6 款模型 12-14 退役（T-8d）；Google Antigravity 修订 ToS 隔离账号限制但 Student SKU 403/Starter Quota 与 OpenAI 共享池 P0 延续。",
+      "evidenceUrl": "https://discuss.ai.google.dev",
+      "sourceUrl": "https://openai.com",
+      "source_url": "https://github.com",
+      "impact": "维持 5 个现役双前沿订阅点的 P0 风险标记，明日第一时间核验 hy4-preview 下线。",
+      "impactAssessment": "P0 既有前沿审计风险延续。",
+      "impactOnFrontier": "P0 既有前沿审计风险。",
+      "impact_on_frontier": "P0 风险延续。",
+      "recommendation": "verify_hy4_preview_removal_on_dec7_and_continue_p0_audit",
+      "model": "hy4-preview / gpt-6.2-astra / gpt-6.2-sol / gpt-6.1-terra / gemini-4-neon / gemini-4-hydrogen",
+      "modelOrPlan": "Tencent Hy4, Grok Build, Google AI Pro Student, ChatGPT Plus/Pro, GitHub Copilot",
+      "priceOrQuota": "12-07 hy4-preview & @Build；12-11 OpenAI；12-14 Copilot",
+      "publishedPrice": "Plus $20 / Pro $100-$500; Google Pro $19.99",
+      "quotaOrLimits": "截至 12-06 无 Student SKU 全局修复",
+      "status": "T-1d Dec 7 Watch & P0 Risk",
+      "activeStatus": "active_admitted_with_entitlement_risk",
+      "satisfiesInclusion": true,
+      "rejectionReason": null,
+      "factSummary": "12-07 hy4-preview 退役与 @Build 切换进入 T-1 天；OpenAI 12-11 T-5d；Copilot 12-14 T-8d；P0 延续。",
+      "currentRepoState": "5 active frontier points on P0 watch; hy4-preview still in opencode_go.",
+      "priority": "P0",
+      "rationale": "48 小时内下线倒计时收口与双前沿核心订阅资格风险监控。"
+    }
+  ]
+}

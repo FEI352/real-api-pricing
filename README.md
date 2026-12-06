@@ -17,7 +17,7 @@ Interactive web UI (English / 中文) lets you pick models, filter channels, and
 - The black line is the Pareto frontier: for every point on it, no other point is both cheaper and higher-scoring.
 - Subscription prices assume you use the whole allowance. Use half of it and your real price doubles.
 
-Snapshot: <!-- stat:snapshot -->2026-12-05<!-- /stat --> · <!-- stat:points_total -->487<!-- /stat --> plan × model points · [all charts, SVG / PNG, both languages](charts/README.md)
+Snapshot: <!-- stat:snapshot -->2026-12-06<!-- /stat --> · <!-- stat:points_total -->487<!-- /stat --> plan × model points · [all charts, SVG / PNG, both languages](charts/README.md)
 
 ## Query from the terminal
 

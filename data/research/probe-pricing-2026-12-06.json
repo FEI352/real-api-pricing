@@ -1,0 +1,238 @@
+{
+  "collectedAt": "2026-12-06",
+  "checkedAt": "2026-12-06T09:04:00+08:00",
+  "probeType": "daily-pricing-verification",
+  "scope": "2026-12-06 官方标价与采用值核查（Stage 2 Worker-Pricing）：1) 独立解析 /tmp/aa_models.html（293 行）至 /tmp/aa_pricing_models.json，并与 scores-aa-round7-2026-12-05.json（321 raw 行）及 Worker-AA 新生成的 scores-aa-round7-2026-12-06.json（279 scores）逐字段比对；2) 评估 /tmp/upstream.json 全部 131 个上游提交（重点评估 2026-12-05 新增的 PR #286 / #288，以及延续待决项）；3) 核查 OpenCode Go、Command Code GOAT、OpenRouter 与 OpenKodo 实时 API/页面标价与限额变动；4) 检查 list-prices-*.json 与 scripts/build_adopted.py 覆盖一致性。",
+  "summary": "2026-12-06 官方标价与采用值核查结论：1) 今日无需新建 list-prices-*.json，亦无需修改 scripts/build_adopted.py：/tmp/aa_models.html（293 行）相对昨日 scores-aa-round7-2026-12-05.json 无任何新增 slug（0 条）、零调价（0 条）、零改分（0 条），仅 4 个实时吞吐/时延指标字段存在常规动态波动；Worker-AA 新生成的 scores-aa-round7-2026-12-06.json（279 scores，含 28 条 deprecated 恢复与 69 条 coding agent）与昨日分数集合完全一致。2) 评估上游新增提交 PR #286（e525d847 / c214be82，GOAT Ergo 1.0 移除 cache write $1.25 标注，research-only）与 PR #288（64d48414，GitHub Actions 自动重建产物）：维持不直接 merge；本地尚未收录 amazon-ergo（未进 AA 快照 scores[]、build_adopted.py 与 DISPLAY），PR #286 维持列入待映射候选观察。3) 实时渠道核查发现 OpenKodo 较 2026-12-01 基线发生整库重构：MiniMax-M4 已上线（limit Go $15 / Pro $30 / Max $150，内部计费 $0.066/$1.05/$4.05 较官方高 +31.25%），同时目录缩水且部分 OpenAI/GLM 内部费率与 allowance 改变，建议单独立项重建 openkodo-catalog-round2 后再由 Lead 统一裁定更新，今日不做零散单行修改。4) 提示 Lead 今日仅需在 scripts/compute.py 的 SCORE_FILES 第 95 行之后、第 96 行之前插入 \"scores-aa-round7-2026-12-06.json\",，LIST_PRICE_FILES 与 DISPLAY 均无需改动；并重点盯防明日（2026-12-07，T-1 天）Tencent hy4-preview 退役与 Grok Build @Build 强制切换。",
+  "listPricesInventory": {
+    "existingRegisteredCount": 24,
+    "loadedListPricesCount": 96,
+    "newFileToday": null,
+    "newFileReason": "无需新建：昨日新建的 data/research/list-prices-glm54-minimax-m4-round1-2026-12-05.json 已覆盖 glm-5.4（$1.40/$4.40/cached $0.26）与 minimax-m4（$0.80/$3.10/cached $0.05）；今日 /tmp/aa_models.html 293 行无新增 slug 且无任何价格/分数变化；PR #286 的 Ergo 1.0（amazon-ergo）、PR #284 的 Inkling 2 Small（inkling-2-small）及 Qwen4 35B A3B（qwen4-35b-a3b-xhigh）均尚未被 AA 快照 scores[] 映射且未进订阅采用表。",
+    "adoptedCoverageCheck": {
+      "adoptedRows": 487,
+      "uniqueServedModels": 97,
+      "duplicateKeys": 0,
+      "missingFromCuratedListPrices": [
+        "gpt-6-astra (intentionally uses AA fallback)",
+        "qwen3.8-27b-dflash-5090 (local hardware)",
+        "qwen3.8-27b-hyperqwen-3090 (local hardware)",
+        "qwen3.8-27b-rtx-pro-6000 (local hardware)",
+        "swe-2 (unmetered)"
+      ],
+      "missingFromDisplay": [],
+      "vendorOther": [
+        "inkling",
+        "inkling-small",
+        "nemotron-3-ultra"
+      ]
+    },
+    "aaDailyDiffCheck": {
+      "todayHtmlSha256": "27f0fbd307bc588a12768284aee49c5d728715556aec4ffb3eb542c754d51232",
+      "todayAgentsHtmlSha256": "05f85c6c079dd19885cbf592e01da3f08a9971e26eb973e8896af4c2abc6bf33",
+      "priorSnapshotSha256": "f958da47f35d6c46ed4727489fdabc314e833b3d850c7b99d8d8f6ccc8a02137",
+      "todayRawRows": 293,
+      "priorSnapshotRawRows": 321,
+      "overlappingCount": 293,
+      "newSlugsInTodayHtml": [],
+      "overlappingPriceDiffs": 0,
+      "overlappingScoreDiffs": 0,
+      "speedLatencyFieldDiffsCount": 629,
+      "speedLatencyDiffKeys": [
+        "intelligenceIndexTimePerTask",
+        "outputSpeed",
+        "timeToFirstAnswerToken",
+        "timeToFirstToken"
+      ],
+      "snapshot1206Check": {
+        "file": "data/research/scores-aa-round7-2026-12-06.json",
+        "scoresCount": 279,
+        "recoveredDeprecatedCount": 28,
+        "codingConfigurations": 69,
+        "adoptedServedModels": 44,
+        "scoreSetDiffVs1205": []
+      }
+    },
+    "divergenceGuardCheck": {
+      "sourceFile": "derived/list-price-divergence.json",
+      "generatedAt": "2026-12-05",
+      "counts": {
+        "consistent": 98,
+        "data_quality_suspect": 0,
+        "no_curated_baseline": 8,
+        "cross_model_suspect": 3
+      },
+      "crossModelSuspectCells": [
+        "opendesign_go::deepseek-v4.1-flash-eco (ratio 2.0, benchmark_list_price 0.01932 vs point_list_blended 0.00966)",
+        "openkodo_go::deepseek-v4.1-flash-eco (ratio 2.0, benchmark_list_price 0.01932 vs point_list_blended 0.00966)",
+        "openkodo_pro::deepseek-v4.1-flash-eco (ratio 2.0, benchmark_list_price 0.01932 vs point_list_blended 0.00966)"
+      ]
+    }
+  },
+  "buildAdoptedChanges": [],
+  "buildAdoptedPyCompileOk": true,
+  "upstreamEvaluation": {
+    "checkedAt": "2026-12-06T09:00:50+08:00",
+    "upstreamRef": "upstream/main",
+    "head": "75816fcbba3fcb708c3eaec7fbf669f4695f0e4f",
+    "upstreamHead": "64d484145f187563cdf0ac34552e58aa63917538",
+    "commitCount": 131,
+    "verdict": "do_not_merge",
+    "assessmentNote": "上游共领先 131 个提交（含 scripts/ / web/ / docs/ 及 CI 自动生成物），维持不整枝 merge，按 PR 逐条评估择优吸纳。",
+    "newCommitsSinceDec5": [
+      {
+        "pr": "#286",
+        "commits": [
+          "e525d847",
+          "c214be82"
+        ],
+        "date": "2026-12-05",
+        "file": "data/research/goat-ergo-cache-write-round2-2026-12-05.json",
+        "subject": "Research: Command Code GOAT Ergo 1.0 drops cache write $1.25 (2026-12-05, research-only)",
+        "assessment": "仅研究留痕（research-only）：Command Code GOAT 下的 Ergo 1.0（amazon/ergo-1.0, pricing-limits ergo-1.0, AA slug amazon-ergo）于 2026-12-05 移除原本表列的 cache write $1.25/MTok（页面显示 '-'，RSC 省略 cacheWriteCost）；三段基础价保持 input $1.00 / output $3.00 / cachedRead $0.03（标准混合价 $0.0691/MTok），GOAT credits 保持 $20（Go $6 / Pro $30），官网预估请求保持 1,380 / 3,450 / 6,900。本地尚未收录 amazon-ergo（scores[] 无映射、build_adopted.py 与 list-prices 均无），故无需改动本地文件；且 cache write 原先就不进项目标准负载（97/2.5/0.5），未来若映射入库可直接按 $0.03/$1.00/$3.00 建档（20 ÷ 0.0691 ÷ 100 = 2.894 亿/月）。"
+      },
+      {
+        "pr": "#288",
+        "commits": [
+          "64d48414"
+        ],
+        "date": "2026-12-05",
+        "subject": "Chore: rebuild derived data and charts for e525d84 (#288)",
+        "assessment": "GitHub Actions 自动重建 PR #286 对应的 charts/en/**、charts/zh/** 等衍生文件；无源口径改动，不予合并（本地流水线独立重建）。"
+      }
+    ],
+    "carryOverPending": [
+      {
+        "pr": "#285",
+        "commits": [
+          "aa240bbd",
+          "13804583"
+        ],
+        "assessment": "OpenCode Go GLM-5.4 & MiniMax M4 —— 已于 2026-12-05 完整吸纳进本地 list-prices-glm54-minimax-m4-round1-2026-12-05.json 与 build_adopted.py；今日实测 OpenCode Go API（38 模型）仍完全一致。"
+      },
+      {
+        "pr": "#284",
+        "commits": [
+          "8407e051",
+          "013d4841"
+        ],
+        "assessment": "Command Code GOAT MiniMax M4 / Inkling 2 Small / SubQ Savant 1.4 —— MiniMax M4 已于 2026-12-05 吸纳；Inkling 2 Small（AA $0.30/$1.00/$0.03 vs OpenRouter $0.15/$0.50/$0.03 差 2×）与 SubQ Savant 1.4（AA/OpenRouter 均无记录）维持观察。"
+      },
+      {
+        "pr": "#283",
+        "commits": [
+          "63f35b71"
+        ],
+        "assessment": "CI source-only PRs & English contribution policy —— 纯 CI/贡献流程改动，不合并。"
+      },
+      {
+        "pr": "#281 / #282",
+        "commits": [
+          "2d448a71",
+          "8befd167",
+          "2b2bda16",
+          "cf6ffabd"
+        ],
+        "assessment": "OpenCode Go Argon $15 限额与 GOAT GLM-5.4 —— 均已完整吸纳进本地 build_adopted.py。"
+      },
+      {
+        "pr": "#280 / #252 / #257 / #262 / #264 / #266 / #270",
+        "assessment": "延续由 Lead 统筹裁定（涉及 extra_subscriptions.json / conventions.json 口径差异：Google 90% geminiTokenMix、Devin Max 周池重基准、OpenDesign Go 11 模型口径、Kimi Allegretto 迁移）。"
+      }
+    ]
+  },
+  "liveChannelChecks": {
+    "openCodeGo": {
+      "url": "https://opencode.ai/inference/go/v1/models",
+      "modelCount": 38,
+      "status": "glm-5.4 ($0.26/$1.40/$4.40, Go $15 / Plus $60 / Teams $20) 与 minimax-m4 ($0.05/$0.80/$3.10, Go $15 / Plus $60 / Teams $20) 均与本地一致；hy4-preview ($0.042/$0.834/$2.501, Go $30) 截至 2026-12-06 仍在线。"
+    },
+    "commandCodeGoat": {
+      "url": "https://commandcode.ai/docs/plans/goat",
+      "status": "Ergo 1.0、Inkling 2 Small、MiniMax M4、GLM-5.4、SubQ Savant 1.4、Tencent Hy4 Preview 均在列，与 PR #286 及昨日同步一致。"
+    },
+    "openRouter": {
+      "url": "https://openrouter.ai/api/v1/models",
+      "modelCount": 464,
+      "status": "z-ai/glm-5.4 ($1.40/$4.40/$0.26)、minimax/minimax-m4 ($0.80/$3.10/$0.05)、qwen/qwen4-35b-a3b ($0.06/$0.36/$0.003)、amazon/ergo-1.0 ($1.00/$3.00/$0.03) 均稳态；thinkingmachines/inkling-2-small 仍为 $0.15/$0.50/$0.03（与 AA/GOAT $0.30/$1.00/$0.03 差 2×）。"
+    },
+    "openKodoAnomaly": {
+      "urls": [
+        "https://openkodo.dev/api/public/plans",
+        "https://openkodo.dev/api/public/models",
+        "https://openkodo.dev/pricing"
+      ],
+      "status": "RESTRUCTURED_VS_2026_12_01_BASELINE",
+      "details": "OpenKodo 实时目录与 2026-12-01 快照（openkodo-catalog-round1-2026-12-01.json，27 模型）出现结构性差异：1) MiniMax-M4 已上线，model_limits 为 Go $15 / Pro $30 / Max $150（model_allowances $100/$250/$1250），/pricing 显示 $15（1,353 req/5h），且其内部计费为 $0.066/$1.05/$4.05（较官方 $0.05/$0.80/$3.10 高 +31.25%，blended $0.11052/MTok，折算 Go 1.357 亿 / Pro 2.714 亿）；2) /pricing 页现仅列 11 个模型，/api/public/plans 对 glm-5.3* / hy4* 设 model_allowances $70、deepseek-v4-pro-0813 $80、gpt-6.* $30，并对 gpt-6.2-sol ($0.013889/$0.277778/$1.388889)、gpt-6.2-astra ($0.055556/$1.111111/$5.555556)、gpt-6.1-terra ($0.006944/$0.138889/$0.694444) 采用大幅折价内部费率。需新建 openkodo-catalog-round2 专题快照并由 Lead 裁定是否整套迁入，今日不单独塞入 MiniMax-M4。"
+    }
+  },
+  "candidatesAndWatchlist": {
+    "watchlistPending": [
+      {
+        "item": "openkodo::minimax-m4 & OpenKodo 目录重构",
+        "details": "MiniMax-M4 在 OpenKodo Go $15 / Pro $30，但内部费率 $0.066/$1.05/$4.05（+31.25%）且 OpenKodo 整体目录/限额/GPT 费率均相对 2026-12-01 重构，待专题快照与 Lead 裁定。"
+      },
+      {
+        "item": "amazon-ergo (Ergo 1.0, PR #286)",
+        "details": "AA 已收录（idx=38.0206, $1.00/$3.00/$0.03, blended $0.0691/MTok），PR #286 确认 GOAT 移除 cache write $1.25；GOAT $20 credits 折算 2.894 亿/月（严格被前沿支配）。待 Worker-AA 映射 amazon-ergo=amazon-ergo 并补 list-prices 与 DISPLAY 后纳入。"
+      },
+      {
+        "item": "inkling-2-small (Inkling 2 Small, PR #284)",
+        "details": "AA 已收录（idx=30.6792, tb4=13.1313, $0.30/$1.00/$0.03），GOAT 列 $20 credits（$0.30/$1.00/$0.03，blended $0.0416/MTok，折算 4.808 亿/月）；OpenRouter 标价仍为 $0.15/$0.50/$0.03（输入/输出差 2×），待核实官方标价并映射 slug。"
+      },
+      {
+        "item": "inkling-2-mini (Inkling 2 Mini)",
+        "details": "AA 已收录（idx=20.1315, $0.15/$0.50/$0.015），GOAT 列 $15（$0.015/$0.075/$0.30 与 AA 差 2×），OpenRouter 列 $0.012/$0.06/$0.24，三方标价分歧延续。"
+      },
+      {
+        "item": "qwen4-35b-a3b (Qwen4 35B A3B Xhigh)",
+        "details": "AA 已收录（idx=24.7146, $0.06/$0.36/$0.003, blended $0.00621/MTok），OpenRouter 同步（$0.06/$0.36/$0.003），暂未进任何主力订阅且严格被前沿支配，可按需建开源按量点。"
+      },
+      {
+        "item": "subq-savant-1.4 (SubQ Savant 1.4, PR #284)",
+        "details": "GOAT $15 credits（$0.01/$0.10/$0.50），AA 与 OpenRouter 均尚无记录，保持观察。"
+      },
+      {
+        "item": "opendesign_go Motion Week 限时促销",
+        "details": "12-05 起为期 1 周的 DeepSeek V4.1 Flash Official API 全天闲时计费活动，按项目政策不覆盖常设基线（124.224 亿）。"
+      }
+    ],
+    "upcomingDeadlines": [
+      {
+        "date": "2026-12-07",
+        "item": "[T-1 天] Tencent hy4-preview 停服下线",
+        "status": "截至 2026-12-06，opencode_go / command_code_goat / data/extra_subscriptions.json（tencent_token_plan_*）均仍保留 hy4-preview，且 OpenCode Go/GOAT 实时接口仍在线；明日 12-07 同步需核查是否正式下线并清理。"
+      },
+      {
+        "date": "2026-12-07",
+        "item": "[T-1 天] Grok Build @Cursor -> @Build 强制切换",
+        "status": "监控中（OpenAI GPT 系列协议保留）。"
+      },
+      {
+        "date": "2026-12-14",
+        "item": "[T-8 天] GitHub Copilot 批量模型退役",
+        "status": "Fable 5 / Haiku 4.5 / Gemini 3.8 Flash / Argon / Grok 4.6 / Kimi K3 将于 12-14 退役。"
+      },
+      {
+        "date": "2026-12-15",
+        "item": "[T-9 天] Google Gemini 4 Argon AI Studio 停选并自动路由至 Carbon",
+        "status": "监控中。"
+      },
+      {
+        "date": "2026-12-31",
+        "item": "年底集中促销/退役节点",
+        "status": "GitHub Copilot Fusion 30% 折扣、Tencent Hy4 5 折、Gemini 3.8 Flash 首发优惠、Kimi K2.x 退役、Google Student 12 月免费领取窗口。"
+      }
+    ]
+  },
+  "recommendationsForLead": {
+    "listPrices": "今日无需新建或修改任何 data/research/list-prices-*.json。",
+    "buildAdopted": "今日无需修改 scripts/build_adopted.py。",
+    "computePy": {
+      "SCORE_FILES": "在 scripts/compute.py 第 95 行 '\"scores-aa-round7-2026-12-05.json\",' 之后、第 96 行 '\"scores-terminal-bench4-round3-2026-10-01.json\",' 之前插入 '\"scores-aa-round7-2026-12-06.json\",'（严禁放到元组末尾）。",
+      "LIST_PRICE_FILES": "无需新增（第 136 行已包含 '\"list-prices-glm54-minimax-m4-round1-2026-12-05.json\",'）。",
+      "DISPLAY": "无需新增（97 个在役 served_model 均已在 DISPLAY 注册，第 149 行已有 glm-5.4、第 165 行已有 minimax-m4）。",
+      "VENDOR": "无需新增。"
+    }
+  }
+}
