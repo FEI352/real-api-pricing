@@ -63,6 +63,35 @@ RELEASE_RE = re.compile(r'"releaseName":"([^"]+)"')
 VARIANT_RE = re.compile(r'"selected":\{"label":"([^"]+)"')
 
 
+
+def extract_cost_and_prices(html: str, slug: str = "") -> dict:
+    """从 AA 模型详情页 RSC 载荷精准提取 costPerTaskUsd 与三段官方价（避免 deprecated 恢复后退化到 MEDIAN 兜底）。"""
+    joined = rsc_join(html)
+    out = {}
+    search_wins = []
+    if slug:
+        for m in re.finditer(rf'"slug":"{re.escape(slug)}"', joined):
+            win = joined[max(0, m.start() - 50):m.start() + 3500]
+            if "intelligenceIndexCostPerTask" in win or "price1mInputTokens" in win:
+                search_wins.append(win)
+    idx = joined.find('"currentModel":')
+    if idx != -1:
+        search_wins.append(joined[idx:idx + 3500])
+    for win in search_wins:
+        if "costPerTaskUsd" not in out:
+            m_c = re.search(r'"intelligenceIndexCostPerTask":\{"cost":\{"total":([0-9.]+)', win)
+            if m_c:
+                out["costPerTaskUsd"] = round(float(m_c.group(1)), 4)
+        for k in ("price1mInputTokens", "price1mOutputTokens", "cacheHitPrice"):
+            if k not in out:
+                m_p = re.search(rf'"{k}":([0-9.]+)', win)
+                if m_p:
+                    out[k] = float(m_p.group(1))
+        if "costPerTaskUsd" in out and "price1mInputTokens" in out and "price1mOutputTokens" in out:
+            break
+    return out
+
+
 def extract_meta(html: str, slug: str = "") -> tuple[float | None, str | None, str | None]:
     """返回 (分数, releaseName, 当前 variant label)。"""
     joined = rsc_join(html)
@@ -210,7 +239,8 @@ def main() -> int:
             dead.append((slug, "200-but-no-index"))
             print(f"  ? {slug}: 详情页 200 但解不出 intelligenceIndex", file=sys.stderr)
             continue
-        recovered.append((slug, round(score, 4), release, variant))
+        cp_meta = extract_cost_and_prices(html, slug=slug)
+        recovered.append((slug, round(score, 4), release, variant, cp_meta))
         label = f"{release} ({variant})" if release and variant else slug
         print(f"  ✓ {slug}: HTTP 200, Intelligence = {score}  [{label}]", file=sys.stderr)
 
@@ -256,7 +286,7 @@ def main() -> int:
     checked_at = snap.get("collectedAt") or __import__("datetime").datetime.now().strftime("%Y-%m-%d")
 
     added = 0
-    for slug, score, release, variant in recovered:
+    for slug, score, release, variant, cp_meta in recovered:
         p_int = prior_int_by_slug.get(slug)
         p_raw = prior_raw_by_slug.get(slug) or {}
         model_id = (p_int.get("model") if p_int else None) or slug_to_model_id(slug)
@@ -280,7 +310,9 @@ def main() -> int:
             ),
         }
         for k in ("effort", "costPerTaskUsd", "price1mInputTokens", "price1mOutputTokens", "cacheHitPrice", "terminalBench40"):
-            if p_sec.get(k) is not None:
+            if cp_meta.get(k) is not None:
+                sec[k] = cp_meta[k]
+            elif p_sec.get(k) is not None:
                 sec[k] = p_sec[k]
         snap["scores"].append({
             "boardId": "aa_intelligence_index",
@@ -302,7 +334,11 @@ def main() -> int:
                 "recovered": True,
             }
             for k in ("terminalBench40", "intelligenceIndexCostPerTask", "price1mInputTokens", "price1mOutputTokens", "cacheHitPrice"):
-                if p_raw.get(k) is not None:
+                if k == "intelligenceIndexCostPerTask" and cp_meta.get("costPerTaskUsd") is not None:
+                    raw_entry[k] = cp_meta["costPerTaskUsd"]
+                elif cp_meta.get(k) is not None:
+                    raw_entry[k] = cp_meta[k]
+                elif p_raw.get(k) is not None:
                     raw_entry[k] = p_raw[k]
             raw.append(raw_entry)
             raw_slugs.add(slug)

@@ -6,13 +6,23 @@
   "description": "informational（2026-10-08 修正）：前端每任务成本 = cost × real ÷ list，cost ÷ list 是 AA 任务的 token 数，list 必须是 AA 价（benchmark_list_price），换分母即篡改 token 数。比值在 [min, max] 内标 consistent；超界标 data_quality_suspect（提示**项目档价可能错**，人工核实，不改数据）；无项目档价标 no_curated_baseline（保留 AA 价）。"
  },
  "counts": {
-  "consistent": 98,
+  "consistent": 102,
   "data_quality_suspect": 0,
-  "no_curated_baseline": 8,
-  "cross_model_suspect": 3
+  "no_curated_baseline": 15,
+  "cross_model_suspect": 5
  },
  "suspect_models": [],
  "cross_model_cells": [
+  {
+   "point": "opencode_go::muse-spark-1.3-contributor",
+   "board": "aa_intelligence_index",
+   "point_model": "muse-spark-1.3-contributor",
+   "configuration_model": "muse-spark-1.3",
+   "benchmark_list_price": 0.198,
+   "point_list_blended": 0.00544,
+   "ratio": 36.3971,
+   "status": "data_quality_suspect"
+  },
   {
    "point": "opendesign_go::deepseek-v4.1-flash-eco",
    "board": "aa_intelligence_index",
@@ -41,6 +51,16 @@
    "benchmark_list_price": 0.01932,
    "point_list_blended": 0.00966,
    "ratio": 2.0,
+   "status": "data_quality_suspect"
+  },
+  {
+   "point": "command_code_goat::muse-spark-1.3-contributor",
+   "board": "aa_intelligence_index",
+   "point_model": "muse-spark-1.3-contributor",
+   "configuration_model": "muse-spark-1.3",
+   "benchmark_list_price": 0.198,
+   "point_list_blended": 0.00544,
+   "ratio": 36.3971,
    "status": "data_quality_suspect"
   }
  ],
@@ -970,6 +990,72 @@
    "affected_point_board_cells": 0
   },
   {
+   "configuration_id": "aa_intelligence_index:8fc80913ebe35b11",
+   "board": "aa_intelligence_index",
+   "model": "claude-fable-5.1",
+   "variant": "Claude Fable 5.1 (max)",
+   "benchmark_list_price": 0.7425,
+   "curated_list_blended": 0.7425,
+   "ratio": 1.0,
+   "status": "consistent",
+   "affected_point_board_cells": 0
+  },
+  {
+   "configuration_id": "aa_intelligence_index:ae8bc34c63bbaa6a",
+   "board": "aa_intelligence_index",
+   "model": "claude-fable-5.1-high",
+   "variant": "Claude Fable 5.1 (high)",
+   "benchmark_list_price": 0.7425,
+   "curated_list_blended": null,
+   "ratio": null,
+   "status": "no_curated_baseline",
+   "affected_point_board_cells": 0
+  },
+  {
+   "configuration_id": "aa_intelligence_index:973fd9c610e59683",
+   "board": "aa_intelligence_index",
+   "model": "claude-fable-5.1-low",
+   "variant": "Claude Fable 5.1 (low)",
+   "benchmark_list_price": 0.7425,
+   "curated_list_blended": null,
+   "ratio": null,
+   "status": "no_curated_baseline",
+   "affected_point_board_cells": 0
+  },
+  {
+   "configuration_id": "aa_intelligence_index:1610e8296e8febaa",
+   "board": "aa_intelligence_index",
+   "model": "claude-fable-5.1-medium",
+   "variant": "Claude Fable 5.1 (medium)",
+   "benchmark_list_price": 0.7425,
+   "curated_list_blended": null,
+   "ratio": null,
+   "status": "no_curated_baseline",
+   "affected_point_board_cells": 0
+  },
+  {
+   "configuration_id": "aa_intelligence_index:4bc702c80f221942",
+   "board": "aa_intelligence_index",
+   "model": "claude-fable-5.1-xhigh",
+   "variant": "Claude Fable 5.1 (xhigh)",
+   "benchmark_list_price": 0.7425,
+   "curated_list_blended": null,
+   "ratio": null,
+   "status": "no_curated_baseline",
+   "affected_point_board_cells": 0
+  },
+  {
+   "configuration_id": "aa_intelligence_index:71093322af0c0505",
+   "board": "aa_intelligence_index",
+   "model": "gemini-3.8-flash-medium",
+   "variant": "Gemini 3.8 Flash (medium)",
+   "benchmark_list_price": 0.11025,
+   "curated_list_blended": null,
+   "ratio": null,
+   "status": "no_curated_baseline",
+   "affected_point_board_cells": 0
+  },
+  {
    "configuration_id": "aa_intelligence_index:3c3052e796fc0e5d",
    "board": "aa_intelligence_index",
    "model": "glm-5.3",
@@ -998,6 +1084,17 @@
    "variant": "GLM-5.3 (low)",
    "benchmark_list_price": 0.3092,
    "curated_list_blended": 0.3092,
+   "ratio": 1.0,
+   "status": "consistent",
+   "affected_point_board_cells": 0
+  },
+  {
+   "configuration_id": "aa_intelligence_index:708ac0a4fc4ef1af",
+   "board": "aa_intelligence_index",
+   "model": "gpt-5.6-terra",
+   "variant": "GPT-5.6 Terra (max)",
+   "benchmark_list_price": 0.304,
+   "curated_list_blended": 0.304,
    "ratio": 1.0,
    "status": "consistent",
    "affected_point_board_cells": 0
@@ -1113,12 +1210,56 @@
    "affected_point_board_cells": 0
   },
   {
+   "configuration_id": "aa_intelligence_index:c9891420207b52c3",
+   "board": "aa_intelligence_index",
+   "model": "inkling-small",
+   "variant": "Inkling Small",
+   "benchmark_list_price": 0.0717,
+   "curated_list_blended": 0.1155,
+   "ratio": 0.6208,
+   "status": "consistent",
+   "affected_point_board_cells": 0
+  },
+  {
+   "configuration_id": "aa_intelligence_index:7e80ee6520e8f4ba",
+   "board": "aa_intelligence_index",
+   "model": "kimi-k3-low",
+   "variant": "Kimi K3 (low)",
+   "benchmark_list_price": 0.441,
+   "curated_list_blended": null,
+   "ratio": null,
+   "status": "no_curated_baseline",
+   "affected_point_board_cells": 0
+  },
+  {
+   "configuration_id": "aa_intelligence_index:9b665db7f506696e",
+   "board": "aa_intelligence_index",
+   "model": "ling-3.1-flash",
+   "variant": "Ling 3 1 Flash",
+   "benchmark_list_price": 0.0702,
+   "curated_list_blended": null,
+   "ratio": null,
+   "status": "no_curated_baseline",
+   "affected_point_board_cells": 0
+  },
+  {
    "configuration_id": "aa_intelligence_index:002b4a0dad91904a",
    "board": "aa_intelligence_index",
    "model": "minimax-m3",
    "variant": "MiniMax-M3",
    "benchmark_list_price": 0.0717,
    "curated_list_blended": 0.0717,
+   "ratio": 1.0,
+   "status": "consistent",
+   "affected_point_board_cells": 0
+  },
+  {
+   "configuration_id": "aa_intelligence_index:b145eb3797e21829",
+   "board": "aa_intelligence_index",
+   "model": "muse-spark-1.3",
+   "variant": "Muse Spark 1.3 (max)",
+   "benchmark_list_price": 0.198,
+   "curated_list_blended": 0.198,
    "ratio": 1.0,
    "status": "consistent",
    "affected_point_board_cells": 0
