@@ -1,0 +1,181 @@
+{
+  "collectedAt": "2026-12-05",
+  "collectionMethod": "Manual capture around 10:34 Beijing time / 02:34Z on 2026-12-05 of the official Command Code GOAT plan page (https://commandcode.ai/docs/plans/goat), the pricing-limits resource page (https://commandcode.ai/docs/resources/pricing-limits) and the public pricing page (https://commandcode.ai/pricing). https://commandcode.ai/plans/goat still 301-redirects to /docs/plans/goat. All surfaces were compared against the 2026-12-04 captures of the same URLs. Every price, limit, estimate and sentence below is transcribed as published. Research-only — no adopted row generated, no adopted value changed, no script changed, no chart or site change.",
+  "sources": [
+    "https://commandcode.ai/docs/plans/goat",
+    "https://commandcode.ai/docs/resources/pricing-limits",
+    "https://commandcode.ai/pricing"
+  ],
+  "scope": "Command Code GOAT official catalog only. The change observed on 2026-12-05 is that 'Ergo 1.0' (slug ergo-1-0, plan-page id 'amazon/ergo-1.0', pricing-limits id 'ergo-1.0') no longer lists a cache-write price. On 2026-12-04 (and when the model was first recorded on 2026-12-02) the cache-write list price was $1.25 per 1M tokens. Today the rendered plan-page table shows '-' in the cache-write column; the plan-page RSC model object has cacheWriteCost unpublished ($undefined); the budgetUsd rates object no longer includes cacheWriteCost; and the pricing-limits row also omits cacheWriteCost. Input / output / cached-read list prices stay $1 / $3 / $0.03 per MTok. GOAT per-model monthly credits stay budgetUsd 20 (credits column still '$20'). pricing-limits planBudgetUsd / planAllowanceUsd stay {go: 6, goat: 20, pro: 30}. Official estimated requests stay 1,380 / 5h, 3,450 / week, 6,900 / month. Request shape stays 800 / 200 / 50,000. minPlanName stays Go. RSC blendedCostPerMTok stays 1.5 as published (not recomputed here). Paid budgetUsd row count stays 71. Plan-page counters stay All plans 113 / GOAT plan 82 / Deals 4 / Free 3. Every other paid GOAT row keeps the same budgetUsd / rates / shape (GLM-5.3 stays at budgetUsd 70). Shared-pool wording and the Deals sentence are unchanged. Research-only — not adopted; no computed allowance, no monthlyYi, no blended price, no script change, no leaderboard/score data.",
+  "adoptionStatus": "research-only; not adopted; no command_code_goat × ergo-1.0 row in adopted.csv yet — adding one requires a COMMAND_CODE_GOAT_MODELS entry in scripts/build_adopted.py, left to maintainer review. This file does not add that row and does not compute an adopted value under either the previous four-part price or today's three-part price.",
+  "previousCapture": {
+    "capturedAt": "2026-12-04",
+    "file": "goat-ergo-round1-2026-12-02.json",
+    "previousCaptureNote": "The immediately preceding official-page capture used for today's comparison is the 2026-12-04 snapshot of docs/plans/goat, docs/resources/pricing-limits and /pricing, on which Ergo 1.0 still listed cache write $1.25. The related-file pointer below is the last stored Command Code GOAT research record that first documented this model (2026-12-02). The 2026-12-04 research file goat-inkling-m4-savant-round1-2026-12-04.json recorded that other already-listed paid rows, including this one, were unchanged that day.",
+    "baselineValues": {
+      "ergo10": {
+        "name": "Ergo 1.0",
+        "slug": "ergo-1-0",
+        "planPageId": "amazon/ergo-1.0",
+        "pricingLimitsId": "ergo-1.0",
+        "budgetUsd": 20,
+        "creditsColumnDisplay": "$20",
+        "rates": {
+          "inputCost": 1,
+          "outputCost": 3,
+          "cacheReadCost": 0.03,
+          "cacheWriteCost": 1.25
+        },
+        "renderedCacheWrite": "$1.25",
+        "shape": {
+          "inputTokens": 800,
+          "outputTokens": 200,
+          "cacheReadTokens": 50000
+        },
+        "officialRequestEstimates": "1,380 / 3,450 / 6,900",
+        "minPlanName": "Go",
+        "planBudgetUsd": {
+          "go": 6,
+          "goat": 20,
+          "pro": 30
+        },
+        "rscBlendedCostPerMTok": 1.5
+      },
+      "goatModelCounters": {
+        "planPageAllPlansCount": 113,
+        "planPageGoatPlanCount": 82,
+        "planPageDealsCount": 4,
+        "planPageFreeCount": 3,
+        "planPagePaidBudgetUsdRowCount": 71
+      },
+      "glm53": {
+        "rscBudgetUsd": 70,
+        "note": "GLM-5.3 keeps budgetUsd 70 on both the 2026-12-04 and the 2026-12-05 plan-page payloads; its rates, request shape and timeOfDay are unchanged."
+      }
+    },
+    "diff": {
+      "modelsAdded": [],
+      "modelsRemoved": [],
+      "budgetUsdChanged": false,
+      "ratesChanged": true,
+      "ratesChangedDetail": "Only Ergo 1.0: cacheWriteCost $1.25 removed. Input / output / cacheRead unchanged. No other paid GOAT row changed rates.",
+      "counterChange": {
+        "planPagePaidBudgetUsdRowCount": "71 -> 71",
+        "planPageAllPlansCount": "113 -> 113",
+        "planPageGoatPlanCount": "82 -> 82",
+        "planPageDealsCount": "4 -> 4",
+        "planPageFreeCount": "3 -> 3"
+      },
+      "note": "Compared with the 2026-12-04 capture of the same pages, the only paid GOAT catalog change is that Ergo 1.0 no longer lists a cache-write price. Every other paid GOAT row keeps the same budgetUsd / rates / shape; GLM-5.3 stays at budgetUsd 70. Counters are unchanged."
+    }
+  },
+  "observed": {
+    "paidModel": {
+      "name": "Ergo 1.0",
+      "slug": "ergo-1-0",
+      "modelId": "amazon/ergo-1.0",
+      "idVariants": {
+        "planPageId": "amazon/ergo-1.0",
+        "apiId": "amazon/ergo-1.0",
+        "pricingLimitsId": "ergo-1.0"
+      },
+      "vendor": "Amazon",
+      "category": "opensource",
+      "blurb": "1M context, adjustable reasoning, tool calling",
+      "launchedAt": "2026-12-01",
+      "minPlanName": "Go",
+      "threePartPrice": {
+        "unit": "USD / MTok",
+        "inputPerMTokUsd": 1,
+        "outputPerMTokUsd": 3,
+        "cachedReadPerMTokUsd": 0.03,
+        "cacheWritePerMTokUsd": null,
+        "cacheWriteNote": "On 2026-12-04 the cache-write list price was $1.25 per MTok. On 2026-12-05 no cache-write price is listed: the rendered plan-page table shows '-', the RSC model object has cacheWriteCost unpublished ($undefined), the budgetUsd rates object omits cacheWriteCost, and the pricing-limits row omits cacheWriteCost.",
+        "rscBlendedCostPerMTok": 1.5,
+        "blendedNote": "blendedCostPerMTok is transcribed from the plan-page RSC payload as published on 2026-12-05 (still 1.5). This file does not recompute or round it after the cache-write price was removed."
+      },
+      "renderedTableRow": {
+        "note": "Plan-page rendered models table row for this model, read field by field on 2026-12-05.",
+        "input": "$1.00",
+        "output": "$3.00",
+        "cachedRead": "$0.03",
+        "cacheWrite": "-",
+        "credits": "$20"
+      },
+      "monthlyCredits": {
+        "goatBudgetUsd": 20,
+        "creditsColumnDisplay": "$20",
+        "planBudgetUsd": {
+          "go": 6,
+          "goat": 20,
+          "pro": 30
+        },
+        "planAllowanceUsd": {
+          "go": 6,
+          "goat": 20,
+          "pro": 30
+        }
+      },
+      "requestShape": {
+        "inputTokens": 800,
+        "outputTokens": 200,
+        "cacheReadTokens": 50000,
+        "source": "plan-page RSC budgetUsd row shape block"
+      },
+      "officialRequestEstimates": {
+        "note": "Official estimated-requests table on the GOAT plan page. This file does not label the three columns beyond the repository's usual 5h / week / month reading of that table, and does not recompute them from the three-part price.",
+        "per5h": 1380,
+        "perWeek": 3450,
+        "perMonth": 6900,
+        "rowAsPublished": "Ergo 1.0 1,380 3,450 6,900"
+      }
+    }
+  },
+  "notAdopted": {
+    "reason": "Adding a command_code_goat × ergo-1.0 adopted row requires a COMMAND_CODE_GOAT_MODELS entry in scripts/build_adopted.py. This PR only records the official catalog evidence, including that the cache-write list price is no longer published.",
+    "scriptsChangeRequired": true
+  },
+  "otherObservations": [
+    {
+      "topic": "Public /pricing page metadata only",
+      "observation": "The public /pricing page visible dollar-amount set is unchanged. The GOAT card still says '+ 18 more models' and another count still says '+ 35 more models'. nowMs moved 1796351863734 -> 1796438057620. totalReleases stays 443. Remaining HTML differences after stripping timestamps are asset-file hashes / build IDs, not a price or quota change.",
+      "note": "Recorded only; no adopted value changed."
+    },
+    {
+      "topic": "Existing paid GOAT rows and Deals/Free counts unchanged",
+      "observation": "Paid budgetUsd rows stay at 71. No other already-listed paid GOAT row changed its budgetUsd, rates or request shape. GLM-5.3 still shows budgetUsd 70. The Deals sentence is unchanged: 'Qwen 4 Max, Tencent Hy4 Flash, Inkling 2 Mini, GLM-5.4 and SubQ Savant 1.4 start at $15.' Counters stay All plans 113 / GOAT plan 82 / Deals 4 / Free 3.",
+      "note": "Recorded only; no adopted value changed."
+    },
+    {
+      "topic": "Shared-pool wording unchanged",
+      "observation": "Shared-pool wording is still up to $20 / $50 / $100 on the plan page, and GOAT “up to $100” on pricing-limits and /pricing. The hardcoded $70 shared-pool constant in scripts/build_adopted.py is not changed here and is left to upstream.",
+      "note": "Recorded only; no script or adopted value changed."
+    },
+    {
+      "topic": "MOAT pages — untracked channel",
+      "observation": "The /moat landing page visible text still says '[show all 111 models]'. On docs/moat, today's visible text shows a '-10%' label next to Ergo 1.0 (the 2026-12-04 visible text showed 'Ergo 1.0' without that label). MOAT is not a tracked channel in this repository; this is snapshot-only and is not turned into a research row beyond this note.",
+      "note": "Recorded only; no adopted value changed and no MOAT PR."
+    },
+    {
+      "topic": "Scope boundary — no leaderboard/score data",
+      "observation": "No leaderboard, score, or OpenCode Go data is restated as an adopted value in this file.",
+      "note": "Recorded only; no adopted value changed."
+    }
+  ],
+  "sharedPoolUnchanged": {
+    "planPage": "up to $20 of usage in any 5 hours, $50 weekly, $100 monthly",
+    "pricingLimits": {
+      "goat": "Up to $100",
+      "pro": "Up to $110"
+    },
+    "note": "Shared-pool wording is unchanged from 2026-12-04. The hardcoded scripts/build_adopted.py shared-pool constant is left to upstream and is not changed here."
+  },
+  "computationNote": "This file computes no monthlyYi, no blended per-MTok price, no per-model token allowance and no adopted value; all numbers are transcribed as published on the GOAT plan page, the pricing-limits page and /pricing. No ratio or rescaling is used to derive the plan-page estimated-requests figures from the three-part price. No command_code_goat × ergo-1.0 adopted row is added.",
+  "relatedFiles": [
+    "goat-ergo-round1-2026-12-02.json",
+    "goat-inkling-m4-savant-round1-2026-12-04.json"
+  ],
+  "confidence": "medium",
+  "confidenceNote": "Official Command Code GOAT plan page, pricing-limits page and public /pricing page captured on 2026-12-05 and compared with the 2026-12-04 captures of the same URLs, on which Ergo 1.0 still listed cache write $1.25. Medium because subscription catalogs can change without a durable official changelog for each model row.",
+  "basis": "official"
+}

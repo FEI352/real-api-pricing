@@ -1,0 +1,51 @@
+{
+  "collectedAt": "2026-12-02",
+  "sourceType": "official pricing pages & verified catalog captures",
+  "scope": "2026-12-02 官方按量标价更新：Step 5 正式版（缓存价 ¥0.70/M）、Gemini 4 Carbon / Argon 12/1 结束导入价恢复常设价（$0.20/$4/$20）、OpenCode Go 新增 LongCat 2.5（$0.006/$0.30/$1.20），供 compute.py 标价混合比使用。",
+  "models": [
+    {
+      "model": "step-5",
+      "vendor": "StepFun",
+      "input": 7.0,
+      "cachedInput": 0.7,
+      "output": 20.0,
+      "currency": "CNY",
+      "source": "https://platform.stepfun.com/docs/zh/guides/pricing/details.md",
+      "checkedAt": "2026-12-02",
+      "note": "Step 5 正式版人民币按量价：未命中输入 ¥7/M、缓存命中 ¥0.70/M（2026-10-14 起由 ¥0.35 调整）、输出 ¥20/M。见 stepfun-step5-plan-round6-2026-12-02.json。"
+    },
+    {
+      "model": "gemini-4-carbon",
+      "vendor": "Google",
+      "input": 4.0,
+      "cachedInput": 0.2,
+      "output": 20.0,
+      "currency": "USD",
+      "source": "https://ai.google.dev/gemini-api/docs/pricing",
+      "checkedAt": "2026-12-02",
+      "note": "2026-11-30 导入价（$2/$10/cached $0.10）到期，2026-12-01 起恢复常设按量价 $4/$20/cached $0.20。"
+    },
+    {
+      "model": "gemini-4-argon",
+      "vendor": "Google",
+      "input": 4.0,
+      "cachedInput": 0.2,
+      "output": 20.0,
+      "currency": "USD",
+      "source": "https://ai.google.dev/gemini-api/docs/pricing",
+      "checkedAt": "2026-12-02",
+      "note": "2026-12-01 08:00 UTC 导入价（$2/$10/cached $0.10）到期，恢复常设按量价 $4/$20/cached $0.20。同步见 opencode-go-gemini4-argon-round3-2026-11-30.json。"
+    },
+    {
+      "model": "longcat-2.5",
+      "vendor": "Meituan",
+      "input": 0.3,
+      "cachedInput": 0.006,
+      "output": 1.2,
+      "currency": "USD",
+      "source": "https://opencode.ai/inference/go/v1/models",
+      "checkedAt": "2026-12-02",
+      "note": "OpenCode Go 官方三段价（$0.30/$1.20/cached $0.006，cache write $0），见 opencode-go-longcat25-round1-2026-11-23.json。"
+    }
+  ]
+}

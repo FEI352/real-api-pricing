@@ -1,0 +1,102 @@
+{
+  "collectedAt": "2026-12-02",
+  "collectionMethod": "Issue #276 maintainer account hourly billing ledger (2026-11-03 to 2026-12-04 12:45 CST billing cycle; 13 hourly rows totaling 158.36M Credit; panel remaining 94% -> 90% cross-checked against local OpenCode / DS Bot usage logs) combined with live fetch of official StepFun Step Plan documentation and three official adjustment announcements on 2026-12-02.",
+  "sources": [
+    "https://github.com/Fei-Craft/real-api-pricing/issues/276",
+    "https://platform.stepfun.com/docs/zh/step-plan/pricing.md",
+    "https://platform.stepfun.com/docs/zh/guides/pricing/details.md",
+    "https://platform.stepfun.com/docs/zh/announcements/step-plan-tier-adjustment.md",
+    "https://platform.stepfun.com/docs/zh/announcements/step-plan-usage-adjustment.md",
+    "https://platform.stepfun.com/docs/zh/announcements/step-5-preview-price-adjustment.md"
+  ],
+  "scope": "Domestic StepFun Step Plan (Token Plan) tier adjustment (2026-11-20), Step 5 / Step 5 Preview cache-read price doubling (2026-10-14, CNY 0.35 -> 0.70/M), peak/off-peak 2x Credit deduction rule (2026-10-15), and Issue #276 Plus (CNY 99) hourly ledger verification confirming both the 1,600M monthly Credit pool and 97.6% measured cache hit rate on step-5.",
+  "adoptionStatus": "Adopted 2026-12-02 in scripts/build_adopted.py: standing Step Plan tiers updated to Plus CNY 99 (1,600M), Pro CNY 199 (8,000M), Max CNY 399 (20,000M), with legacy stopped tiers retained and labeled existing-customer (Mini CNY 49 / 400M, Max legacy CNY 699 / 40,000M). step-5 replaces step-5-preview on Step Plan, moves from lowCache (85%) to standardTokenMix (97% / 2.5% / 0.5%, blended CNY 0.954/M) based on 97.6% measured cache hit rate, and splits into separate off-peak (1x) and peak (2x) scenario rows per the GLM precedent. step-3.5-flash and step-3.7-flash remain on lowCacheTokenMix without peak/off-peak split.",
+  "officialPolicy": {
+    "tiersEffective2026_11_20": [
+      { "tier": "Plus", "monthlyCreditsM": 1600, "monthlyCny": 99, "quarterlyCny": 269, "annualCny": 936, "status": "standing" },
+      { "tier": "Pro", "monthlyCreditsM": 8000, "monthlyCny": 199, "quarterlyCny": 539, "annualCny": 1860, "status": "standing" },
+      { "tier": "Max", "monthlyCreditsM": 20000, "monthlyCny": 399, "quarterlyCny": 1129, "annualCny": 4266, "status": "standing" },
+      { "tier": "Mini (legacy)", "monthlyCreditsM": 400, "monthlyCny": 49, "status": "stopped_for_new_purchases_2026_11_20; existing subscribers keep quota/price if renewed within 15 days" },
+      { "tier": "Max 40,000M (legacy)", "monthlyCreditsM": 40000, "monthlyCny": 699, "status": "stopped_for_new_purchases_2026_11_20; existing subscribers keep quota/price if renewed within 15 days" }
+    ],
+    "creditConversion": "CNY 1 = 1,000,000 Credit; unused monthly credits expire at cycle end without rollover.",
+    "topUpPacks": [
+      { "name": "Small pack", "cny": 49, "creditsM": 400 },
+      { "name": "Large pack", "cny": 99, "creditsM": 1600 }
+    ],
+    "step5ApiPricesCnyPerMTok": {
+      "effectiveDate": "2026-10-14",
+      "models": ["step-5", "step-5-preview"],
+      "inputUncached": 7.0,
+      "inputCached": 0.70,
+      "previousInputCached": 0.35,
+      "output": 20.0
+    },
+    "peakOffPeakRule": {
+      "effectiveDate": "2026-10-15",
+      "appliesTo": ["step-5", "step-5-preview"],
+      "peakWindowCst": "Mon-Fri 09:00-12:00 and 14:00-18:00 Beijing time (UTC+8)",
+      "peakMultiplier": 2,
+      "offPeakMultiplier": 1,
+      "grandfathering": "Paid subscribers active before 2026-10-15 00:00 CST keep 1x all-day deduction while continuously renewed within 15 days of expiry."
+    }
+  },
+  "issue276Sample": {
+    "plan": "Step Plan Plus (CNY 99, 1,600M Credit)",
+    "billingCycleCst": "2026-11-03 to 2026-12-04 12:45",
+    "panelRemainingSnapshots": "94% -> 90% (10% consumed across full 13-row cycle)",
+    "totalCreditsConsumedM": 158.36,
+    "impliedPoolCreditsM": 1583.6,
+    "officialPoolCreditsM": 1600,
+    "poolErrorPct": -1.025,
+    "totalTokens": 94410000,
+    "inputTokens": 94100000,
+    "outputTokens": 310000,
+    "cachedInputTokens": 92160000,
+    "measuredCacheHitRate": 0.9762,
+    "measuredTokensPerCredit": 0.596,
+    "formulaVerified": "Credit = (cache_read * 0.70 + uncached_input * 7.0 + output * 20.0) / 1e6 * period_multiplier",
+    "verifiedStep5HourlyRows": [
+      { "windowCst": "2026-12-01 16:00-17:00", "period": "peak", "calls": 181, "input": 24236036, "output": 97355, "cached": 23970560, "cacheRate": 0.9890, "predictedCreditsM": 41.17, "billedCreditsM": 41.17 },
+      { "windowCst": "2026-12-01 17:00-18:00", "period": "peak", "calls": 71, "input": 19646269, "output": 32953, "cached": 19533312, "cacheRate": 0.9943, "predictedCreditsM": 30.25, "billedCreditsM": 30.25 },
+      { "windowCst": "2026-12-02 00:00-01:00", "period": "offpeak", "calls": 94, "input": 8910430, "output": 53464, "cached": 8626432, "cacheRate": 0.9681, "predictedCreditsM": 9.10, "billedCreditsM": 9.10 },
+      { "windowCst": "2026-12-02 10:00-11:00", "period": "peak", "calls": 101, "input": 18849771, "output": 64721, "cached": 18363392, "cacheRate": 0.9742, "predictedCreditsM": 35.11, "billedCreditsM": 35.11 },
+      { "windowCst": "2026-12-02 11:00-12:00", "period": "peak", "calls": 88, "input": 21864473, "output": 33207, "cached": 21563136, "cacheRate": 0.9862, "predictedCreditsM": 35.74, "billedCreditsM": 35.74 },
+      { "windowCst": "2026-12-02 12:00-13:00", "period": "offpeak", "calls": 1, "input": 3102, "output": 3758, "cached": 0, "cacheRate": 0.0, "predictedCreditsM": 0.10, "billedCreditsM": 0.10 }
+    ],
+    "otherRowsInCycle": [
+      { "windowCst": "2026-12-01 23:00-00:00", "model": "step-5", "calls": 8, "input": 168692, "output": 14453, "cached": 105984, "billedCreditsM": 0.81 },
+      { "windowCst": "2026-12-01 23:00-00:00", "model": "step-5-preview", "calls": 1, "input": 20972, "output": 90, "cached": 0, "billedCreditsM": 0.15 },
+      { "windowCst": "2026-11-27 17:00-18:00", "model": "step-5-preview", "calls": 1, "input": 3072, "output": 502, "cached": 0, "billedCreditsM": 0.07 },
+      { "windowCst": "2026-11-25 23:00-00:00", "model": "step-5-preview", "calls": 7, "input": 547, "output": 194, "cached": 0, "billedCreditsM": 0.01 },
+      { "windowCst": "2026-11-12 14:00-15:00", "model": "step-5-preview", "calls": 1, "input": 19392, "output": 1467, "cached": 0, "billedCreditsM": 0.34 },
+      { "windowCst": "2026-11-09 16:00-17:00", "model": "step-3.7-flash", "calls": 1, "input": 16, "output": 16, "cached": 0, "billedCreditsM": 0.01 },
+      { "windowCst": "2026-11-05 17:00-18:00", "model": "step-5-preview", "calls": 1, "input": 378289, "output": 5041, "cached": 0, "billedCreditsM": 5.50 }
+    ],
+    "openNote": "step-5-preview uncached rows on Nov 5 (5.50M Credit for 378K input / 5K output = 14.5 credit/token) and Nov 12 (0.34M for 19K input / 1.5K output = 17.5) match 2x peak * 7 CNY/M = 14 CNY/M for uncached input plus 2x * 20 = 40 CNY/M for output: (0.378289*7 + 0.005041*20)*2 = 5.4977M ≈ 5.50M; (0.019392*7 + 0.001467*20)*2 = 0.3302M ≈ 0.34M! Both are exact under the same 2x peak formula (zero cache hit on those single calls)."
+  },
+  "workloadCalculations": {
+    "projectStandardMix": {
+      "mix": "97.0% cache / 2.5% input / 0.5% output (conventions.json standardTokenMix)",
+      "blendedCnyPerMTokOffPeak": 0.954,
+      "blendedCnyPerMTokPeak": 1.908,
+      "plusOffPeakYi": 16.771,
+      "plusPeakYi": 8.386,
+      "proOffPeakYi": 83.857,
+      "proPeakYi": 41.929,
+      "maxNewOffPeakYi": 209.644,
+      "maxNewPeakYi": 104.822,
+      "miniLegacyOffPeakYi": 4.193,
+      "miniLegacyPeakYi": 2.096,
+      "maxLegacyOffPeakYi": 419.287,
+      "maxLegacyPeakYi": 209.644
+    },
+    "referenceComparison": {
+      "issue276OldMixNote": "Issue #276 used legacy 97.48%/2.17%/0.353% mix (CNY 0.9047/M -> 17.7 yi off-peak / 8.8 yi peak); project conventions.json standardTokenMix was revised to 97%/2.5%/0.5% on 2026-09-23 (CNY 0.954/M).",
+      "issue276PeakHeavyMeasuredYi": 9.5,
+      "lowCacheMixReference": "85%/14.5%/0.5% -> CNY 1.710/M (Plus 9.357 yi off-peak / 4.678 yi peak)"
+    }
+  },
+  "confidence": "high",
+  "basis": "maintainer_billing_ledger_and_official_docs"
+}

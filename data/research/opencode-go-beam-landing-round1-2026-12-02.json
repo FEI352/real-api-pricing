@@ -1,0 +1,235 @@
+{
+  "collectedAt": "2026-12-02",
+  "collectionMethod": "Manual capture around 10:33 Beijing time / 02:33Z on 2026-12-02 of the official OpenCode Go landing page (https://opencode.ai/go, which 301-redirects to https://opencode.ai/console/go), the documentation markdown (https://opencode.ai/docs/console/go.md; https://opencode.ai/docs/go.md still 301-redirects to the HTML docs page), the models API (https://opencode.ai/inference/go/v1/models), and the console changelog RSS (https://opencode.ai/console/changelog/rss.xml). All surfaces were compared against the 2026-12-01 captures of the same URLs. Every price, limit, estimate and sentence below is transcribed as published. Research-only — no adopted row generated, no adopted value changed, no script changed, no chart or site change.",
+  "sources": [
+    "https://opencode.ai/inference/go/v1/models",
+    "https://opencode.ai/console/go",
+    "https://opencode.ai/go",
+    "https://opencode.ai/docs/console/go.md",
+    "https://opencode.ai/docs/console/go",
+    "https://opencode.ai/console/changelog/rss.xml"
+  ],
+  "scope": "OpenCode Go official catalog only. Three official-page changes observed on 2026-12-02: (1) models API id beam-free / landing and docs name 'Beam Free' was replaced by beam-contributor / 'Beam Contributor' (same canonical_id reflection/beam-1.0-501b-a23b; cost still $0 / $0 / cached $0; monthly_usage still null / landing allowances still ∞; go.training moved false -> true); (2) the Go landing page monthly limits and 5-hour estimates for Kimi K3.1 Pro caught up to the models-API figures already recorded on 2026-11-25 (landing monthly Go $15 / Plus $60 -> Go $60 / Plus $120; 5h estimates 147 / 588 -> 588 / 1,180; API monthly_usage stayed $60 / $120 / $65); (3) the Go landing page 5-hour estimates for Gemini 4 Argon moved 566 / 2,260 -> 283 / 1,130, while the landing monthly limits stayed $30 / $120 and the models-API cost and monthly_usage stayed at the list price and $30 / $120 / $35 already recorded on 2026-11-30. Research-only — not adopted. GLM-5.2 and Kimi K2.7 Code disappearing from the landing page and the docs privacy table are delistings left to upstream; no adopted row is deleted here.",
+  "adoptionStatus": "research-only; not adopted. adopted.csv has no opencode_go × beam-free or × beam-contributor row. The existing opencode_go × kimi-k3.1-pro row remains at the $15 monthly limit (0.51 亿 / 51,000,000 tokens) recorded before the 2026-11-25 API change. The existing opencode_go × gemini-4-argon-contributor row remains at the $30 Go monthly limit (0.761 亿 / 76,100,000 tokens) already computed from the list price. This file changes neither data/adopted.csv nor scripts/build_adopted.py nor any derived output, does not rename or delete any adopted row, and does not recompute those rows under the newly published landing figures.",
+  "previous": {
+    "capturedAt": "2026-12-01",
+    "files": [
+      "opencode-go-hy4-flash-step5-round1-2026-12-01.json",
+      "opencode-go-kimi-k31-pro-limit-round2-2026-11-25.json",
+      "opencode-go-gemini4-argon-round3-2026-11-30.json"
+    ],
+    "previousCaptureNote": "The immediately preceding official-page capture used for today's comparison is the 2026-12-01 snapshot of the models API, the Go landing page and the documentation markdown. The related-file pointers also include the 2026-11-25 Kimi K3.1 Pro API-limit record (when the landing page still showed $15 / $60) and the 2026-11-30 Gemini 4 Argon list-price record (when the landing page still showed 5h 566 / 2,260).",
+    "modelsApiCatalogSize": 35,
+    "landingVisibleModelCount": 31
+  },
+  "observed": {
+    "beamContributor": {
+      "change": "Beam Free (models API id beam-free) was replaced by Beam Contributor (models API id beam-contributor).",
+      "previous": {
+        "capturedAt": "2026-12-01",
+        "modelId": "beam-free",
+        "name": "Beam Free",
+        "canonicalId": "reflection/beam-1.0-501b-a23b",
+        "family": "beam-free",
+        "cost": {
+          "inputPerMTokUsd": 0,
+          "outputPerMTokUsd": 0,
+          "cachedReadPerMTokUsd": 0
+        },
+        "monthlyUsage": null,
+        "training": false,
+        "zdr": false,
+        "limitedRegions": true,
+        "featured": true,
+        "landing": {
+          "name": "Beam Free",
+          "badges": "Limited regions · Limited time",
+          "estimatedRequests5h": {
+            "go": "∞",
+            "goPlus": "∞"
+          },
+          "monthlyLimit": {
+            "go": "∞",
+            "goPlus": "∞"
+          }
+        },
+        "docsPrivacyTableRetention": "30 days",
+        "docsDescription": "Free for a limited time. Not available in Angola, Belarus, Cambodia, China (including Hong Kong and Macau), Cuba, the Democratic Republic of the Congo, Equatorial Guinea, Iran, Iraq, Laos, Libya, Nigeria, North Korea, Russia, Syria, Turkmenistan, Uzbekistan, Venezuela, or the Crimea, Donetsk, and Luhansk regions of Ukraine."
+      },
+      "current": {
+        "capturedAt": "2026-12-02",
+        "modelId": "beam-contributor",
+        "name": "Beam Contributor",
+        "canonicalId": "reflection/beam-1.0-501b-a23b",
+        "family": "beam",
+        "releaseDate": "2026-12-01",
+        "lastUpdated": "2026-12-01",
+        "cost": {
+          "inputPerMTokUsd": 0,
+          "outputPerMTokUsd": 0,
+          "cachedReadPerMTokUsd": 0
+        },
+        "monthlyUsage": null,
+        "training": true,
+        "zdr": false,
+        "limitedRegions": true,
+        "featured": true,
+        "landing": {
+          "name": "Beam Contributor",
+          "badges": "New; Limited regions · Limited time",
+          "estimatedRequests5h": {
+            "go": "∞",
+            "goPlus": "∞"
+          },
+          "monthlyLimit": {
+            "go": "∞",
+            "goPlus": "∞"
+          }
+        },
+        "docsPrivacyTableRetention": "30 days",
+        "docsDescription": "Free. Not available in Angola, Belarus, Cambodia, China (including Hong Kong and Macau), Cuba, the Democratic Republic of the Congo, Equatorial Guinea, Iran, Iraq, Laos, Libya, Nigeria, North Korea, Russia, Syria, Turkmenistan, Uzbekistan, Venezuela, or the Crimea, Donetsk, and Luhansk regions of Ukraine.",
+        "docsTrainingNote": "Free in exchange for permission to use your prompts and completions to train models. Data is retained for 30 days in accordance with Reflection's Terms of Service. The How-it-works privacy checklist now also names Beam Contributor under 'turn on Allow paid endpoints that train on request data'."
+      },
+      "sources": [
+        "https://opencode.ai/inference/go/v1/models — cost and go block for beam-contributor; beam-free removed",
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go.md"
+      ]
+    },
+    "kimiK31ProLanding": {
+      "change": "The Go landing page monthly limits and 5-hour estimates for Kimi K3.1 Pro caught up to the models-API monthly_usage already recorded on 2026-11-25. The models API itself is unchanged today.",
+      "modelId": "kimi-k3.1-pro",
+      "canonicalId": "moonshotai/kimi-k3.1-pro",
+      "previousLanding": {
+        "capturedAt": "2026-12-01",
+        "estimatedRequests5h": {
+          "go": 147,
+          "goPlus": 588,
+          "rowAsPublished": "Kimi K3.1 Pro 147 588 Go: 147; Go Plus: 588"
+        },
+        "monthlyLimit": {
+          "go": 15,
+          "goPlus": 60,
+          "rowAsPublished": "Go: $15; Go Plus: $60"
+        }
+      },
+      "currentLanding": {
+        "capturedAt": "2026-12-02",
+        "estimatedRequests5h": {
+          "go": 588,
+          "goPlus": 1180,
+          "rowAsPublished": "Kimi K3.1 Pro 588 1,180 Go: 588; Go Plus: 1,180"
+        },
+        "monthlyLimit": {
+          "go": 60,
+          "goPlus": 120,
+          "rowAsPublished": "Go: $60; Go Plus: $120"
+        }
+      },
+      "modelsApiUnchangedToday": {
+        "cost": {
+          "inputPerMTokUsd": 2,
+          "outputPerMTokUsd": 10,
+          "cachedReadPerMTokUsd": 0.2,
+          "cacheWritePerMTokUsd": 2
+        },
+        "monthlyUsage": {
+          "go": 60,
+          "go-plus": 120,
+          "go-teams": 65
+        },
+        "note": "These models-API figures are the same as the 2026-11-25 and 2026-12-01 captures. The Teams $65 figure is published on the models API and is still not shown on the landing page, which only lists Go and Go Plus."
+      },
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/inference/go/v1/models — go.monthly_usage for kimi-k3.1-pro"
+      ]
+    },
+    "gemini4ArgonLandingEstimates": {
+      "change": "The Go landing page 5-hour estimates for Gemini 4 Argon moved 566 / 2,260 -> 283 / 1,130. Landing monthly limits stayed $30 / $120. The models-API cost and monthly_usage are unchanged from the 2026-11-30 list-price capture.",
+      "modelId": "gemini-4-argon",
+      "previousLanding": {
+        "capturedAt": "2026-12-01",
+        "estimatedRequests5h": {
+          "go": 566,
+          "goPlus": 2260,
+          "rowAsPublished": "Gemini 4 Argon 566 2,260 Go: 566; Go Plus: 2,260"
+        },
+        "monthlyLimit": {
+          "go": 30,
+          "goPlus": 120,
+          "rowAsPublished": "Go: $30; Go Plus: $120"
+        }
+      },
+      "currentLanding": {
+        "capturedAt": "2026-12-02",
+        "estimatedRequests5h": {
+          "go": 283,
+          "goPlus": 1130,
+          "rowAsPublished": "Gemini 4 Argon 283 1,130 Go: 283; Go Plus: 1,130"
+        },
+        "monthlyLimit": {
+          "go": 30,
+          "goPlus": 120,
+          "rowAsPublished": "Go: $30; Go Plus: $120"
+        }
+      },
+      "modelsApiUnchangedToday": {
+        "cost": {
+          "inputPerMTokUsd": 4,
+          "outputPerMTokUsd": 20,
+          "cachedReadPerMTokUsd": 0.2,
+          "audioInputPerMTokUsd": 4
+        },
+        "monthlyUsage": {
+          "go": 30,
+          "go-plus": 120,
+          "go-teams": 35
+        },
+        "note": "Identical to the 2026-11-30 list-price capture already stored in opencode-go-gemini4-argon-round3-2026-11-30.json. This file does not recompute the new 5-hour estimates from that list price."
+      },
+      "docsDiscountSentenceUnchanged": "**Gemini 4 Argon:** The 50% discount applies through November 30, 2026.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/inference/go/v1/models — cost and go.monthly_usage for gemini-4-argon",
+        "https://opencode.ai/docs/console/go.md"
+      ]
+    }
+  },
+  "otherObservations": [
+    {
+      "topic": "Landing and docs delisted GLM-5.2 and Kimi K2.7 Code — left to upstream",
+      "observation": "The landing page model count moved from 'View all 31 models' to 'View all 29 models'. The visible GLM-5.2 row (5h 792 / 2,370, monthly $60 / $180) and the visible Kimi K2.7 Code row (5h 994 / 2,980, monthly $60 / $180) are gone. The docs privacy table also dropped the Kimi K2.7 Code line. Both model ids were already absent from the models API in the 2026-12-01 capture. Per standing instruction, delisted-model row removal is left to upstream; this file does not delete or edit any adopted row.",
+      "note": "Recorded only; no adopted value changed and no row deleted."
+    },
+    {
+      "topic": "LongCat 2.5 display name hyphen only",
+      "observation": "The landing page now shows 'LongCat-2.5' instead of 'LongCat 2.5'. The 5-hour estimates stayed 11,400 / 45,700 and the monthly limits stayed $60 / $240. The New and Limited regions badges are no longer shown on that row. The models-API id remains longcat-2.5, and its cost and monthly_usage are unchanged.",
+      "note": "Recorded only; no adopted value changed."
+    },
+    {
+      "topic": "Docs sign-in wording, not a quota change",
+      "observation": "The documentation How-it-works steps no longer tell the reader to copy and paste an API key. They now say to subscribe in the OpenCode Console, then run /connect in the TUI, select OpenCode, and sign in with an OpenCode account. Plan prices are unchanged (Go $10 / Plus $40 / Teams $20).",
+      "note": "Recorded only; no adopted value changed."
+    },
+    {
+      "topic": "qwen3.7-plus knowledge field only",
+      "observation": "After stripping the catalog-wide created timestamp (1796092796 -> 1796178782), the only remaining models-API field change on a same-id model is qwen3.7-plus knowledge moving from '2025-04' to null. Cost and monthly_usage for that model are unchanged.",
+      "note": "Recorded only; not a price or quota change."
+    },
+    {
+      "topic": "RSS, plan prices, and other landing limits unchanged",
+      "observation": "The console changelog RSS is byte-identical to 2026-12-01 (latest item still 2026-11-14 'Pay for Go with WeChat Pay'). Models-API catalog size stayed 35 (one id replaced, not a net add or delete). GLM-5.3 landing figures stayed 5h 2,640 / 5,280 and monthly $200 / $400. Step 5 stayed 5h 426 / 1,700 and monthly $15 / $60. Hy4 flash stayed 5h 60,700 / 121,000 and monthly $100 / $200. DeepSeek ZDR wording is still through December 31, 2026. https://opencode.ai/docs/v2/docs/console/go is still a 302 then 404; the authoritative docs page remains /docs/console/go.",
+      "note": "Recorded only; no adopted value changed."
+    }
+  ],
+  "computationNote": "This file computes no monthlyYi, no blended per-MTok price, no per-model token allowance and no adopted value; all numbers are transcribed as published on the models API, the Go landing page and the documentation markdown. The existing opencode_go × kimi-k3.1-pro adopted row remains at its $15-based value of 0.51 亿. The existing opencode_go × gemini-4-argon-contributor adopted row remains at its $30-based value of 0.761 亿. No beam-free or beam-contributor adopted row is added, renamed or deleted.",
+  "relatedFiles": [
+    "opencode-go-hy4-flash-step5-round1-2026-12-01.json",
+    "opencode-go-kimi-k31-pro-limit-round2-2026-11-25.json",
+    "opencode-go-gemini4-argon-round3-2026-11-30.json"
+  ],
+  "confidence": "medium",
+  "confidenceNote": "Official OpenCode models API, Go landing page and documentation markdown captured on 2026-12-02 and compared with the 2026-12-01 captures of the same URLs. Medium because subscription catalogs can change without a durable official changelog for each model row, and the Kimi K3.1 Pro / Gemini 4 Argon landing figures are catch-ups to API values already recorded earlier.",
+  "basis": "official"
+}

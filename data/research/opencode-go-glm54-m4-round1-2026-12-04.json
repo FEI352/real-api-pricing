@@ -1,0 +1,141 @@
+{
+  "collectedAt": "2026-12-04",
+  "collectionMethod": "Manual capture around 10:40-10:50 Beijing time / 02:40-02:50Z on 2026-12-04 of the official OpenCode Go landing page (https://opencode.ai/console/go and https://opencode.ai/go), the docs page (https://opencode.ai/docs/console/go and https://opencode.ai/docs/console/go.md), the models API (https://opencode.ai/inference/go/v1/models) and the console changelog RSS (https://opencode.ai/console/changelog/rss.xml). All surfaces were compared against the 2026-12-03 captures of the same URLs. Every price, limit, estimate and sentence below is transcribed as published. Research-only — no adopted row generated, no adopted value changed, no script changed, no chart or site change.",
+  "sources": [
+    "https://opencode.ai/console/go",
+    "https://opencode.ai/go",
+    "https://opencode.ai/inference/go/v1/models",
+    "https://opencode.ai/docs/console/go.md",
+    "https://opencode.ai/console/changelog/rss.xml"
+  ],
+  "scope": "OpenCode Go official catalog only. Two new paid models observed on 2026-12-04: 'GLM-5.4' (models-API id glm-5.4, canonical_id zhipuai/glm-5.4) and 'MiniMax M4' (models-API id minimax-m4, canonical_id minimax/MiniMax-M4). Catalog size moved 35 -> 37. Landing 'View all 29 models' moved to 'View all 31 models'. Docs markdown and the console changelog RSS are byte-identical to 2026-12-03. No adopted.csv row.",
+  "previousCapture": {
+    "capturedAt": "2026-12-03",
+    "file": "opencode-go-gemini4-argon-round4-2026-12-03.json",
+    "note": "The immediately preceding official-page capture used for today's comparison is the 2026-12-03 snapshot. That capture recorded the Gemini 4 Argon monthly-limit cut and a 35-model catalog that did not yet include glm-5.4 or minimax-m4.",
+    "baselineValues": {
+      "catalogSize": 35,
+      "landingViewAll": "View all 29 models",
+      "glm54": {
+        "present": false,
+        "note": "No glm-5.4 row existed on the models API or the Go landing page on 2026-12-03."
+      },
+      "minimaxM4": {
+        "present": false,
+        "note": "No minimax-m4 row existed on the models API or the Go landing page on 2026-12-03."
+      }
+    },
+    "diff": {
+      "modelsAdded": [
+        "glm-5.4",
+        "minimax-m4"
+      ],
+      "modelsRemoved": [],
+      "catalogSize": "35 -> 37",
+      "landingViewAll": "View all 29 models -> View all 31 models",
+      "note": "After stripping the catalog-wide created timestamp (1796265562 -> 1796351865), the only same-id field change is minimax-m3.1-flash limit.output 512000 -> 524288, recorded under otherObservations. Previously listed models keep the same list prices and monthly_usage, including Gemini 4 Argon at $15 / $60 / $20 and GLM-5.3 at $200 / $400 / $205."
+    }
+  },
+  "adoptionStatus": "research-only; not adopted; no opencode_go × glm-5.4 or opencode_go × minimax-m4 rows in adopted.csv yet — adding them requires script/catalog entries, left to maintainer review",
+  "observed": {
+    "glm54": {
+      "change": "Official OpenCode Go catalog added paid GLM-5.4.",
+      "modelId": "glm-5.4",
+      "canonicalId": "zhipuai/glm-5.4",
+      "displayName": "GLM-5.4",
+      "releaseDate": "2026-12-03",
+      "modelsApiCost": {
+        "inputPerMTokUsd": 1.4,
+        "outputPerMTokUsd": 4.4,
+        "cachedReadPerMTokUsd": 0.26
+      },
+      "modelsApiMonthlyUsage": {
+        "go": 15,
+        "go-plus": 60,
+        "go-teams": 20
+      },
+      "modelsApiGoFlags": {
+        "training": false,
+        "zdr": true,
+        "limited_regions": false,
+        "featured": true
+      },
+      "modelsApiLimit": {
+        "context": 1000000,
+        "output": 131072
+      },
+      "landingEstimatedRequests5h": {
+        "go": 198,
+        "goPlus": 792,
+        "rowAsPublished": "GLM-5.4 New 198 792 Go: 198; Go Plus: 792"
+      },
+      "landingMonthlyLimit": {
+        "go": 15,
+        "goPlus": 60,
+        "rowAsPublished": "Go: $15; Go Plus: $60"
+      },
+      "teamsNote": "The Teams $20 figure is published on the models API and is still not shown on the landing page, which only lists Go and Go Plus."
+    },
+    "minimaxM4": {
+      "change": "Official OpenCode Go catalog added paid MiniMax M4.",
+      "modelId": "minimax-m4",
+      "canonicalId": "minimax/MiniMax-M4",
+      "displayName": "MiniMax M4",
+      "releaseDate": "2026-12-03",
+      "modelsApiCost": {
+        "inputPerMTokUsd": 0.8,
+        "outputPerMTokUsd": 3.1,
+        "cachedReadPerMTokUsd": 0.05
+      },
+      "modelsApiMonthlyUsage": {
+        "go": 15,
+        "go-plus": 60,
+        "go-teams": 20
+      },
+      "modelsApiGoFlags": {
+        "training": false,
+        "zdr": true,
+        "limited_regions": false,
+        "featured": true
+      },
+      "modelsApiLimit": {
+        "context": 1000000,
+        "output": 262144
+      },
+      "landingEstimatedRequests5h": {
+        "go": 790,
+        "goPlus": 3160,
+        "rowAsPublished": "MiniMax M4 New 790 3,160 Go: 790; Go Plus: 3,160"
+      },
+      "landingMonthlyLimit": {
+        "go": 15,
+        "goPlus": 60,
+        "rowAsPublished": "Go: $15; Go Plus: $60"
+      },
+      "teamsNote": "The Teams $20 figure is published on the models API and is still not shown on the landing page, which only lists Go and Go Plus."
+    }
+  },
+  "otherObservations": [
+    {
+      "topic": "RSS, docs, plan prices and other landing limits unchanged",
+      "observation": "The console changelog RSS is byte-identical to 2026-12-03 (latest item still 2026-11-14 'Pay for Go with WeChat Pay'). docs/console/go.md and the docs HTML are byte-identical, and still contain the expired '**Gemini 4 Argon:** The 50% discount applies through November 30, 2026.' sentence; that sentence is not re-opened here. Gemini 4 Argon landing figures stayed 5h 142 / 566 and monthly $15 / $60. GLM-5.3 stayed 5h 2,640 / 5,280 and monthly $200 / $400. Step 5 stayed 5h 426 / 1,700 and monthly $15 / $60. Kimi K3.1 Pro stayed 5h 588 / 1,180 and monthly $60 / $120. Plan prices stayed Go $10 / Plus $40 / Teams $20. DeepSeek ZDR wording is still through December 31, 2026. https://opencode.ai/docs/v2/docs/console/go is still a 302 then 404; the authoritative docs page remains /docs/console/go.",
+      "note": "Recorded only; no adopted value changed."
+    },
+    {
+      "topic": "minimax-m3.1-flash output window only",
+      "observation": "After stripping the catalog-wide created timestamp, the only same-id models-API field change is minimax-m3.1-flash limit.output 512000 -> 524288. The context window stayed 1,000,000, and its three-part price and monthly_usage are unchanged ($0.15 / $0.60 / cached $0.015; Go $20 / Plus $80 / Teams $25). This is a technical output-window correction, not a price or quota change, so it is not a separate research model entry.",
+      "note": "Recorded only; no adopted value changed."
+    }
+  ],
+  "notAdopted": {
+    "reason": "There are not yet opencode_go adopted rows for glm-5.4 or minimax-m4. Adding them would change scripts / adopted.csv and is left to maintainer review.",
+    "scriptsChangeRequired": true
+  },
+  "computationNote": "This file computes no monthlyYi, no blended per-MTok price, no per-model token allowance and no adopted value; all numbers are transcribed as published on the models API and the Go landing page.",
+  "relatedFiles": [
+    "opencode-go-gemini4-argon-round4-2026-12-03.json"
+  ],
+  "confidence": "medium",
+  "confidenceNote": "Official OpenCode models API and Go landing page captured on 2026-12-04 and compared with the 2026-12-03 captures of the same URLs. Medium because subscription catalogs can change without a durable official changelog for each model row. Both new models are published on the models API and the landing page with matching monthly limits and list prices.",
+  "basis": "official"
+}

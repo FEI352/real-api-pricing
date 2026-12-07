@@ -1,0 +1,201 @@
+{
+  "collectedAt": "2026-12-02",
+  "collectionMethod": "Manual capture around 10:33 Beijing time / 02:33Z on 2026-12-02 of the official Command Code GOAT plan page (https://commandcode.ai/docs/plans/goat), the pricing-limits resource page (https://commandcode.ai/docs/resources/pricing-limits) and the public pricing page (https://commandcode.ai/pricing). https://commandcode.ai/plans/goat still 301-redirects to /docs/plans/goat. All surfaces were compared against the 2026-12-01 captures of the same URLs. Every price, limit, estimate and sentence below is transcribed as published. Research-only — no adopted row generated, no adopted value changed, no script changed, no chart or site change.",
+  "sources": [
+    "https://commandcode.ai/docs/plans/goat",
+    "https://commandcode.ai/docs/resources/pricing-limits",
+    "https://commandcode.ai/pricing"
+  ],
+  "scope": "Command Code GOAT official catalog only. One new paid model observed on 2026-12-02: 'Ergo 1.0' (slug ergo-1-0, plan-page id 'amazon/ergo-1.0', pricing-limits id 'ergo-1.0'). Vendor Amazon, category opensource, blurb '1M context, adjustable reasoning, tool calling', launchedAt 2026-12-01, releaseDate unpublished ($undefined), minPlanName Go, context 1,048,576 tokens, reasoning true, vision false, marked 'not yet scored' (intelligenceIndex and codingIndex unpublished). Priced $1 input / $3 output / $0.03 cached read / $1.25 cache write per 1M tokens. GOAT per-model monthly credits budgetUsd 20 (credits column '$20'). pricing-limits planBudgetUsd / planAllowanceUsd = {go: 6, goat: 20, pro: 30}. Official estimated requests on the plan page: 1,380 / 5h, 3,450 / week, 6,900 / month (row as published 'Ergo 1.0 1,380 3,450 6,900'). Availability includes individual-go / individual-go-v1 / individual-goat / individual-pro / individual-pro-v1 / individual-provider / individual-max / individual-ultra / teams-pro / all, all true. The plan-page counters moved All plans 107 -> 108, GOAT plan 76 -> 77; Deals stayed 3 and Free stayed 2. The plan-page paid budgetUsd rows grew 66 -> 67. The pricing-limits named rows grew 109 -> 110. Other previously listed paid GOAT models keep the same budgetUsd / rates / shape (GLM-5.3 stays at budgetUsd 70). Shared-pool wording did not change. No leaderboard/score data, no adopted.csv row.",
+  "previousCapture": {
+    "capturedAt": "2026-12-01",
+    "file": "goat-step5-round1-2026-12-01.json",
+    "note": "The immediately preceding official-page capture used for today's comparison is the 2026-12-01 snapshot of docs/plans/goat, docs/resources/pricing-limits and /pricing. The related-file pointer above is the last stored Command Code GOAT research record from that same capture (Step 5 rename).",
+    "baselineValues": {
+      "ergo10": {
+        "present": false,
+        "paidRowPresent": false,
+        "note": "No 'Ergo 1.0' row (plan-page id amazon/ergo-1.0, pricing-limits id ergo-1.0, slug ergo-1-0) existed in the official GOAT catalog on 2026-12-01."
+      },
+      "goatModelCounters": {
+        "planPageAllPlansCount": 107,
+        "planPageGoatPlanCount": 76,
+        "planPageDealsCount": 3,
+        "planPageFreeCount": 2,
+        "planPagePaidBudgetUsdRowCount": 66,
+        "pricingLimitsNamedRowsCount": 109
+      },
+      "goatSharedPoolWording": {
+        "goat": "Up to $100",
+        "pro": "Up to $110"
+      },
+      "glm53": {
+        "rscBudgetUsd": 70,
+        "creditsColumnDisplay": "$70",
+        "note": "GLM-5.3 keeps budgetUsd 70 on both the 2026-12-01 and the 2026-12-02 plan-page payloads; its rates, request shape and timeOfDay are unchanged."
+      }
+    },
+    "diff": {
+      "modelsAdded": [
+        "Ergo 1.0"
+      ],
+      "modelsRemoved": [],
+      "budgetUsdChanged": false,
+      "ratesChanged": false,
+      "counterChange": {
+        "planPagePaidBudgetUsdRowCount": "66 -> 67",
+        "planPageAllPlansCount": "107 -> 108",
+        "planPageGoatPlanCount": "76 -> 77",
+        "planPageDealsCount": "3 -> 3",
+        "planPageFreeCount": "2 -> 2",
+        "pricingLimitsNamedRowsCount": "109 -> 110"
+      },
+      "note": "Compared with the 2026-12-01 capture of the same pages, the only paid GOAT catalog change is the addition of 'Ergo 1.0'. Every other paid GOAT row keeps the same budgetUsd / rates / shape; GLM-5.3 stays at budgetUsd 70. The pricing-limits catalog gained exactly one named row, this model. The Jev 1.14.0 RSC rates pointer index moved from rows:64 to rows:65 because this row was inserted; that is not a rates change."
+    }
+  },
+  "adoptionStatus": "research-only; not adopted; no command_code_goat × ergo-1.0 row in adopted.csv yet — adding one requires a COMMAND_CODE_GOAT_MODELS entry in scripts/build_adopted.py, left to maintainer review",
+  "observed": {
+    "paidModel": {
+      "name": "Ergo 1.0",
+      "slug": "ergo-1-0",
+      "modelId": "amazon/ergo-1.0",
+      "idVariants": {
+        "planPageId": "amazon/ergo-1.0",
+        "apiId": "amazon/ergo-1.0",
+        "pricingLimitsId": "ergo-1.0"
+      },
+      "vendor": "Amazon",
+      "category": "opensource",
+      "blurb": "1M context, adjustable reasoning, tool calling",
+      "launchedAt": "2026-12-01",
+      "releaseDate": null,
+      "releaseDateNote": "releaseDate is unpublished on the plan-page RSC payload ($undefined); only launchedAt 2026-12-01 is published.",
+      "minPlanName": "Go",
+      "contextWindow": 1048576,
+      "reasoning": true,
+      "vision": false,
+      "scored": false,
+      "scoreNote": "intelligenceIndex and codingIndex are both unpublished ($undefined); the model is shown as not yet scored.",
+      "availability": {
+        "individual-go": true,
+        "individual-go-v1": true,
+        "individual-goat": true,
+        "individual-pro": true,
+        "individual-pro-v1": true,
+        "individual-provider": true,
+        "individual-max": true,
+        "individual-ultra": true,
+        "teams-pro": true,
+        "all": true
+      },
+      "threePartPrice": {
+        "unit": "USD / MTok",
+        "inputPerMTokUsd": 1,
+        "outputPerMTokUsd": 3,
+        "cachedReadPerMTokUsd": 0.03,
+        "cacheWritePerMTokUsd": 1.25,
+        "rscBlendedCostPerMTok": 1.5,
+        "rscAgentLoopInputPerMTok": 0.32100000000000006,
+        "blendedNote": "blendedCostPerMTok and agentLoopInputPerMTok are transcribed from the plan-page RSC payload as published; they are not computed or rounded in this file."
+      },
+      "renderedTableRow": {
+        "note": "Plan-page rendered models table row for this model, read field by field.",
+        "context": "1M",
+        "input": "$1.00",
+        "output": "$3.00",
+        "cachedRead": "$0.03",
+        "cacheWrite": "$1.25",
+        "credits": "$20"
+      },
+      "monthlyCredits": {
+        "goatBudgetUsd": 20,
+        "creditsColumnDisplay": "$20",
+        "planBudgetUsd": {
+          "go": 6,
+          "goat": 20,
+          "pro": 30
+        },
+        "planAllowanceUsd": {
+          "go": 6,
+          "goat": 20,
+          "pro": 30
+        }
+      },
+      "requestShape": {
+        "inputTokens": 800,
+        "outputTokens": 200,
+        "cacheReadTokens": 50000,
+        "source": "plan-page RSC budgetUsd row shape block"
+      },
+      "officialRequestEstimates": {
+        "note": "Official estimated-requests table on the GOAT plan page. This file does not label the three columns beyond the repository's usual 5h / week / month reading of that table, and does not recompute them from the four-part price.",
+        "per5h": 1380,
+        "perWeek": 3450,
+        "perMonth": 6900,
+        "rowAsPublished": "Ergo 1.0 1,380 3,450 6,900"
+      },
+      "deal": null,
+      "dealNote": "The plan-page Deals sentence is unchanged: 'Qwen 4 Max, Tencent Hy4 Flash and Inkling 2 Mini start at $15.' Ergo 1.0 is not named in that sentence. Its own credits column is $20, with no deal object in the RSC payload (deal is unpublished / $undefined).",
+      "scheduledChange": null,
+      "scheduledChangeNote": "scheduledChange is unpublished in the plan-page RSC payload ($undefined).",
+      "timeOfDay": null,
+      "timeOfDayNote": "timeOfDay is unpublished in the plan-page RSC payload ($undefined).",
+      "caps": {
+        "text": true,
+        "vision": false,
+        "reasoning": true
+      }
+    }
+  },
+  "notAdopted": {
+    "reason": "Adding a command_code_goat × ergo-1.0 adopted row requires a COMMAND_CODE_GOAT_MODELS entry in scripts/build_adopted.py. This PR only records the official catalog evidence.",
+    "scriptsChangeRequired": true
+  },
+  "otherObservations": [
+    {
+      "topic": "Public /pricing page changelog is a product release, not a price or quota change",
+      "observation": "The public /pricing page does not list a dedicated price row for Ergo 1.0, and the visible dollar-amount set on /pricing is unchanged. The GOAT card still says '+ 17 more models'. nowMs moved 1796092794123 -> 1796178780916. totalReleases moved 441 -> 442, and the visible changelog is now v1.93.6 (adds /autocompact and cmd acp usage fields). Those changelog entries are product/UI releases, not pricing or quota changes.",
+      "note": "Recorded only; no adopted value changed."
+    },
+    {
+      "topic": "RSC rates pointer index shift for Jev 1.14.0 is not a price-table change",
+      "observation": "The Jev 1.14.0 RSC rates pointer index moved from rows:64 to rows:65 because one row was inserted ahead of it. The referenced rate table itself is unchanged.",
+      "note": "Recorded only. This is a pointer/index shift caused by the inserted Ergo 1.0 row, not a rates change, so ratesChanged stays false for this capture."
+    },
+    {
+      "topic": "Existing paid GOAT rows and Deals/Free counts unchanged",
+      "observation": "No other already-listed paid GOAT row changed its budgetUsd, rates or request shape. GLM-5.3 still shows budgetUsd 70. The Deals sentence is unchanged. Deals stayed 3 and Free stayed 2. The pricing-limits named rows grew 109 -> 110 with exactly one addition (this model).",
+      "note": "Recorded only; no adopted value changed."
+    },
+    {
+      "topic": "Shared-pool wording unchanged",
+      "observation": "Shared-pool wording is still up to $20 / $50 / $100 on the plan page, and GOAT “up to $100” on pricing-limits and /pricing. The hardcoded $70 shared-pool constant in scripts/build_adopted.py is not changed here and is left to upstream.",
+      "note": "Recorded only; no script or adopted value changed."
+    },
+    {
+      "topic": "MOAT pages — untracked channel",
+      "observation": "docs/moat now lists Ergo 1.0 and shows the list prices $1.00 / $3.00 / $0.03 / $1.25 in the visible table; no separate -10% discounted figures were visible for this row. The /moat landing page visible text moved from '[show all 105 models]' to '[show all 106 models]'. MOAT is not a tracked channel in this repository; this is snapshot-only and is not turned into a research row beyond this note.",
+      "note": "Recorded only; no adopted value changed and no MOAT PR."
+    },
+    {
+      "topic": "Scope boundary — no leaderboard/score data",
+      "observation": "No leaderboard, score, or OpenCode Go data is restated as an adopted value in this file.",
+      "note": "Recorded only; no adopted value changed."
+    }
+  ],
+  "sharedPoolUnchanged": {
+    "planPage": "up to $20 of usage in any 5 hours, $50 weekly, $100 monthly",
+    "pricingLimits": {
+      "goat": "Up to $100",
+      "pro": "Up to $110"
+    },
+    "note": "Shared-pool wording is unchanged from 2026-12-01. The hardcoded scripts/build_adopted.py shared-pool constant is left to upstream and is not changed here."
+  },
+  "computationNote": "This file computes no monthlyYi, no blended per-MTok price, no per-model token allowance and no adopted value; all numbers are transcribed as published on the GOAT plan page, the pricing-limits page and /pricing. No ratio or rescaling is used to derive the plan-page estimated-requests figures from the four-part price. No command_code_goat × ergo-1.0 adopted row is added.",
+  "relatedFiles": [
+    "goat-step5-round1-2026-12-01.json"
+  ],
+  "confidence": "medium",
+  "confidenceNote": "Official Command Code GOAT plan page, pricing-limits page and public /pricing page captured on 2026-12-02 and compared with the 2026-12-01 captures of the same URLs. Medium because subscription catalogs can change without a durable official changelog for each model row.",
+  "basis": "official"
+}

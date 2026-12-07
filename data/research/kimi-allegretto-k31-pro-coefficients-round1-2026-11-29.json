@@ -1,0 +1,738 @@
+{
+  "collectedAt": "2026-11-29",
+  "collectionMethod": "Contributor's own paid (not gifted) legacy Kimi membership (Allegretto, CNY 199 tier). Controlled probes against the Kimi Code API (https://api.kimi.com/coding/v1, streaming chat completions), polling GET /coding/v1/usages after every request until two consecutive readings agree, then logging the 5-hour and 7-day Code-window used_ratio (4 decimals). Each model gets three orthogonal request types: (1) uncached input: a fresh random prefix of N x 256 tokens plus a short question, 32 output tokens; (2) cache hits: the same prefix re-sent H times, 16 output tokens; (3) long output: a short prompt, 2048 output tokens. Token counts come from the API usage fields, never from a tokenizer estimate. Fit: a linear program (HiGHS) with one constraint per checkpoint, |u0 + sum(cumulative tokens x coefficient) - reading| <= 0.5e-4, one free starting value u0 per contiguous log segment, giving a central solution and a strict feasible interval per coefficient with no prior on the input / cache / output ratios. A closed-form fit over the 5-hour and 7-day readings together gives the overall scale against the stated coefficients. The account was not used for anything else while probing. Default sequence: prefix 160 blocks (~41K tokens), 2 cache hits, 1 long output. Research-only: no adopted row is generated and no adopted value is changed.",
+  "sources": [
+    "Contributor probe logs, JSON Lines, one record per request (model, prompt / cached / completion / reasoning tokens, 5-hour and 7-day used_ratio before and after, window reset times). 11 logs from 2026-11-03 to 2026-11-28 (Beijing time). Raw logs are private; representative steps are reproduced under observed.representativeSteps.",
+    "Contributor initial calibration of k3.1-pro on 2026-10-25 on the same account, from the same /usages 4-decimal readings. It gave the stated coefficients below and is published in floor 20 of the Linux Do Allegretto thread (https://linux.do/t/topic/3071240/20); the raw log was not kept.",
+    "Linux Do thread recording the same Allegretto measurements: https://linux.do/t/topic/3071240. It has the 2026-10-25 calibration, the dated retests from 2026-11-03 to 11-21 with per-date fits, the K2.8 Preview half-price period and the probe tool. Last updated 2026-11-21; the 2026-11-28 list-price result is in this file.",
+    "Linux Do forum post with Allegro measurements by the same LP method, 2026-10-24/25: https://linux.do/t/topic/3070992. The contributor's 2026-10-25 k3.1-pro coefficients fall inside the forum's corrected Allegro feasible intervals x 3 on all three items (input [0.2805, 0.2819], cache read [0.001398, 0.001440], output [2.246, 2.261]).",
+    "Cross-checked against this repository's own evidence: kimi-allegretto-quota-round2-2026-10-27.json, kimi199-k31-pro-highspeed-local-round1-2026-10-24.json, kimi-k31-pro-highspeed-local-round2-2026-11-02.json, kimi-allegro-weekly-panel-x-2026-11-02.json (issue 182)."
+  ],
+  "scope": "Per-token quota coefficients on a legacy v1 Allegretto account for k3.1-pro, k3.1-pro-highspeed and kimi-for-coding (K2.8 Preview), and the monthly allowance each implies at the project standard workload. All requests are below 256K context. K3 / k3-256k and K2.7 Code Highspeed were not measured by the contributor and are not proposed here.",
+  "adoptionStatus": "research-only; not adopted. adopted.csv has no kimi_allegretto_cn x kimi-k3.1-pro, x kimi-k3.1-pro-highspeed or x kimi-k2.8 row. Suggested rows are listed under proposedForMaintainer. Whether to add them, at which confidence, and what to do with the existing kimi-k3 row are left to the maintainer.",
+  "target": {
+    "plan": "Legacy Kimi membership, CNY 199 per month (Allegretto, v1)",
+    "subscription": "paid, not gifted (contributor statement)",
+    "planIdCandidate": "kimi_allegretto_cn",
+    "planIdBasis": "Every probe log carries both a 5-hour and a 7-day Code window. The v2 plans dropped the weekly limit (kimi-v2-plans-round1-2026-10-26.json), so this is a v1 account.",
+    "models": [
+      {
+        "apiModel": "k3.1-pro",
+        "label": "K3.1 Pro",
+        "servedModelCandidate": "kimi-k3.1-pro"
+      },
+      {
+        "apiModel": "k3.1-pro-highspeed",
+        "label": "K3.1 Pro Highspeed",
+        "servedModelCandidate": "kimi-k3.1-pro-highspeed"
+      },
+      {
+        "apiModel": "kimi-for-coding",
+        "label": "K2.8 Preview",
+        "servedModelCandidate": "kimi-k2.8",
+        "servedModelBasis": "Model now served behind kimi-for-coding; ID spelling follows scores-kimi-k28-round1-2026-09-11.json"
+      }
+    ]
+  },
+  "observed": {
+    "unit": "fraction of one 5-hour Code window consumed per 1M tokens; the 7-day coefficient is 1/5 of this",
+    "tokenSemantics": {
+      "uncachedInput": "prompt_tokens - cached_tokens",
+      "cacheRead": "cached_tokens, always a multiple of 256; any remainder below 256 is billed as uncached input",
+      "output": "completion_tokens, reasoning tokens included",
+      "cacheWrite": "not reported separately by the API; the uncached-input step is the one that populates the cache, so any cache-write cost is folded into the fitted input coefficient"
+    },
+    "coefficients": {
+      "k3.1-pro": {
+        "stated": {
+          "input": 0.281,
+          "cacheRead": 0.001407,
+          "output": 2.247
+        },
+        "statedBasis": "2026-10-25 calibration; unchanged since",
+        "pooledFit": {
+          "logs": "10 logs on 8 dates, 2026-11-03 ~ 2026-11-28",
+          "requests": 40,
+          "fiveHourConsumedPercent": 16.42,
+          "tokens": {
+            "uncachedInput": 411382,
+            "cacheRead": 819200,
+            "output": 21120
+          },
+          "input": {
+            "central": 0.28133,
+            "interval": [
+              0.27889,
+              0.28377
+            ]
+          },
+          "cacheRead": {
+            "central": 0.001452,
+            "interval": [
+              0.000231,
+              0.002672
+            ]
+          },
+          "output": {
+            "central": 2.2526,
+            "interval": [
+              2.2282,
+              2.2769
+            ]
+          },
+          "scaleVsStated": [
+            0.9988,
+            1.0048
+          ],
+          "fiveHourToSevenDayRatio": [
+            4.97,
+            5.06
+          ]
+        },
+        "perDateScaleVsStated": {
+          "2026-11-03": [
+            0.993,
+            1.0048
+          ],
+          "2026-11-04": [
+            0.9988,
+            1.0098
+          ],
+          "2026-11-05": [
+            0.993,
+            1.0048
+          ],
+          "2026-11-07": [
+            0.993,
+            1.0048
+          ],
+          "2026-11-12": [
+            0.993,
+            1.0048
+          ],
+          "2026-11-14": [
+            0.9987,
+            1.0098
+          ],
+          "2026-11-21": [
+            0.993,
+            1.0048
+          ],
+          "2026-11-28": [
+            0.993,
+            1.0048
+          ]
+        },
+        "structure": "output / input = 8.01x [7.85, 8.16]; cache read / input is pinned only loosely by 2 hits per probe (interval [0.00081, 0.00958]); the stated cache coefficient is input / 200"
+      },
+      "k3.1-pro-highspeed": {
+        "stated": {
+          "input": 0.562,
+          "cacheRead": 0.002814,
+          "output": 4.494
+        },
+        "statedBasis": "exactly 2 x k3.1-pro; confirmed by the 2026-11-14 probe",
+        "fit": {
+          "logs": "1 log, 2026-11-14 19:13 Beijing time",
+          "requests": 4,
+          "fiveHourConsumedPercent": 3.28,
+          "input": {
+            "central": 0.56023,
+            "interval": [
+              0.55775,
+              0.56271
+            ]
+          },
+          "cacheRead": {
+            "central": 0.002904,
+            "interval": [
+              0.001663,
+              0.004145
+            ]
+          },
+          "output": {
+            "central": 4.5052,
+            "interval": [
+              4.4562,
+              4.5542
+            ]
+          },
+          "scaleVsStated": [
+            0.9957,
+            1.0012
+          ],
+          "fiveHourToSevenDayRatio": [
+            4.91,
+            5.06
+          ]
+        }
+      },
+      "kimi-for-coding": {
+        "stated": {
+          "input": 0.2,
+          "cacheRead": 0.001,
+          "output": 2.0
+        },
+        "statedBasis": "List rate. Measured directly on 2026-11-28 after the half-price promotion ended, and at exactly 0.5x on all 7 probe dates during the promotion (2026-11-03 ~ 11-21). Both periods give the same coefficients.",
+        "listPriceFit": {
+          "logs": "1 log, 2026-11-28 16:38 Beijing time",
+          "requests": 4,
+          "fiveHourConsumedPercent": 1.26,
+          "input": {
+            "central": 0.20099,
+            "interval": [
+              0.19852,
+              0.20347
+            ]
+          },
+          "cacheRead": {
+            "central": 0.001576,
+            "interval": [
+              0.000335,
+              0.002817
+            ]
+          },
+          "output": {
+            "central": 1.989,
+            "interval": [
+              1.94,
+              2.038
+            ]
+          },
+          "scaleVsStated": [
+            0.9985,
+            1.0132
+          ],
+          "fiveHourToSevenDayRatio": [
+            4.85,
+            5.28
+          ]
+        },
+        "halfPricePooledFit": {
+          "logs": "9 logs on 7 dates, 2026-11-03 ~ 2026-11-21, during the half-price promotion",
+          "requests": 36,
+          "fiveHourConsumedPercent": 5.44,
+          "tokens": {
+            "uncachedInput": 370251,
+            "cacheRead": 737280,
+            "output": 16803
+          },
+          "input": {
+            "central": 0.10025,
+            "interval": [
+              0.09927,
+              0.10129
+            ]
+          },
+          "cacheRead": {
+            "central": 0.000547,
+            "interval": [
+              0.0,
+              0.000796
+            ]
+          },
+          "output": {
+            "central": 0.9989,
+            "interval": [
+              0.9889,
+              1.0191
+            ]
+          },
+          "scaleVsStated": [
+            0.4993,
+            0.5039
+          ],
+          "scaleVsStatedTimesTwo": [
+            0.9986,
+            1.0078
+          ],
+          "fiveHourToSevenDayRatio": [
+            4.81,
+            5.19
+          ],
+          "structure": "output / input = 9.96x [9.76, 10.27], the same ~10x as at list price"
+        },
+        "perDateScaleVsStated": {
+          "2026-11-03": [
+            0.4993,
+            0.5095
+          ],
+          "2026-11-04": [
+            0.4889,
+            0.5039
+          ],
+          "2026-11-05": [
+            0.4978,
+            0.5112
+          ],
+          "2026-11-07": [
+            0.4964,
+            0.5103
+          ],
+          "2026-11-12": [
+            0.4947,
+            0.5085
+          ],
+          "2026-11-14": [
+            0.4901,
+            0.5039
+          ],
+          "2026-11-21": [
+            0.4964,
+            0.5106
+          ],
+          "2026-11-28": [
+            0.9985,
+            1.0132
+          ]
+        },
+        "promotionHistory": "Every probe from 2026-11-03 to 2026-11-21 contains exactly 0.5x the list coefficients; the pooled half-price fit x 2 is [0.9986, 1.0078]. On 2026-11-28 the same sequence cost exactly twice as much, step by step (see representativeSteps), and the list-price fit is [0.9985, 1.0132]. Both periods agree on the same list coefficients, so K2.8 Preview rests on 8 probe dates and 40 requests, not on one date. Pooling across the promotion boundary without the 0.5 factor is infeasible, as expected."
+      }
+    },
+    "representativeSteps": {
+      "note": "Readings are used_ratio fractions (0.0116 = 1.16% of the window). Predicted deltas use the stated coefficients; for the 2026-11-21 half-price steps they use 0.5 x the stated coefficients.",
+      "k3.1-pro_2026-11-28": [
+        {
+          "step": "uncached input",
+          "timeBeijing": "2026-11-28 16:38:18",
+          "uncachedInput": 40976,
+          "cacheRead": 0,
+          "output": 32,
+          "reasoningTokensWithinOutput": 26,
+          "fiveHour": [
+            0.0,
+            0.0116
+          ],
+          "sevenDay": [
+            0.2005,
+            0.2028
+          ],
+          "delta5hObserved": 0.0116,
+          "delta5hPredictedFromCoefficients": 0.0116
+        },
+        {
+          "step": "cache hit 1",
+          "timeBeijing": "2026-11-28 16:38:25",
+          "uncachedInput": 16,
+          "cacheRead": 40960,
+          "output": 16,
+          "reasoningTokensWithinOutput": 13,
+          "fiveHour": [
+            0.0116,
+            0.0117
+          ],
+          "sevenDay": [
+            0.2028,
+            0.2028
+          ],
+          "delta5hObserved": 0.0001,
+          "delta5hPredictedFromCoefficients": 0.0001
+        },
+        {
+          "step": "cache hit 2",
+          "timeBeijing": "2026-11-28 16:38:31",
+          "uncachedInput": 16,
+          "cacheRead": 40960,
+          "output": 16,
+          "reasoningTokensWithinOutput": 13,
+          "fiveHour": [
+            0.0117,
+            0.0118
+          ],
+          "sevenDay": [
+            0.2028,
+            0.2029
+          ],
+          "delta5hObserved": 0.0001,
+          "delta5hPredictedFromCoefficients": 0.0001
+        },
+        {
+          "step": "long output",
+          "timeBeijing": "2026-11-28 16:39:37",
+          "uncachedInput": 132,
+          "cacheRead": 0,
+          "output": 2048,
+          "reasoningTokensWithinOutput": 1844,
+          "fiveHour": [
+            0.0118,
+            0.0164
+          ],
+          "sevenDay": [
+            0.2029,
+            0.2038
+          ],
+          "delta5hObserved": 0.0046,
+          "delta5hPredictedFromCoefficients": 0.0046
+        }
+      ],
+      "kimi-for-coding_2026-11-21_halfPrice": [
+        {
+          "step": "uncached input",
+          "timeBeijing": "2026-11-21 18:47:00",
+          "uncachedInput": 40976,
+          "cacheRead": 0,
+          "output": 32,
+          "reasoningTokensWithinOutput": 29,
+          "fiveHour": [
+            0.1417,
+            0.1459
+          ],
+          "sevenDay": [
+            0.0283,
+            0.0292
+          ],
+          "delta5hObserved": 0.0042,
+          "delta5hPredictedFromCoefficients": 0.0041
+        },
+        {
+          "step": "cache hit 1",
+          "timeBeijing": "2026-11-21 18:47:05",
+          "uncachedInput": 16,
+          "cacheRead": 40960,
+          "output": 16,
+          "reasoningTokensWithinOutput": 13,
+          "fiveHour": [
+            0.1459,
+            0.1459
+          ],
+          "sevenDay": [
+            0.0292,
+            0.0292
+          ],
+          "delta5hObserved": 0.0,
+          "delta5hPredictedFromCoefficients": 0.0
+        },
+        {
+          "step": "cache hit 2",
+          "timeBeijing": "2026-11-21 18:47:15",
+          "uncachedInput": 16,
+          "cacheRead": 40960,
+          "output": 16,
+          "reasoningTokensWithinOutput": 13,
+          "fiveHour": [
+            0.1459,
+            0.1459
+          ],
+          "sevenDay": [
+            0.0292,
+            0.0292
+          ],
+          "delta5hObserved": 0.0,
+          "delta5hPredictedFromCoefficients": 0.0
+        },
+        {
+          "step": "long output",
+          "timeBeijing": "2026-11-21 18:47:43",
+          "uncachedInput": 132,
+          "cacheRead": 0,
+          "output": 2048,
+          "reasoningTokensWithinOutput": 129,
+          "fiveHour": [
+            0.1459,
+            0.148
+          ],
+          "sevenDay": [
+            0.0292,
+            0.0296
+          ],
+          "delta5hObserved": 0.0021,
+          "delta5hPredictedFromCoefficients": 0.0021
+        }
+      ],
+      "kimi-for-coding_2026-11-28": [
+        {
+          "step": "uncached input",
+          "timeBeijing": "2026-11-28 16:39:43",
+          "uncachedInput": 40978,
+          "cacheRead": 0,
+          "output": 32,
+          "reasoningTokensWithinOutput": 29,
+          "fiveHour": [
+            0.0164,
+            0.0247
+          ],
+          "sevenDay": [
+            0.2038,
+            0.2054
+          ],
+          "delta5hObserved": 0.0083,
+          "delta5hPredictedFromCoefficients": 0.0083
+        },
+        {
+          "step": "cache hit 1",
+          "timeBeijing": "2026-11-28 16:39:47",
+          "uncachedInput": 18,
+          "cacheRead": 40960,
+          "output": 16,
+          "reasoningTokensWithinOutput": 13,
+          "fiveHour": [
+            0.0247,
+            0.0248
+          ],
+          "sevenDay": [
+            0.2054,
+            0.2055
+          ],
+          "delta5hObserved": 0.0001,
+          "delta5hPredictedFromCoefficients": 0.0001
+        },
+        {
+          "step": "cache hit 2",
+          "timeBeijing": "2026-11-28 16:39:52",
+          "uncachedInput": 18,
+          "cacheRead": 40960,
+          "output": 16,
+          "reasoningTokensWithinOutput": 13,
+          "fiveHour": [
+            0.0248,
+            0.0249
+          ],
+          "sevenDay": [
+            0.2055,
+            0.2055
+          ],
+          "delta5hObserved": 0.0001,
+          "delta5hPredictedFromCoefficients": 0.0001
+        },
+        {
+          "step": "long output",
+          "timeBeijing": "2026-11-28 16:40:09",
+          "uncachedInput": 132,
+          "cacheRead": 0,
+          "output": 2048,
+          "reasoningTokensWithinOutput": 2045,
+          "fiveHour": [
+            0.0249,
+            0.029
+          ],
+          "sevenDay": [
+            0.2055,
+            0.2063
+          ],
+          "delta5hObserved": 0.0041,
+          "delta5hPredictedFromCoefficients": 0.0041
+        }
+      ],
+      "k3.1-pro-highspeed_2026-11-14": [
+        {
+          "step": "uncached input",
+          "timeBeijing": "2026-11-14 19:13:08",
+          "uncachedInput": 40976,
+          "cacheRead": 0,
+          "output": 32,
+          "reasoningTokensWithinOutput": 27,
+          "fiveHour": [
+            0.6723,
+            0.6954
+          ],
+          "sevenDay": [
+            0.3602,
+            0.3648
+          ],
+          "delta5hObserved": 0.0231,
+          "delta5hPredictedFromCoefficients": 0.0232
+        },
+        {
+          "step": "cache hit 1",
+          "timeBeijing": "2026-11-14 19:13:16",
+          "uncachedInput": 16,
+          "cacheRead": 40960,
+          "output": 16,
+          "reasoningTokensWithinOutput": 16,
+          "fiveHour": [
+            0.6954,
+            0.6956
+          ],
+          "sevenDay": [
+            0.3648,
+            0.3649
+          ],
+          "delta5hObserved": 0.0002,
+          "delta5hPredictedFromCoefficients": 0.0002
+        },
+        {
+          "step": "cache hit 2",
+          "timeBeijing": "2026-11-14 19:13:20",
+          "uncachedInput": 16,
+          "cacheRead": 40960,
+          "output": 16,
+          "reasoningTokensWithinOutput": 13,
+          "fiveHour": [
+            0.6956,
+            0.6958
+          ],
+          "sevenDay": [
+            0.3649,
+            0.3649
+          ],
+          "delta5hObserved": 0.0002,
+          "delta5hPredictedFromCoefficients": 0.0002
+        },
+        {
+          "step": "long output",
+          "timeBeijing": "2026-11-14 19:13:35",
+          "uncachedInput": 131,
+          "cacheRead": 0,
+          "output": 2048,
+          "reasoningTokensWithinOutput": 2048,
+          "fiveHour": [
+            0.6958,
+            0.7051
+          ],
+          "sevenDay": [
+            0.3649,
+            0.3668
+          ],
+          "delta5hObserved": 0.0093,
+          "delta5hPredictedFromCoefficients": 0.0093
+        }
+      ]
+    }
+  },
+  "calculation": {
+    "formula": "monthly tokens = 25 / (0.025 x input + 0.97 x cacheRead + 0.005 x output) x 1M, using the standardTokenMix in conventions.json",
+    "windowMultiplier": "25 = 5 five-hour windows per 7-day pool (measured here: 5-hour / 7-day ratio [4.97, 5.06]) x 5 seven-day pools per month (the Kimi subscription panel shows the 7-day limit as 20% of the monthly quota; CONVENTIONS.md section 2; 5.005 on the maintainer's 2026-10-27 tiles).",
+    "relationToProjectConvention": "The project converts a token-breakdown sample to list-price worth, divides by the percentage, and divides by the standard-mix blended list price. For a sample that happens to sit exactly at the standard mix, that gives the same number as this formula. The coefficients are the pool's own burn rates, so this route needs no list price and does not depend on the sample's own mix. Kimi's in-plan weights differ from its API list price: cache read is input / 200 in the plan and input / 10 at list price.",
+    "results": {
+      "k3.1-pro": {
+        "blendedCoefficientPerMTok": 0.019625,
+        "fiveHourTokens": 50960000,
+        "sevenDayTokens": 254800000,
+        "monthlyTokens": 1274000000,
+        "monthlyYi": 12.74,
+        "monthlyYiRangeFromScaleInterval": [
+          12.68,
+          12.75
+        ],
+        "usdPerMTokAt39": 0.030612
+      },
+      "k3.1-pro-highspeed": {
+        "blendedCoefficientPerMTok": 0.03925,
+        "fiveHourTokens": 25480000,
+        "sevenDayTokens": 127400000,
+        "monthlyTokens": 637000000,
+        "monthlyYi": 6.37,
+        "monthlyYiRangeFromScaleInterval": [
+          6.36,
+          6.4
+        ],
+        "usdPerMTokAt39": 0.061224
+      },
+      "kimi-for-coding": {
+        "blendedCoefficientPerMTok": 0.01597,
+        "fiveHourTokens": 62620000,
+        "sevenDayTokens": 313100000,
+        "monthlyTokens": 1565000000,
+        "monthlyYi": 15.65,
+        "monthlyYiRangeFromScaleInterval": [
+          15.45,
+          15.68
+        ],
+        "usdPerMTokAt39": 0.02492
+      }
+    },
+    "sensitivity": {
+      "cacheReadShareOfBlend": 0.07,
+      "k3.1-pro_monthlyYiIfCacheReadAtPooledIntervalEnds": [
+        11.99,
+        13.53
+      ],
+      "k3.1-pro_monthlyYiIfCacheRead0.00146": 12.71,
+      "k3.1-pro_monthlyYiIfCacheRead0.00155": 12.65,
+      "note": "Cache read is ~7% of the standard-mix burn, so it is the least constrained item that matters. The maintainer panel cross-checks below fit best with cache read ~4-10% above input / 200 (about 0.00146-0.00155 for k3.1-pro). That would lower the k3.1-pro month from 12.74 to 12.65-12.71 yi."
+    }
+  },
+  "crossChecks": {
+    "note": "The stated coefficients applied to samples already archived in this repository. Prediction vs observed panel reading.",
+    "maintainerAllegretto_2026-10-27": {
+      "file": "kimi-allegretto-quota-round2-2026-10-27.json",
+      "sample": "k3.1-pro: 36.7M cache read + 548K input + 120K output (screenshot rounding)",
+      "predictedMonthlyPercent": 1.9,
+      "observedMonthlyPercent": 1.92,
+      "predictedSevenDayPercent": 9.51,
+      "observedSevenDayPercent": 9.61,
+      "giftedVsPaid": "The maintainer's account is a gifted Allegretto; the contributor's is paid. kimi-allegretto-quota-round2 lists 'whether gifted accounts share the same pool size' as open. Coefficients from the paid account reproduce the gifted panel within 1%, so on this evidence gifted and paid Allegretto burn the same pool at the same rate.",
+      "sampleMix": {
+        "cacheRead": 0.9821,
+        "input": 0.0147,
+        "output": 0.0032
+      },
+      "monthlyRawTokensAtThisSampleMix": {
+        "yi": 19.66,
+        "adoptedRawYi": 19.46,
+        "note": "At the sample's own mix the coefficients give 19.66 yi, within 1.0% of the adopted raw 19.46. At the standard mix the same pool is 12.74 yi. The gap is the mix normalisation alone (98.2% vs 97% cache read)."
+      }
+    },
+    "highspeedLocal_2026-10-24": {
+      "file": "kimi199-k31-pro-highspeed-local-round1-2026-10-24.json",
+      "sample": "666,126 uncached + 15,206,144 cache read + 88,467 output",
+      "predictedFiveHourPercent": 81.47,
+      "observedFiveHourPercent": 81.64,
+      "predictedSevenDayPercent": 16.29,
+      "observedSevenDayPercent": 16.33
+    },
+    "highspeedLocal_2026-11-02": {
+      "file": "kimi-k31-pro-highspeed-local-round2-2026-11-02.json",
+      "sample": "272,177 uncached + 4,869,632 cache read + 29,211 output",
+      "predictedFiveHourPercent": 29.79,
+      "observedFiveHourPercent": "30 (integer panel)"
+    },
+    "allegroIssue182_2026-11-02": {
+      "file": "kimi-allegro-weekly-panel-x-2026-11-02.json",
+      "sample": "Allegro x k3.1-pro: 761.6M cache read + 23.3M input + 2.2M output",
+      "assumption": "Allegro pool = 3 x Allegretto pool (Allegretto coefficients = 3 x Allegro, from the 2026-10-25 calibration against the Linux Do Allegro data)",
+      "predictedWeeklyPercent": 83.7,
+      "observedWeeklyPercent": 99,
+      "note": "Not reproduced: 83.7% predicted vs 99% shown. The issue author said other conversation usage is not in the token breakdown, which would push the panel above the prediction. Recorded as a conflict, not as support."
+    }
+  },
+  "comparisonToAdopted": {
+    "kimi_allegretto_cn x kimi-k3 (19.46 yi, measured / raw)": "Its sample is k3.1-pro, not K3, and it is not normalised to the standard workload (see crossChecks). K3 itself was not measured by the contributor. A derivation from the forum Allegro data x 3 (input 0.3300 / cache read 0.001647 / output 2.651, <=256K) gives 10.82 yi at the standard mix; low confidence, not proposed.",
+    "kimi_allegro_cn x kimi-k3 (37.95 yi, standard) vs kimi_allegretto_cn": "DECISIONS.md 2026-11-08 records the Allegro / Allegretto ratio as 1.95x against the official 60/20 = 3x. That compares a standard-normalised 37.95 with a raw 19.46. Against 12.74 the ratio is 2.98x, in line with 60/20 and with the 3x the contributor measured against the forum Allegro data.",
+    "kimi_allegretto_cn x kimi-k2.7-code (15.68 yi, raw, V2EX 2026-08-20)": "Different model. K2.8 Preview now serves kimi-for-coding. Its 15.65 yi at the standard mix is listed for reference only.",
+    "kimi-k3.1-pro-highspeed": "No adopted row; DECISIONS.md says Highspeed has no adoptable value. The coefficients reproduce both archived local Highspeed samples within 0.3 percentage points.",
+    "derived rows": "Moderato, Allegro and the v2 half-rows are not addressed here."
+  },
+  "proposedForMaintainer": [
+    {
+      "plan_id": "kimi_allegretto_cn",
+      "served_model": "kimi-k3.1-pro",
+      "monthly_tokens": 1274000000,
+      "monthly_yi": 12.74,
+      "real_usd_per_mtok": 0.030612,
+      "workload": "standard",
+      "data_date": "2026-11-03~2026-11-28",
+      "data_date_kind": "sample",
+      "confidenceSuggestion": "high (controlled measurement on 8 dates, scale interval within +-0.5%, reproduces the maintainer's 2026-10-27 panel within 1%); maintainer to grade"
+    },
+    {
+      "plan_id": "kimi_allegretto_cn",
+      "served_model": "kimi-k3.1-pro-highspeed",
+      "monthly_tokens": 637000000,
+      "monthly_yi": 6.37,
+      "real_usd_per_mtok": 0.061224,
+      "workload": "standard",
+      "data_date": "2026-11-14",
+      "data_date_kind": "sample",
+      "confidenceSuggestion": "medium-high (one probe date, but exactly 2 x k3.1-pro and reproduces two archived local samples); maintainer to grade"
+    },
+    {
+      "plan_id": "kimi_allegretto_cn",
+      "served_model": "kimi-k2.8",
+      "monthly_tokens": 1565000000,
+      "monthly_yi": 15.65,
+      "real_usd_per_mtok": 0.02492,
+      "workload": "standard",
+      "data_date": "2026-11-03~2026-11-28",
+      "data_date_kind": "sample",
+      "confidenceSuggestion": "high (8 probe dates: 7 at exactly 0.5x during the promotion, 1 at list price after it, all on the same coefficients); maintainer to grade"
+    }
+  ],
+  "whatWouldUpgradeThisSample": [
+    "Probes with more cache hits to pin the cache-read coefficient directly instead of through the input / 200 structure.",
+    "A probe above 256K context."
+  ],
+  "confidence": "high candidate for the k3.1-pro and K2.8 Preview per-token coefficients (8 probe dates each); Highspeed rests on one probe date plus two archived local samples. Maintainer to grade.",
+  "basis": "contributor_controlled_probe + api_usage_readings",
+  "redaction": "No API key, account identifier, prompt or response text. Probe prompts are random filler. Only token counts, timestamps and window used ratios are reproduced."
+}

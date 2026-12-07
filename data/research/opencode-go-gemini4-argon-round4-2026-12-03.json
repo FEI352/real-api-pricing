@@ -1,0 +1,125 @@
+{
+  "collectedAt": "2026-12-03",
+  "collectionMethod": "Manual capture around 10:38-10:45 Beijing time / 02:38-02:45Z on 2026-12-03 of the official OpenCode Go landing page (https://opencode.ai/console/go and https://opencode.ai/go), the models API (https://opencode.ai/inference/go/v1/models), the documentation markdown (https://opencode.ai/docs/console/go.md) and the console changelog RSS (https://opencode.ai/console/changelog/rss.xml). All surfaces were compared against the 2026-12-02 captures of the same URLs. Every price, limit and estimate below is transcribed as published. Research-only — no adopted value changed, no script changed, no chart or site change.",
+  "sources": [
+    "https://opencode.ai/console/go",
+    "https://opencode.ai/go",
+    "https://opencode.ai/inference/go/v1/models",
+    "https://opencode.ai/docs/console/go.md",
+    "https://opencode.ai/console/changelog/rss.xml"
+  ],
+  "scope": "OpenCode Go official catalog only. On 2026-12-03 the models API and the Go landing page both halved Gemini 4 Argon's monthly limits. models-API go.monthly_usage moved Go $30 -> $15, Go Plus $120 -> $60, Teams $35 -> $20. Landing monthly limits moved Go $30 / Plus $120 -> Go $15 / Plus $60, and the landing 5-hour estimates moved 283 / 1,130 -> 142 / 566. The three-part list price is unchanged at $4 / $20 / cached $0.20. Docs markdown is byte-identical to 2026-12-02 and still contains the expired '50% discount applies through November 30, 2026' sentence. Catalog size stayed 35. No adopted value is changed.",
+  "previousCapture": {
+    "capturedAt": "2026-12-02",
+    "file": "opencode-go-beam-landing-round1-2026-12-02.json",
+    "relatedPriorArgonFile": "opencode-go-gemini4-argon-round3-2026-11-30.json",
+    "note": "The immediately preceding official-page capture used for today's comparison is the 2026-12-02 snapshot. That capture already recorded the landing 5-hour estimate catch-up 566 / 2,260 -> 283 / 1,130 with monthly limits still $30 / $120, matching the 2026-11-30 list-price models-API monthly_usage of $30 / $120 / $35.",
+    "baselineValues": {
+      "gemini4Argon": {
+        "modelsApiMonthlyUsage": {
+          "go": 30,
+          "go-plus": 120,
+          "go-teams": 35
+        },
+        "modelsApiCost": {
+          "inputPerMTokUsd": 4,
+          "outputPerMTokUsd": 20,
+          "cachedReadPerMTokUsd": 0.2
+        },
+        "landingEstimatedRequests5h": {
+          "go": 283,
+          "goPlus": 1130
+        },
+        "landingMonthlyLimit": {
+          "go": 30,
+          "goPlus": 120
+        }
+      }
+    }
+  },
+  "adoptionStatus": "research-only; not adopted; existing opencode_go × gemini-4-argon-contributor adopted row remains at its $30-based value of 0.761 亿, left to maintainer review",
+  "observed": {
+    "gemini4ArgonMonthlyLimitCut": {
+      "change": "Official Gemini 4 Argon monthly limits halved on both the models API and the Go landing page. models-API go.monthly_usage moved $30 / $120 / $35 -> $15 / $60 / $20. Landing monthly limits moved $30 / $120 -> $15 / $60. Landing 5-hour estimates moved 283 / 1,130 -> 142 / 566. List prices are unchanged.",
+      "modelId": "gemini-4-argon",
+      "canonicalId": "google/gemini-4-argon",
+      "displayName": "Gemini 4 Argon",
+      "previous": {
+        "capturedAt": "2026-12-02",
+        "modelsApiMonthlyUsage": {
+          "go": 30,
+          "go-plus": 120,
+          "go-teams": 35
+        },
+        "modelsApiCost": {
+          "inputPerMTokUsd": 4,
+          "outputPerMTokUsd": 20,
+          "cachedReadPerMTokUsd": 0.2,
+          "audioInputPerMTokUsd": 4
+        },
+        "landingEstimatedRequests5h": {
+          "go": 283,
+          "goPlus": 1130,
+          "rowAsPublished": "Gemini 4 Argon 283 1,130 Go: 283; Go Plus: 1,130"
+        },
+        "landingMonthlyLimit": {
+          "go": 30,
+          "goPlus": 120,
+          "rowAsPublished": "Go: $30; Go Plus: $120"
+        }
+      },
+      "current": {
+        "capturedAt": "2026-12-03",
+        "modelsApiMonthlyUsage": {
+          "go": 15,
+          "go-plus": 60,
+          "go-teams": 20
+        },
+        "modelsApiCost": {
+          "inputPerMTokUsd": 4,
+          "outputPerMTokUsd": 20,
+          "cachedReadPerMTokUsd": 0.2,
+          "audioInputPerMTokUsd": 4
+        },
+        "landingEstimatedRequests5h": {
+          "go": 142,
+          "goPlus": 566,
+          "rowAsPublished": "Gemini 4 Argon 142 566 Go: 142; Go Plus: 566"
+        },
+        "landingMonthlyLimit": {
+          "go": 15,
+          "goPlus": 60,
+          "rowAsPublished": "Go: $15; Go Plus: $60"
+        }
+      },
+      "teamsNote": "The Teams $20 figure is published on the models API and is still not shown on the landing page, which only lists Go and Go Plus.",
+      "docsDiscountSentenceUnchanged": "**Gemini 4 Argon:** The 50% discount applies through November 30, 2026.",
+      "docsDiscountNote": "This sentence is unchanged from the 2026-12-02 capture. The date has already passed; the models API moved to list prices on 2026-11-30 (recorded in opencode-go-gemini4-argon-round3-2026-11-30.json). Today's change is a monthly-limit cut at the same list price, not a return of that discount.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/inference/go/v1/models — cost and go.monthly_usage for gemini-4-argon",
+        "https://opencode.ai/docs/console/go.md"
+      ]
+    }
+  },
+  "otherObservations": [
+    {
+      "topic": "RSS, docs, catalog size, plan prices and other landing limits unchanged",
+      "observation": "The console changelog RSS is byte-identical to 2026-12-02 (latest item still 2026-11-14 'Pay for Go with WeChat Pay'). docs/console/go.md and the docs HTML are byte-identical. Models-API catalog size stayed 35; after stripping the catalog-wide created timestamp (1796178782 -> 1796265562), gemini-4-argon monthly_usage is the only field change on any same-id model. Landing still says 'View all 29 models'. GLM-5.3 landing figures stayed 5h 2,640 / 5,280 and monthly $200 / $400. Step 5 stayed 5h 426 / 1,700 and monthly $15 / $60. Kimi K3.1 Pro stayed 5h 588 / 1,180 and monthly $60 / $120. Plan prices stayed Go $10 / Plus $40 / Teams $20. DeepSeek ZDR wording is still through December 31, 2026. https://opencode.ai/docs/v2/docs/console/go is still a 302 then 404; the authoritative docs page remains /docs/console/go.",
+      "note": "Recorded only; no adopted value changed."
+    }
+  ],
+  "notAdopted": {
+    "reason": "The existing opencode_go × gemini-4-argon-contributor adopted row is still based on the $30 monthly limit (0.761 亿). Updating it to the new $15 official limit would change adopted.csv / scripts and is left to maintainer review.",
+    "scriptsChangeRequired": false,
+    "adoptedValueWouldChange": true
+  },
+  "computationNote": "This file computes no monthlyYi, no blended per-MTok price, no per-model token allowance and no adopted value; all numbers are transcribed as published on the models API and the Go landing page. The existing opencode_go × gemini-4-argon-contributor adopted row remains at its $30-based value of 0.761 亿.",
+  "relatedFiles": [
+    "opencode-go-beam-landing-round1-2026-12-02.json",
+    "opencode-go-gemini4-argon-round3-2026-11-30.json"
+  ],
+  "confidence": "medium",
+  "confidenceNote": "Official OpenCode models API and Go landing page captured on 2026-12-03 and compared with the 2026-12-02 captures of the same URLs. Medium because subscription catalogs can change without a durable official changelog for each model row. The monthly-limit cut is published on both the models API and the landing page at the unchanged list price.",
+  "basis": "official"
+}

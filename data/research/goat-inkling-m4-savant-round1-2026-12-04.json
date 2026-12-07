@@ -1,0 +1,398 @@
+{
+  "collectedAt": "2026-12-04",
+  "collectionMethod": "Manual capture around 10:40-10:50 Beijing time / 02:40-02:50Z on 2026-12-04 of the official Command Code GOAT plan page (https://commandcode.ai/docs/plans/goat), the pricing-limits resource page (https://commandcode.ai/docs/resources/pricing-limits) and the public pricing page (https://commandcode.ai/pricing). https://commandcode.ai/plans/goat still 301-redirects to /docs/plans/goat. All surfaces were compared against the 2026-12-03 captures of the same URLs. Every price, limit, estimate and sentence below is transcribed as published. Research-only — no adopted row generated, no adopted value changed, no script changed, no chart or site change.",
+  "sources": [
+    "https://commandcode.ai/docs/plans/goat",
+    "https://commandcode.ai/docs/resources/pricing-limits",
+    "https://commandcode.ai/pricing"
+  ],
+  "scope": "Command Code GOAT official catalog only. Three new paid models observed on 2026-12-04: 'Inkling 2 Small' (slug inkling-2-small, plan-page id 'thinkingmachines/inkling-2-small', pricing-limits id 'inkling-2-small'), 'MiniMax M4' (slug minimax-m4, plan-page id 'minimax/minimax-m4', pricing-limits id 'minimax-m4'), and 'SubQ Savant 1.4' (slug subq-savant-1-4, plan-page id 'subquadratic/subq-savant-1.4', pricing-limits id 'subq-savant-1.4'). The plan-page counters moved All plans 109 -> 113, GOAT plan 78 -> 82, Deals 3 -> 4, Free 2 -> 3. The plan-page paid budgetUsd rows grew 68 -> 71. The pricing-limits named rows grew 111 -> 115 (the two extra named rows are the free Flint 1.1 and Beam 1.0 Contributor replacements/additions recorded under otherObservations). The Deals sentence now also names SubQ Savant 1.4: 'Qwen 4 Max, Tencent Hy4 Flash, Inkling 2 Mini, GLM-5.4 and SubQ Savant 1.4 start at $15.' Other previously listed paid GOAT models keep the same budgetUsd / rates / shape (GLM-5.3 stays at budgetUsd 70). Shared-pool wording did not change. No leaderboard/score data, no adopted.csv row.",
+  "previousCapture": {
+    "capturedAt": "2026-12-03",
+    "file": "goat-glm54-round1-2026-12-03.json",
+    "note": "The immediately preceding official-page capture used for today's comparison is the 2026-12-03 snapshot of docs/plans/goat, docs/resources/pricing-limits and /pricing. The related-file pointer above is the last stored Command Code GOAT research record from that same capture (GLM-5.4).",
+    "baselineValues": {
+      "inkling2Small": {
+        "present": false,
+        "paidRowPresent": false,
+        "note": "No paid 'Inkling 2 Small' row (plan-page id thinkingmachines/inkling-2-small, pricing-limits id inkling-2-small, slug inkling-2-small) existed in the official GOAT catalog on 2026-12-03."
+      },
+      "minimaxM4": {
+        "present": false,
+        "paidRowPresent": false,
+        "note": "No 'MiniMax M4' row (plan-page id minimax/minimax-m4, pricing-limits id minimax-m4, slug minimax-m4) existed in the official GOAT catalog on 2026-12-03."
+      },
+      "subqSavant14": {
+        "present": false,
+        "paidRowPresent": false,
+        "note": "No 'SubQ Savant 1.4' row (plan-page id subquadratic/subq-savant-1.4, pricing-limits id subq-savant-1.4, slug subq-savant-1-4) existed in the official GOAT catalog on 2026-12-03."
+      },
+      "goatModelCounters": {
+        "planPageAllPlansCount": 109,
+        "planPageGoatPlanCount": 78,
+        "planPageDealsCount": 3,
+        "planPageFreeCount": 2,
+        "planPagePaidBudgetUsdRowCount": 68,
+        "pricingLimitsNamedRowsCount": 111
+      },
+      "goatSharedPoolWording": {
+        "goat": "Up to $100",
+        "pro": "Up to $110"
+      },
+      "glm53": {
+        "rscBudgetUsd": 70,
+        "creditsColumnDisplay": "$70",
+        "note": "GLM-5.3 keeps budgetUsd 70 on both the 2026-12-03 and the 2026-12-04 plan-page payloads; its rates, request shape and timeOfDay are unchanged."
+      },
+      "dealsSentence": "Qwen 4 Max, Tencent Hy4 Flash, Inkling 2 Mini and GLM-5.4 start at $15."
+    },
+    "diff": {
+      "modelsAdded": [
+        "Inkling 2 Small",
+        "MiniMax M4",
+        "SubQ Savant 1.4"
+      ],
+      "modelsRemoved": [],
+      "budgetUsdChanged": false,
+      "ratesChanged": false,
+      "counterChange": {
+        "planPagePaidBudgetUsdRowCount": "68 -> 71",
+        "planPageAllPlansCount": "109 -> 113",
+        "planPageGoatPlanCount": "78 -> 82",
+        "planPageDealsCount": "3 -> 4",
+        "planPageFreeCount": "2 -> 3",
+        "pricingLimitsNamedRowsCount": "111 -> 115"
+      },
+      "note": "Compared with the 2026-12-03 capture of the same pages, the only paid GOAT catalog change is the addition of 'Inkling 2 Small', 'MiniMax M4' and 'SubQ Savant 1.4'. Every other paid GOAT row keeps the same budgetUsd / rates / shape; GLM-5.3 stays at budgetUsd 70. The pricing-limits catalog gained these three paid rows plus the free Flint 1.1 / Beam 1.0 Contributor rows, and dropped flint-v1.0:free. The Jev 1.14.0 RSC rates pointer index moved from rows:66 to rows:69 because three paid rows were inserted; that is not a rates change. The Deals $15 sentence now also names SubQ Savant 1.4. The Free counter moved 2 -> 3 because Flint was replaced by Flint 1.1 and Beam 1.0 Contributor was added; those free rows are recorded under otherObservations only."
+    }
+  },
+  "adoptionStatus": "research-only; not adopted; no command_code_goat × inkling-2-small / minimax-m4 / subq-savant-1.4 rows in adopted.csv yet — adding them requires COMMAND_CODE_GOAT_MODELS entries in scripts/build_adopted.py, left to maintainer review",
+  "observed": {
+    "paidModels": [
+      {
+        "name": "Inkling 2 Small",
+        "slug": "inkling-2-small",
+        "modelId": "thinkingmachines/inkling-2-small",
+        "idVariants": {
+          "planPageId": "thinkingmachines/inkling-2-small",
+          "apiId": "thinkingmachines/inkling-2-small",
+          "pricingLimitsId": "inkling-2-small"
+        },
+        "vendor": "Thinking Machines",
+        "vendorVariants": {
+          "planPage": "Thinking Machines",
+          "pricingLimits": "Thinking Machines"
+        },
+        "category": "opensource",
+        "blurb": "multimodal MoE reasoning with 1M context",
+        "launchedAt": "2026-12-03",
+        "releaseDate": null,
+        "releaseDateNote": "releaseDate is unpublished on the plan-page RSC payload ($undefined); only launchedAt 2026-12-03 is published.",
+        "minPlanName": "Go",
+        "contextWindow": 1000000,
+        "reasoning": true,
+        "vision": true,
+        "scored": false,
+        "scoreNote": "intelligenceIndex and codingIndex are both unpublished ($undefined); the model is shown as not yet scored.",
+        "availability": {
+          "individual-go": true,
+          "individual-go-v1": true,
+          "individual-goat": true,
+          "individual-pro": true,
+          "individual-pro-v1": true,
+          "individual-provider": true,
+          "individual-max": true,
+          "individual-ultra": true,
+          "teams-pro": true,
+          "all": true
+        },
+        "threePartPrice": {
+          "unit": "USD / MTok",
+          "inputPerMTokUsd": 0.3,
+          "outputPerMTokUsd": 1,
+          "cachedReadPerMTokUsd": 0.03,
+          "cacheWritePerMTokUsd": null,
+          "cacheWriteNote": "cacheWriteCost is unpublished on the plan-page RSC payload ($undefined). The rendered models table shows an em dash in the cache-write column.",
+          "rscBlendedCostPerMTok": 0.475,
+          "rscAgentLoopInputPerMTok": 0.11100000000000002,
+          "blendedNote": "blendedCostPerMTok and agentLoopInputPerMTok are transcribed from the plan-page RSC payload as published; they are not computed or rounded in this file."
+        },
+        "renderedTableRow": {
+          "note": "Plan-page rendered models table row for this model, read field by field.",
+          "context": "1M",
+          "input": "$0.30",
+          "output": "$1.00",
+          "cachedRead": "$0.03",
+          "cacheWrite": "—",
+          "credits": "$20"
+        },
+        "monthlyCredits": {
+          "goatBudgetUsd": 20,
+          "creditsColumnDisplay": "$20",
+          "planBudgetUsd": {
+            "go": 6,
+            "goat": 20,
+            "pro": 30
+          },
+          "planAllowanceUsd": {
+            "go": 6,
+            "goat": 20,
+            "pro": 30
+          },
+          "planBudgetNote": "pricing-limits planBudgetUsd / planAllowanceUsd match the plan-page GOAT credits column ($20). minPlanName is Go and availability.individual-go is true."
+        },
+        "requestShape": {
+          "inputTokens": 800,
+          "outputTokens": 200,
+          "cacheReadTokens": 50000,
+          "source": "plan-page RSC budgetUsd row shape block"
+        },
+        "officialRequestEstimates": {
+          "note": "Official estimated-requests table on the GOAT plan page. This file does not label the three columns beyond the repository's usual 5h / week / month reading of that table, and does not recompute them from the three-part price.",
+          "per5h": 2060,
+          "perWeek": 5150,
+          "perMonth": 10300,
+          "rowAsPublished": "Inkling 2 Small 2,060 5,150 10,300"
+        },
+        "deal": null,
+        "dealNote": "The model's own credits column is $20, so it is not one of the $15 Deals named in the plan-page sentence. Its RSC deal object is unpublished ($undefined).",
+        "scheduledChange": null,
+        "scheduledChangeNote": "scheduledChange is unpublished in the plan-page RSC payload ($undefined).",
+        "timeOfDay": null,
+        "timeOfDayNote": "timeOfDay is unpublished in the plan-page RSC payload ($undefined).",
+        "caps": {
+          "text": true,
+          "vision": true,
+          "reasoning": true
+        }
+      },
+      {
+        "name": "MiniMax M4",
+        "slug": "minimax-m4",
+        "modelId": "minimax/minimax-m4",
+        "idVariants": {
+          "planPageId": "minimax/minimax-m4",
+          "apiId": "minimax/minimax-m4",
+          "pricingLimitsId": "minimax-m4"
+        },
+        "vendor": "MiniMax",
+        "vendorVariants": {
+          "planPage": "MiniMax",
+          "pricingLimits": "MiniMax"
+        },
+        "category": "opensource",
+        "blurb": "flagship multimodal reasoning for long-horizon agents",
+        "launchedAt": "2026-12-03",
+        "releaseDate": null,
+        "releaseDateNote": "releaseDate is unpublished on the plan-page RSC payload ($undefined); only launchedAt 2026-12-03 is published.",
+        "minPlanName": "Go",
+        "contextWindow": 1000000,
+        "reasoning": true,
+        "vision": true,
+        "scored": false,
+        "scoreNote": "intelligenceIndex and codingIndex are both unpublished ($undefined); the model is shown as not yet scored.",
+        "availability": {
+          "individual-go": true,
+          "individual-go-v1": true,
+          "individual-goat": true,
+          "individual-pro": true,
+          "individual-pro-v1": true,
+          "individual-provider": true,
+          "individual-max": true,
+          "individual-ultra": true,
+          "teams-pro": true,
+          "all": true
+        },
+        "threePartPrice": {
+          "unit": "USD / MTok",
+          "inputPerMTokUsd": 0.8,
+          "outputPerMTokUsd": 3.1,
+          "cachedReadPerMTokUsd": 0.05,
+          "cacheWritePerMTokUsd": null,
+          "cacheWriteNote": "cacheWriteCost is unpublished on the plan-page RSC payload ($undefined). The rendered models table shows an em dash in the cache-write column.",
+          "rscBlendedCostPerMTok": 1.375,
+          "rscAgentLoopInputPerMTok": 0.275,
+          "blendedNote": "blendedCostPerMTok and agentLoopInputPerMTok are transcribed from the plan-page RSC payload as published; they are not computed or rounded in this file."
+        },
+        "renderedTableRow": {
+          "note": "Plan-page rendered models table row for this model, read field by field.",
+          "context": "1M",
+          "input": "$0.80",
+          "output": "$3.10",
+          "cachedRead": "$0.05",
+          "cacheWrite": "—",
+          "credits": "$20"
+        },
+        "monthlyCredits": {
+          "goatBudgetUsd": 20,
+          "creditsColumnDisplay": "$20",
+          "planBudgetUsd": {
+            "go": 6,
+            "goat": 20,
+            "pro": 30
+          },
+          "planAllowanceUsd": {
+            "go": 6,
+            "goat": 20,
+            "pro": 30
+          },
+          "planBudgetNote": "pricing-limits planBudgetUsd / planAllowanceUsd match the plan-page GOAT credits column ($20). minPlanName is Go and availability.individual-go is true."
+        },
+        "requestShape": {
+          "inputTokens": 800,
+          "outputTokens": 125,
+          "cacheReadTokens": 50000,
+          "source": "plan-page RSC budgetUsd row shape block"
+        },
+        "officialRequestEstimates": {
+          "note": "Official estimated-requests table on the GOAT plan page. This file does not label the three columns beyond the repository's usual 5h / week / month reading of that table, and does not recompute them from the three-part price.",
+          "per5h": 1130,
+          "perWeek": 2830,
+          "perMonth": 5670,
+          "rowAsPublished": "MiniMax M4 1,130 2,830 5,670"
+        },
+        "deal": null,
+        "dealNote": "The model's own credits column is $20, so it is not one of the $15 Deals named in the plan-page sentence. Its RSC deal object is unpublished ($undefined).",
+        "scheduledChange": null,
+        "scheduledChangeNote": "scheduledChange is unpublished in the plan-page RSC payload ($undefined).",
+        "timeOfDay": null,
+        "timeOfDayNote": "timeOfDay is unpublished in the plan-page RSC payload ($undefined).",
+        "caps": {
+          "text": true,
+          "vision": true,
+          "reasoning": true
+        }
+      },
+      {
+        "name": "SubQ Savant 1.4",
+        "slug": "subq-savant-1-4",
+        "modelId": "subquadratic/subq-savant-1.4",
+        "idVariants": {
+          "planPageId": "subquadratic/subq-savant-1.4",
+          "apiId": "subquadratic/subq-savant-1.4",
+          "pricingLimitsId": "subq-savant-1.4"
+        },
+        "vendor": "Subquadratic",
+        "vendorVariants": {
+          "planPage": "Subquadratic",
+          "pricingLimits": "Subquadratic"
+        },
+        "category": "opensource",
+        "blurb": "long-context reasoning model with 4M context",
+        "launchedAt": "2026-12-02",
+        "releaseDate": null,
+        "releaseDateNote": "releaseDate is unpublished on the plan-page RSC payload ($undefined); only launchedAt 2026-12-02 is published.",
+        "minPlanName": "Go",
+        "contextWindow": 4194304,
+        "reasoning": true,
+        "vision": true,
+        "scored": false,
+        "scoreNote": "intelligenceIndex and codingIndex are both unpublished ($undefined); the model is shown as not yet scored.",
+        "availability": {
+          "individual-go": true,
+          "individual-go-v1": true,
+          "individual-goat": true,
+          "individual-pro": true,
+          "individual-pro-v1": true,
+          "individual-provider": true,
+          "individual-max": true,
+          "individual-ultra": true,
+          "teams-pro": true,
+          "all": true
+        },
+        "threePartPrice": {
+          "unit": "USD / MTok",
+          "inputPerMTokUsd": 0.1,
+          "outputPerMTokUsd": 0.5,
+          "cachedReadPerMTokUsd": 0.01,
+          "cacheWritePerMTokUsd": null,
+          "cacheWriteNote": "cacheWriteCost is unpublished on the plan-page RSC payload ($undefined). The rendered models table shows an em dash in the cache-write column.",
+          "rscBlendedCostPerMTok": 0.2,
+          "rscAgentLoopInputPerMTok": 0.037000000000000005,
+          "blendedNote": "blendedCostPerMTok and agentLoopInputPerMTok are transcribed from the plan-page RSC payload as published; they are not computed or rounded in this file."
+        },
+        "renderedTableRow": {
+          "note": "Plan-page rendered models table row for this model, read field by field.",
+          "context": "4.2M",
+          "input": "$0.10",
+          "output": "$0.50",
+          "cachedRead": "$0.01",
+          "cacheWrite": "—",
+          "credits": "$15"
+        },
+        "monthlyCredits": {
+          "goatBudgetUsd": 15,
+          "creditsColumnDisplay": "$15",
+          "planBudgetUsd": {
+            "go": 6,
+            "goat": 15,
+            "pro": 25
+          },
+          "planAllowanceUsd": {
+            "go": 6,
+            "goat": 15,
+            "pro": 25
+          },
+          "planBudgetNote": "pricing-limits planBudgetUsd / planAllowanceUsd match the plan-page GOAT credits column ($15). minPlanName is Go and availability.individual-go is true."
+        },
+        "requestShape": {
+          "inputTokens": 800,
+          "outputTokens": 200,
+          "cacheReadTokens": 50000,
+          "source": "plan-page RSC budgetUsd row shape block"
+        },
+        "officialRequestEstimates": {
+          "note": "Official estimated-requests table on the GOAT plan page. This file does not label the three columns beyond the repository's usual 5h / week / month reading of that table, and does not recompute them from the three-part price.",
+          "per5h": 4410,
+          "perWeek": 11000,
+          "perMonth": 22100,
+          "rowAsPublished": "SubQ Savant 1.4 4,410 11,000 22,100"
+        },
+        "deal": null,
+        "dealNote": "The plan-page Deals sentence now reads 'Qwen 4 Max, Tencent Hy4 Flash, Inkling 2 Mini, GLM-5.4 and SubQ Savant 1.4 start at $15.' On 2026-12-03 that sentence did not name SubQ Savant 1.4. The model's own credits column is $15. Its RSC deal object is unpublished ($undefined).",
+        "scheduledChange": null,
+        "scheduledChangeNote": "scheduledChange is unpublished in the plan-page RSC payload ($undefined).",
+        "timeOfDay": null,
+        "timeOfDayNote": "timeOfDay is unpublished in the plan-page RSC payload ($undefined).",
+        "caps": {
+          "text": true,
+          "vision": true,
+          "reasoning": true
+        }
+      }
+    ]
+  },
+  "notAdopted": {
+    "reason": "Adding command_code_goat adopted rows for inkling-2-small, minimax-m4 and subq-savant-1.4 requires COMMAND_CODE_GOAT_MODELS entries in scripts/build_adopted.py. This PR only records the official catalog evidence.",
+    "scriptsChangeRequired": true
+  },
+  "otherObservations": [
+    {
+      "topic": "Public /pricing page metadata and model-count badges",
+      "observation": "The public /pricing page nowMs moved 1796265560276 -> 1796351863734. totalReleases stayed 443; no new product version string was visible. The visible dollar-amount set on /pricing is unchanged. The GOAT card moved '+ 17 more models' -> '+ 18 more models', and a separate visible count moved '+ 34 more models' -> '+ 35 more models'. Free marketing copy moved from 'Free on Flint' to 'Free on Flint 1.1' and 'Free on Beam 1.0 Contributor'. Shared-pool wording and plan prices are unchanged.",
+      "note": "Recorded only; not a price or quota change for previously listed paid models."
+    },
+    {
+      "topic": "Free catalog: Flint replaced by Flint 1.1; Beam 1.0 Contributor added",
+      "observation": "pricing-limits removed flint-v1.0:free and added flint-v1.1:free (plan-page slug flint-v1-1-free, id recursive/flint-v1.1:free, vendor Recursive, launchedAt 2026-12-02, all rates $0, minPlanName Go, tip 'Free while the free tier lasts. Up to 1000 requests a day. Not routed under ZDR.') plus beam-contributor:free (plan-page slug beam-contributor-free, id reflection/beam-contributor:free, vendor Reflection AI, launchedAt 2026-12-01, all rates $0, minPlanName Go, same free-tier tip). The plan-page Free counter moved 2 -> 3. These are free-tier rows with no paid GOAT credits, so they are not adopted and are not entered as paid research models.",
+      "note": "Recorded only; no adopted row and no scripts change."
+    },
+    {
+      "topic": "MOAT pages list the new models but have no repository channel",
+      "observation": "docs/moat lists the new paid models at published list prices and the new free models at $0. The /moat landing visible count moved '[show all 107 models]' -> '[show all 111 models]'. MOAT membership still has no channel in this repository, so this is snapshot-only.",
+      "note": "Recorded only; no PR for MOAT."
+    },
+    {
+      "topic": "Shared-pool wording and GLM-5.3 budget unchanged",
+      "observation": "Plan-page and pricing-limits shared-pool wording is still up to $20 / $50 / $100 (GOAT) and up to $110 on Pro. GLM-5.3 stays at budgetUsd 70. The $70 shared-pool constant in scripts/build_adopted.py is left unchanged.",
+      "note": "Left to upstream per standing decision; this file does not change scripts."
+    }
+  ],
+  "computationNote": "This file computes no monthlyYi, no blended per-MTok price, no per-model token allowance and no adopted value; all numbers are transcribed as published on the official pages. blendedCostPerMTok and agentLoopInputPerMTok are copied from the RSC payload as published.",
+  "relatedFiles": [
+    "goat-glm54-round1-2026-12-03.json"
+  ],
+  "confidence": "medium",
+  "confidenceNote": "Official Command Code plan, pricing-limits and pricing pages captured on 2026-12-04 and compared with the 2026-12-03 captures of the same URLs. Medium because subscription catalogs can change without a durable official changelog for each model row. All three new paid rows are published on both the plan page and pricing-limits, with matching three-part prices and GOAT credits.",
+  "basis": "official"
+}

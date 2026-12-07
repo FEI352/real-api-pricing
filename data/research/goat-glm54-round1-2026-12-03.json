@@ -1,0 +1,191 @@
+{
+  "collectedAt": "2026-12-03",
+  "collectionMethod": "Manual capture around 10:38-10:45 Beijing time / 02:38-02:45Z on 2026-12-03 of the official Command Code GOAT plan page (https://commandcode.ai/docs/plans/goat), the pricing-limits resource page (https://commandcode.ai/docs/resources/pricing-limits) and the public pricing page (https://commandcode.ai/pricing). https://commandcode.ai/plans/goat still 301-redirects to /docs/plans/goat. All surfaces were compared against the 2026-12-02 captures of the same URLs. Every price, limit, estimate and sentence below is transcribed as published. Research-only — no adopted row generated, no adopted value changed, no script changed, no chart or site change.",
+  "sources": [
+    "https://commandcode.ai/docs/plans/goat",
+    "https://commandcode.ai/docs/resources/pricing-limits",
+    "https://commandcode.ai/pricing"
+  ],
+  "scope": "Command Code GOAT official catalog only. One new paid model observed on 2026-12-03: 'GLM-5.4' (slug glm-5-4, plan-page id 'zai-org/GLM-5.4', pricing-limits id 'glm-5.4'). Vendor is published as 'Z AI' on the plan page and 'Z.ai' on pricing-limits, category opensource, blurb 'flagship GLM for coding and agents with 1M context', launchedAt 2026-12-01, releaseDate unpublished ($undefined), minPlanName GOAT, context 1,000,000 tokens, reasoning true, vision true, marked 'not yet scored' (intelligenceIndex and codingIndex unpublished). Priced $1.40 input / $4.40 output / $0.26 cached read per 1M tokens; cache write is unpublished (rendered as an em dash, RSC $undefined). GOAT per-model monthly credits budgetUsd 15 (credits column '$15'). pricing-limits planBudgetUsd / planAllowanceUsd = {go: 6, goat: 15, pro: 25}. Official estimated requests on the plan page: 203 / 5h, 507 / week, 1,010 / month (row as published 'GLM-5.4 203 507 1,010'). Availability has individual-go and individual-go-v1 false, and individual-goat / individual-pro / individual-pro-v1 / individual-provider / individual-max / individual-ultra / teams-pro / all true. The plan-page counters moved All plans 108 -> 109, GOAT plan 77 -> 78; Deals stayed 3 and Free stayed 2. The plan-page paid budgetUsd rows grew 67 -> 68. The pricing-limits named rows grew 110 -> 111. The Deals sentence now names this model: 'Qwen 4 Max, Tencent Hy4 Flash, Inkling 2 Mini and GLM-5.4 start at $15.' Other previously listed paid GOAT models keep the same budgetUsd / rates / shape (GLM-5.3 stays at budgetUsd 70). Shared-pool wording did not change. No leaderboard/score data, no adopted.csv row.",
+  "previousCapture": {
+    "capturedAt": "2026-12-02",
+    "file": "goat-ergo-round1-2026-12-02.json",
+    "note": "The immediately preceding official-page capture used for today's comparison is the 2026-12-02 snapshot of docs/plans/goat, docs/resources/pricing-limits and /pricing. The related-file pointer above is the last stored Command Code GOAT research record from that same capture (Ergo 1.0).",
+    "baselineValues": {
+      "glm54": {
+        "present": false,
+        "paidRowPresent": false,
+        "note": "No 'GLM-5.4' row (plan-page id zai-org/GLM-5.4, pricing-limits id glm-5.4, slug glm-5-4) existed in the official GOAT catalog on 2026-12-02."
+      },
+      "goatModelCounters": {
+        "planPageAllPlansCount": 108,
+        "planPageGoatPlanCount": 77,
+        "planPageDealsCount": 3,
+        "planPageFreeCount": 2,
+        "planPagePaidBudgetUsdRowCount": 67,
+        "pricingLimitsNamedRowsCount": 110
+      },
+      "goatSharedPoolWording": {
+        "goat": "Up to $100",
+        "pro": "Up to $110"
+      },
+      "glm53": {
+        "rscBudgetUsd": 70,
+        "creditsColumnDisplay": "$70",
+        "note": "GLM-5.3 keeps budgetUsd 70 on both the 2026-12-02 and the 2026-12-03 plan-page payloads; its rates, request shape and timeOfDay are unchanged."
+      },
+      "dealsSentence": "Qwen 4 Max, Tencent Hy4 Flash and Inkling 2 Mini start at $15."
+    },
+    "diff": {
+      "modelsAdded": [
+        "GLM-5.4"
+      ],
+      "modelsRemoved": [],
+      "budgetUsdChanged": false,
+      "ratesChanged": false,
+      "counterChange": {
+        "planPagePaidBudgetUsdRowCount": "67 -> 68",
+        "planPageAllPlansCount": "108 -> 109",
+        "planPageGoatPlanCount": "77 -> 78",
+        "planPageDealsCount": "3 -> 3",
+        "planPageFreeCount": "2 -> 2",
+        "pricingLimitsNamedRowsCount": "110 -> 111"
+      },
+      "note": "Compared with the 2026-12-02 capture of the same pages, the only paid GOAT catalog change is the addition of 'GLM-5.4'. Every other paid GOAT row keeps the same budgetUsd / rates / shape; GLM-5.3 stays at budgetUsd 70. The pricing-limits catalog gained exactly one named row, this model. The Jev 1.14.0 RSC rates pointer index moved from rows:65 to rows:66 because this row was inserted; that is not a rates change. The Deals $15 sentence now also names GLM-5.4."
+    }
+  },
+  "adoptionStatus": "research-only; not adopted; no command_code_goat × glm-5.4 row in adopted.csv yet — adding one requires a COMMAND_CODE_GOAT_MODELS entry in scripts/build_adopted.py, left to maintainer review",
+  "observed": {
+    "paidModel": {
+      "name": "GLM-5.4",
+      "slug": "glm-5-4",
+      "modelId": "zai-org/GLM-5.4",
+      "idVariants": {
+        "planPageId": "zai-org/GLM-5.4",
+        "apiId": "zai-org/GLM-5.4",
+        "pricingLimitsId": "glm-5.4"
+      },
+      "vendor": "Z AI",
+      "vendorVariants": {
+        "planPage": "Z AI",
+        "pricingLimits": "Z.ai"
+      },
+      "category": "opensource",
+      "blurb": "flagship GLM for coding and agents with 1M context",
+      "launchedAt": "2026-12-01",
+      "releaseDate": null,
+      "releaseDateNote": "releaseDate is unpublished on the plan-page RSC payload ($undefined); only launchedAt 2026-12-01 is published.",
+      "minPlanName": "GOAT",
+      "contextWindow": 1000000,
+      "reasoning": true,
+      "vision": true,
+      "scored": false,
+      "scoreNote": "intelligenceIndex and codingIndex are both unpublished ($undefined); the model is shown as not yet scored.",
+      "availability": {
+        "individual-go": false,
+        "individual-go-v1": false,
+        "individual-goat": true,
+        "individual-pro": true,
+        "individual-pro-v1": true,
+        "individual-provider": true,
+        "individual-max": true,
+        "individual-ultra": true,
+        "teams-pro": true,
+        "all": true
+      },
+      "threePartPrice": {
+        "unit": "USD / MTok",
+        "inputPerMTokUsd": 1.4,
+        "outputPerMTokUsd": 4.4,
+        "cachedReadPerMTokUsd": 0.26,
+        "cacheWritePerMTokUsd": null,
+        "cacheWriteNote": "cacheWriteCost is unpublished on the plan-page RSC payload ($undefined). The rendered models table shows an em dash in the cache-write column.",
+        "rscBlendedCostPerMTok": 2.15,
+        "rscAgentLoopInputPerMTok": 0.6020000000000001,
+        "blendedNote": "blendedCostPerMTok and agentLoopInputPerMTok are transcribed from the plan-page RSC payload as published; they are not computed or rounded in this file."
+      },
+      "renderedTableRow": {
+        "note": "Plan-page rendered models table row for this model, read field by field.",
+        "context": "1M",
+        "input": "$1.40",
+        "output": "$4.40",
+        "cachedRead": "$0.26",
+        "cacheWrite": "—",
+        "credits": "$15"
+      },
+      "monthlyCredits": {
+        "goatBudgetUsd": 15,
+        "creditsColumnDisplay": "$15",
+        "planBudgetUsd": {
+          "go": 6,
+          "goat": 15,
+          "pro": 25
+        },
+        "planAllowanceUsd": {
+          "go": 6,
+          "goat": 15,
+          "pro": 25
+        },
+        "planBudgetNote": "pricing-limits still publishes a go: 6 planBudgetUsd / planAllowanceUsd figure, even though availability.individual-go and individual-go-v1 are false and minPlanName is GOAT. This file transcribes both as published and does not reconcile them."
+      },
+      "requestShape": {
+        "inputTokens": 800,
+        "outputTokens": 150,
+        "cacheReadTokens": 50000,
+        "source": "plan-page RSC budgetUsd row shape block"
+      },
+      "officialRequestEstimates": {
+        "note": "Official estimated-requests table on the GOAT plan page. This file does not label the three columns beyond the repository's usual 5h / week / month reading of that table, and does not recompute them from the three-part price.",
+        "per5h": 203,
+        "perWeek": 507,
+        "perMonth": 1010,
+        "rowAsPublished": "GLM-5.4 203 507 1,010"
+      },
+      "deal": null,
+      "dealNote": "The plan-page Deals sentence now reads 'Qwen 4 Max, Tencent Hy4 Flash, Inkling 2 Mini and GLM-5.4 start at $15.' On 2026-12-02 that sentence did not name GLM-5.4. The model's own credits column is $15. Its RSC deal object is unpublished ($undefined).",
+      "scheduledChange": null,
+      "scheduledChangeNote": "scheduledChange is unpublished in the plan-page RSC payload ($undefined).",
+      "timeOfDay": null,
+      "timeOfDayNote": "timeOfDay is unpublished in the plan-page RSC payload ($undefined).",
+      "caps": {
+        "text": true,
+        "vision": true,
+        "reasoning": true
+      }
+    }
+  },
+  "notAdopted": {
+    "reason": "Adding a command_code_goat × glm-5.4 adopted row requires a COMMAND_CODE_GOAT_MODELS entry in scripts/build_adopted.py. This PR only records the official catalog evidence.",
+    "scriptsChangeRequired": true
+  },
+  "otherObservations": [
+    {
+      "topic": "Public /pricing page changelog is a product release, not a price or quota change",
+      "observation": "The public /pricing page does not list a dedicated price row for GLM-5.4, and the visible dollar-amount set on /pricing is unchanged. The GOAT card still says '+ 17 more models'. A separate visible count moved '+ 33 more models' -> '+ 34 more models'. nowMs moved 1796178780916 -> 1796265560276. totalReleases moved 442 -> 443, and the visible changelog is now v1.94.0 (sessions on the same machine can find and message each other; start the CLI without an account via ctrl+o on sign-in to use your own provider; stop a project folder steering the CLI before it is trusted). Those changelog entries are product/UI releases, not pricing or quota changes.",
+      "note": "Recorded only; no adopted value changed."
+    },
+    {
+      "topic": "RSC rates pointer index shift for Jev 1.14.0 is not a price-table change",
+      "observation": "The Jev 1.14.0 RSC rates pointer index moved from rows:65 to rows:66 because one row was inserted ahead of it. The referenced rate table itself is unchanged.",
+      "note": "Recorded only. This is a pointer/index shift caused by the inserted GLM-5.4 row, not a rates change, so ratesChanged stays false for this capture."
+    },
+    {
+      "topic": "Existing paid GOAT rows and Deals/Free counts unchanged except the new Deals sentence",
+      "observation": "No other paid budgetUsd row changed rates, budgetUsd or request shape. GLM-5.3 stays at budgetUsd 70. Deals stayed 3 and Free stayed 2. Shared-pool wording is still up to $20 / $50 / $100 on the plan page and Up to $100 / Up to $110 on /pricing. The only Deals-sentence change is that GLM-5.4 is now named in the $15 list.",
+      "note": "Recorded only; no adopted value changed. The hardcoded shared-pool constant in scripts/build_adopted.py is left to upstream."
+    },
+    {
+      "topic": "MOAT docs list GLM-5.4 at list prices; no repository channel",
+      "observation": "docs/moat shows a GLM-5.4 row at list prices $1.40 / $4.40 / $0.26 with no cache-write figure. The MOAT landing visible text only moved '[show all 106 models]' -> '[show all 107 models]'. MOAT membership still has no repository channel, so it is snapshotted only and is not part of this research file's adoption scope.",
+      "note": "Recorded only; no PR and no adopted value changed."
+    }
+  ],
+  "computationNote": "This file computes no monthlyYi, no blended per-MTok price, no per-model token allowance and no adopted value; all numbers are transcribed as published on the GOAT plan page, pricing-limits and /pricing. No command_code_goat × glm-5.4 adopted row is added. Existing command_code_goat × glm-5.3 stays at budgetUsd 70 / 2.264 亿.",
+  "relatedFiles": [
+    "goat-ergo-round1-2026-12-02.json",
+    "goat-step5-round1-2026-12-01.json"
+  ],
+  "confidence": "medium",
+  "confidenceNote": "Official Command Code GOAT plan page, pricing-limits resource and public /pricing page captured on 2026-12-03 and compared with the 2026-12-02 captures of the same URLs. Medium because subscription catalogs can change without a durable official changelog for each model row.",
+  "basis": "official"
+}

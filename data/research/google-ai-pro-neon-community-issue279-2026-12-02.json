@@ -1,0 +1,69 @@
+{
+  "collectedAt": "2026-12-03",
+  "scopeNote": "社区样本（#279）：Google AI Pro $19.99（美区）在 Antigravity（agy CLI + T3 Code Antigravity ACP）上跑 Gemini 4 Neon 的周额度 + token 同框样本。周窗 72%→0%（72pp），段内 Neon 占 raw 99.98%。Research-only，未改 adopted.csv、脚本与图表。",
+  "issue": "https://github.com/Fei-Craft/real-api-pricing/issues/279",
+  "items": [
+    {
+      "planId": "google_ai_pro_us",
+      "planName": "Google AI Pro",
+      "priceUsd": 19.99,
+      "model": "gemini-4-neon",
+      "panelModelName": "Gemini 4 Neon (High)",
+      "evidenceType": "community_cli_quota_plus_local_usage",
+      "tokenSource": "agy 本地对话库 conversations/*.db 的 gen_metadata（每次调用 usage）：input 不含 cache_read，output 含 thinking。字段映射用一次测试调用对照 agy --output-format json 的 usage 核对（input 11,627 / output 19 / thinking 17 完全一致）。",
+      "quotaSource": "agy -p \"/quota\"（Gemini Models · Weekly Limit Remaining）",
+      "segment": {
+        "start": "2026-12-01T21:31:33Z",
+        "lastCall": "2026-12-03T01:00:54Z",
+        "calls": 881,
+        "tokens": {"input": 7985105, "output": 826119, "cache_read": 185496966, "cache_write": 0, "thinking_in_output": 270469},
+        "rawTokens": 194308190,
+        "cacheHit": 0.9587,
+        "observedMix": {"cacheRead": 0.95465, "input": 0.04110, "output": 0.00425},
+        "excluded": {
+          "gemini-4-hydrogen-tiered-high": {"calls": 4, "input": 12085, "output": 4287, "cache_read": 16674, "rawTokens": 33046, "note": "子代理调用，同计 Gemini 周表，按 Hydrogen 标价约 $0.05，占段 worth <0.1%，未计入"}
+        }
+      },
+      "checkpoints": [
+        {"label": "start", "at": "2026-12-01T21:28:22Z", "weeklyRemainingPct": 72, "fiveHourRemainingPct": 89, "weeklyResets": "2026-12-08T14:26:51Z"},
+        {"label": "start-recheck", "at": "2026-12-01T21:33:25Z", "weeklyRemainingPct": 71, "note": "同一时段第二次读数，按 72 取整处理，见 roundingNote"},
+        {"label": "end", "at": "2026-12-03T01:09:31Z", "weeklyRemainingPct": 0, "fiveHourRemaining": "disabled", "weeklyResets": "2026-12-08T14:26:51Z"}
+      ],
+      "delta": {"weeklyPp": 72},
+      "prices": {
+        "model": "gemini-4-neon",
+        "cachedPerMtok": 0.15,
+        "inputPerMtok": 3.0,
+        "outputPerMtok": 15.0,
+        "source": "Gemini Developer API 定价页（2026-11-18 常设标价），同 #248"
+      },
+      "calculation": {
+        "segmentWorthUsd": 64.171645,
+        "segmentWorthFormula": "cache读 185,496,966×$0.15 + 非缓存输入 7,985,105×$3 + 输出 826,119×$15，÷1e6",
+        "weeklyPoolWorthUsd": 89.1273,
+        "blendedGeminiPerMtok": 0.495,
+        "blendedFormula": "geminiTokenMix 0.9×$0.15 + 0.095×$3 + 0.005×$15",
+        "weeklyTokens": 180055120,
+        "monthlyTokens": 720220481,
+        "monthlyYi": 7.2,
+        "realUsdPerMtok": 0.02775539,
+        "rawMonthlyYi": 10.79,
+        "rawMonthlyNote": "194,308,190 ÷72% ×4周 = 1,079,489,944 raw",
+        "roundingNote": "起点读数 72%/71%：按 71pp 则 7.30 亿/月"
+      },
+      "crossCheck": {
+        "adoptedGoogleAiProNeonYi": 6.91,
+        "adoptedSource": "#248",
+        "ratio": 1.042,
+        "note": "比现采用值高约 4%。"
+      },
+      "caveats": [
+        "跑到 0%：额度归零时已发出的请求可能仍完成并计入 token，7.20 亿可能略偏高，幅度无法测出。",
+        "5 分钟轮询脚本中途停止，只有起点与终点读数，无中间曲线。",
+        "无截图入库；数据来自 agy CLI 文本输出与本地对话库。"
+      ],
+      "confidence": "medium（社区单样本，72pp 大信号，单模型 99.98%；终点为 0% 截断读数）",
+      "decision": "Research-only，未采用。供维护者与 #248 合并或复核 google_ai_pro_us × gemini-4-neon。"
+    }
+  ]
+}

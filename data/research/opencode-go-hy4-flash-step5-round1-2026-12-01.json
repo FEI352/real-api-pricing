@@ -1,0 +1,230 @@
+{
+  "collectedAt": "2026-12-01",
+  "collectionMethod": "Manual capture around 10:39–10:40 Beijing time / 02:39–02:40Z on 2026-12-01 of the official OpenCode Go documentation page (https://opencode.ai/docs/go/, which 301-redirects to /docs/console/go/), the Go landing page (https://opencode.ai/go, which 301-redirects to /console/go), the documentation markdown export (https://opencode.ai/docs/console/go.md), the prerendered documentation HTML (https://opencode.ai/docs/v2/docs/console/go, which 302-redirects and then 404s), the OpenCode console changelog RSS feed (https://opencode.ai/console/changelog/rss.xml) and the full model catalog endpoint referenced by the documentation (https://opencode.ai/inference/go/v1/models). All surfaces were compared against the 2026-11-30 captures of the same URLs. Every price, limit, estimate and sentence below is transcribed as published. Research-only — no adopted row generated, no adopted value changed, no script changed, no chart or site change.",
+  "sources": [
+    "https://opencode.ai/docs/go/",
+    "https://opencode.ai/go",
+    "https://opencode.ai/docs/console/go.md",
+    "https://opencode.ai/docs/v2/docs/console/go",
+    "https://opencode.ai/console/changelog/rss.xml",
+    "https://opencode.ai/inference/go/v1/models"
+  ],
+  "scope": "OpenCode Go official catalog only. The models API catalog moved 37 → 35 on 2026-12-01. Two additions: 'hy4-flash' (Hy4 flash), a new paid row that replaces yesterday's free 'hy4-flash-free'; and 'step-5' (Step 5), which replaces yesterday's 'step-5-preview' at the same three-part price and monthly usage. Four removals: hungerg-free, hy4-flash-free, step-5-preview, and kimi-k2.7-code. After stripping created timestamps, no same-id model changed cost or go.monthly_usage. This file records the new Hy4 flash paid prices and limits, the Step 5 rename, and the catalog removals as published. It does not delete or rewrite any adopted row. Research-only — not adopted; no computed allowance, no monthlyYi, no blended price, no script change, no leaderboard/score data.",
+  "adoptionStatus": "research-only; not adopted. There is no existing opencode_go × hy4-flash or hy4-flash-free adopted row (the 2026-11-25 HungerG Free record and the previous Hy4 flash Free catalog entry were free / unmetered and were not adopted). The opencode_go × step-5-preview adopted row already exists at 1.107 亿 (110,700,000 tokens, standard workload), data_date 2026-09-30, using monthly usage $15 and the three-part price $1 / $2.70 / cached $0.10, which still matches today's step-5 models-API figures. The opencode_go × kimi-k2.7-code adopted row already exists at 2.631 亿, data_date 2026-09-30. This file changes neither data/adopted.csv nor scripts/build_adopted.py nor any derived output. It does not add an adopted Hy4 flash row, does not rename served_model from step-5-preview to step-5, and does not delete the Kimi K2.7 Code or any other adopted row. Delisting-row removal is left to upstream per standing decision. Adoption and any later follow-up are left to the maintainer.",
+  "previous": {
+    "capturedAt": "2026-11-30",
+    "files": [
+      "opencode-go-step5-preview-round1-2026-10-16.json",
+      "opencode-go-hungerg-free-round1-2026-11-25.json"
+    ],
+    "previousCaptureNote": "The immediately preceding official-page capture used for today's comparison is the 2026-11-30 snapshot of the models API, the Go landing page and the documentation markdown. The related-file pointers are the last stored OpenCode Go research records for Step 5 Preview and for HungerG Free. No prior research file in this repository recorded a paid OpenCode Go Hy4 flash row (only the free Hy4 flash Free catalog entry existed on 2026-11-30).",
+    "modelsApiCatalogSize": 37,
+    "hy4FlashFree": {
+      "id": "hy4-flash-free",
+      "name": "Hy4 flash Free",
+      "cost": {
+        "inputPerMTokUsd": 0,
+        "outputPerMTokUsd": 0,
+        "cachedReadPerMTokUsd": 0
+      },
+      "monthlyUsage": null,
+      "featured": true
+    },
+    "step5Preview": {
+      "id": "step-5-preview",
+      "name": "Step 5 Preview",
+      "cost": {
+        "inputPerMTokUsd": 1,
+        "outputPerMTokUsd": 2.7,
+        "cachedReadPerMTokUsd": 0.1
+      },
+      "monthlyUsage": {
+        "go": 15,
+        "go-plus": 60,
+        "go-teams": 20
+      },
+      "featured": false
+    },
+    "hungergFree": {
+      "id": "hungerg-free",
+      "name": "HungerG Free",
+      "cost": {
+        "inputPerMTokUsd": 0,
+        "outputPerMTokUsd": 0,
+        "cachedReadPerMTokUsd": 0
+      },
+      "monthlyUsage": null
+    },
+    "kimiK27Code": {
+      "id": "kimi-k2.7-code",
+      "name": "Kimi K2.7 Code",
+      "cost": {
+        "inputPerMTokUsd": 0.95,
+        "outputPerMTokUsd": 4,
+        "cachedReadPerMTokUsd": 0.19
+      },
+      "monthlyUsage": {
+        "go": 60,
+        "go-plus": 180,
+        "go-teams": 65
+      },
+      "featured": false
+    },
+    "landingPage": {
+      "viewAll": "View all 32 models",
+      "banner": "HungerG is now available in Go",
+      "hy4FlashFreeRow": "Hy4 flash Free | New | Limited time | Est. requests / 5 hr: ∞ / ∞ | Monthly limit: ∞ / ∞",
+      "hungergFreeRow": "HungerG Free | New | Limited time | Est. requests / 5 hr: ∞ / ∞ | Monthly limit: ∞ / ∞",
+      "step5PreviewRow": "Step 5 Preview | Est. requests / 5 hr: Go: 426; Go Plus: 1,700 | Monthly limit: Go: $15; Go Plus: $60"
+    }
+  },
+  "observed": {
+    "modelsApiCatalogSize": 35,
+    "addedIds": [
+      "hy4-flash",
+      "step-5"
+    ],
+    "removedIds": [
+      "hungerg-free",
+      "hy4-flash-free",
+      "kimi-k2.7-code",
+      "step-5-preview"
+    ],
+    "sameIdUnchangedAfterStrippingCreated": true,
+    "createdTimestamp": {
+      "from": 1796005955,
+      "to": 1796092796
+    },
+    "hy4Flash": {
+      "id": "hy4-flash",
+      "name": "Hy4 flash",
+      "canonicalId": "tencent/hy4-flash",
+      "family": "hy-flash",
+      "openWeights": true,
+      "releaseDate": "2026-11-30",
+      "lastUpdated": "2026-11-30",
+      "contextWindow": 1048576,
+      "threePartPrice": {
+        "inputPerMTokUsd": 0.07,
+        "outputPerMTokUsd": 0.281,
+        "cachedReadPerMTokUsd": 0.003,
+        "cacheWritePerMTokUsd": null,
+        "cacheWriteNote": "No cache-write price is listed in the models API cost.text.input.cache object."
+      },
+      "monthlyUsage": {
+        "go": 100,
+        "go-plus": 200,
+        "go-teams": 105
+      },
+      "training": false,
+      "zdr": true,
+      "featured": true,
+      "source": "https://opencode.ai/inference/go/v1/models — model id hy4-flash",
+      "landingPage": {
+        "rowAsPublished": "Hy4 flash | New | Est. requests / 5 hr: Go: 60,700; Go Plus: 121,000 | Monthly limit: Go: $100; Go Plus: $200",
+        "per5h": {
+          "go": 60700,
+          "goPlus": 121000
+        },
+        "monthlyLimitUsd": {
+          "go": 100,
+          "goPlus": 200
+        },
+        "goTeamsColumn": "none — the landing-page model table publishes no Go Teams column for this row",
+        "promoMarker": "New",
+        "source": "https://opencode.ai/go (→ https://opencode.ai/console/go) — Go model table row for Hy4 flash"
+      },
+      "docsReading": {
+        "privacyTableRow": "Hy4 flash | 0 days",
+        "observation": "The documentation markdown ZDR/privacy table row that yesterday read 'Hy4 flash Free | 0 days' today reads 'Hy4 flash | 0 days'. The documentation does not restate the new $0.07 / $0.281 / $0.003 token price or the $100 / $200 / $105 monthly usage in a separate pricing table sentence beyond this rename.",
+        "source": "https://opencode.ai/docs/console/go.md"
+      },
+      "note": "This is the first paid OpenCode Go Hy4 flash catalog row. Yesterday's hy4-flash-free row was $0 / $0 / $0 with monthly_usage null and a landing-page Limited-time ∞ / ∞ free row. The two ids are different. This file transcribes the new paid figures as published and does not compute an adopted token allowance."
+    },
+    "step5": {
+      "id": "step-5",
+      "name": "Step 5",
+      "family": "step",
+      "openWeights": false,
+      "releaseDate": "2026-11-30",
+      "lastUpdated": "2026-11-30",
+      "contextWindow": 1000000,
+      "threePartPrice": {
+        "inputPerMTokUsd": 1,
+        "outputPerMTokUsd": 2.7,
+        "cachedReadPerMTokUsd": 0.1,
+        "cacheWritePerMTokUsd": null
+      },
+      "monthlyUsage": {
+        "go": 15,
+        "go-plus": 60,
+        "go-teams": 20
+      },
+      "training": false,
+      "zdr": true,
+      "featured": true,
+      "comparisonWithYesterdayPreview": "Same three-part price and same go.monthly_usage as yesterday's step-5-preview row. Differences recorded as published: id step-5-preview → step-5, name Step 5 Preview → Step 5, featured false → true, open_weights true → false, canonical_id stepfun/step-5-preview dropped, capabilities.reasoning no longer lists effort levels, release_date / last_updated published as 2026-11-30.",
+      "source": "https://opencode.ai/inference/go/v1/models — model id step-5",
+      "landingPage": {
+        "rowAsPublished": "Step 5 | New | Est. requests / 5 hr: Go: 426; Go Plus: 1,700 | Monthly limit: Go: $15; Go Plus: $60",
+        "per5h": {
+          "go": 426,
+          "goPlus": 1700
+        },
+        "monthlyLimitUsd": {
+          "go": 15,
+          "goPlus": 60
+        },
+        "promoMarker": "New",
+        "estimatesUnchangedFromPreviewRow": true,
+        "source": "https://opencode.ai/go (→ https://opencode.ai/console/go) — Go model table row for Step 5"
+      },
+      "docsReading": {
+        "privacyTableRow": "Step 5 | 0 days",
+        "observation": "The documentation markdown ZDR/privacy table row that yesterday read 'Step 5 Preview | 0 days' today reads 'Step 5 | 0 days'.",
+        "source": "https://opencode.ai/docs/console/go.md"
+      }
+    }
+  },
+  "otherObservations": [
+    {
+      "topic": "HungerG Free removed from the models API, docs and landing page",
+      "observation": "hungerg-free is gone from the models API. The landing-page banner 'HungerG is now available in Go' and the HungerG Free Limited-time ∞ / ∞ row are gone. The documentation markdown dropped the sentences 'HungerG Free: Free for a limited time.' and 'HungerG Free: Free for a limited time. No data training: your prompts and completions are not used to train models.' HungerG Free was never an adopted row. This file does not add or delete any adopted value.",
+      "note": "Recorded only. Delisting-row removal, if any later adopted follow-up arises, is left to upstream."
+    },
+    {
+      "topic": "Kimi K2.7 Code removed from the models API but still on the landing page",
+      "observation": "kimi-k2.7-code is gone from the models API (yesterday: $0.95 / $4 / cached $0.19, monthly usage Go $60 / Plus $180 / Teams $65). The Go landing page still publishes a Kimi K2.7 Code row (Est. requests / 5 hr Go: 994, Go Plus: 2,980; Monthly limit Go: $60, Go Plus: $180). The surfaces disagree. An opencode_go × kimi-k2.7-code adopted row already exists (2.631 亿, data_date 2026-09-30). This file does not delete that row.",
+      "note": "Recorded only. Delisting-row removal is left to upstream per standing decision."
+    },
+    {
+      "topic": "Hidden glm-5.2 landing-page row still present",
+      "observation": "The Go landing page still contains a GLM-5.2 row (Est. requests / 5 hr Go: 792, Go Plus: 2,370; Monthly limit Go: $60, Go Plus: $180); the models API still does not list glm-5.2. The landing page now says View all 31 models (yesterday: View all 32 models), consistent with HungerG Free leaving the visible catalog while Hy4 flash remains as a paid row.",
+      "note": "Recorded only; delisting of the glm-5.2 landing-page row is left to upstream and is not actioned here."
+    },
+    {
+      "topic": "Gemini 4 Argon documentation sentence is stale relative to the calendar",
+      "observation": "The documentation markdown still contains the sentence 'Gemini 4 Argon: The 50% discount applies through November 30, 2026.' Today is 2026-12-01. The models API already published the list price $4 / $20 / cached $0.20 with no multipliers on 2026-11-30 (recorded in opencode-go-gemini4-argon-round3-2026-11-30.json). The landing-page Gemini 4 Argon row is unchanged (5h 566 / 2,260; monthly $30 / $120). No new Argon price change is recorded in this file.",
+      "note": "Recorded only; no second Argon PR and no adopted value changed."
+    },
+    {
+      "topic": "Changelog RSS and plan prices unchanged",
+      "observation": "The OpenCode console changelog RSS is byte-identical to the 2026-11-30 capture (5743 bytes); the newest item is still 2026-11-14 'Pay for Go with WeChat Pay'. Plan prices remain Go $10 / Go Plus $40 / Go Teams $20 per member. GLM-5.3 landing-page figures are unchanged (5h 2,640 / 5,280; monthly $200 / $400).",
+      "note": "Recorded only; no adopted value changed."
+    },
+    {
+      "topic": "Scope boundary — no leaderboard/score data",
+      "observation": "No leaderboard, score, shared-pool or Command Code GOAT data is restated in this file, and no cross-channel comparison is drawn from the catalog change.",
+      "note": "Recorded only; no adopted value changed."
+    }
+  ],
+  "computationNote": "This file computes no monthlyYi, no blended per-MTok price, no per-model token allowance and no adopted value; all numbers are transcribed as published on the models API, the Go landing page and the official documentation. No ratio or rescaling is used to derive the landing-page 5-hour or monthly figures from the models-API prices. The adopted opencode_go × step-5-preview row remains at its $15-based value of 1.107 亿 with data_date 2026-09-30 and the three-part price $1 / $2.70 / cached $0.10 already recorded in that row. No opencode_go × hy4-flash adopted row is created here.",
+  "relatedFiles": [
+    "opencode-go-step5-preview-round1-2026-10-16.json",
+    "opencode-go-hungerg-free-round1-2026-11-25.json",
+    "opencode-go-hy4-round1-2026-11-05.json",
+    "opencode-go-gemini4-argon-round3-2026-11-30.json"
+  ],
+  "confidence": "medium",
+  "basis": "official"
+}

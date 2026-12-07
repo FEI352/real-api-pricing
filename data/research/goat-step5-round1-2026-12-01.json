@@ -1,0 +1,178 @@
+{
+  "collectedAt": "2026-12-01",
+  "collectionMethod": "Manual capture around 10:39–10:40 Beijing time / 02:39–02:40Z on 2026-12-01 of the official Command Code GOAT plan page (https://commandcode.ai/docs/plans/goat), the pricing-limits resource page (https://commandcode.ai/docs/resources/pricing-limits) and the public pricing page (https://commandcode.ai/pricing). https://commandcode.ai/plans/goat still 301-redirects to /docs/plans/goat. All surfaces were compared against the 2026-11-30 captures of the same URLs. Every price, limit, estimate and sentence below is transcribed as published. Research-only — no adopted row generated, no adopted value changed, no script changed, no chart or site change.",
+  "sources": [
+    "https://commandcode.ai/docs/plans/goat",
+    "https://commandcode.ai/docs/resources/pricing-limits",
+    "https://commandcode.ai/pricing"
+  ],
+  "scope": "Command Code GOAT official catalog only. The change observed on 2026-12-01 is that 'Step 5 Preview' (slug step-5-preview, plan-page id stepfun/Step-5-Preview, pricing-limits id step-5-preview) was replaced by 'Step 5' (slug step-5, plan-page id stepfun/Step-5, pricing-limits id step-5). The per-model GOAT monthly credit is unchanged (RSC budgetUsd 20; pricing-limits planBudgetUsd / planAllowanceUsd goat 20, and still also publishes go 6 / pro 30). Input and output list prices are unchanged at $1 / $2.70 per MTok. The cached-read list price moved from $0.05 to $0.10 per MTok. The plan-page estimated-requests figures for this row moved from 1,040 / 2,600 / 5,210 to 631 / 1,580 / 3,150. minPlanName moved from Go to GOAT; pricing-limits availability.individual-go and individual-go-v1 moved from true to false, while individual-goat stays true. Paid budgetUsd row count stays 66 (rename, not an add or delete). All other paid GOAT rows keep the same budgetUsd / rates / shape (GLM-5.3 stays at budgetUsd 70). Plan-page counters stay All plans 107 / GOAT plan 76 / Deals 3 / Free 2. Shared-pool wording is unchanged. Research-only — not adopted; no computed allowance, no monthlyYi, no blended price, no script change, no leaderboard/score data.",
+  "adoptionStatus": "research-only; not adopted. The command_code_goat × step-5-preview adopted row already exists in data/adopted.csv at 2.299 亿 (229,900,000 tokens, standard workload), with data_date 2026-09-30, based on min(shared pool $70, per-model allowance $20) and the previous three-part price $1 / $2.70 / cached $0.05. This file changes neither data/adopted.csv nor scripts/build_adopted.py nor any derived output. It does not recompute that row under the new $0.10 cached-read price, does not rename served_model to step-5, and does not decide whether the new GOAT-only minimum plan should change anything. Adoption and any later follow-up are left to the maintainer.",
+  "previous": {
+    "capturedAt": "2026-11-30",
+    "file": "goat-opencode-catalogs-round3-2026-09-30.json",
+    "previousCaptureNote": "The immediately preceding official-page capture used for today's comparison is the 2026-11-30 snapshot of docs/plans/goat, docs/resources/pricing-limits and /pricing. The related-file pointer above is the last stored Command Code GOAT research record that first established the Step 5 Preview adopted row.",
+    "planPage": {
+      "name": "Step 5 Preview",
+      "slug": "step-5-preview",
+      "id": "stepfun/Step-5-Preview",
+      "apiId": "stepfun/Step-5-Preview",
+      "budgetUsd": 20,
+      "credits": "$20",
+      "rates": {
+        "inputCost": 1,
+        "outputCost": 2.7,
+        "cacheReadCost": 0.05
+      },
+      "shape": {
+        "inputTokens": 800,
+        "outputTokens": 200,
+        "cacheReadTokens": 50000
+      },
+      "minPlanName": "Go",
+      "launchedAt": "2026-09-20",
+      "estimatedRequestsAsPublished": "1,040 / 2,600 / 5,210"
+    },
+    "pricingLimits": {
+      "id": "step-5-preview",
+      "name": "Step 5 Preview",
+      "tiers": [
+        {
+          "rates": {
+            "input": 1,
+            "output": 2.7,
+            "cacheRead": 0.05
+          }
+        }
+      ],
+      "planBudgetUsd": {
+        "go": 6,
+        "goat": 20,
+        "pro": 30
+      },
+      "planAllowanceUsd": {
+        "go": 6,
+        "goat": 20,
+        "pro": 30
+      },
+      "availability": {
+        "individual-go": true,
+        "individual-go-v1": true,
+        "individual-goat": true,
+        "individual-pro": true,
+        "individual-pro-v1": true,
+        "individual-provider": true,
+        "individual-max": true,
+        "individual-ultra": true,
+        "teams-pro": true,
+        "all": true
+      }
+    }
+  },
+  "observed": {
+    "step5": {
+      "name": "Step 5",
+      "slug": "step-5",
+      "planPageId": "stepfun/Step-5",
+      "apiId": "stepfun/Step-5",
+      "pricingLimitsId": "step-5",
+      "vendor": "StepFun",
+      "category": "opensource",
+      "blurb": "flagship agentic coding with 1M context",
+      "contextWindow": 1000000,
+      "reasoning": true,
+      "vision": true,
+      "launchedAt": "2026-11-30",
+      "minPlanName": "GOAT",
+      "budgetUsd": 20,
+      "credits": "$20",
+      "threePartPrice": {
+        "inputPerMTokUsd": 1,
+        "outputPerMTokUsd": 2.7,
+        "cachedReadPerMTokUsd": 0.1,
+        "cacheWritePerMTokUsd": null,
+        "cacheWriteNote": "No cache-write price is listed on the plan page or the pricing-limits page."
+      },
+      "shape": {
+        "inputTokens": 800,
+        "outputTokens": 200,
+        "cacheReadTokens": 50000
+      },
+      "estimatedRequestsAsPublished": "631 / 1,580 / 3,150",
+      "estimatedRequestsNote": "Transcribed from the official plan-page estimated-requests table as published on 2026-12-01. This file does not label the three columns or recompute them from the three-part price.",
+      "pricingLimits": {
+        "id": "step-5",
+        "name": "Step 5",
+        "tiers": [
+          {
+            "rates": {
+              "input": 1,
+              "output": 2.7,
+              "cacheRead": 0.1
+            }
+          }
+        ],
+        "planBudgetUsd": {
+          "go": 6,
+          "goat": 20,
+          "pro": 30
+        },
+        "planAllowanceUsd": {
+          "go": 6,
+          "goat": 20,
+          "pro": 30
+        },
+        "availability": {
+          "individual-go": false,
+          "individual-go-v1": false,
+          "individual-goat": true,
+          "individual-pro": true,
+          "individual-pro-v1": true,
+          "individual-provider": true,
+          "individual-max": true,
+          "individual-ultra": true,
+          "teams-pro": true,
+          "all": true
+        },
+        "availabilityNote": "individual-go and individual-go-v1 flipped from true (2026-11-30, Step 5 Preview) to false. The pricing-limits row still publishes planBudgetUsd.go 6 and planAllowanceUsd.go 6; those figures are transcribed as published and are not treated as a GOAT-plan credit change."
+      },
+      "sources": [
+        "https://commandcode.ai/docs/plans/goat",
+        "https://commandcode.ai/docs/resources/pricing-limits"
+      ]
+    }
+  },
+  "otherObservations": [
+    {
+      "topic": "Paid catalog size and other models unchanged",
+      "observation": "Paid budgetUsd rows stay at 66. After renaming Step 5 Preview to Step 5, no other paid GOAT row changed budgetUsd, rates or shape. GLM-5.3 stays at budgetUsd 70. Pricing-limits named row count stays 109 (id step-5-preview replaced by step-5). Plan-page counters stay All plans 107 / GOAT plan 76 / Deals 3 / Free 2.",
+      "note": "Recorded only; no adopted value changed."
+    },
+    {
+      "topic": "Shared-pool wording unchanged",
+      "observation": "Shared-pool wording is still up to $20 / $50 / $100 on the plan page, and GOAT “up to $100” on pricing-limits and /pricing. The hardcoded $70 shared-pool constant in scripts/build_adopted.py is not changed here and is left to upstream.",
+      "note": "Recorded only; no script or adopted value changed."
+    },
+    {
+      "topic": "/pricing metadata and marketing count",
+      "observation": "/pricing nowMs moved 1796005953444 → 1796092794123. totalReleases stays 441 and the visible changelog is still v1.93.5. Visible dollar amounts are unchanged. The GOAT card text moved from “+ 18 more models” to “+ 17 more models”, consistent with Step 5 no longer listing Go as the minimum plan. MOAT card remains $10/month or $60/year.",
+      "note": "Recorded only; no adopted value changed."
+    },
+    {
+      "topic": "MOAT pages — untracked channel",
+      "observation": "docs/moat now lists Step 5 (no longer Step 5 Preview) and publishes a -10% MOAT discounted price of $0.90 / $2.43 / $0.09 against the $1.00 / $2.70 / $0.10 list. The /moat landing page visible text adds a STEP5 marker. MOAT is not a tracked channel in this repository; this is snapshot-only and is not turned into a research row beyond this note.",
+      "note": "Recorded only; no adopted value changed and no MOAT PR."
+    },
+    {
+      "topic": "Scope boundary — no leaderboard/score data",
+      "observation": "No leaderboard, score, or OpenCode Go data is restated as an adopted value in this file. intelligenceIndex was 43.7 on the 2026-11-30 Step 5 Preview plan-page object and is unpublished on today's Step 5 object; that absence is recorded only.",
+      "note": "Recorded only; no adopted value changed."
+    }
+  ],
+  "computationNote": "This file computes no monthlyYi, no blended per-MTok price, no per-model token allowance and no adopted value; all numbers are transcribed as published on the GOAT plan page, the pricing-limits page and /pricing. No ratio or rescaling is used to derive the plan-page estimated-requests figures from the three-part price. The adopted command_code_goat × step-5-preview row remains at its $20-based value of 2.299 亿 with data_date 2026-09-30 and the previous cached-read price $0.05 already recorded in that row.",
+  "relatedFiles": [
+    "goat-opencode-catalogs-round3-2026-09-30.json"
+  ],
+  "confidence": "medium",
+  "basis": "official"
+}
