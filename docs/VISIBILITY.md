@@ -1,19 +1,19 @@
 # 模型 × 榜 可见性矩阵 / Model-by-board visibility
 
 > 由 `python scripts/visibility_matrix.py --write-docs` 生成，请勿手改。
-> 生成时间：2026-12-07 09:14 UTC+08:00；数据：`web/public/data/site.json`（generatedAt=2026-12-07）。
+> 生成时间：2026-12-08 09:23 UTC+08:00；数据：`web/public/data/site.json`（generatedAt=2026-12-08）。
 > 口径：mappings 与 configurations 的 join 与 `web/src/loadData.ts` 的 `unpackData()` 完全一致；可见性判据与 `web/src/domain.ts` 一致。
 
 ## 1. 榜覆盖统计
 
 | 榜 | 名称 | 快照 | 配置数 | 映射数 | 有分模型 | 最高分 |
 | --- | --- | --- | ---: | ---: | ---: | --- |
-| `aa_intelligence_index` | Artificial Analysis Intelligence Index v5.0.1 | 2026-12-07 | 110 | 733 | 44 | 64.7656 · `claude-fable-5.2` |
+| `aa_intelligence_index` | Artificial Analysis Intelligence Index v5.0.1 | 2026-12-08 | 112 | 737 | 44 | 64.7656 · `claude-fable-5.2` |
 | `terminal_bench_4` | Terminal-Bench 4.0 | 2026-10-06 | 38 | 266 | 25 | 64.85 · `claude-opus-5.5` |
-| `aa_terminal_bench_4` | Terminal-Bench 4.0 (AA) | 2026-12-07 | 104 | 719 | 38 | 67.1717 · `kimi-k3.1-pro` |
+| `aa_terminal_bench_4` | Terminal-Bench 4.0 (AA) | 2026-12-08 | 104 | 719 | 38 | 67.1717 · `kimi-k3.1-pro` |
 | `arena_code` | Code Arena \| WebDev Overall | 2026-10-19 | 65 | 398 | 54 | 1807 · `claude-opus-5.5` |
 | `arena_agent_mode` | Agent Arena · Overall (Ranking / Pareto) | 2026-11-12 | 54 | 356 | 46 | 30.48 · `claude-fable-5.2` |
-| `aa_coding_agent_index` | Artificial Analysis Coding Agent Index v1.5 | 2026-12-07 | 64 | 635 | 24 | 58.6396 · `gemini-4-neon` |
+| `aa_coding_agent_index` | Artificial Analysis Coding Agent Index v1.5 | 2026-12-08 | 64 | 635 | 24 | 58.6396 · `gemini-4-neon` |
 | `open_design_arena` | OpenDesign Arena · Quality ranking | 2026-10-01 | 16 | 112 | 16 | 90.1 · `gpt-6.1-sol` |
 | `deepswe_1_1` | DeepSWE v1.1 | 2026-09-03 | 71 | 491 | 28 | 77 · `deepseek-v4.1-flash` |
 
@@ -152,4 +152,4 @@
 python3 -c "import json;d=json.load(open('web/public/data/site.json'));c={x['configuration_id']:x for x in d['configurations']};print(sorted({c[m['configuration_id']]['board'] for m in d['mappings'] if c[m['configuration_id']]['model']=='claude-haiku-5.5' and c[m['configuration_id']]['score'] is not None}))"
 ```
 
-（当前快照：97 个模型 / 8 个榜 / 3710 条映射；其中 15 个模型在所有榜均无分。）
+（当前快照：97 个模型 / 8 个榜 / 3714 条映射；其中 15 个模型在所有榜均无分。）
