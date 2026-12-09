@@ -1,0 +1,445 @@
+{
+  "collectedAt": "2026-12-09",
+  "checkedAt": "2026-12-09T09:10:00+08:00",
+  "probeType": "daily-pricing-verification",
+  "scope": "2026-12-09 官方标价与采用值核查（Stage 2 Worker-Pricing）：1) 独立解析 /tmp/aa_models.html（290 公开行）至 /tmp/pricing_aa_raw.json，并与昨日 scores-aa-round7-2026-12-08.json（324 raw 行 / 281 scores）及 Worker-AA 今日生成的 scores-aa-round7-2026-12-09.json（320 raw 行 / 283 scores）逐字段比对；2) 评估 /tmp/upstream.json（领先 161 提交至 18d4a082，重点核查 9d3b85d1..18d4a082 昨日以来新增约 26 个上游提交，覆盖 PR #287, #292, #293, #294, #295, #296, #297, #298, #299, #300, #301, #302, #303）；3) 核查 OpenCode Go、Command Code GOAT、OpenDesign Go、OpenRouter、OpenKodo 实时渠道接口与目录变更；4) 核查 Gate 1 / compute.py / verify_aa_payload_fields.py / derived/list-price-divergence.json 影响。",
+  "summary": "2026-12-09 官方标价与采用值核查结论：1) 今日无需新建 data/research/list-prices-*.json，亦无需擅改 scripts/build_adopted.py：/tmp/aa_models.html（290 公开行）相对昨日新增 2 个未在库 slug（muse-ember-1-1-max [40.7613, $0.07/$0.35/cached $0.002] 与 solar-mini-4-5 [24.4526, 三段价全 null]），编码榜新增 1 条（Muse Code - Muse Ember 1.1 (Max) 45.94%）；ling-3-2-flash（32.6594）今日在 AA 首次补齐三段价 $0.075/$0.22/cached $0.015（与 OpenRouter $0.30/$0.90/$0.06 存在 4x 分歧，且未进任何订阅或 adopted.csv）；昨日公开榜中有 8 个 slug 今日退出公开表（muse-ember 与 muse-ember-xhigh 已由 aa_recover_deprecated.py HTTP 200 补回 scores-aa-round7-2026-12-09.json；ling-3-1-flash-1019 HTTP 404 确认真下线；其余 5 个本就无 intelligenceIndex）；全部 288 条重叠公开行零调价、零改智力主分（仅 amazon-ergo / glm-5-4-max / step-5 子项微调）。注意 muse-ember-1-1-max 导致 claude-haiku-5-5 的 configurationRank 由 48 移至 49，Lead 须同步更新 scripts/checks/verify_aa_payload_fields.py EXPECTED_HAIKU_RANK=49。2) 上游新增 26 个提交（9d3b85d1..18d4a082）评估：① PR #300/#301/#303（Claude Pro × Sonnet 5.5 维护者 A-B-A 实测 38.26 亿/月 medium，A1/A2 Opus 对照均 $303.03/wk 排除 Pro 全线缩水、确认 Sonnet 5.5 独立 ~1.5x/USD 权重）建议 Lead 协调导入证据并吸纳（并注意本地 anthropic_sonnet55_api L1673 与 RATIO_SONNET55 L1546 仍沿用 10/8 降价前 $0.20 缓存价，影响 Price 前沿 #4 claude_max_20x::claude-sonnet-5.5）；② PR #297（移除 OpenCode Go hy3 / hy4-preview）建议与 4 条腾讯 hy4-preview 打包由 Lead 统筹清理（今日 OpenRouter 亦已将 tencent/hy4-preview 标为 expiration_date=2026-12-09）；③ PR #294 含「移除 claude_pro::claude-fable-5.2」与「12-03 新榜单重构（AA-Omniscience v1.1 / FrontierCS 2 / TB 4.1 / 下架 OpenDesign）」——前者将直接摘除本地 Cost(#19/#20) 与 Price(#7) 双前沿第一高分锚点并令点数 487->486，必须经 Lead/维护者明确确认，后者跨 23 个文件由 Lead 统筹；④ PR #287（Gemini 94% 负载 + Ultra 5x Neon 208pp 56.29B）与 PR #293（Pro Neon 109pp 9.23B）涉及 conventions.json 与 extra_subscriptions.json（将改动前沿点 google_ai_pro_student::gemini-4-neon），移交 Lead；PR #293 中的 GOAT ergo-1.0 证据与价目已全齐（AA/OR/GOAT 一致 $0.03/$1/$3），待 Lead 协同 Worker-AA 映射后一次录入；inkling-2-small 因与 OpenRouter 仍差 2x 暂缓；⑤ PR #292（OpenCode Go Step 5 限时 4x $15->$60）维持不采（无截止日限时促销）；⑥ PR #295（Web UI 浮动工作台/缓存滑块/对比栏）交 Lead 安排前端合入。",
+  "listPricesInventory": {
+    "existingRegisteredCount": 24,
+    "loadedListPricesCount": 96,
+    "newFileToday": null,
+    "newFileReason": "无需新建：现有 97 个在役 served_model 除 5 个故意走 AA 兜底/本地/unmetered 外，全部被既有 24 份 list-prices-*.json 与渠道表完整覆盖；今日 AA 288 条重叠公开行零调价；新增 2 个 slug（muse-ember-1-1-max 与 solar-mini-4-5）及补齐三段价的 ling-3-2-flash 均未在 Worker-AA 映射入 scores、亦未进 adopted.csv 或有效常设订阅采用列表，暂不建档。",
+    "adoptedCoverageCheck": {
+      "adoptedRows": 487,
+      "uniqueServedModels": 97,
+      "missingFromCuratedListPrices": [
+        "gpt-6-astra (intentionally uses AA fallback)",
+        "qwen3.8-27b-dflash-5090 (local hardware)",
+        "qwen3.8-27b-hyperqwen-3090 (local hardware)",
+        "qwen3.8-27b-rtx-pro-6000 (local hardware)",
+        "swe-2 (unmetered)"
+      ],
+      "missingFromAnyListPrices": [
+        "qwen3.8-27b-dflash-5090 (local hardware)",
+        "qwen3.8-27b-hyperqwen-3090 (local hardware)",
+        "qwen3.8-27b-rtx-pro-6000 (local hardware)",
+        "swe-2 (unmetered)"
+      ],
+      "missingFromDisplay": [],
+      "sonnet55LocalApiMismatch": {
+        "fileLine": "scripts/build_adopted.py L1673 & L1546",
+        "adoptedCsvReal": 0.3065,
+        "listPricesBlendedStandard": 0.197,
+        "listPricesSource": "data/research/list-prices-claude-sonnet55-round2-2026-10-09.json (cached $0.10)",
+        "note": "本地 build_adopted.py 的 anthropic_sonnet55_api 与 RATIO_SONNET55 仍写 $0.20 缓存读（9/28 发布价），而 compute.py 加载的 list-prices 档已更新为 $0.10；该口径差异亦使 claude_max_20x::claude-sonnet-5.5 维持 422.652B ($0.004732/MTok, Price Frontier #4) 而非 $0.10 后的 630.76B。"
+      }
+    },
+    "aaDailyDiffCheck": {
+      "todayModelsHtmlSha256": "a6de2743fda4e5c169eb6de019d44780c5ebe6306b68322460d2889ef1095b19",
+      "todayAgentsHtmlSha256": "21a23d7ee870beeef98a70337124391f560144b48e042eab3a2b6a310382a5e8",
+      "priorSnapshotSha256": "a1f9a4b7b7b93dedddff42a1a410d7bb87f2759fceaa87828536b67f6e3cb5e5",
+      "todayLiveRows": 290,
+      "priorSnapshotRawRows": 324,
+      "priorLiveRows": 296,
+      "priorRecoveredRows": 28,
+      "overlappingLiveCount": 288,
+      "newSlugsInTodayHtml": [
+        {
+          "slug": "muse-ember-1-1-max",
+          "name": "Muse Ember 1.1 (Max)",
+          "shortName": "Muse Ember 1.1 (max)",
+          "creator": "Meta",
+          "intelligenceIndex": 40.76129367865,
+          "terminalBench41": 0.54040404040404,
+          "costPerTaskUsd": 0.07727297309507805,
+          "price1mInputTokens": 0.07,
+          "price1mOutputTokens": 0.35,
+          "cacheHitPrice": 0.002,
+          "standardBlendedUsdPerMtok": 0.00544,
+          "action": "Worker-AA 今日未映射（留未映射）；OpenRouter 为 :free，GOAT 同期挂 Free until Dec 15 与 $20 付费档（$0.002/$0.07/$0.35），暂列候选观察"
+        },
+        {
+          "slug": "solar-mini-4-5",
+          "name": "Solar Mini 4.5",
+          "shortName": "Solar Mini 4.5",
+          "creator": "Upstage",
+          "intelligenceIndex": 24.4525809356459,
+          "terminalBench41": 0.116161616161616,
+          "costPerTaskUsd": null,
+          "price1mInputTokens": null,
+          "price1mOutputTokens": null,
+          "cacheHitPrice": null,
+          "openRouterPrice": "$0.01/$0.04/cached $0.001 (blended $0.00142/MTok)",
+          "action": "AA 三段价全 null，且未进任何在售订阅渠道，暂列候选观察"
+        }
+      ],
+      "vanishedLiveSlugsFromTodayHtml": [
+        {
+          "slug": "muse-ember",
+          "httpStatus": 200,
+          "recoveredScore": 36.092,
+          "recoveredPrices": "$0.10/$0.50/cached $0.004 ($0.1359/task)",
+          "action": "已被 aa_recover_deprecated.py 自动补回 scores-aa-round7-2026-12-09.json"
+        },
+        {
+          "slug": "muse-ember-xhigh",
+          "httpStatus": 200,
+          "recoveredScore": 34.1655,
+          "recoveredPrices": "$0.10/$0.50/cached $0.004 ($0.1162/task)",
+          "action": "已被 aa_recover_deprecated.py 自动补回 scores-aa-round7-2026-12-09.json"
+        },
+        {
+          "slug": "ling-3-1-flash-1019",
+          "httpStatus": 404,
+          "action": "AA 详情页 404 确认真下线（ling-3-1-flash 继续由 deprecated 补回保持 29.6547）"
+        },
+        {
+          "slug": "agnes-2-5-pro-beta",
+          "httpStatus": 200,
+          "recoveredScore": null,
+          "action": "昨日即无 intelligenceIndex，不进 scores"
+        },
+        {
+          "slug": "doubao-seed-code",
+          "httpStatus": 200,
+          "recoveredScore": null,
+          "action": "昨日即无 intelligenceIndex，不进 scores"
+        },
+        {
+          "slug": "mi-dm-k-2-5-pro-dec28",
+          "httpStatus": 200,
+          "recoveredScore": null,
+          "action": "昨日即无 intelligenceIndex，不进 scores"
+        },
+        {
+          "slug": "qwen3-6-35b-a3b",
+          "httpStatus": 200,
+          "recoveredScore": null,
+          "action": "昨日即无 intelligenceIndex，不进 scores"
+        },
+        {
+          "slug": "qwen3-6-35b-a3b-non-reasoning",
+          "httpStatus": 200,
+          "recoveredScore": null,
+          "action": "昨日即无 intelligenceIndex，不进 scores"
+        }
+      ],
+      "overlappingPriceDiffs": [
+        {
+          "slug": "ling-3-2-flash",
+          "name": "Ling 3.2 Flash",
+          "intelligenceIndex": 32.6594496648168,
+          "prevPrices": "None / None / None (costPerTask None)",
+          "newPrices": "$0.075 / $0.22 / cached $0.015 (blended $0.017525/MTok, costPerTask $0.762730)",
+          "openRouterPrices": "$0.30 / $0.90 / cached $0.06 (blended $0.0702/MTok — 4.0x AA)",
+          "impact": "未在 scores 映射、未进 adopted.csv，暂列观察并记录 4x 价差"
+        }
+      ],
+      "overlappingScoreDiffs": 0,
+      "subScoreOnlyDiffs": [
+        "amazon-ergo: scores['frontierphysics'] None -> 0.0138289 (intelligenceIndex 38.0206 不变)",
+        "glm-5-4-max: scores['aa-briefcase'] 1652.85 -> 1652.87 (intelligenceIndex 41.6819 不变)",
+        "step-5: scores['aa-3d'] None -> 1008.2482, scores['aa-briefcase'] 1479.39 -> 1477.9 (intelligenceIndex 40.3986 不变)"
+      ],
+      "agentsCheck": {
+        "totalConfigs": 70,
+        "priorConfigs": 69,
+        "newConfigs": [
+          {
+            "id": "f9ae65b1cb63ed0a2f249b75a6f9d0fc",
+            "displayLabel": "Muse Code - Muse Ember 1.1 (Max)",
+            "indexScore": 0.459441226783969,
+            "costUsd": 0.07741274074281282,
+            "mapped": false
+          }
+        ],
+        "goneConfigs": 0,
+        "scoreDiffsOnOverlapping": 0
+      },
+      "snapshot1209CrossCheck": {
+        "file": "data/research/scores-aa-round7-2026-12-09.json",
+        "scoresCount": 283,
+        "rawIntelligenceRows": 320,
+        "outputSpeedRows": 173,
+        "intelligenceIndexTimePerTaskRows": 112,
+        "recoveredDeprecatedCount": 30,
+        "codingConfigurations": 70,
+        "claudeHaiku55RankShift": "48 -> 49 (shifted by new Muse Ember 1.1 Max @ 40.7613; scripts/checks/verify_aa_payload_fields.py EXPECTED_HAIKU_RANK must be updated from 48 to 49)",
+        "scoreSetDiffVs1208": {
+          "added": [
+            "aa_intelligence_index::muse-ember (muse-ember, 36.0920, $0.1359, recovered deprecated HTTP 200)",
+            "aa_intelligence_index::muse-ember-xhigh (muse-ember-xhigh, 34.1655, $0.1162, recovered deprecated HTTP 200)"
+          ],
+          "removed": []
+        }
+      }
+    },
+    "divergenceGuardCheck": {
+      "sourceFile": "derived/list-price-divergence.json",
+      "generatedAt": "2026-12-08",
+      "verdict": "ALL_EXPECTED_AND_HEALTHY",
+      "countsOn1208": {
+        "consistent": 104,
+        "data_quality_suspect": 0,
+        "no_curated_baseline": 16,
+        "cross_model_suspect": 5
+      },
+      "forecastAfter1209Compute": {
+        "consistent": "104 -> 105 (+1: muse-ember recovered with $0.10/$0.50/$0.004 -> blp 0.00888, curated 0.00888 in list-prices-nov2026-round1-2026-11-21.json, ratio 1.0, affected_point_board_cells=0)",
+        "data_quality_suspect": "0 (unchanged)",
+        "no_curated_baseline": "16 -> 17 (+1: muse-ember-xhigh recovered with blp 0.00888, no curated baseline for effort-suffixed id, affected_point_board_cells=0)",
+        "cross_model_suspect": "5 (unchanged: 2x muse-spark-1.3-contributor @ 36.4x + 3x deepseek-v4.1-flash-eco @ 2.0x)"
+      }
+    }
+  },
+  "buildAdoptedChanges": [],
+  "buildAdoptedPyCompileOk": true,
+  "buildAdoptedConditionalNotesForLead": [
+    "默认今日不单独改动 scripts/build_adopted.py：所有待采变更均涉及跨作用域文件（data/research/*.json 证据导入、data/conventions.json、data/extra_subscriptions.json、data/i18n/adopted.en.json、scripts/compute.py）或涉及 Gate 1 点数下调 / 双前沿锚点移除裁决，已整理成精确行级清单供 Lead 拍板。",
+    "待 Lead 裁决的 4 项联动改动：① PR #300/#301/#303 claude_pro::claude-sonnet-5.5 实测 38.26 亿/月（建议同步评估本地 anthropic_sonnet55_api L1673 & RATIO_SONNET55 L1546 从 $0.20 同步至 $0.10）；② PR #297 opencode_go::{hy3,hy4-preview} 下架清理 + 4 条 tencent_token_plan_*::hy4-preview 协同退役（共 6 点，点数 487->481）；③ PR #294 移除 claude_pro::claude-fable-5.2（极高风险：当前本地 Cost #19/#20 与 Price #7 双前沿榜首，必须由 Lead/维护者明确确认）；④ PR #293 GOAT ergo-1.0 录入（$20, $0.03/$1/$3 -> 2.894 亿/月，需联动 Worker-AA --slug-map amazon-ergo=ergo-1.0 + compute.py DISPLAY/VENDOR/LIST_PRICE_FILES + adopted.en.json）。"
+  ],
+  "upstreamEvaluation": {
+    "checkedAt": "2026-12-09T09:00:43+08:00",
+    "upstreamRef": "upstream/main",
+    "head": "29b1039d096249b6bf9fd09247993b32aaa3177a",
+    "upstreamHead": "18d4a08207cb5e81946321b8e3a9b1a81deb1078",
+    "commitCount": 161,
+    "verdict": "mergeable_do_not_auto_merge",
+    "assessmentNote": "上游相对本地 HEAD 领先 161 提交（较昨日 135 提交新增 26 提交：9d3b85d1..18d4a082）。本地维护了 OpenKodo、HyperQwen 本地单卡、OpenDesign 双通道与 extra_subscriptions.json 独立分支特性，严禁自动 merge；逐 PR 评估结论见下。",
+    "newPrEvaluation9d3b85d1To18d4a082": [
+      {
+        "pr": "#287",
+        "commits": [
+          "371bfa85",
+          "ad18cb0e",
+          "33bfff1a"
+        ],
+        "subject": "Data: raise Gemini workload tier to 94% and pool Google AI Ultra 5x × Neon to 208pp (5.629B/mo, high)",
+        "disposition": "HOLD_HAND_OFF_TO_LEAD_CROSS_SCOPE",
+        "details": "将 conventions.geminiTokenMix 由 90% 提至 94%（证据 gemini-token-mix-round2-2026-11-27.json），并将 Ultra 5x × Neon 合并三段 208pp 至 56.29 亿/月（local-samples-round6-2026-12-05.json）。本地尚未建 geminiTokenMix（仍用 lowCacheTokenMix 85%）且 google_ai_*::gemini-4-neon 由 data/extra_subscriptions.json 维护（Pro/Student=7.743B，为当前 Cost #12 / Price #6 前沿支柱）。须由 Lead 统筹 conventions.json + extra_subscriptions.json + web/ + i18n 一并裁定，且两份新研究 JSON 尚未导入本地。"
+      },
+      {
+        "pr": "#292",
+        "commits": [
+          "ca70476b",
+          "46d2a242"
+        ],
+        "subject": "Research: OpenCode Go Step 5 monthly limits $15/$60/$20 -> $60/$180/$65, limited time (2026-12-08, research-only)",
+        "disposition": "DO_NOT_ADOPT_RESEARCH_ONLY",
+        "details": "仅保留研究证据（opencode-go-step5-limit-round1-2026-12-08.json，待周一同步或 Lead 导入）。官网落地页明确标 'Limited time' 且无截止日期，依据 DECISIONS.md 2026-10-16 Step 5 Preview 限时 4x 先例维持常态 $15（1.107 亿/月）；即便采纳（4.428B / $0.02258/MTok）亦严格被 StepFun 国区套餐支配，零前沿影响。"
+      },
+      {
+        "pr": "#293 / #296",
+        "commits": [
+          "34e3b87d",
+          "4b2f3d15",
+          "2e8efebf"
+        ],
+        "subject": "Data: pool Google AI Pro Neon (#279/#280) and adopt Dec 2–7 OpenCode Go / GOAT catalog updates (#281–#290)",
+        "disposition": "PARTIAL_ALREADY_LOCAL_PLUS_DEFER_ERGO_AND_NEON",
+        "details": "拆解：① OpenCode Go argon $15 / glm-5.4 $15 / minimax-m4 $15 与 GOAT glm-5.4 $15 / minimax-m4 $20：本地已于 12-03~12-05 吸纳完毕；② Google Pro Neon 109pp（9.23B）：依赖 PR #287 geminiTokenMix 94% 与 extra_subscriptions.json，随 PR #287 移交 Lead；③ GOAT inkling-2-small（$20, $0.03/$0.30/$1.00）：因与 OpenRouter ($0.03/$0.15/$0.50) 仍存 2x 分歧继续暂缓；④ GOAT ergo-1.0（$20, $0.03/$1/$3 -> 2.894B/mo, $0.03455/MTok）：本地已有 goat-ergo-round1/round2 证据且 AA/OR/GOAT 三端标价 100% 一致，建议 Lead 下轮同步安排 Worker-AA --slug-map amazon-ergo=ergo-1.0 后联合 compute.py DISPLAY/VENDOR 与 build_adopted.py 一并录入；⑤ GOAT subq-savant-1.4 限时免费继续不采。"
+      },
+      {
+        "pr": "#294 / #298",
+        "commits": [
+          "8bb049f0",
+          "3d499f9b",
+          "170f03c4",
+          "b6384cb4",
+          "0e624d3b"
+        ],
+        "subject": "Data: refresh Dec 3 leaderboards (AA-Omniscience v1.1, FrontierCS 2, TB 4.1, retire OpenDesign) and remove Claude Pro Fable 5.2",
+        "disposition": "ESCALATE_TO_LEAD_CRITICAL_FRONTIER_IMPACT",
+        "details": "包含两项独立变更：① 榜单体系升级（新增 AA-Omniscience v1.1、FrontierCS 2，TB 4.0->4.1，下架 OpenDesign 设计榜，更新 Code/Agent Arena），跨 23 个文件且本地无 scores-aa-round9 / frontier-cs2 / tb41 档案，交 Lead 单独立项统筹；② 移除 claude_pro::claude-fable-5.2（上游称 11-16 后 Pro 不再将 Fable 5.2 计入周池而走 usage credits）：⚠️ 在本地该点（7.82B/mo, $0.025575/MTok）目前是 Cost 前沿第 19/20 席与 Price 前沿第 7 席的双榜最高分支柱，移除会直接引发 Gate 1 点数下降（487->486）及剧烈前沿退缩，绝不可擅删，须交 Lead 与维护者拍板。"
+      },
+      {
+        "pr": "#295",
+        "commits": [
+          "11bd5255",
+          "41f7917e"
+        ],
+        "subject": "Web: add floating workbench, custom cache-hit slider, model filter, and multi-select comparison bar",
+        "disposition": "HAND_OFF_TO_LEAD_WEB_FEATURE",
+        "details": "纯 web/src/* 前端功能升级（13 文件，+5977/-1342 行），不在每日数据同步写作用域内，交 Lead 排期合入。"
+      },
+      {
+        "pr": "#297 / #299",
+        "commits": [
+          "27eca51a",
+          "e8b052a2",
+          "67604ada"
+        ],
+        "subject": "Data: remove delisted OpenCode Go hy3 and hy4-preview (#292)",
+        "disposition": "COORDINATED_RETIREMENT_FOR_LEAD",
+        "details": "上游已正式移除 opencode_go::hy3 与 opencode_go::hy4-preview；本地还同时存在 4 条 tencent_token_plan_*::hy4-preview（12-07 腾讯云停服，今日 OpenRouter tencent/hy4-preview 亦新挂 expiration_date=2026-12-09）。单边删行会触发 Gate 1 点数下降（487->485 或 481）并需同步修改 extra_subscriptions.json 与 adopted.en.json，已提交 6 点协同清理精准方案供 Lead 决定执行时机。"
+      },
+      {
+        "pr": "#300 / #301 / #302 / #303",
+        "commits": [
+          "c4e72849",
+          "33eada3c",
+          "8489360d",
+          "c1336115",
+          "36099681",
+          "18d4a082",
+          "103252db"
+        ],
+        "subject": "Claude Pro Sonnet 5.5 maintainer local measurement (3.826B/mo, medium) + A-B-A Opus 5.5 post-control",
+        "disposition": "RECOMMEND_ADOPT_VIA_LEAD",
+        "details": "高可信维护者本机实测（12-06~12-08 Claude Desktop 930 次调用 +22pp → 38.26 亿/月 medium, data_date 2026-12-06~2026-12-08），并经同周 A1(+9pp $299.68/wk) 与 A2(+5pp $309.05/wk) Opus 5.5 双对照证伪全线降额假说、实锤 Sonnet 5.5 独立 ~1.5x/USD 配额权重。因证据文件 claude-pro-sonnet55-maintainer-2026-12-08.json 尚在上游未入库且需同步更新 adopted.en.json，建议 Lead 导入证据后按提交清单合入（不改总点数、不改双前沿；并建议同步复核本地 anthropic_sonnet55_api L1673 与 RATIO_SONNET55 L1546 是否从 $0.20 同步至 $0.10）。"
+      }
+    ]
+  },
+  "liveChannelChecks": {
+    "openCodeGo": {
+      "urls": [
+        "https://opencode.ai/inference/go/v1/models",
+        "https://opencode.ai/go"
+      ],
+      "modelCount": 36,
+      "status": "STABLE_VS_1208",
+      "details": "今日 36 模型与 12-08 一致：hy3 与 hy4-preview 保持下架；step-5 仍保持 'Limited time' 4x 提额（Go $60 / Go Plus $180 / Go Teams $65，三段价 $0.10/$1.00/$2.70 不变）；subq-savant-1.4-free、beam-contributor、iceman-contributor-free 仍列免费训练/限免条目；其余已采用付费模型（含 glm-5.4 $15、minimax-m4 $15、glm-5.3 $200、kimi-k3.1-pro $60、deepseek-v4.1-flash $100、hy4 $60、hy4-flash $100 等）单价与月额与 build_adopted.py 100% 一致。"
+    },
+    "commandCodeGoat": {
+      "url": "https://commandcode.ai/docs/plans/goat",
+      "status": "MUSE_EMBER_1_1_AND_FREE_PROMO_OBSERVED",
+      "details": "1) 新增 Muse Ember 1.1：常规付费表挂 budgetUsd $20（$0.002/$0.07/$0.35，与今日 AA 新上榜 muse-ember-1-1-max 100% 一致，按标准负载 $0.00544/MTok 折 36.765 亿/月、$0.00272/MTok），同时挂出限时免费活动 muse-ember-1-1-free（'Free until December 15. Every request is billed $0.'）；2) subq-savant-1-4-free（$0，'Free until 00:00 UTC on December 13'，常规 $15 $0.01/$0.10/$0.50）；3) Tencent Hy4 Preview ($20) 与 Hy3 ($70) 仍在列；4) Ergo 1.0 ($20, $0.03/$1/$3)、GLM-5.4 ($15)、MiniMax M4 ($20)、Step 5 ($20) 无变动；5) Inkling 2 Small ($20, $0.03/$0.30/$1.00) 与 Inkling 2 Mini ($15, $0.015/$0.075/$0.30) 继续与 OpenRouter 保持 2x–2.5x 价差。"
+    },
+    "openDesignGo": {
+      "url": "https://open-design.ai/pricing/",
+      "status": "STABLE_VS_1208",
+      "details": "15 模型 Coding Plan 在售，含 MiniMax M4 New、Hy4 Preview、DeepSeek V4.1 Flash / Eco、GLM-5.4（New 7d unlimited Annual only），延续 OpenDesign Motion Week（DeepSeek V4.1 Flash 1017 Official API 全天候闲时价一周活动）与 Black Friday Model Benefits。"
+    },
+    "openRouter": {
+      "url": "https://openrouter.ai/api/v1/models",
+      "modelCount": 476,
+      "status": "CHANGED_TODAY_2026_12_09",
+      "details": "模型数由昨日 470 增至 476（+6/-0 净增）：1) tencent/hy4-preview 今日新增 expiration_date='2026-12-09'（昨日 null），三段价仍 $0.042/$0.834/$2.501；2) stealth/tinsel-alpha 今日已正式从 API 下线移除（昨日标 2026-12-08 退役）；3) 新增 meta/muse-ember-1.1:free（$0/$0，尚无付费端点）与 google/gemini-nano-banana-3（$1.50/$7.50，图像/多模态）；4) upstage/solar-mini-4-5 在列（$0.01/$0.04/c$0.001）；5) inclusionai/ling-3.2-flash 维持 $0.30/$0.90/c$0.06（与 AA 今日首曝价 $0.075/$0.22/c$0.015 差 4x）；6) thinkingmachines/inkling-2-mini 恢复 $0.06/$0.24/c$0.012（:tee 端点 $0.0241/$0.0965/c$0.00241），inkling-2-small 维持 $0.15/$0.50/c$0.03（为 GOAT 一半）。"
+    },
+    "openKodo": {
+      "url": "https://openkodo.dev/api/public/plans",
+      "status": "STABLE_SINCE_1206_1648_CST",
+      "details": "plans updated_at 仍为 2026-12-06T08:48:58.942998Z（Lite 6 / Go 9 / Pro 15 / Max 16 模型，MiniMax-M4 $0.05/$0.80/$3.10 Go $15 / Pro $30 / Max $150，含 hy4 / hy4-flash、无 hy4-preview），models 接口共 43 条。维持建议单独立项 openkodo-catalog-round2 整库迁移。"
+    }
+  },
+  "candidatesAndWatchlist": {
+    "watchlistPending": [
+      {
+        "item": "muse-ember-1.1 (AA muse-ember-1-1-max, 今日新增)",
+        "details": "AA v5.0.2 今日新上榜（idx=40.7613, TB4.1=54.04%, Coding Agent Muse Code 45.94%, $0.07/$0.35/cached $0.002, $0.0773/task）。OpenRouter 仅见 :free；GOAT 挂 $20 付费档（折 36.765B/mo, $0.00272/MTok, $0.0386/task）同时至 12-15 限时免费，支配检验均处于双前沿下方。可待 GOAT 12-15 免费期结束或由 Lead 安排 Worker-AA 映射后一并录入（届时补 list-prices 与 DISPLAY）。"
+      },
+      {
+        "item": "solar-mini-4-5 (Upstage, 今日新增)",
+        "details": "AA v5.0.2 今日新上榜（idx=24.4526, TB4.1=11.62%），AA 三段价全 null；OpenRouter 标价 $0.01/$0.04/c$0.001，暂无订阅渠道覆盖，观察。"
+      },
+      {
+        "item": "ling-3-2-flash (InclusionAI 560B, AA 今日首补标价)",
+        "details": "AA 今日由 null 补齐 $0.075/$0.22/c$0.015（costPerTask $0.7627），与 OpenRouter $0.30/$0.90/c$0.06 存在精确 4x 价差（疑似人民币国区与国际版差异），暂无主流订阅渠道收录，观察。"
+      },
+      {
+        "item": "amazon-ergo (Ergo 1.0, PR #286 / #293)",
+        "details": "AA (idx=38.0206, TB4.1=48.99%)、OpenRouter、GOAT ($20) 三端标价 100% 一致 ($1.00/$3.00/c$0.03 -> 2.894B/mo, $0.03455/MTok)，本地已有 goat-ergo-round1/round2 证据文件，待 Lead 协同 Worker-AA 映射后纳入。"
+      },
+      {
+        "item": "hy4-preview 6 点退役清理 + OpenRouter 2026-12-09 到期确认",
+        "details": "Tencent 官方 (12-07) 与 OpenCode Go (12-08) 已下线，今日 OpenRouter tencent/hy4-preview 亦已标注 expiration_date=2026-12-09；待 Lead 统筹清理 opencode_go::{hy3,hy4-preview} 与 4 条 tencent_token_plan_*::hy4-preview。"
+      },
+      {
+        "item": "opencode_go::step-5 限时 4x 提额 $15 -> $60",
+        "details": "PR #292 已归档 research-only，Go $60 / Plus $180 / Teams $65 标 'Limited time' 无截止日，维持 $15 不变。"
+      },
+      {
+        "item": "inkling-2-small & inkling-2-mini",
+        "details": "GOAT 与 OpenRouter 标价分歧继续（inkling-2-small 2x：$0.30/$1.00 vs $0.15/$0.50；inkling-2-mini 2.5x–6x：$0.075/$0.30 vs $0.06/$0.24 / :tee $0.0241/$0.0965），暂缓采用。"
+      },
+      {
+        "item": "openkodo-catalog-round2 & opendesign-go MiniMax M4 ($60/mo)",
+        "details": "OpenKodo 12-06 对齐 1.0x 官方美元价、OpenDesign Go 新增 MiniMax M4 ($60/mo = 7.143B/mo, $0.0140/MTok 仍严格被支配)，均建议由 Lead 单独立项处理。"
+      }
+    ],
+    "upcomingDeadlines": [
+      {
+        "date": "2026-12-09",
+        "item": "[Today] OpenRouter tencent/hy4-preview 挂牌到期 (expiration_date: 2026-12-09)",
+        "status": "加强 hy4-preview 退役紧迫性。"
+      },
+      {
+        "date": "2026-12-11",
+        "item": "[T-2 天] OpenAI gpt-5 / o3 系列 API 停服",
+        "status": "监控中。"
+      },
+      {
+        "date": "2026-12-13",
+        "item": "[T-4 天] SubQ Savant 1.4 / Snap 1.3 限时免费结束",
+        "status": "GOAT 标明 Free until 00:00 UTC on Dec 13（常规 $15, $0.01/$0.10/$0.50），到期后若未上 AA 仍观察，若上 AA 则评估按付费行录入。"
+      },
+      {
+        "date": "2026-12-14",
+        "item": "[T-5 天] GitHub Copilot 批量模型退役",
+        "status": "Fable 5 / Haiku 4.5 / Gemini 3.8 Flash / Argon / Grok 4.6 / Kimi K3 退役。"
+      },
+      {
+        "date": "2026-12-15",
+        "item": "[T-6 天] Google Gemini 4 Argon AI Studio 停选自动路由 Carbon + GOAT Muse Ember 1.1 限免结束",
+        "status": "监控中。"
+      },
+      {
+        "date": "2026-12-31",
+        "item": "[T-22 天] 年底集中促销/退役节点",
+        "status": "Copilot Fusion 30% 折扣、Tencent Hy4 5 折、Gemini 3.8 Flash 优惠、Kimi K2.x 退役、Google Student 领取窗、OpenCode Go DeepSeek ZDR 续约。"
+      }
+    ]
+  },
+  "recommendationsForLead": {
+    "listPrices": "今日无需新建或修改任何 data/research/list-prices-*.json。",
+    "buildAdopted": "今日未直接改动 scripts/build_adopted.py（避免跨作用域触发 Gate 1 降点或 i18n 断裂）；向 Lead 提交 4 项精确修改方案（见 crossScopeActionPlans）。",
+    "computePy": {
+      "SCORE_FILES": "在 scripts/compute.py 第 98 行 '\"scores-aa-round7-2026-12-08.json\",' 之后、第 99 行 '\"scores-terminal-bench4-round3-2026-10-01.json\",' 之前插入 '\"scores-aa-round7-2026-12-09.json\",'（严禁放到元组末尾，以免遮蔽第 99-113 行 supplement）。",
+      "LIST_PRICE_FILES": "今日无需新增。",
+      "DISPLAY": "今日无需新增（97 个在役 served_model 全覆盖）。若下轮决定联合纳入 ergo-1.0 / muse-ember-1.1，需同步增补 DISPLAY 与 VENDOR['ergo']='Amazon'。",
+      "VENDOR": "今日无需新增。"
+    },
+    "verifyAaPayloadFieldsPy": {
+      "file": "scripts/checks/verify_aa_payload_fields.py",
+      "line": 33,
+      "change": "EXPECTED_HAIKU_RANK = 48 -> 49（因今日 AA 新入 muse-ember-1-1-max [40.7613 > Haiku 5.5 36.5350]，经实测 scores-aa-round7-2026-12-09.json 中 claude-haiku-5-5 configurationRank=49；不改此常量 run_all.py 将 FAIL）。"
+    },
+    "crossScopeActionPlans": {
+      "plan1_claude_pro_sonnet55_PR300_301_303": {
+        "priority": "HIGH_SAFE_ZERO_FRONTIER_RISK",
+        "pointCountDelta": 0,
+        "steps": [
+          "1. 从 upstream/main (18d4a082) 检出 data/research/claude-pro-sonnet55-maintainer-2026-12-08.json；",
+          "2. scripts/build_adopted.py：引入 CLAUDE_PRO_SONNET55_SEGMENT 等常量与 claude_pro_sonnet55_monthly_yi()（=38.26），在 SUBS 紧跟 claude_pro::claude-opus-5.5 后新增 claude_pro::claude-sonnet-5.5（38.26, medium, 2026-12-06~2026-12-08 sample），从 DERIVED 删去 ('claude_pro', 'claude-opus-5.5', 'claude-sonnet-5.5', ...) 行，更新 DATA_DATES，并将 main() 第 2097 行特例改为仅保留 claude_haiku55；",
+          "3. data/i18n/adopted.en.json：同步 PR #301 (c1336115) 已写好的英文翻译并清理旧派生字符串；",
+          "4. 可选校准：检查 scripts/build_adopted.py L1673 anthropic_sonnet55_api (0.2 -> 0.1) 与 L1546 RATIO_SONNET55 (1.340136 -> 2.0)，注意改 RATIO_SONNET55 会把 Price Frontier #4 claude_max_20x::claude-sonnet-5.5 从 422.652B ($0.004732) 变为 630.76B ($0.003171)。"
+        ]
+      },
+      "plan2_hy3_hy4_preview_retirement_PR297": {
+        "priority": "MEDIUM_NEEDS_GATE1_OVERRIDE",
+        "pointCountDelta": -6,
+        "steps": [
+          "1. scripts/build_adopted.py：删除 L799 ('hy4-preview', ...)、L800 ('hy3', ...)、L809 OPENCODE_GO_OLD_YI['hy4-preview'] 与 L1776-1779 四条 ('tencent_token_plan_*', 'hy4-preview') DATA_DATES；",
+          "2. data/extra_subscriptions.json：删除 rows[50,52,54,56] 四条 tencent_token_plan_{lite,standard,pro,max}::hy4-preview；",
+          "3. 跑 verify_i18n.py --sync 清理孤儿条目；",
+          "4. Lead 显式批准 Gate 1 基线由 487 下调至 481（该 6 点全无当前榜单前沿影响）。"
+        ]
+      },
+      "plan3_claude_pro_fable52_removal_PR294": {
+        "priority": "CRITICAL_REQUIRES_MAINTAINER_SIGN_OFF",
+        "pointCountDelta": -1,
+        "steps": [
+          "PR #294 称 Claude Pro 自 11-16 后已停止套餐内包含 Fable 5.2；但本地 claude_pro::claude-fable-5.2 目前为 Cost Frontier #19/#20（最高分 64.7656）与 Price Frontier #7 榜首支柱，且删去会掉点 487->486。请 Lead 与维护者确认本地是否同步移除。"
+        ]
+      },
+      "plan4_ergo10_and_gemini94_and_boards_PR287_293_294_295": {
+        "priority": "SCHEDULED_INTEGRATION",
+        "steps": [
+          "1. ergo-1.0（PR #286/#293）：在下轮统筹中让 Worker-AA 传 --slug-map amazon-ergo=ergo-1.0，Worker-Pricing 新建 list-prices-ergo-1-0 并在 COMMAND_CODE_GOAT_MODELS 加 ('ergo-1.0', 20, 0.03, 1.0, 3.0, ...) + DATA_DATES，Lead 在 compute.py 加 LIST_PRICE_FILES / DISPLAY['ergo-1.0']='Ergo 1.0' / VENDOR['ergo']='Amazon'，Verify 补 i18n；",
+          "2. PR #287/#293 Gemini 94% + Ultra 5x 208pp + Pro Neon 109pp：需导入 2 份研究 JSON 并联合修改 conventions.json、extra_subscriptions.json、build_adopted.py、web/，会影响前沿 google_ai_pro_student::gemini-4-neon；",
+          "3. PR #294 12-03 新榜单（AA-Omniscience v1.1 / FrontierCS 2 / TB 4.1 / 下架 OpenDesign）与 PR #295 前端 Workbench：建议单独安排上游架构同步窗口。"
+        ]
+      }
+    }
+  }
+}
