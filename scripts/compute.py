@@ -96,6 +96,7 @@ SCORE_FILES = (
     "scores-aa-round7-2026-12-06.json",
     "scores-aa-round7-2026-12-07.json",
     "scores-aa-round7-2026-12-08.json",
+    "scores-aa-round7-2026-12-10.json",
     "scores-terminal-bench4-round3-2026-10-01.json",
     "scores-terminal-bench4-selfreport-carry-2026-10-01.json",
     "scores-code-arena-round2-2026-10-01.json",

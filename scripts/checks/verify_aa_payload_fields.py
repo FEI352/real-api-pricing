@@ -32,7 +32,8 @@ MIN_TIMED_ROWS = 150
 # 2026-11-19：新增 Gemini 4 Neon 4 档后顺移至 44。
 # 2026-12-03：v5.0.2 + 新增 Muse Wonder / Step 5 / Ergo 顺移至 46。
 # 2026-12-05：新增 MiniMax M4 / GLM-5.4 顺移至 48。
-EXPECTED_HAIKU_RANK = 48
+# 2026-12-10：新增 Muse Ember 1.1 (Max) 与 MiniMax M4 xhigh/medium/high/low 4 档后顺移至 53。
+EXPECTED_HAIKU_RANK = 53
 SCORE_TOLERANCE = 1e-9     # score 是 round(raw, 4) 的精确副本，只留浮点比较余量
 
 failures = []
