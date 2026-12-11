@@ -1,0 +1,270 @@
+{
+  "collectedAt": "2026-12-11",
+  "checkedAt": "2026-12-11T09:06:00+08:00",
+  "probeType": "daily-pricing-verification",
+  "scope": "2026-12-11 官方标价与采用值核查（Stage 2 Worker-Pricing）：1) 独立解析 /tmp/aa_models.html（sha256 aef506bf5431d1ed633e6786b46f454b52d717da4fca8e9872108b8ac333c7de，295 公开行）至 /tmp/aa_models_raw_pricing.json，并与已注册基线 data/research/scores-aa-round7-2026-12-10.json（324 raw 行：294 公开 + 30 deprecated 恢复；287 scores）逐 slug 比对三段价（price1mInputTokens/price1mOutputTokens/cacheHitPrice）与 intelligenceIndex；同时读 Worker-AA 今日并发产出 scores-aa-round7-2026-12-11.json（287 scores，325 raw 行，mappingAdditions 为空）核对映射；2) 评估 /tmp/upstream.json（领先 167 提交至 a84b555f，verdict=mergeable，维持不自动 merge），逐个评估 12-10 以来新增 PR #305（GOAT Ultrafast 腰斩）与 PR #306（OpenCode Go muse-ember-1.1-free），并以 git log 10e60f26..upstream/main 确认新提交仅此两项；3) 实时核查 OpenCode Go models API 与 Command Code GOAT plans/pricing-limits 两面；4) 核查 adopted.csv（487 行、97 served_model）、derived/list-price-divergence.json、compute.py LIST_PRICE_FILES/DISPLAY 与 verify_aa_payload_fields.py 常量。",
+  "summary": "2026-12-11 结论：零改动（已审计的零改动，非未审计跳过）。1) 今日无需新建 data/research/list-prices-*.json，亦无需修改 scripts/build_adopted.py。AA 今日 295 公开行相对昨日公开子集 294 行净增 1（+2/-1）：新增 mai-code-2 / mai-code-2-1（均无 intelligenceIndex、三段价全 null、无订阅）；消失 solar-mini4（无分、未映射、无订阅；solar-mini-4-5 本体照常在榜且价格不变）；重叠行三段价变动 0 条、intelligenceIndex 变动 0 条；134 个有分公开行数量不变，claude-haiku-5-5 排名仍为 53/134（verify_aa_payload_fields.py L36 已是 53，无需再改）。minimax-m4 五档价格仍为 $0.80/$3.10/cached $0.05，已由 list-prices-glm54-minimax-m4-round1-2026-12-05.json 覆盖。Worker-AA 今日快照 mappingAdditions 为空，muse-ember-1-1-max 仍未映射入 scores。2) 上游 PR #305：GOAT DeepSeek V4.1 Flash Ultrafast 三段价 $2.40/$9.60/$0.048→$1.20/$4.80/$0.024 与每模型额度 $20→$10 同步腰斩、无 deal/到期日、脚注正式将其列为 $10 例外，判定为永久结构性重定价而非促销；但价格与额度同比例腰斩使月 token 数严格不变（$20÷0.15456=$10÷0.07728=1.294 亿，本地标准负载 blended 实算一致），且本地 fork 根本没有该行（上游行存续于 upstream adopted.csv L176 / build_adopted L1372，本地 97 served_model 中无 deepseek-v4.1-flash-ultrafast），今日采纳等于新建上游同步点（需 Lead 同步 DISPLAY/DATA_DATES/i18n 并批准点数 487→488），上游研究文件亦自述 research-only 交维护者复核，故列 READY_FOR_LEAD_SYNC_AT_NEW_TERMS，本轮不改 build_adopted.py。3) 上游 PR #306：RESEARCH_ONLY_DO_NOT_ADOPT——OpenCode Go muse-ember-1.1-free 为 $0/$0/$0、monthly_usage=null 的限时免费条目，无可采额度；其付费本体 muse-ember-1.1 虽在 AA 实时载荷有分（40.7613, $0.07/$0.35/$0.002），但今日 Worker-AA 快照仍未映射、无任何 adopted 点，GOAT 付费档（$20）仍处至 Dec 15 限免窗口，维持 WATCH 至 12-15 后由 Lead 决策。4) 渠道实况（12-11）：OpenCode Go 仍 37 模型、muse-ember-1.1-free 原样在列；GOAT 两面（plans 页 + pricing-limits 页）均确认 Ultrafast 新价 $1.20/$4.80/$0.024 与 $10 额度持续在售，Muse Ember 1.1 付费行 $0.07/$0.35/$0.002+$20 不变。",
+  "listPricesInventory": {
+    "existingRegisteredCount": 24,
+    "existingFilesOnDiskCount": 27,
+    "loadedListPricesCount": 96,
+    "newFileToday": null,
+    "newFileReason": "无需新建：1) AA 重叠行三段价变动 0 条，无任何在役模型改价需 round2 覆盖；2) 今日新增公开行 mai-code-2/mai-code-2-1 均无分且三段价全 null、无订阅，不构成项目模型；3) 消失行 solar-mini4 无分、未映射、无订阅；4) minimax-m4 各思考档价格未变，已由 list-prices-glm54-minimax-m4-round1-2026-12-05.json 覆盖（model 键 minimax-m4 为项目 id，正确）；5) 现有 adopted.csv 97 个 served_model 除 5 个预期例外（gpt-6-astra 走 AA 兜底、3 个本地单卡 qwen3.8-27b-*、swe-2 unmetered）外已全部被既有 24 份注册 list-prices 覆盖，DISPLAY 缺失为 []；6) muse-ember-1.1 与 amazon-ergo 仍未被 Worker-AA 映射入 scores、无 adopted 点，现阶段建 curated 档无消费方，维持候选观察待 Lead 协同映射后一并建档（屆時 model 键须用项目 id muse-ember-1.1 / ergo-1.0，不得用 AA slug muse-ember-1-1-max / amazon-ergo，也不得用 canonical meta/muse-ember-1.1）；7) 若 Lead 日后同步 GOAT ultrafast 无分点，其标价可由 compute.load_list_prices() 的 GOAT 兜底回路（scripts/compute.py L257-260 (Lead 插入 SCORE_FILES 后的当前行号)，类同 deepseek-v4.1-flash-fast 现行口径）供给，无需另建 curated 文件。",
+    "adoptedCoverageCheck": {
+      "adoptedRows": 487,
+      "uniqueServedModels": 97,
+      "pointsJsonRows": 487,
+      "missingFromCuratedListPrices": [
+        "gpt-6-astra (intentionally uses AA fallback)",
+        "qwen3.8-27b-dflash-5090 (local hardware)",
+        "qwen3.8-27b-hyperqwen-3090 (local hardware)",
+        "qwen3.8-27b-rtx-pro-6000 (local hardware)",
+        "swe-2 (unmetered)"
+      ],
+      "missingFromAnyListPrices": [
+        "qwen3.8-27b-dflash-5090 (local hardware)",
+        "qwen3.8-27b-hyperqwen-3090 (local hardware)",
+        "qwen3.8-27b-rtx-pro-6000 (local hardware)",
+        "swe-2 (unmetered)"
+      ],
+      "missingFromDisplay": [],
+      "aaVsCuratedCrossCheckToday": "以今日 AA 载荷对昨日 scores 的 125 条 slug→项目模型映射核对：可比对 95 条，blended 与 curated 不一致 5 条（step-5 CNY 折算口径、nemotron-3-ultra、minimax-m3.1-flash-preview 的 tokenMix 覆盖、longcat-2.0 与 deepseek-v4-flash-vision-exp 的渠道价≠AA 官方价），均为存量口径且今日价格零变动，未产生新分歧，无需新 round 文件。",
+      "sonnet55LocalApiMismatch": {
+        "fileLine": "scripts/build_adopted.py L1673 & L1546（昨日探针编号，今日未复核行号变动）",
+        "status": "CARRIED_FROM_2026-12-10_NOT_REAUDITED_TODAY",
+        "note": "昨日探针记录的本地 anthropic_sonnet55_api 与 RATIO_SONNET55 缓存价 $0.20（旧）vs list-prices round2 $0.10 口径差异属跨日 Lead 统筹项（与上游 PR #300/#301/#303 的 Claude Pro Sonnet 5.5 实测导入绑定），今日无新证据，维持原记，不在本轮改动。"
+      }
+    },
+    "aaDailyDiffCheck": {
+      "todayModelsHtmlSha256": "aef506bf5431d1ed633e6786b46f454b52d717da4fca8e9872108b8ac333c7de",
+      "todayRawJsonSha256": "e6c65e957e45dfc1931a68416dd8dbd3c84b94895cab2afe82a571f3de52524a",
+      "baselineFile": "data/research/scores-aa-round7-2026-12-10.json",
+      "workerAaTodayFile": "data/research/scores-aa-round7-2026-12-11.json",
+      "workerAaTodayFileSha256": "2bacd28ab65d9df681bd099d30435406b180c9abb29193c67e2d4c5ef948ab81",
+      "workerAaTodayScores": 287,
+      "workerAaTodayRawRows": 325,
+      "workerAaTodayMappingAdditions": {},
+      "workerAaTodayCounts": {
+        "intelligencePayloadModels": 295,
+        "intelligenceScored": 134,
+        "codingConfigurations": 72,
+        "adoptedServedModels": 44,
+        "recoveredDeprecated": 30
+      },
+      "todayLiveRows": 295,
+      "priorLiveRows": 294,
+      "priorRawRowsInclRecovered": 324,
+      "priorRecoveredRows": 30,
+      "todayScoredLiveRows": 134,
+      "priorScoredLiveRows": 134,
+      "addedLiveVs1210": [
+        {
+          "slug": "mai-code-2",
+          "name": "MAI Code 2",
+          "shortName": "MAI Code 2",
+          "intelligenceIndex": null,
+          "prices": [null, null, null],
+          "action": "REJECT 理由：无分、三段价全 null、Worker-AA 今日未映射、无任何订阅收录；不建 list-prices、不进 adopted"
+        },
+        {
+          "slug": "mai-code-2-1",
+          "name": "MAI Code 2.1",
+          "shortName": "MAI Code 2.1",
+          "intelligenceIndex": null,
+          "prices": [null, null, null],
+          "action": "REJECT 理由同 mai-code-2"
+        }
+      ],
+      "vanishedLiveVs1210": [
+        {
+          "slug": "solar-mini4",
+          "name": "Solar Mini 4",
+          "shortName": "Solar Mini 4",
+          "prevIntelligenceIndex": null,
+          "prevPrices": [0.1, 0.4, 0.01],
+          "action": "REJECT/无影响理由：昨日即无分，未映射进 scores、无订阅；注意同族 solar-mini-4-5（idx 24.4526, $0.10/$0.40/$0.01）今日仍在榜且价格未变，不受此消失影响"
+        }
+      ],
+      "overlappingPriceDiffsVs1210": [],
+      "overlappingIntelligenceIndexDiffsVs1210": 0,
+      "netLiveDelta": "+1 (295 vs 294 = +2/-1)，有分行 134→134 不变",
+      "checkedSpecificSlugs": {
+        "muse-ember-1-1-max": "今日载荷仍在：idx=40.76129367865, $0.07/$0.35/cached $0.002；昨日与今日 Worker-AA 快照均未映射（slug→项目模型映射表中为空，无 adopted 点）",
+        "minimax-m4-{max,xhigh,medium,high,low}": "五档 idx 46.6983/41.6476/41.2744/40.2339/40.1594，价格全部仍为 $0.80/$3.10/$0.05，与 list-prices-glm54-minimax-m4-round1-2026-12-05.json 一致，无新档位、无改价",
+        "amazon-ergo": "idx=38.0205690673569, $1.00/$3.00/cached $0.03，未变、仍未映射",
+        "ling-3-2-flash": "idx=32.6594496648168, $0.075/$0.22/cached $0.015，未变、仍未映射（OpenRouter 4x 价差为昨日已记观察）",
+        "solar-mini-4-5": "idx=24.4525809356459, $0.10/$0.40/cached $0.01，未变、仍未映射、无订阅",
+        "nanbeige4-3-3b / nanbeige4-3-33b": "idx 14.8909 / 20.3566，三段价全 null，未映射、无订阅",
+        "deepseek ultrafast": "今日 AA 载荷无 ultrafast slug（仅 deepseek-v4-1-flash-1017 系列，映射至 deepseek-v4.1-flash，价格 $0.30/$1.20/$0.006 未变）；GOAT Ultrafast 为渠道速度变体、无 AA 分"
+      },
+      "claudeHaiku55RankShift": {
+        "baseline1210SnapshotRank": 53,
+        "todayLiveRank": 53,
+        "todayLiveScoredTotal": 134,
+        "reason": "今日无新增有分模型、无消失有分模型，排名不动；scripts/checks/verify_aa_payload_fields.py L36 EXPECTED_HAIKU_RANK 已为 53（昨日 Lead 已改），今日无需再改"
+      }
+    },
+    "divergenceGuardCheck": {
+      "sourceFile": "derived/list-price-divergence.json",
+      "generatedAt": "2026-12-10",
+      "verdict": "ALL_EXPECTED_AND_HEALTHY",
+      "counts": {
+        "consistent": 108,
+        "data_quality_suspect": 0,
+        "no_curated_baseline": 18,
+        "cross_model_suspect": 5
+      },
+      "crossModelSuspectsExpected": [
+        "opencode_go::muse-spark-1.3-contributor (36.3971x)",
+        "command_code_goat::muse-spark-1.3-contributor (36.3971x)",
+        "opendesign_go::deepseek-v4.1-flash-eco (2.0x)",
+        "openkodo_go::deepseek-v4.1-flash-eco (2.0x)",
+        "openkodo_pro::deepseek-v4.1-flash-eco (2.0x)"
+      ],
+      "note": "文件生成于 2026-12-10（今日 compute 未重跑，不更新）；昨日探针所记 12-08 版计数（104/16/5）已被该新版取代。今日 AA 价格零变动，分歧集合无理由变化，待 Lead 重跑 compute 后刷新。"
+    }
+  },
+  "buildAdoptedChanges": [],
+  "buildAdoptedPyCompileOk": true,
+  "upstreamEvaluation": {
+    "checkedAt": "2026-12-11T09:00:31+08:00",
+    "upstreamRef": "upstream/main",
+    "head": "6e7bc96937ecc25884e69b0306e70c7d90279391",
+    "upstreamHead": "a84b555f1e48cdfa7c189034298a816d5eea5c5d",
+    "commitCount": 167,
+    "verdict": "mergeable_do_not_auto_merge",
+    "mergeBase": "ed33da5febba8c4e0b3315d02b881c64765bbaed",
+    "newCommitsSince1210VerifiedByGitLog": [
+      "a84b555f Merge pull request #306 from klarkxy/data/opencode-go-muse-ember-1-1-free-2026-12-10",
+      "fe4f0839 Merge pull request #305 from klarkxy/data/goat-ultrafast-price-credits-2026-12-10",
+      "23c333e5 Research: Command Code GOAT halves DeepSeek V4.1 Flash Ultrafast price and credits (2026-12-10, research-only)",
+      "b1e5988c Research: OpenCode Go adds Muse Ember 1.1 Free limited-time entry (2026-12-10, research-only)"
+    ],
+    "newFilesSince1210": [
+      "data/research/goat-dsv41-flash-ultrafast-round2-2026-12-10.json",
+      "data/research/opencode-go-muse-ember-1-1-free-round1-2026-12-10.json"
+    ],
+    "scanConclusion": "git log 10e60f26..upstream/main 恰为上述 4 提交、diff 仅上述 2 个 research JSON，无其他新上游提交可采；163→167 的四项增量全部由 PR #305/#306 构成，昨日已评估的 PR #287-#304 维持跨作用域清单不动。",
+    "newCommitsSince1209": [
+      {
+        "pr": "#305",
+        "commits": ["fe4f0839", "23c333e5"],
+        "date": "2026-12-10",
+        "subject": "Research: Command Code GOAT halves DeepSeek V4.1 Flash Ultrafast price and credits (2026-12-10, research-only)",
+        "file": "data/research/goat-dsv41-flash-ultrafast-round2-2026-12-10.json",
+        "disposition": "PERMANENT_REPRICING_BUT_READY_FOR_LEAD_SYNC_NOT_ADOPTED_TODAY",
+        "details": "证据（上游研究文件 + 今日本地双面复核）：1) 永久性判定——三段价 $2.40/$9.60/cached $0.048→$1.20/$4.80/$0.024 与 GOAT 每模型额度 $20→$10 同步腰斩；plan 页 RSC deal 与 scheduledChange 在 12-09/12-10 两次抓取均为 unpublished（无促销卡、无到期日、无生效窗口），FAQ 脚注正式改写为 'MiMo V2.6 Pro UltraSpeed and DeepSeek V4.1 Flash Ultrafast are the exceptions, at $10 in credits each'，属目录常设结构而非限时促销；今日（12-11）本地抓 GOAT plans 页与 pricing-limits 页，两面仍为新价新额度、脚注仍在，持续第二日。上游 confidence=medium 的唯一保留理由是官方未公布生效日期/deal 卡，不构成促销证据。2) 数值中性——本地标准负载（缓存97%/输入2.5%/输出0.5%）blended 由 0.15456→0.07728 $/MTok 恰减半，$20÷0.15456 与 $10÷0.07728 均为 1.294 亿 token（build_adopted.blended() 实算 round(...,3)=1.294 两侧一致），官方估算请求数 641/1,600/3,210 前后不变互证；对已有点而言 real 单价与前沿零影响。3) 本地不可直接采纳的原因——本地 fork 无此行：upstream adopted.csv L176 与 upstream build_adopted.py L1372 有 command_code_goat::deepseek-v4.1-flash-ultrafast（$20 旧档，1.294 亿，源自 2026-11-07 round1），本地 adopted.csv/build_adopted.py/compute.py 均无 ultrafast 模型（仅有 deepseek-v4.1-flash-fast 旧行），今日写 build_adopted 等于新建上游同步点而非改价，须 Lead 同步决定并补 DISPLAY/DATA_DATES/i18n、批准 Gate1 点数变化；上游文件 adoptionStatus/notAdopted 亦明示 research-only、交维护者复核后改 build_adopted.py。处置：本轮不改 build_adopted.py，精确待加行见 recommendationsForLead.crossScopeBuildAdoptedPlans Plan D，Lead 若同步须直接采用新档 ($10, $0.024/$1.20/$4.80) 而非上游旧档 ($20, $0.048/$2.40/$9.60)，结果同为 1.294 亿。附带观察（不采）：Tinsel Alpha 免费 stealth 预览已下架（今日 GOAT 页 tinsel 计数 0），本地无此点、snapshot-only。"
+      },
+      {
+        "pr": "#306",
+        "commits": ["a84b555f", "b1e5988c"],
+        "date": "2026-12-10",
+        "subject": "Research: OpenCode Go adds Muse Ember 1.1 Free limited-time entry (2026-12-10, research-only)",
+        "file": "data/research/opencode-go-muse-ember-1-1-free-round1-2026-12-10.json",
+        "disposition": "RESEARCH_ONLY_DO_NOT_ADOPT",
+        "details": "证据（上游研究文件 + 今日本地 API 复核）：OpenCode Go models API 36→37 仅新增 muse-ember-1.1-free（canonical meta/muse-ember-1.1），cost.text 三段价全 0、go.monthly_usage=null、limited_regions=true，官方文档原文 'Free for a limited time' 且未公布结束日期——无美元额度可采，属既有 snapshot-only 免费条目先例（subq-savant-1.4-free、hungerg-free 等同类）。付费本体问题单独判定：muse-ember-1.1 在 AA 今日实时载荷有分（muse-ember-1-1-max idx=40.7613, $0.07/$0.35/cached $0.002），但 Worker-AA 今日快照 mappingAdditions={} 仍未将其映射入 scores（昨日快照同样未映射），adopted.csv 无 muse-ember-1.1 点（本地亦无 muse-ember 点）；GOAT 付费行（$20, $0.07/$0.35/$0.002）限免期至 2026-12-15（PR #304 口径，今日 GOAT 页付费行价格不变）。故今日既不建 list-prices、也不建 adopted 行，维持 WATCH 至 12-15 限免结束或 Lead 决定与 ergo-1.0 一并映射导入。附带观察（不采）：文档新增 Billing cycles（3/6/12 月 5%/7.5%/10% 折扣）与 Go Teams 去掉 2 人下限，均为计费条款、不改各模型月额度，research-only 记录。"
+      }
+    ],
+    "priorUnmergedPrsCarriedFrom1208To1210": [
+      "PR #300/#301/#303: Claude Pro Sonnet 5.5 维护者 A-B-A 实测 38.26B/mo medium（推荐 Lead 导入证据并合入，另复核 build_adopted L1673/L1546 $0.20->$0.10 口径）",
+      "PR #297/#299: 移除 OpenCode Go hy3 / hy4-preview（建议 Lead 统筹清理共 6 点含 tencent_token_plan_*::hy4-preview，点数 487->481）",
+      "PR #294/#298: 移除 claude_pro::claude-fable-5.2（极高风险：本地 Cost #19/#20 与 Price #7 双前沿锚点，须维护者拍板）及 12-03 新榜单重构（AA-Omniscience v1.1 / FrontierCS 2 / TB 4.1 / 下架 OpenDesign）",
+      "PR #295: Web UI 浮动工作台/缓存滑块/多选对比栏（交 Lead 安排前端合入）",
+      "PR #292: OpenCode Go Step 5 限时 4x ($15->$60，无截止日，维持不采)",
+      "PR #287/#293/#296: Gemini 94% + Ultra 5x/Pro Neon（交 Lead 跨作用域评估）+ GOAT ergo-1.0（$20, $1/$3/c$0.03 -> 2.894B/mo，证据齐备待 Lead 协同 Worker-AA 映射）",
+      "PR #304: GOAT Muse Ember 1.1 付费 SKU ($20) + SubQ Savant 1.4 限免拆分（限免不采，付费 Muse Ember 1.1 待 12-15 后与 #306 本体一并评估）"
+    ]
+  },
+  "liveChannelChecks": {
+    "openCodeGo": {
+      "urls": [
+        "https://opencode.ai/inference/go/v1/models"
+      ],
+      "modelCount": 37,
+      "status": "STABLE_VS_1210",
+      "details": "今日 API 仍 37 模型：muse-ember-1.1-free 在列（cost $0/$0/cached $0，monthly_usage=null，limited_regions=true）；hy3/hy4-preview 仍不在列；与昨日 37 及 PR #306 的 12-10 抓取一致，无新增付费模型、无已采模型价格变动信号。"
+    },
+    "commandCodeGoat": {
+      "urls": [
+        "https://commandcode.ai/docs/plans/goat",
+        "https://commandcode.ai/docs/resources/pricing-limits"
+      ],
+      "status": "ULTRAFAST_HALVING_PERSISTS_DAY2_MUSE_EMBER11_PAID_UNCHANGED",
+      "details": "今日本地抓取双面互证 PR #305：plans 页渲染表 DeepSeek V4.1 Flash Ultrafast $1.20/$4.80/$0.024 + $10 credits、RSC inputCost=1.2/outputCost=4.8、估算请求 641/1,600/3,210 未变、脚注 'are the exceptions, at $10 in credits each' 仍在；pricing-limits 页同行同价复现；Tinsel Alpha 计数 0（下架持续）。Muse Ember 1.1 付费行两面仍 $0.07/$0.35/$0.002 + $20 credits、估算 88,500 req/mo，未变。本检查只为价格 spot-check，未逐行比对 GOAT 全目录（72 paid 行逐行比对以 PR #305 文件为准，其结论为除 Ultrafast 外无 paid 行变动）。"
+    },
+    "openDesignGo": {
+      "status": "NOT_RECHECKED_2026-12-11",
+      "url": "https://open-design.ai/pricing/",
+      "details": "任务 3 仅要求 OpenCode Go / GOAT 廉价 spot-check，本轮未复核 OpenDesign、OpenRouter、OpenKodo，不对其今日状态作任何断言；昨日探针结论（OpenDesign 15 模型在售、OpenRouter 475 且 hy4-preview 已摘、OpenKodo models 45/plans 停更）不自动顺延为今日事实，如需今日口径请 Lead 另行安排核查。"
+    }
+  },
+  "candidatesAndWatchlist": {
+    "readyOrPendingCandidates": [
+      {
+        "model": "deepseek-v4.1-flash-ultrafast (Command Code GOAT 速度变体)",
+        "status": "READY_FOR_LEAD_SYNC_AT_NEW_TERMS_NOT_ADOPTED_TODAY",
+        "details": "PR #305 判定永久重定价、新档 $10 / $0.024/$1.20/$4.80、1.294 亿 token（与上游旧档数值相同）；本地无行，须 Lead 跨作用域同步（精确行见 Plan D）。无 AA slug、无分，同步后为无分点（tier=full 先例同 deepseek-v4.1-flash-fast），标价走 GOAT 兜底回路，无需 curated list-prices 文件。"
+      },
+      {
+        "model": "muse-ember-1.1 (AA muse-ember-1-1-max)",
+        "status": "WATCH_OR_BATCH_AFTER_DEC15_PROMO",
+        "details": "AA idx=40.7613（今日载荷未变），$0.07/$0.35/cached $0.002；Worker-AA 今日仍未映射、本轮无 adopted 点；OpenCode Go 侧仅限免免费条目（PR #306 拒采），GOAT 付费档至 Dec 15 限免窗口内。待限免结束或 Lead 决定与 ergo-1.0 一并映射时，须先建 list-prices（model=muse-ember-1.1 项目 id）再建 adopted 行。"
+      },
+      {
+        "model": "ergo-1.0 (Amazon Ergo, AA amazon-ergo)",
+        "status": "EVIDENCE_READY_AWAITING_LEAD_SYNC",
+        "details": "AA idx=38.0206 / $1.00/$3.00/cached $0.03 今日载荷未变，仍未映射入今日 Worker-AA 快照；GOAT $20 档证据沿用既有文件，待 Lead 协同映射。"
+      },
+      {
+        "model": "mai-code-2 / mai-code-2-1 (Microsoft MAI Code)",
+        "status": "REJECTED_TODAY_NO_SCORE_NO_PRICE",
+        "details": "今日 AA 新增公开行，intelligenceIndex=None、三段价全 null，无订阅渠道证据；不建档、不收录，待有分或有官方价再议。"
+      },
+      {
+        "model": "solar-mini4 (消失) / solar-mini-4-5 / ling-3-2-flash / nanbeige4-3-3b / nanbeige4-3-33b",
+        "status": "REJECTED_OR_OBSERVE_NO_SUBSCRIPTION",
+        "details": "solar-mini4 今日从公开榜消失（昨日即无分）；solar-mini-4-5 与 ling-3-2-flash 价格今日未变但仍未映射、无订阅；nanbeige 两款三段价全 null。均不建 list-prices、不进 adopted。"
+      },
+      {
+        "model": "hy4-preview (6 点退役) & claude-pro::claude-sonnet-5.5 (38.26B) & claude_pro::claude-fable-5.2",
+        "status": "PENDING_LEAD_CROSS_SCOPE_DECISION",
+        "details": "沿用昨日跨作用域清单，本轮无新证据改变排序；OpenCode Go API 今日仍无 hy3/hy4-preview（与退役方向一致）。"
+      }
+    ]
+  },
+  "recommendationsForLead": {
+    "listPrices": "今日无需新建或修改任何 data/research/list-prices-*.json（AA 重叠行价格零变动、无新有分项目模型）。",
+    "buildAdopted": "今日未修改 scripts/build_adopted.py（py_compile 通过）。跨作用域修改需 Lead 协同（见下 Plan D 及沿用清单）。",
+    "computePy": [
+      {
+        "section": "SCORE_FILES",
+        "location": "scripts/compute.py 第 100 行（复核时点：Lead 已并发插入，git diff 确认仅此一行）",
+        "change": "已插入 \"scores-aa-round7-2026-12-11.json\", 于第 99 行 \"scores-aa-round7-2026-12-10.json\", 之后、第 101 行 \"scores-terminal-bench4-round3-2026-10-01.json\", 之前——Lead 无需再改；此位置正确（严禁放到 SCORE_FILES 末尾）。今日 Worker-AA 文件 payloadSha256 与 /tmp/aa_models.html 一致 aef506bf..."
+      },
+      {
+        "section": "LIST_PRICE_FILES",
+        "location": "scripts/compute.py 第 141 行之后（\"list-prices-glm54-minimax-m4-round1-2026-12-05.json\", 为现末行；141 为 Lead 插入 SCORE_FILES 后顺移的当前行号）",
+        "change": "今日无需新增。若 Lead 执行 Plan D 同步 ultrafast 无分点，亦无需新增 curated 文件（GOAT 兜底回路 scripts/compute.py L257-260 自动供给，类同 deepseek-v4.1-flash-fast）；仅当未来把 muse-ember-1.1/ergo-1.0 映射入 scores 并建 adopted 点时，须在此追加其 curated list-prices 文件。"
+      },
+      {
+        "section": "DISPLAY & VENDOR",
+        "location": "scripts/compute.py DISPLAY 第 158 行（deepseek 系列；Lead 插入 SCORE_FILES 后顺移的当前行号）",
+        "change": "今日无需新增（97 served_model 的 DISPLAY 缺失为 []）。仅当 Lead 执行 Plan D 同步 ultrafast 时，在第 158 行 `\"deepseek-v4.1-flash-fast\": \"DeepSeek V4.1 Flash Fast\",` 之后追加 `\"deepseek-v4.1-flash-ultrafast\": \"DeepSeek V4.1 Flash Ultrafast\",`；VENDOR 无需改（deepseek 前缀已登记 DeepSeek）。"
+      }
+    ],
+    "verifyAaPayloadFieldsPy": {
+      "file": "scripts/checks/verify_aa_payload_fields.py",
+      "line": 36,
+      "old": "EXPECTED_HAIKU_RANK = 53",
+      "new": "EXPECTED_HAIKU_RANK = 53 （不变，不改）",
+      "reason": "今日独立载荷与今日 Worker-AA 快照双证 claude-haiku-5-5 仍为 rank 53/134，该常量已经是 53，本轮无需 Lead 改动。"
+    },
+    "workerAaNote": "已核对 Worker-AA 今日文件 scores-aa-round7-2026-12-11.json：287 scores、mappingAdditions={}、对 muse-ember-1-1-max/mai-code-*/solar-mini-4-5/amazon-ergo/ling-3-2-flash 均未新增映射，这与本探针的拒采/观察结论一致，无需 Worker-AA 补映射；codingConfigurations 70→72 为其侧变化，本探针不核（未解析今日 agents 页）。",
+    "crossScopeBuildAdoptedPlans": [
+      "Plan A (PR #300/#301/#303 Claude Pro Sonnet 5.5 = 38.26B/mo): 导入 claude-pro-sonnet55-maintainer-2026-12-08.json，在 build_adopted.py SUBS 新增实测行、删除 DERIVED 行并更新 adopted.en.json（可选同步修正 L1673 & L1546 Sonnet 5.5 $0.20->$0.10 缓存价）。沿用昨日清单，本轮无新证据。",
+      "Plan B (PR #297 hy3/hy4-preview 6 点退役): OpenCode Go API 今日仍无 hy3/hy4-preview；在 build_adopted.py 删除对应行、extra_subscriptions.json 删除 4 条 tencent_token_plan_*::hy4-preview，重跑 verify_i18n.py --sync 并批准 Gate 1 487->481。沿用昨日清单。",
+      "Plan C (PR #294 claude_pro::claude-fable-5.2 移除): 须 Lead 与维护者明确拍板。沿用昨日清单。",
+      "Plan D (PR #305 GOAT Ultrafast 同步，READY 但需 Lead 跨作用域执行，本轮 Worker-Pricing 未改 build_adopted.py)：① scripts/build_adopted.py 第 1055 行 deepseek-v4.1-flash-fast 元组之后追加：    (\"deepseek-v4.1-flash-ultrafast\", 10, 0.024, 1.2, 4.8, \"official row 'DeepSeek V4.1 Flash Ultrafast' repriced 2026-12-10: $2.40/$9.60/$0.048+$20 credits -> $1.20/$4.80/$0.024+$10 credits (both halved, monthly tokens unchanged 1.294亿); goat-dsv41-flash-ultrafast-round2-2026-12-10.json (upstream research, live-verified 2026-12-11)\"),  —— 该元组经 command_code_goat_rows() 自动生成 1.294 亿行（blended(0.024,1.2,4.8)=0.07728, $10÷0.07728÷100=1.294，与上游旧档 $20÷0.15456 严格相等），source 自动走 COMMAND_CODE_GOAT_DEEPSEEK_SOURCE（model 以 deepseek- 开头）；② DATA_DATES 第 1789 行 (\"command_code_goat\", \"minimax-m4\") 条目之后追加：    (\"command_code_goat\", \"deepseek-v4.1-flash-ultrafast\"): (\"2026-12-10\", \"official\"),（否则 family_data_date 回落 2026-09-30 GOAT 族日期，失真）；③ compute.py DISPLAY 按上文追加 ultrafast 显示名，LIST_PRICE_FILES 不加文件（GOAT 兜底供给标价）；④ 跑 verify_i18n.py --sync 补英文、compute 后确认新点 command_code_goat::deepseek-v4.1-flash-ultrafast（monthly_yi=1.294, list_blended=0.07728）并批准 Gate1 487->488。注意：第 1055/1789 为今日实测行号，Lead 执行时以锚点字符串为准复核。"
+    ]
+  }
+}

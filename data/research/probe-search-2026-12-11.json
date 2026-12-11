@@ -1,0 +1,684 @@
+{
+  "date": "2026-12-11",
+  "probeDate": "2026-12-11",
+  "checkedDate": "2026-12-11",
+  "checkedAt": "2026-12-11T09:20:00+08:00",
+  "collectedAt": "2026-12-11T09:20:00+08:00",
+  "scannedAt": "2026-12-11T09:20:00+08:00",
+  "collector": "Worker-Search (real-api-pricing automated daily sync agent team)",
+  "sourcesChecked": [
+    "OpenAI Official Deprecations Page (developers.openai.com/api/docs/deprecations.md, fetched 2026-12-11T00:59:02Z: Dec 11 2026 rows for gpt-5/gpt-5-mini/gpt-5-nano/gpt-5-pro/o3/o3-pro still listed under Upcoming deprecations with status Deprecated at fetch time; same page adds Dec 15 2026 self-serve fine-tuning API shutdown (moved up from Jan 6 2027) and a 2027 wave Jan 6 TTS / Jan 14 GPT-4o+GPT-4.1 / Jan 20 realtime-audio / Feb 1 gpt-5.5-cyber-preview / Feb 10 gpt-image-2 / Feb 26 whisper-transcribe / Apr 1 2027 gpt-5.3-codex+gpt-5.4-nano+gpt-5.1 / Jun 1 2027 gpt-realtime-2+gpt-live-1)",
+    "Google AI Studio Official Argon Docs (aistudio.google.com/docs/whats-new-gemini-4-argon, fetched 2026-12-11: caution callout Effective December 15 2026 Argon no longer selectable in AI Studio, API requests to gemini-4-argon automatically route to Gemini 4 Carbon at Carbon rates $4/$20 cache $0.20)",
+    "GitHub Official Copilot Deprecation Changelog (blog.github.com/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/, fetched 2026-12-11: Dec 14 2026 deprecate Fable 5 / Haiku 4.5 (annual individual subscribers exempt) / Gemini 3.8 Flash / Argon / Grok 4.6 / Kimi K3 with named alternatives)",
+    "Subquadratic Official Site (subq.ai, fetched 2026-12-11: banner Free until December 13, paid $0.10/$0.50/cache $0.01, 4M context; vendor benchmark table only, no AA Intelligence score for Savant 1.4)",
+    "Meta Official Muse Ember 1.1 Blog (dev.meta.ai/resources/blog/build-with-muse-ember-1-1, dated Dec 7 2026, fetched 2026-12-11: $0.07/$0.35/cache $0.002 no long-context premium, free until 11:59pm PST December 15 on Meta Model API / Google Cloud / OpenCode / OpenRouter / Oracle / Vercel)",
+    "Artificial Analysis Changelog + Model Pages (artificialanalysis.ai/changelog fetched 2026-12-11: latest entries Dec 10 = MAI Code 2.1 (Max) new evaluation listing + AA-CalendarBench v0.1 article, Dec 9 = Nanbeige4.3-3B + MiniMax-M4 four efforts, Dec 8 = Muse Ember 1.1 + Solar Mini 4.5; artificialanalysis.ai/models/mai-code-2-1 fetched 2026-12-11: Microsoft, released Dec 10 2026, 922k ctx, Intelligence N/A, price -, No publicly available API; artificialanalysis.ai/models/solar-mini-4-5 fetched 2026-12-11: II 24, $0.10/$0.40, cost/task $1.02, 524k ctx, released December 2026 per AA FAQ)",
+    "OpenRouter Live Model Pages (openrouter.ai/upstage/solar-mini-4-5 fetched 2026-12-11: $0.01/$0.04/cache $0.001 shown as 90% off list $0.10/$0.40, Upstage sole provider; openrouter.ai/inclusionai/ling-3.2-flash fetched 2026-12-11: $0.30/$0.90/cache $0.06 on both Makora and DeepInfra, released Nov 13 2026)",
+    "Google Student SKU P0 Community Evidence (reddit.com/r/GoogleGeminiAI/comments/1ygx1re fetched 2026-12-11, post shown as 1d ago i.e. ~Dec 10: free 1-year Student promo since Sep 8 2026 reclassified in Antigravity to Google AI Pro - Trial, locked to Hydrogen only, Google One live chat Case 6-9429000042272 working as intended; comments report paid student-discount accounts unaffected; discuss.ai.google.dev threads 210469 / 210700 / 206282 still indexed, no official fix statement found in Dec 10-11 search)",
+    "OpenAI Help Center Shared Pool (help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits fetched 2026-12-11, Updated 8 days ago: starting December Plus/Pro/Business usage shared across ChatGPT and Codex, token-measured, Instant chat exempt, combined remaining/reset in Settings Usage; no Dec 10-11 change or split-pool announcement found)",
+    "Tencent Hy4 Flash Weights Page (huggingface.co/tencent/Hy4-flash fetched 2026-12-11: weights public under tencent-hy-license, 220B total incl 64B Engram, 12B active, 1M ctx; distinct model from retired hy4-preview, already AA-scored Dec 4 and already in repo adopted rows since Dec 1-3)",
+    "Cross-check (read-only, same-day sibling probe): data/research/probe-pricing-2026-12-11.json (Worker-Pricing 2026-12-11T09:06+08:00: AA today 295 public rows vs 294 yesterday, +mai-code-2/+mai-code-2-1 null-null-null, -solar-mini4 unscored, overlapping price diffs 0, intelligenceIndex diffs 0, scored rows 134 unchanged, Haiku 5.5 rank still 53/134, muse-ember-1-1-max still unmapped in Worker-AA snapshot, OpenCode Go still 37 models, upstream PR #305 GOAT Ultrafast halving + PR #306 muse-ember-free research-only)"
+  ],
+  "searchScope": [
+    "Countdowns T-0..T-4 verification with official pages (Dec 11 OpenAI legacy API shutdown today, Dec 13 SubQ Savant free end, Dec 14 Copilot batch retirement, Dec 15 Argon routing + Ember free end + NEW OpenAI fine-tuning shutdown)",
+    "Known threads update (Dec 10 -> Dec 11): Meta Muse Ember 1.1 free window exact wording, Solar Mini 4.5 AA-vs-OR 10x mechanism, Ling 3.2 Flash 4x persistence, Nanbeige4.3-3B (plus 33B sibling in payload), hy4-preview settled retirement vs hy4-flash alive model",
+    "AA last-24h changes via AA Changelog + model pages (Dec 10 entries only: MAI Code 2.1 (Max) listing unscored/no public API, AA-CalendarBench v0.1 article; no Dec 11 model entries at probe time)",
+    "P0 risks refresh (Google AI Pro Student SKU Dec 10 Reddit first-hand reclassification report + mixed comments narrowing affected SKU; OpenAI shared pool official Help Center current wording, no new Dec 10-11 change)",
+    "New-release rumor check (YouTube titles claiming GPT-6.3 Astra today / Gemini 4 Gallium / DeepSeek V5 incoming / Claude Sonnet 5.6: no official page and no AA Changelog entry found Dec 10-11, treated as unverified)"
+  ],
+  "summary": "2026-12-11 每日全网搜索与官方页实测核查确认（相对 repo 当前 2026-12-08 基线 487 点、Cost 20 席 / Price 7 席；昨日 probe 结论为无前沿突破）：**双帕累托前沿仍无变化（AA 今日重叠行价格与分数变动均为 0，有分行 134 不变），本轮四项重点全部是倒计时坐实与 P0 收窄定性**：\n1) 【T-0 今日到期坐实：OpenAI 旧版 API 停服就是今天 2026-12-11】OpenAI 官方 deprecations 页（抓取时刻 2026-12-11T00:59:02Z）仍把 `gpt-5` / `gpt-5-mini` / `gpt-5-nano` / `gpt-5-pro` / `o3` / `o3-pro`（含日期快照）列在 Upcoming 表、状态 Deprecated、Shutdown date = Dec 11 2026，替代分别为 `gpt-6.2-sol` / `gpt-6.1-terra` / `gpt-6-luna`。按该页定义 Deprecated = shutdown date 前仍可用、Shutdown = 不再接受标准 API 请求，故**今日为正式停服日，但探针时刻（北京 09:xx）尚不能证明请求已被拒**，页面尚未把该批条目移入 Past 表。同页新发现：**12-15 再增一项 OpenAI 自助 fine-tuning API 与仪表盘停服**（由 2027-01-06 提前至 2026-12-15），以及 2027 波次（01-06 TTS、01-14 GPT-4o/GPT-4.1、01-20 realtime/audio、02-01 gpt-5.5-cyber-preview、02-10 gpt-image-2、02-26 whisper/transcribe、04-01 gpt-5.3-codex/gpt-5.4-nano/gpt-5.1、06-01 gpt-realtime-2/gpt-live-1）。\n2) 【T-2 / T-3 / T-4 三项窗口全部官方坐实，无一家延期】① **12-13 SubQ**：subq.ai 官网今日横幅仍写 Free until December 13 / ends December 13，付费价 $0.10/$0.50/c$0.01（小时/时区官网未写明，昨日 GOAT 页写 00:00 UTC，以官网日期为准）；Savant 1.4 仍无 AA Intelligence 分（官网只有厂商自测表 DeepSWE 66.4 等，不入 AA 智力榜口径），Snap 1.3 的 77 分是 Decision Index 不是 Intelligence Index。② **12-14 Copilot**：GitHub 官方 2026-11-13 公告确认 12-14 全 Copilot 体验退役 Fable 5（→5.2）、Haiku 4.5（→5.5，年付个人订阅者豁免）、Gemini 3.8 Flash（→Hydrogen）、Argon（→Carbon）、Grok 4.6（→4.7）、Kimi K3（→待定）。③ **12-15 Argon**：Google AI Studio 官方文档今日明确 Effective December 15 2026 起 AI Studio 不可再选 Argon、API 请求自动路由至 Carbon 并按 Carbon 价 $4/$20 计（不是接口停服，是静默换模型换价）；同日 Meta 官方确认 Ember 1.1 免费窗口至 12-15 23:59 PST 结束。\n3) 【已知线索 24h 更新：Ember 未映射状态不变、Solar 10x 机制查清、Ling 4x 仍在、Nanbeige 补 33B 兄弟行、hy4-flash 与 hy4-preview 必须分开】① **Muse Ember 1.1**：Meta 官方博客（日期 Dec 7）原文免费至 11:59pm PST Dec 15、覆盖 Meta Model API/Google Cloud/OpenCode/OpenRouter/Oracle/Vercel，今日 AA 载荷仍 40.7613 且 Worker-AA 快照仍未映射、GOAT $20 付费行不变，维持 12-15 后由 Lead 决策入库；② **Solar Mini 4.5**：AA 价 $0.10/$0.40 今日不变，OpenRouter 今日 $0.01/$0.04 并明示 90% off（划线价即 $0.10/$0.40），**10x 是 OR 促销折扣而非两边标价矛盾**，II 24.45、$1.02/task、无订阅，仍被支配；③ **Ling 3.2 Flash**：AA $0.075/$0.22 今日不变、OR 两 provider 仍 $0.30/$0.90，4x 分歧原样存续；④ **Nanbeige**：AA 12-09 文章确认 3B（14.8909）为 <20B 开源权重最高分，今日载荷另有 33B 兄弟行（20.3566），两行价全 null、无订阅；⑤ **hy4-preview** 退役已结算（腾讯 12-07 / OpenCode 12-08 / OR 12-09 三方摘除），今日须区分**在役的 hy4-flash**：HF 权重公开（220B/12B active/1M，tencent-hy-license），AA 12-04 已出分 24.3039 且 repo 12-01~03 已有 opencode_go/goat 两行在库，无今日新价。\n4) 【AA 24h 增量只有无分行 + 基准文章，无新可录模型】AA Changelog 最新到 12-10：`MAI Code 2.1 (Max)` 新增评测条目 + AA-CalendarBench v0.1 文章；详情页显示 MAI Code 2.1 为 Microsoft 12-10 发布、922k 上下文、Intelligence N/A、价格 -、无公开 API。今日公开榜 295 行 vs 昨日 294 行（+mai-code-2、+mai-code-2-1 均 null/null/null，-solar-mini4 无分行消失，solar-mini-4-5 本体照常在榜价不变），重叠行价格变动 0、分数变动 0，Haiku 5.5 仍 #53。\n5) 【双 P0：Student 有 12-10 新一手证据且范围收窄到免费 promo SKU；共享池官方口径无新变化】Reddit r/GoogleGeminiAI 昨日（抓取时显示 1d ago）一手帖：2026-09-08 起的 1 年免费 Student promo 在 Antigravity 内被改判 Google AI Pro - Trial，仅剩 Hydrogen、Carbon/Neon/Claude 5.5 全锁，周额度烧至 19%，Google One live chat（Case 6-9429000042272）称分类为 free trial 且 working as intended；评论区付费 student-discount 用户称不受影响仍可用 Neon，方向指向**免费 promo SKU 的策略性分层而非随机 bug、且可能不会自动修复**（社区证据，非官方声明）。OpenAI 共享池：官方 Help Center（8 天前更新）仍为 12 月起 Plus/Pro/Business ChatGPT+Codex 共享 token 池，今日无拆池或新计量公告。",
+  "frontierThreatEvaluation": "NO_FRONTIER_BREACH_ON_2026_12_11 (截至 2026-12-11 09:20 CST：AA 今日公开榜 295 行相对昨日 294 行，重叠行三段价变动 0、intelligenceIndex 变动 0、有分行 134 不变、Haiku 5.5 仍 #53；新增 mai-code-2/mai-code-2-1 无分无价无 API 无订阅，Muse Ember 1.1 仍未映射且 GOAT 付费档按昨日口径被双前沿支配，Solar Mini 4.5 (24.45) / Ling 3.2 Flash (32.66) / Nanbeige (14.89/20.36) 均无订阅或价差未消；本轮实质项为 T-0 OpenAI 停服今日触发与 12-13/12-14/12-15 三窗口官方坐实、Student P0 收窄定性、以及上游 PR #305 GOAT Ultrafast 腰斩的 Lead 同步决策（月 token 数不变、前沿中性）)",
+  "frontierThreatAssessment": {
+    "assessmentDate": "2026-12-11",
+    "verdict": "NO_FRONTIER_CHANGE_COUNTDOWNS_OFFICIALLY_CONFIRMED_AND_STUDENT_P0_NARROWED_TO_FREE_PROMO_SKU",
+    "rationale": "对照 repo 当前 2026-12-08 基线（487 点，Cost 20 席 / Price 7 席）与昨日 probe（2026-12-10 公开榜 294 行、无前沿突破）：\n1) 【AA 机械面零变动】今日公开榜 295 行 = +2（mai-code-2、mai-code-2-1，均 intelligenceIndex=null、三段价=null）-1（solar-mini4，昨日即无分未映射），重叠行价格 diff=0、分数 diff=0，有分行 134→134，claude-haiku-5-5 仍 #53/134（verify_aa_payload_fields.py 已是 53，无需再改）。Changelog 12-10 仅 MAI Code 2.1 (Max) 条目与 AA-CalendarBench v0.1 文章，无新有分模型。\n2) 【已知模型支配结论不变】Muse Ember 1.1（40.7613，$0.0773/task）今日仍未被 Worker-AA 映射入 scores、GOAT $20 付费行不变，继续受 Cost 锚 gpt-6.1-terra (high) 与 Price 锚 gemini-4-hydrogen (xhigh) 支配；Solar Mini 4.5 的 10x 已查明为 OR 90% off 促销价 vs 官价 $0.10/$0.40 同源标价；Ling 3.2 Flash 4x 原样；Nanbeige 两行无价。MiniMax-M4 五档价格今日不变。\n3) 【上游待 Lead 决策项（今日新增，非本探针直接改数）】PR #305 GOAT DeepSeek V4.1 Flash Ultrafast 三段价与额度同步腰斩（$2.40/$9.60/$0.048+$20 → $1.20/$4.80/$0.024+$10），月 token 数严格不变、本地 fork 无该行，属新建上游同步点的 Lead 决策（Worker-Pricing 结论 READY_FOR_LEAD_SYNC_AT_NEW_TERMS）；PR #306 muse-ember-1.1-free 为 research-only 不采纳。\n4) 【倒计时与 P0】T-0 OpenAI 停服今日触发（官方表抓取时仍标 Deprecated，未能证明探针时刻已拒请求）；12-13 SubQ、12-14 Copilot、12-15 Argon 路由三项均有官方页坐实，另新增 12-15 OpenAI fine-tuning 停服；Student P0 有 12-10 新证据指向免费 promo SKU 策略性分层（官方客服称 working as intended），付费 student-discount 评论称未受影响，非全局 403 复发；共享池官方口径无新变化。",
+    "costFrontierStatus": "UNANGED_FROM_2026_12_10 (今日新增行 mai-code-2/2.1 无分无价，Muse Ember 1.1 仍未映射、Minimax-M4 五档价不变、重叠行分数变动 0；chatgpt_pro_20x 与 google_ai_pro_student 维持 P0 审计，Student 风险已收窄至免费 promo SKU 的社区证据层面)",
+    "priceFrontierStatus": "UNCHANGED_FROM_2026_12_10 (AA 重叠行价格变动 0；Solar Mini 4.5 OR 90% off 属渠道促销价不改官价口径；google_ai_pro_student 免费 promo 档可用性风险上升但尚无官方定性，维持 P0)",
+    "criticalRisksAndCountdowns": [
+      {
+        "risk": "[Countdown T-0 — TODAY Dec 11] OpenAI 旧版 API 停服触发（gpt-5 / gpt-5-mini / gpt-5-nano / gpt-5-pro / o3 / o3-pro）",
+        "deadline": "2026-12-11",
+        "consequence": "已由 OpenAI 官方 deprecations 页坐实今日为 shutdown date；抓取时刻 2026-12-11T00:59:02Z 页面仍列 Upcoming + Deprecated（未移入 Past），按页内定义今日起标准 API 不再接受请求（探针时刻尚未实测被拒）。替代 gpt-6.2-sol / gpt-6.1-terra / gpt-6-luna，不影响现役采用库，建议从 watchnotes 移除该条。"
+      },
+      {
+        "risk": "[Countdown T-2 Dec 13 — CONFIRMED OFFICIAL] SubQ Savant 1.4 / Snap 1.3 免费窗口截止",
+        "deadline": "2026-12-13",
+        "consequence": "subq.ai 官网今日横幅 Free until December 13 / ends December 13 坐实；付费价 $0.10/$0.50/c$0.01。Savant 1.4 无 AA Intelligence 分（仅厂商自测），Snap 1.3 的 AA 77 分为 Decision Index v2.1 非智力榜，不得混入口径。小时/时区官网未明示（昨日 GOAT 页作 00:00 UTC）。"
+      },
+      {
+        "risk": "[Countdown T-3 Dec 14 — CONFIRMED OFFICIAL] GitHub Copilot 批量退役 6 模型",
+        "deadline": "2026-12-14",
+        "consequence": "GitHub 官方 2026-11-13 公告确认：Fable 5→Fable 5.2、Haiku 4.5→Haiku 5.5（年付个人订阅者豁免）、Gemini 3.8 Flash→Hydrogen、Argon→Carbon、Grok 4.6→Grok 4.7、Kimi K3→待定；同属 12-18 MAI-Code-1.1-Flash 退役（昨日引用，今日未重查官方页）。"
+      },
+      {
+        "risk": "[Countdown T-4 Dec 15 — CONFIRMED OFFICIAL x3] Argon 路由切换 + Muse Ember 1.1 免费结束 + OpenAI fine-tuning 停服（NEW）",
+        "deadline": "2026-12-15",
+        "consequence": "Google AI Studio 官方：12-15 起不可选 Argon，API 请求 gemini-4-argon 自动路由 Carbon 按 $4/$20 计；Meta 官方：Ember 1.1 免费至 12-15 23:59 PST 后转 $0.07/$0.35/c$0.002；OpenAI 官方 deprecations 页新增：12-15 自助 fine-tuning API 与仪表盘停服（由 2027-01-06 提前，不接受新任务且查不到历史）。"
+      },
+      {
+        "risk": "[Cleanup carried — settled Dec 9] tencent/hy4-preview 三方全摘除，6 个在役点待清理（与在役 hy4-flash 严格区分）",
+        "deadline": "2026-12-07 ~ 2026-12-09 (已触发)",
+        "consequence": "今日无新证据翻案；注意在役模型 hy4-flash（AA 24.3039，腾讯 HF 权重公开，repo 已有 opencode_go/goat 行）不在清理范围，勿误伤。"
+      },
+      {
+        "risk": "[P0 updated Dec 10 evidence] Google AI Pro Student 免费 promo SKU 在 Antigravity 被改判 Trial（working as intended）+ OpenAI ChatGPT+Codex 共享池官方口径不变",
+        "deadline": "Ongoing (无官方修复通告)",
+        "consequence": "Reddit 12-10 一手帖（Case 6-9429000042272）显示免费 1 年 Student promo 被锁至仅 Hydrogen、客服称按预期；评论区付费折扣档称未受影响。直接威胁 google_ai_pro_student::{neon,hydrogen} 中免费 promo 口径的可用性解释，需 Lead/Pricing 区分免费 promo 与付费档分别定性；共享池维持 Pro 20x/Plus P0 审计，今日无拆池公告。"
+      },
+      {
+        "risk": "[NEW official schedule] OpenAI 2027 停服波（同页公布）",
+        "deadline": "2027-01-06 ~ 2027-06-01",
+        "consequence": "01-06 TTS 三件、01-14 GPT-4o/GPT-4.1 系列、01-20 realtime/audio 系列、02-01 gpt-5.5-cyber-preview、02-10 gpt-image-2、02-26 whisper/transcribe、04-01 gpt-5.3-codex/gpt-5.4-nano/gpt-5.1、06-01 gpt-realtime-2/gpt-live-1；另 01-11 EU 数据驻留 fast/priority 退役（GPT-5.2/5.4/5.4-mini）。均在 12-31 年底波之后，仅作 watchnotes 远期登记。"
+      },
+      {
+        "risk": "[Countdown T-20] 年底集中到期潮：Copilot Fusion 30% 折扣、腾讯云 Hy4 五折、Gemini 3.8 Flash 优惠（1-1 起翻倍）、Kimi K2.x 退役、OpenKodo Max 首月 8 折、Google Student 领取窗、OpenCode Go DeepSeek ZDR 续约",
+        "deadline": "2026-12-31",
+        "consequence": "今日无新证据更新该波，沿用昨日清单计数（Dec 11 距 12-31 为 T-20）。"
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "name": "[T-0 TODAY 2026-12-11] OpenAI 旧版 API 正式停服日（gpt-5 系列 + o3/o3-pro），官方页抓取时仍标 Deprecated；同页新获 12-15 fine-tuning 停服与 2027 波次",
+      "provider": "OpenAI",
+      "vendor": "OpenAI",
+      "category": "model_retirement",
+      "eventType": "official_deprecation_shutdown_today",
+      "event_type": "official_deprecation_shutdown_today",
+      "date": "2026-12-11",
+      "summary": "OpenAI 官方 deprecations.md（抓取 2026-12-11T00:59:02Z）Upcoming 表六行 Shutdown date = Dec 11 2026：gpt-5 系列与 o3/o3-pro（含 dated 快照），状态仍为 Deprecated（未移入 Past 表）；页内定义 Deprecated=shutdown date 前可用、Shutdown=不再接受标准 API 请求、细粒度版本同步停服。推荐替代 gpt-6.2-sol / gpt-6.1-terra / gpt-6-luna。同页 Feature 表新增 12-15 自助 fine-tuning 停服（Restricted access，原 2027-01-06 提前），正文给出 /v1/fine_tuning 各端点关闭清单；另公布 2027 波次（01-06 TTS、01-14 GPT-4o/GPT-4.1、01-20 realtime/audio、02-01 gpt-5.5-cyber-preview、02-10 gpt-image-2、02-26 whisper/transcribe、04-01 gpt-5.3-codex 等、06-01 gpt-realtime-2/gpt-live-1）与 01-11 EU fast/priority 退役。",
+      "evidenceUrl": "https://developers.openai.com/api/docs/deprecations.md",
+      "sourceUrl": "https://developers.openai.com/api/docs/deprecations",
+      "source_url": "https://promptszone.com/openai-gpt-5-o3-api-retirement-december-11",
+      "impact": "现役采用库无 gpt-5/o3 点位受影响（替代模型即现役前沿模型），前沿零变动；价值在倒计时闭环：今日后应从 email-watchnotes 移除 12-11 条，并补入 12-15 fine-tuning 一项与 2027 远期波次登记。",
+      "impactAssessment": "零前沿变动；T-0 事件正式触发（官方日表坐实，探针时刻页面状态未切换为 Shutdown，不声称已实测被拒）。",
+      "impactOnFrontier": "无前沿变动。",
+      "impact_on_frontier": "无前沿变动。",
+      "recommendation": "confirm_and_close_today_remove_watchnote_add_dec15_finetuning_and_2027_wave",
+      "verdict": "watch — countdown confirmed triggered today; no adopted change",
+      "aaScore": "n/a (retirement notice, replacement models already scored)",
+      "evidenceType": "verified_fact_official_page_fetched_2026-12-11",
+      "model": "gpt-5 / gpt-5-mini / gpt-5-nano / gpt-5-pro / o3 / o3-pro",
+      "modelOrPlan": "OpenAI API (standard)",
+      "priceOrQuota": "Shutdown Dec 11 2026; replacements gpt-6.2-sol / gpt-6.1-terra / gpt-6-luna",
+      "publishedPrice": "n/a",
+      "quotaOrLimits": "Standard API requests stop accepting on shutdown date per official definition",
+      "status": "Shutdown date = today; official page still lists Deprecated at 2026-12-11T00:59:02Z",
+      "activeStatus": "retiring_today",
+      "satisfiesInclusion": true,
+      "rejectionReason": null,
+      "factSummary": "OpenAI 官方表确认 gpt-5 系列+o3 今日停服，抓取时状态仍 Deprecated 未入 Past；同页新增 12-15 fine-tuning 停服与 2027 全波次。",
+      "currentRepoState": "No adopted points on retired models (per standing baseline); watchnotes refresh needed by Lead.",
+      "priority": "P0",
+      "rationale": "T-0 倒计时闭环须以官方页状态措辞为准，避免声称已实测停服。"
+    },
+    {
+      "name": "[COUNTDOWNS CONFIRMED 12-13/14/15] SubQ 免费止（官网）+ Copilot 六模型退役（GitHub 官方）+ Argon 路由 Carbon（Google 官方）；Ember 免费同日结束",
+      "provider": "Subquadratic / GitHub Copilot / Google AI Studio / Meta",
+      "vendor": "Multi-Vendor",
+      "category": "countdown_confirmation",
+      "eventType": "official_countdown_verification",
+      "event_type": "official_countdown_verification",
+      "date": "2026-12-11",
+      "summary": "三项窗口今日全部以官方页坐实且无延期信号：① SubQ：subq.ai 今日横幅 Free until December 13，付费 $0.10/$0.50/c$0.01、4M ctx，Savant 1.4 无 AA Intelligence 分（官网厂商表 DeepSWE 66.4/GPQA 92.4 为厂商口径）；Snap 1.3 的 AA 77 分属 Decision Index v2.1。② Copilot：GitHub 2026-11-13 公告 12-14 退役 Fable 5/Haiku 4.5（年付个人豁免）/Gemini 3.8 Flash/Argon/Grok 4.6/Kimi K3，替代见公告表。③ Argon：Google AI Studio 文档今日 caution 明确 12-15 起 AI Studio 不可选、API 自动路由 Carbon 按 $4/$20（cache $0.20）计费，原字符串不报错但模型与价格双换。④ Ember 1.1 免费至 12-15 23:59 PST（Meta 官方博客 Dec 7）。",
+      "evidenceUrl": "https://aistudio.google.com/docs/whats-new-gemini-4-argon",
+      "sourceUrl": "https://subq.ai/",
+      "source_url": "https://blog.github.com/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/",
+      "impact": "均为渠道侧可用性/计费切换，不改变repo双前沿数值；但 Argon 自动路由意味着任何仍按 Argon 价建模的点位在 12-15 后实际按 Carbon 价执行，Lead 发信前应确认相关点位口径（昨日已提示）。",
+      "impactAssessment": "零前沿变动；三窗口 confirmed（官方），非届期前瞻维持项。",
+      "impactOnFrontier": "无前沿变动。",
+      "impact_on_frontier": "无前沿变动。",
+      "recommendation": "confirm_countdowns_refresh_watchnotes_t2_t3_t4",
+      "verdict": "watch — all three countdowns officially confirmed, none extended",
+      "aaScore": "Savant 1.4: no AA Intelligence score; Snap 1.3: Decision Index 77 (not Intelligence); Argon/Carbon already scored in repo",
+      "evidenceType": "verified_fact_official_pages_fetched_2026-12-11",
+      "model": "subq-savant-1.4 / subq-snap-1.3 / gemini-4-argon / muse-ember-1.1",
+      "modelOrPlan": "SubQ direct + OpenCode/GOAT free channels; GitHub Copilot; Google AI Studio/API",
+      "priceOrQuota": "SubQ free ends Dec 13; Copilot retire Dec 14; Argon auto-route Carbon $4/$20 Dec 15; Ember free ends Dec 15 23:59 PST",
+      "publishedPrice": "Savant $0.10/$0.50/c$0.01; Carbon $4/$20/c$0.20; Ember 1.1 $0.07/$0.35/c$0.002 after free",
+      "quotaOrLimits": "Argon string keeps working but routes to Carbon billing from Dec 15",
+      "status": "Confirmed live on official pages 2026-12-11",
+      "activeStatus": "active_until_deadline",
+      "satisfiesInclusion": true,
+      "rejectionReason": null,
+      "factSummary": "12-13 SubQ 官网横幅、12-14 GitHub 公告、12-15 Google 文档三官方源同日坐实窗口，无延期。",
+      "currentRepoState": "Argon-related points exist in adopted set; routing consequence flagged for Lead (carried + now official).",
+      "priority": "P0",
+      "rationale": "昨日 T-2/T-3/T-4 为前瞻引用，今日升级为官方页直证。"
+    },
+    {
+      "name": "[NEW 12-10 AA] MAI Code 2 / MAI Code 2.1 上榜无分无价无公开 API；solar-mini4 无分行消失；AA-CalendarBench v0.1 发布",
+      "provider": "Artificial Analysis / Microsoft",
+      "vendor": "Microsoft / Artificial Analysis",
+      "category": "benchmark_update",
+      "eventType": "aa_listing_without_score_or_price",
+      "event_type": "aa_listing_without_score_or_price",
+      "date": "2026-12-11",
+      "summary": "AA Changelog 最新条目停在 12-10：New evaluation results available MAI Code 2.1 (Max)，并发布 AA-CalendarBench v0.1 文章。详情页实测 MAI Code 2.1（Microsoft，Released December 10 2026，922k ctx，reasoning，text+image 输入）Intelligence = N/A、Price = -、No publicly available API。今日公开榜 295 行对昨日 294 行的机械差分（Worker-Pricing 同日探针核对）：新增 mai-code-2 与 mai-code-2-1 两行（intelligenceIndex=null，三段价=null）；消失 solar-mini4（昨日即无分、未映射、无订阅）；重叠行价格 diff 0、分数 diff 0；有分行 134 不变；solar-mini-4-5 本体照常在榜且价格不变；claude-haiku-5-5 仍 #53/134。",
+      "evidenceUrl": "https://artificialanalysis.ai/changelog",
+      "sourceUrl": "https://artificialanalysis.ai/models/mai-code-2-1",
+      "source_url": "https://artificialanalysis.ai/models/solar-mini-4-5",
+      "impact": "无可录分数、无价格、无 API、无订阅，四重缺失，不构成候选；solar-mini4 消失无影响。AA-CalendarBench 为新基准文章，不产生模型点位。",
+      "impactAssessment": "零前沿变动；仅报告候选供 Worker-AA 已机械处理（今日快照 mappingAdditions 为空）。",
+      "impactOnFrontier": "无前沿变动。",
+      "impact_on_frontier": "无前沿变动。",
+      "recommendation": "reject_watch_only_if_public_api_and_score_appears",
+      "verdict": "reject — no AA score, no price, no public API, no subscription",
+      "aaScore": "no (N/A on detail page; null in payload for both mai-code-2 and mai-code-2-1)",
+      "evidenceType": "verified_fact_aa_pages_fetched_2026-12-11_plus_sibling_probe_diff",
+      "model": "mai-code-2 / mai-code-2-1 / solar-mini4 (vanished)",
+      "modelOrPlan": "Artificial Analysis public board (295 rows)",
+      "priceOrQuota": "All prices null; scored rows unchanged 134; Haiku 5.5 rank 53 unchanged",
+      "publishedPrice": "null / null / null",
+      "quotaOrLimits": "No publicly available API (detail page)",
+      "status": "Listed unscored 2026-12-10/11",
+      "activeStatus": "listed_no_api",
+      "satisfiesInclusion": false,
+      "rejectionReason": "无 Intelligence 分、无三段价、无公开 API、无任何订阅收录，项目模型 id 亦未建立。",
+      "factSummary": "MAI Code 2/2.1 今日入榜但全 null；solar-mini4 消失；其余重叠行零变动，Haiku 仍 #53。",
+      "currentRepoState": "Not in site.json; Worker-AA today mappingAdditions empty (per sibling probe).",
+      "priority": "P1",
+      "rationale": "完成 AA 24h 增量报告义务，防止把无分上榜误报为新模型前沿候选。"
+    },
+    {
+      "name": "[KNOWN THREADS UPDATE] Ember 1.1 官方免费窗口坐实（至 12-15 23:59 PST）仍未映射；Solar 10x 查明为 OR 90% off；Ling 4x 存续；Nanbeige 3B/33B 双行无价；hy4-preview 已结算 vs hy4-flash 在役",
+      "provider": "Meta / Upstage / InclusionAI / Nanbeige / Tencent",
+      "vendor": "Meta / Upstage / InclusionAI / Nanbeige / Tencent",
+      "category": "known_thread_update",
+      "eventType": "price_spread_mechanism_and_status_refresh",
+      "event_type": "price_spread_mechanism_and_status_refresh",
+      "date": "2026-12-11",
+      "summary": "① Muse Ember 1.1：Meta 官方博客（Dec 7）原文 Try at no charge until 11:59pm PST on December 15，覆盖 Meta Model API、Google Cloud（subject to capacity）、OpenCode、OpenRouter、Oracle、Vercel；常规价 $0.07/$0.35/c$0.002 无长文本加价。今日 AA 载荷仍 40.7613，Worker-AA 快照仍未映射，GOAT $20 付费行不变（同日 sibling 核对），支配结论沿用昨日。② Solar Mini 4.5：AA 详情页今日 II 24、$0.10/$0.40、cost/task $1.02、524k；OR 今日明示 90% off、价 $0.01/$0.04/c$0.001、划线官价同为 $0.10/$0.40，10x 系 OR 促销折扣而非标价分歧。③ Ling 3.2 Flash：AA $0.075/$0.22 今日不变（32.6594），OR 两 provider 今日仍 $0.30/$0.90/c$0.06，4x 原样。④ Nanbeige：AA 12-09 文章确认 3B（14.8909）为 <20B 开源权重最高分；今日载荷另有 nanbeige4-3-33b（20.3566），两行三段价全 null。⑤ hy4-preview 12-07/08/09 三方摘除已结算；hy4-flash 为另一在役模型，HF 权重公开（220B 总参含 64B Engram、12B active、1M ctx，tencent-hy-license），AA 12-04 已出分 24.3039，repo 已有 opencode_go 与 goat 两行（12-01~03 入库），今日无新价证据。",
+      "evidenceUrl": "https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1",
+      "sourceUrl": "https://openrouter.ai/upstage/solar-mini-4-5",
+      "source_url": "https://openrouter.ai/inclusionai/ling-3.2-flash",
+      "impact": "Ember 维持被支配+未映射，12-15 后转付费价再议；Solar 取官价口径后无分歧但 24.45 分低且无订阅；Ling 分歧未消且无订阅；Nanbeige 无价；hy4-flash 在役点位不受 hy4-preview 清理影响。四者均零前沿变动。",
+      "impactAssessment": "零前沿变动；Solar 分歧定性由渠道矛盾修正为促销折扣（事实更新）。",
+      "impactOnFrontier": "无前沿变动。",
+      "impact_on_frontier": "无前沿变动。",
+      "recommendation": "watch_ember_until_dec15_then_lead_decide_defer_solar_ling_nanbeige_separate_hy4flash_from_hy4preview_cleanup",
+      "verdict": "watch — Ember post-Dec-15 adopt candidate pending Lead; Solar/Ling/Nanbeige reject-watch (no subscription or unresolved spread)",
+      "aaScore": "Ember 1.1 Max: yes 40.7613; Solar Mini 4.5: yes 24.4526; Ling 3.2 Flash: yes 32.6594; Nanbeige4.3-3B: yes 14.8909 (33B: 20.3566); Hy4 Flash: yes 24.3039 (Dec 4)",
+      "evidenceType": "verified_fact_official_and_live_pages_fetched_2026-12-11",
+      "model": "muse-ember-1.1 / solar-mini-4-5 / ling-3.2-flash / nanbeige4-3-3b / hy4-flash vs hy4-preview",
+      "modelOrPlan": "Meta Model API / OpenCode / GOAT / OR; Upstage; InclusionAI; Tencent",
+      "priceOrQuota": "Ember free to Dec 15 23:59 PST then $0.07/$0.35/c$0.002; Solar AA $0.10/$0.40 vs OR $0.01/$0.04 (90% off); Ling AA $0.075/$0.22 vs OR $0.30/$0.90",
+      "publishedPrice": "Ember $0.07/$0.35/c$0.002; Solar $0.10/$0.40 list; Ling $0.075/$0.22 (AA) vs $0.30/$0.90/c$0.06 (OR)",
+      "quotaOrLimits": "Ember free window ends Dec 15 23:59 PST; Solar OR token share 100% Upstage promo; Nanbeige prices null",
+      "status": "Verified live 2026-12-11 (Ember/Solar/Ling) / AA article Dec 9 (Nanbeige)",
+      "activeStatus": "active_promo_ember_until_dec15_others_active",
+      "satisfiesInclusion": false,
+      "rejectionReason": "Ember 未映射且被支配（12-15 后复议）；Solar/Ling 无订阅且分歧或低分；Nanbeige 无价无订阅；hy4-preview 已退役待清理、hy4-flash 在役不在此列。",
+      "factSummary": "Ember 免费窗口以 PST 23:59 坐实；Solar 10x=OR 90% off；Ling 4x 存续；Nanbeige 双行无价；hy4-flash 权重公开且在役。",
+      "currentRepoState": "Ember/Solar/Ling/Nanbeige not in site.json; hy4-flash adopted; 6 hy4-preview/hy3 points pending Lead cleanup.",
+      "priority": "P1",
+      "rationale": "五条昨日线索逐项给今日状态与机制定性，避免重复发现。"
+    },
+    {
+      "name": "[NEW UPSTREAM 12-10~11] GOAT DeepSeek V4.1 Flash Ultrafast 价额同步腰斩（PR #305）：月 token 数不变、前沿中性，属 Lead 上游同步决策",
+      "provider": "Command Code GOAT (upstream PR #305)",
+      "vendor": "Command Code / DeepSeek",
+      "category": "upstream_pricing_change",
+      "eventType": "upstream_price_and_quota_halving",
+      "event_type": "upstream_price_and_quota_halving",
+      "date": "2026-12-11",
+      "summary": "据同日 Worker-Pricing 探针（probe-pricing-2026-12-11，转述上游 PR #305 与 GOAT 两面实测）：Ultrafast 三段价 $2.40/$9.60/c$0.048 → $1.20/$4.80/c$0.024，每模型额度 $20 → $10，无 deal 无到期日，官网脚注正式将其列为 $10 例外，判定为永久结构性重定价而非促销；价额同比例腰斩使月 token 数严格不变（$20÷0.15456 = $10÷0.07728 ≈ 1.294 亿，本地标准负载 blended 实算一致）；本地 fork 97 served_model 中无 deepseek-v4.1-flash-ultrafast 行，今日采纳等于新建上游同步点（需 Lead 同步 DISPLAY/DATA_DATES/i18n 并批准 487→488），故本轮不改 build_adopted。Ultrafast 为渠道速度变体，AA 载荷无该 slug、无 AA 分。本探针未独立复抓 GOAT 页面，证据溯源见 sibling 探针。",
+      "evidenceUrl": "https://commandcode.ai/docs/plans/goat",
+      "sourceUrl": "data/research/probe-pricing-2026-12-11.json",
+      "source_url": "https://commandcode.ai/docs/resources/pricing-limits",
+      "impact": "若 Lead 同步则新增 1 个无分点位、月额度与现行 ultrafast 不存在冲突（本地无行），对 Cost/Price 前沿无影响（无 AA 分不进榜）；不采纳则维持本地与上游分叉，须在 daily-log 留痕。",
+      "impactAssessment": "零前沿变动；属可采纳的上游结构性重定价（非促销），待 Lead 拍板同步。",
+      "impactOnFrontier": "无前沿变动。",
+      "impact_on_frontier": "无前沿变动。",
+      "recommendation": "adopt_now_candidate_for_lead_upstream_sync_decision",
+      "verdict": "adopt-now candidate (Lead decision) — frontier-neutral upstream sync, not a search-side adoption",
+      "aaScore": "no (no ultrafast slug in AA payload; deepseek-v4-1-flash-1017 series unchanged $0.30/$1.20/c$0.006 per sibling probe)",
+      "evidenceType": "sibling_probe_transcribed_not_independently_refetched_today",
+      "model": "deepseek-v4.1-flash-ultrafast (GOAT)",
+      "modelOrPlan": "Command Code GOAT upstream",
+      "priceOrQuota": "$1.20/$4.80/c$0.024 with $10/mo per-model credits (was $2.40/$9.60/c$0.048 with $20)",
+      "publishedPrice": "$1.20 input / $4.80 output / $0.024 cached read per MTok",
+      "quotaOrLimits": "Monthly tokens invariant under halving (≈1.294亿 at GOAT blended, sibling computation)",
+      "status": "Live on GOAT both surfaces per sibling probe 2026-12-11",
+      "activeStatus": "active_repriced",
+      "satisfiesInclusion": true,
+      "rejectionReason": null,
+      "factSummary": "GOAT Ultrafast 价额同步腰斩、月 token 不变、本地无行，列 Lead 同步决策（PR #305）。",
+      "currentRepoState": "No local row; not adopted today by any worker.",
+      "priority": "P1",
+      "rationale": "今日唯一具可采纳性的数值变更，须点名交 Lead 而非静默分叉。"
+    },
+    {
+      "name": "[P0 UPDATE DEC 10~11] Google Student 免费 promo SKU 被改判 Trial 且客服称 working as intended；OpenAI 共享池官方口径无新变化",
+      "provider": "Google Antigravity / Google One / OpenAI Help Center",
+      "vendor": "Google / OpenAI",
+      "category": "frontier_entitlement_risk",
+      "eventType": "p0_entitlement_evidence_update",
+      "event_type": "p0_entitlement_evidence_update",
+      "date": "2026-12-11",
+      "summary": "Student 新证据（Reddit r/GoogleGeminiAI 1ygx1re，抓取时显示 1d ago，约 2026-12-10 发帖）：OP 自 2026-09-08 起的 1 年免费 Student Google AI Pro（5TB）在 Antigravity 内被改判 Google AI Pro - Trial，Carbon/Neon/Claude 5.5 被锁、仅 Hydrogen 可用、周额度在 Hydrogen Low 下仍烧至剩 19%；Google One live chat（Case 6-9429000042272）答复其 Student plan 现归类 free trial 且 working as intended，拒绝核查 Error ID。评论区分化：bethany717 称其 Student 仍可用 Neon 今日实测、Loopyz08 称付费折扣档 full access——指向受影响面为免费 promo SKU、付费档未见同类报告（社区自述，未经官方确认）。另约 3 天前帖称 12 个月 Plus student trial 被意外取消退款（r/GeminiAI 1yf2uec，方向一致，未逐帖核验细节）。今日检索未见 Google 官方修复或分层声明。共享池：OpenAI Help Center 文章（页示 Updated 8 days ago）现行口径为 12 月起 Plus/Pro/Business ChatGPT+Codex 共享 token 池、Instant 不扣额、Settings→Usage 可见合并余量，今日无拆池/改计量新公告；一条无日期 X 摘要称 Astra 限额消耗快 40%/Sol 25%（thsottiaux），检索片段无日期佐证，列为未核实信号不作事实。",
+      "evidenceUrl": "https://www.reddit.com/r/GoogleGeminiAI/comments/1ygx1re/google_quietly_reclassified_student_google_ai_pro/",
+      "sourceUrl": "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits",
+      "source_url": "https://discuss.ai.google.dev/t/bug-paid-google-ai-pro-student-5tb-plan-misclassified-as-trial-in-antigravity-cli-1-5-7-blocking-gemini-4-neon-paid-pro-models/210469",
+      "impact": "若免费 promo SKU 被策略性降层属长期状态而非临时故障，google_ai_pro_student 免费口径点位的可用性解释须由 Lead/Pricing 区分免费 promo 与付费折扣两档分别定性（付费档今日无新不利证据）；共享池维持既有采用值审计。",
+      "impactAssessment": "P0 延续但定性收窄：Student 风险集中于免费 promo SKU 且出现 working as intended 的客服口径；共享池无新事实。",
+      "impactOnFrontier": "P0 既有前沿审计风险延续（数值未变、可用性解释风险上升）。",
+      "impact_on_frontier": "P0 风险延续。",
+      "recommendation": "maintain_p0_audit_split_free_promo_vs_paid_student_in_lead_assessment",
+      "verdict": "watch — P0 maintained, evidence narrowed to free promo SKU",
+      "aaScore": "n/a (entitlement risk on already-scored frontier points)",
+      "evidenceType": "community_first_hand_dec10_plus_official_help_center_no_official_google_statement_found",
+      "model": "gemini-4-neon / gemini-4-hydrogen (google_ai_pro_student); gpt-6.2-astra / gpt-6.1-terra (ChatGPT Pro/Plus)",
+      "modelOrPlan": "Google AI Pro Student (free promo vs paid discount); ChatGPT Plus/Pro/Business",
+      "priceOrQuota": "Student free promo $0 / paid discount unchanged in evidence; shared pool token-based from December",
+      "publishedPrice": "Google Pro $19.99 (Student $0); ChatGPT Plus $20 / Pro $100-$500",
+      "quotaOrLimits": "Free promo locked to Hydrogen in Antigravity per Dec 10 post; shared pool combined remaining in Settings Usage",
+      "status": "Ongoing P0, sharpened Dec 10",
+      "activeStatus": "active_admitted_with_entitlement_risk",
+      "satisfiesInclusion": true,
+      "rejectionReason": null,
+      "factSummary": "12-10 一手帖：免费 Student promo 被改判 Trial 仅剩 Hydrogen、客服称 working as intended，付费档评论称未受影响；共享池官方口径今日无变化。",
+      "currentRepoState": "Frontier points unchanged numerically; entitlement annotation is Lead/Pricing decision.",
+      "priority": "P0",
+      "rationale": "昨日 P0 为延续提示，今日须升级为 SKU 分层定性问题交 Lead。"
+    }
+  ],
+  "benchmarkUpdates": {
+    "artificialAnalysis": {
+      "version": "AA Intelligence Index v5.0.2 / Coding Agent Index v2.1 / Terminal-Bench 4.1",
+      "status": "LIVE_295_ROWS_NO_SCORE_OR_PRICE_CHANGES_ON_OVERLAPS (12-11 公开榜 295 行相对 12-10 的 294 行：+mai-code-2、+mai-code-2-1（均 null/null/null、无公开 API），-solar-mini4（无分行），重叠行三段价 diff=0、intelligenceIndex diff=0、有分行 134 不变、claude-haiku-5-5 仍 #53/134；Changelog 最新 12-10 = MAI Code 2.1 (Max) 条目 + AA-CalendarBench v0.1 文章；12-09 = Nanbeige4.3-3B 文章 + MiniMax-M4 四档；12-08 = Muse Ember 1.1 + Solar Mini 4.5)",
+      "topModels": [
+        {
+          "name": "Claude Fable 5.2 (max)",
+          "score": 64.7656,
+          "status": "SOTA #1 (unchanged)"
+        },
+        {
+          "name": "GPT-6.2 Astra (max)",
+          "score": 62.1893,
+          "status": "#2 model overall (cost frontier active)"
+        },
+        {
+          "name": "Gemini 4 Neon (xhigh)",
+          "score": 61.5498,
+          "status": "#3 model overall (price+cost frontier active)"
+        },
+        {
+          "name": "Claude Opus 5.5 (max)",
+          "score": 59.125,
+          "status": "price frontier active"
+        },
+        {
+          "name": "GPT-6.2 Sol (max)",
+          "score": 57.2576,
+          "status": "cost frontier active"
+        },
+        {
+          "name": "Claude Sonnet 5.5 (max)",
+          "score": 54.7282,
+          "status": "price frontier active"
+        },
+        {
+          "name": "Gemini 4 Hydrogen (xhigh)",
+          "score": 54.0707,
+          "status": "cost+price frontier active"
+        },
+        {
+          "name": "GPT-6.1 Terra (max)",
+          "score": 51.3908,
+          "status": "cost frontier active"
+        },
+        {
+          "name": "MiniMax-M4 (max)",
+          "score": 46.6983,
+          "status": "rank #32 (cost/task $1.7373, $0.80/$3.10/c$0.05, dominated; five efforts prices unchanged today)"
+        },
+        {
+          "name": "GLM-5.4 (max)",
+          "score": 41.6819,
+          "status": "admitted Dec 5 (cost/task $5.0825, dominated)"
+        },
+        {
+          "name": "Muse Ember 1.1 (Max)",
+          "score": 40.7613,
+          "status": "in AA payload today, still unmapped in Worker-AA snapshot (TB4.1 54.04%, cost/task $0.0773, $0.07/$0.35/c$0.002, free to Dec 15 23:59 PST)"
+        },
+        {
+          "name": "Amazon Ergo 1.0",
+          "score": 38.0206,
+          "status": "AA scored, unchanged today, still unmapped (dominated)"
+        },
+        {
+          "name": "Claude Haiku 5.5 (max)",
+          "score": 36.535,
+          "status": "active in site.json (public rank unchanged #53/134 today)"
+        },
+        {
+          "name": "Ling 3.2 Flash",
+          "score": 32.6594,
+          "status": "unchanged today (AA $0.075/$0.22 vs OR $0.30/$0.90 4x, dominated)"
+        },
+        {
+          "name": "Solar Mini 4.5",
+          "score": 24.4526,
+          "status": "unchanged today (AA $0.10/$0.40; OR $0.01/$0.04 is 90% off promo, dominated)"
+        },
+        {
+          "name": "Nanbeige4.3-33B",
+          "score": 20.3566,
+          "status": "in payload today (prices null, no subscription)"
+        },
+        {
+          "name": "Nanbeige4.3-3B",
+          "score": 14.8909,
+          "status": "AA Dec 9 article: highest <20B open-weights (prices null, below qwen floor)"
+        },
+        {
+          "name": "MAI Code 2.1",
+          "score": null,
+          "status": "NEW listing Dec 10 (Microsoft, 922k ctx, Intelligence N/A, price -, no public API) — reject"
+        }
+      ],
+      "details": "12-11 AA 公开榜 295 行；新增两行均无分无价，消失 solar-mini4 为无分行；有分行 134 不变。muse-spark-1-3 等 deprecated 恢复仍由 Worker-AA 机械流程处理（今日 raw 325 行 / scores 287 为 sibling 探针口径）。SubQ Savant 1.4 无 Intelligence 分；Snap 1.3 的 77 为 Decision Index v2.1。"
+    },
+    "terminalBench4": {
+      "version": "Terminal-Bench 4.1 (AA)",
+      "status": "UNCHANGED_TODAY",
+      "details": "今日重叠行分数零变动，无新 TB4.1 条目；Muse Ember 1.1 (Max) 54.04% 维持昨日核查（AA 12-08 文章）。AA 12-10 新发的是 AA-CalendarBench v0.1（日历一致性新基准文章），非 TB4.1 更新。"
+    },
+    "openDesignArena": {
+      "version": "OpenRouter / OpenDesign / OpenCode / OpenKodo / GOAT (2026-12-11 spot checks)",
+      "status": "Spot-checked only today: OR solar-mini-4-5 ($0.01/$0.04, 90% off) and ling-3.2-flash ($0.30/$0.90) pages fetched live; OpenCode Go still 37 models with muse-ember-1.1-free in place and GOAT Ultrafast repriced (per sibling probe today); OpenDesign/OpenKodo totals not recounted today, no new promo/discount evidence found in Dec 10-11 search",
+      "details": "今日 OR 模型总数未重数（昨日 475），不作更新声称；OpenDesign Year-End Nano Banana 3 与 Motion Week 沿用昨日核查结论，今日搜索未见切档；GOAT 侧今日唯一数值变化为 Ultrafast 腰斩（PR #305，见 candidates）。"
+    }
+  },
+  "providerUpdates": {
+    "OpenCode_Go_And_Zen": {
+      "vendor": "Anomaly (OpenCode)",
+      "updateSummary": "今日 sibling 实测仍 37 模型、muse-ember-1.1-free 原样在列（免费至 12-15）；step-5 限时 4x 提额沿用昨日结论，今日搜索未见撤下或改额新证据",
+      "details": "本探针未独立复抓 OpenCode models API，以 probe-pricing-2026-12-11 今日实测为准并标注溯源。"
+    },
+    "Command_Code_GOAT_And_Go": {
+      "vendor": "Command Code",
+      "updateSummary": "GOAT Ultrafast 价额同步腰斩（PR #305：$1.20/$4.80/c$0.024 + $10，永久重定价、月 token 不变）；Muse Ember 1.1 付费行 $20 不变、免费行至 12-15；SubQ Savant 1.4 Free 倒计时 12-13（官网横幅同日坐实）",
+      "details": "Ultrafast 本地无对应行，采纳与否为 Lead 上游同步决策；GOAT 目录总数今日未由本探针重数（昨日 86）。"
+    },
+    "OpenDesign": {
+      "vendor": "Powerformer (OpenDesign Go)",
+      "updateSummary": "今日搜索未见新切档：Year-End up to 50% OFF + Nano Banana 3 与 Motion Week（DS V4.1 Flash 闲时）沿用 12-10 核查，Coding Plan 15 模型含 MiniMax M4 与 Hy4 Preview 待清理口径不变",
+      "details": "本探针今日未复抓 open-design.ai/pricing，不声称今日行数。"
+    },
+    "OpenRouter": {
+      "vendor": "OpenRouter",
+      "updateSummary": "今日两页实抓：solar-mini-4-5 $0.01/$0.04/c$0.001（90% off 官价 $0.10/$0.40，Upstage 独供）；ling-3.2-flash $0.30/$0.90/c$0.06（Makora/DeepInfra 双供）；hy4-preview/tinsel-alpha 维持昨日已摘除结论，今日未重数全目录",
+      "details": "Solar 的 10x 定性修正为促销折扣；Ling 4x 为真实跨源标价差（AA 官价 vs OR 渠道价）。"
+    },
+    "OpenKodo_Alibaba_Devin_Factory_GrokBuild": {
+      "vendor": "OpenKodo / Alibaba Cloud / Cognition / Factory / SpaceXSI",
+      "updateSummary": "今日无新证据：OpenKodo 4 档与 Max 首月 8 折（至 12-31）、阿里云 Token Plan Team 的 Kimi K3.1 Pro 均沿用昨日核查；Devin/Factory/Grok Build 今日搜索无价格或额度变更",
+      "details": "以上均不触及双前沿定价包络；12-31 波次计数更新为 T-20。"
+    },
+    "OpenAI_Anthropic_Google_Copilot": {
+      "vendor": "OpenAI / Anthropic / Google / GitHub",
+      "updateSummary": "今日三官方页同日坐实：OpenAI 旧版 API 今日停服（官方表状态抓取时仍 Deprecated）+ 新增 12-15 fine-tuning 停服与 2027 波次；GitHub Copilot 12-14 六模型退役；Google AI Studio Argon 12-15 自动路由 Carbon。Anthropic 今日无新旗舰或调价证据；YouTube 流传的 GPT-6.3 Astra/Gemini 4 Gallium/DeepSeek V5/Claude Sonnet 5.6 说法无官方页与无 AA Changelog 佐证，列未核实传言不采纳",
+      "details": "Google Student 免费 promo 与 OpenAI 共享池双 P0 见 candidates 末条；GPT-6.3 等传言若明日出现官方发布或 AA 条目再升级。"
+    }
+  },
+  "communitySignals": [
+    "【社区焦点 1：Reddit r/GoogleGeminiAI 12-10 一手帖 — 免费 Student promo 被改判 Trial（P0 分化新证据）】OP（1 年免费 promo，自 2026-09-08）称 Antigravity 内标签突变为 Google AI Pro - Trial、仅剩 Hydrogen（周额度剩 19%），Google One live chat Case 6-9429000042272 答 working as intended 且拒查 Error ID；同帖评论 bethany717 称其 Student 今日仍可用 Neon、Loopyz08 称付费 student-discount 为 full access——受影响面初步指向免费 promo SKU 而非全体（含付费折扣档）。属社区一手自述，无 Google 官方声明佐证，定性为待官方确认的策略分层信号。",
+    "【社区焦点 2：OpenAI 共享池无新事件】官方 Help Center 现行文本（December 起共享、token 计量、Instant 豁免）今日实抓无改；检索到一条无日期 X 摘要称 Astra 消耗快 40%/Sol 快 25%，因无日期与官方页佐证，本探针不将其作事实、仅记为未核实片段，Lead 如需引用须另行溯源。",
+    "【社区焦点 3：未核实发布传言（YouTube 标题 GPT-6.3 Astra TODAY / Gemini 4 Gallium / DeepSeek V5 incoming / Claude Sonnet 5.6）】今日多路检索未见任一官方发布页，AA Changelog 最新条目停在 12-10 且无上述模型，判定为未核实传言，reject；出现官方页或 AA 条目当日即可升级复查。",
+    "【社区焦点 4：SubQ Savant 4M 上下文厂商叙事持续流传（YouTube/X）】官网今日仍以 20x cheaper than Sonnet 为卖点并给出厂商自测表；本探针重申该表非 AA Intelligence 口径，Savant 1.4 采用与否仍待 AA 分或 Lead 专项评估，免费窗口 12-13 截止不变。"
+  ],
+  "coreConclusionsForLead": [
+    "【前沿判定：NO_FRONTIER_CHANGE_ON_2026_12_11】AA 今日重叠行价格/分数变动均为 0（有分行 134 不变、Haiku 5.5 仍 #53）；新增 mai-code-2/2.1 无分无价无 API，Muse Ember 1.1 仍未映射且被支配，Solar/Ling/Nanbeige 均无订阅采用条件。Cost 20 / Price 7 不变。",
+    "【倒计时闭环（四项全部官方坐实）】12-11 OpenAI 旧版停服即今日触发（官方页抓取时仍标 Deprecated，措辞勿声称已实测被拒）→ 可移出 watchnotes；12-13 SubQ（T-2，官网横幅）、12-14 Copilot（T-3，GitHub 公告）、12-15 三连（T-4：Argon 路由 Carbon、Ember 免费止、OpenAI fine-tuning 停服 NEW）依次临近；另登记 OpenAI 2027 波次远期项与 12-31 年底波（T-20）。",
+    "【Student P0 定性升级（需 Lead 分档）】12-10 一手证据显示受影响的是免费 1 年 Student promo SKU（被改判 Trial、客服称 working as intended），付费折扣档评论称未受影响——请 Lead/Pricing 按免费 promo 与付费档分别评估 google_ai_pro_student 点位的可用性注释，不要再笼统写全局 403 未修复。共享池官方口径今日无变化，维持审计。",
+    "【今日唯一可采纳数值项交 Lead】上游 PR #305 GOAT Ultrafast 价额同步腰斩（月 token 不变、本地无行、前沿中性）：采纳即 487→488 的上游同步决策（含 DISPLAY/DATA_DATES/i18n），不采纳须留痕分叉；PR #306 Ember-free 维持 research-only。MAI Code 2/2.1 reject（无分无价无 API），Solar 10x 定性修正为 OR 90% off 促销（官价一致），hy4-flash 在役与 hy4-preview 清理严格分开。"
+  ],
+  "recommendedWatchnotesUpdates": {
+    "removeExpiredCountdowns": [
+      "2026-12-11: OpenAI gpt-5/gpt-5-mini/gpt-5-nano/gpt-5-pro/o3/o3-pro API shutdown (triggered today per official deprecations table; page still showed Deprecated at 2026-12-11T00:59:02Z fetch)"
+    ],
+    "updateCountdowns": [
+      {
+        "deadline": "2026-12-13",
+        "text": "SubQ Savant 1.4 与 SubQ Snap 1.3 限时免费试用期结束（官网横幅 Free until December 13；付费 $0.10/$0.50）；Snap 的 AA 77 分为 Decision Index 非智力榜"
+      },
+      {
+        "deadline": "2026-12-14",
+        "text": "GitHub Copilot 批量退役旧版模型（Fable 5、Haiku 4.5[年付个人豁免]、Gemini 3.8 Flash、Argon、Grok 4.6、Kimi K3）；12-18 另有 MAI-Code-1.1-Flash 退役"
+      },
+      {
+        "deadline": "2026-12-15",
+        "text": "Google AI Studio 停选 Gemini 4 Argon、API 自动路由 Carbon 按 $4/$20 计费；Meta Muse Ember 1.1 免费窗口结束（23:59 PST）；OpenAI 自助 fine-tuning API 与仪表盘停服（NEW，由 2027-01-06 提前）"
+      },
+      {
+        "deadline": "2026-12-31",
+        "text": "GitHub Copilot Fusion 七折、腾讯云 Hy4 五折、Gemini 3.8 Flash 优惠、Kimi K2 系列退役与 OpenKodo Max 首月八折集中到期（T-20）"
+      },
+      {
+        "deadline": "2027-01-06",
+        "text": "OpenAI 2027 波次启动：TTS 系列停服（01-14 GPT-4o/GPT-4.1、01-20 realtime/audio、02-01 gpt-5.5-cyber-preview、02-10 gpt-image-2、02-26 whisper/transcribe、04-01 gpt-5.3-codex 等、06-01 gpt-realtime-2/gpt-live-1），远期登记"
+      }
+    ],
+    "updateCandidates": [
+      "Meta Muse Ember 1.1（AA 40.76，$0.07/$0.35/c$0.002）：官方免费窗口至 12-15 23:59 PST，今日仍未映射、GOAT $20 付费行不变；维持被支配候选，12-15 后由 Lead 决定是否连同 list-prices 与 GOAT 点一并入库。",
+      "MAI Code 2 / 2.1（Microsoft，12-10 上榜）：无 AA 分、无价、无公开 API，reject；仅在出现公开 API 与分数后复议。AA-CalendarBench v0.1 为新基准文章非模型。",
+      "Solar Mini 4.5（24.45）：10x 已查明为 OpenRouter 90% off 促销价（官价 $0.10/$0.40 与 AA 一致），仍无订阅、被支配，维持观察不采纳；Ling 3.2 Flash（32.66）AA/OR 4x 分歧今日仍在、无订阅，维持暂缓；Nanbeige 3B（14.89）/33B（20.36）无价无订阅。",
+      "上游 PR #305 GOAT DeepSeek V4.1 Flash Ultrafast 价额同步腰斩（月 token 不变）：前沿中性的 Lead 同步决策项，采纳需批准 487→488 并补 DISPLAY/DATA_DATES/i18n；PR #306 Ember-free research-only 不采纳。",
+      "Tencent Hy4 Flash 与 hy4-preview 严格分开：hy4-flash 在役（AA 24.30、HF 权重公开、repo 已有两行）；hy4-preview/hy3 六个退役点清理仍待 Lead 统筹。"
+    ],
+    "updateRisks": [
+      "平台权限波动（P0，定性收窄）：Google AI Pro 免费 Student promo 在 Antigravity 被改判 Trial、仅剩 Hydrogen，客服称 working as intended（12-10 一手帖，Case 6-9429000042272）；付费 student-discount 评论称未受影响。建议按免费 promo 与付费档分开标注 google_ai_pro_student 点位风险，勿再笼统称全局 403。",
+      "配额池规则变更（P0）：OpenAI 官方 Help Center 确认 12 月起 ChatGPT+Codex 共享 token 池（Plus/Pro/Business），今日无拆池或改计量公告，维持 Pro 20x/Plus 审计；一条无日期 X 消耗加速摘要未经核实，不写入采用依据。",
+      "静默换模型风险（12-15）：Argon 字符串请求将于 12-15 起自动路由 Carbon 并按 $4/$20 计费，仍按 Argon 口径建模的点位须由 Lead 复核价格归属；同日 OpenAI fine-tuning 停服使相关历史任务不可查（与本项目点位无直接关系，仅登记）。"
+    ]
+  },
+  "items": [
+    {
+      "name": "[T-0 TODAY] OpenAI 旧版 API 今日停服（官方表坐实，抓取时仍 Deprecated）+ 12-15 fine-tuning 停服（NEW）+ 2027 波次",
+      "provider": "OpenAI",
+      "vendor": "OpenAI",
+      "category": "model_retirement",
+      "eventType": "official_deprecation_shutdown_today",
+      "event_type": "official_deprecation_shutdown_today",
+      "date": "2026-12-11",
+      "summary": "官方 deprecations 页六行 Dec 11 2026 shutdown（gpt-5 系列+o3），抓取 2026-12-11T00:59:02Z 时仍 Upcoming/Deprecated；同页新增 12-15 fine-tuning 停服与 2027 年 01-06 起多波退役。",
+      "evidenceUrl": "https://developers.openai.com/api/docs/deprecations.md",
+      "sourceUrl": "https://developers.openai.com/api/docs/deprecations",
+      "source_url": "https://promptszone.com/openai-gpt-5-o3-api-retirement-december-11",
+      "impact": "现役点位无影响；watchnotes 移除 12-11 条、补 12-15 fine-tuning 与 2027 波。",
+      "impactAssessment": "零前沿变动；T-0 触发。",
+      "impactOnFrontier": "无前沿变动。",
+      "impact_on_frontier": "无前沿变动。",
+      "recommendation": "confirm_and_close_today_remove_watchnote_add_dec15_finetuning_and_2027_wave",
+      "verdict": "watch — confirmed triggered today, no adopted change",
+      "aaScore": "n/a",
+      "evidenceType": "verified_fact_official_page_fetched_2026-12-11",
+      "model": "gpt-5 / gpt-5-mini / gpt-5-nano / gpt-5-pro / o3 / o3-pro",
+      "modelOrPlan": "OpenAI API",
+      "priceOrQuota": "Shutdown Dec 11 2026",
+      "publishedPrice": "n/a",
+      "quotaOrLimits": "Standard API stops accepting on shutdown date",
+      "status": "Shutdown date today; page still Deprecated at fetch",
+      "activeStatus": "retiring_today",
+      "satisfiesInclusion": true,
+      "rejectionReason": null,
+      "factSummary": "官方确认今日停服六模型；新增 12-15 fine-tuning 与 2027 波。",
+      "currentRepoState": "No adopted points affected.",
+      "priority": "P0",
+      "rationale": "T-0 闭环以官方措辞为准。"
+    },
+    {
+      "name": "[CONFIRMED] 12-13 SubQ / 12-14 Copilot / 12-15 Argon 三窗口官方坐实（Ember 免费同日止）",
+      "provider": "Subquadratic / GitHub / Google / Meta",
+      "vendor": "Multi-Vendor",
+      "category": "countdown_confirmation",
+      "eventType": "official_countdown_verification",
+      "event_type": "official_countdown_verification",
+      "date": "2026-12-11",
+      "summary": "subq.ai 横幅 Free until Dec 13；GitHub 公告 12-14 退役六模型；Google 文档 12-15 Argon 自动路由 Carbon $4/$20；Meta Ember 免费至 12-15 23:59 PST。",
+      "evidenceUrl": "https://aistudio.google.com/docs/whats-new-gemini-4-argon",
+      "sourceUrl": "https://subq.ai/",
+      "source_url": "https://blog.github.com/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/",
+      "impact": "Argon 点位 12-15 后实际按 Carbon 计费须 Lead 复核；其余渠道可用性切换。",
+      "impactAssessment": "零前沿变动；三窗口 confirmed。",
+      "impactOnFrontier": "无前沿变动。",
+      "impact_on_frontier": "无前沿变动。",
+      "recommendation": "confirm_countdowns_refresh_watchnotes_t2_t3_t4",
+      "verdict": "watch — officially confirmed, none extended",
+      "aaScore": "Savant: no AA Intelligence score; Snap Decision 77 only",
+      "evidenceType": "verified_fact_official_pages_fetched_2026-12-11",
+      "model": "subq-savant-1.4 / gemini-4-argon / muse-ember-1.1",
+      "modelOrPlan": "SubQ / Copilot / Google AI Studio",
+      "priceOrQuota": "Dec 13 / Dec 14 / Dec 15 deadlines as summarized",
+      "publishedPrice": "Savant $0.10/$0.50; Carbon $4/$20",
+      "quotaOrLimits": "Argon string routes to Carbon billing",
+      "status": "Confirmed live 2026-12-11",
+      "activeStatus": "active_until_deadline",
+      "satisfiesInclusion": true,
+      "rejectionReason": null,
+      "factSummary": "三窗口今日均有官方页直证。",
+      "currentRepoState": "Argon points flagged for Lead pricing-basis review.",
+      "priority": "P0",
+      "rationale": "前瞻引用升级为官方直证。"
+    },
+    {
+      "name": "[NEW 12-10 AA] MAI Code 2/2.1 无分无价无 API 上榜；solar-mini4 消失；Haiku 仍 #53",
+      "provider": "Artificial Analysis / Microsoft",
+      "vendor": "Microsoft",
+      "category": "benchmark_update",
+      "eventType": "aa_listing_without_score_or_price",
+      "event_type": "aa_listing_without_score_or_price",
+      "date": "2026-12-11",
+      "summary": "Changelog 12-10 MAI Code 2.1 (Max) 条目，详情页 Intelligence N/A、Price -、无公开 API；公开榜 295 行（+2/-1），重叠行 diff 全 0，有分 134 不变。",
+      "evidenceUrl": "https://artificialanalysis.ai/changelog",
+      "sourceUrl": "https://artificialanalysis.ai/models/mai-code-2-1",
+      "source_url": "https://artificialanalysis.ai/models/solar-mini-4-5",
+      "impact": "无可录候选，零前沿变动。",
+      "impactAssessment": "零前沿变动。",
+      "impactOnFrontier": "无前沿变动。",
+      "impact_on_frontier": "无前沿变动。",
+      "recommendation": "reject_watch_only_if_public_api_and_score_appears",
+      "verdict": "reject — no score/no price/no API/no subscription",
+      "aaScore": "no (N/A, null)",
+      "evidenceType": "verified_fact_aa_pages_plus_sibling_diff",
+      "model": "mai-code-2 / mai-code-2-1",
+      "modelOrPlan": "AA public board 295 rows",
+      "priceOrQuota": "null prices; scored 134 unchanged",
+      "publishedPrice": "null",
+      "quotaOrLimits": "No publicly available API",
+      "status": "Listed unscored",
+      "activeStatus": "listed_no_api",
+      "satisfiesInclusion": false,
+      "rejectionReason": "四重缺失：无分、无价、无 API、无订阅。",
+      "factSummary": "MAI Code 两行全 null，solar-mini4 消失，其余零变动。",
+      "currentRepoState": "Not in site.json.",
+      "priority": "P1",
+      "rationale": "AA 24h 增量完整报告。"
+    },
+    {
+      "name": "[UPDATED] Ember 官方免费至 12-15 PST 仍未映射；Solar 10x=OR 90% off；Ling 4x 存续；Nanbeige 双行无价；hy4-flash 在役≠hy4-preview",
+      "provider": "Meta / Upstage / InclusionAI / Nanbeige / Tencent",
+      "vendor": "Multi-Vendor",
+      "category": "known_thread_update",
+      "eventType": "price_spread_mechanism_and_status_refresh",
+      "event_type": "price_spread_mechanism_and_status_refresh",
+      "date": "2026-12-11",
+      "summary": "Meta 博客确认 Ember 免费至 12-15 23:59 PST（$0.07/$0.35/c$0.002）；OR Solar 明示 90% off 官价一致；OR Ling 仍 $0.30/$0.90 对 AA $0.075/$0.22；Nanbeige 3B 14.89/33B 20.36 无价；Hy4 Flash HF 权重公开且在役，hy4-preview 退役已结算。",
+      "evidenceUrl": "https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1",
+      "sourceUrl": "https://openrouter.ai/upstage/solar-mini-4-5",
+      "source_url": "https://openrouter.ai/inclusionai/ling-3.2-flash",
+      "impact": "零前沿变动；Solar 分歧定性修正，Ember 12-15 后复议。",
+      "impactAssessment": "零前沿变动。",
+      "impactOnFrontier": "无前沿变动。",
+      "impact_on_frontier": "无前沿变动。",
+      "recommendation": "watch_ember_until_dec15_then_lead_decide_defer_solar_ling_nanbeige_separate_hy4flash_from_hy4preview_cleanup",
+      "verdict": "watch — Ember Lead-decide after Dec 15; others reject-watch",
+      "aaScore": "Ember 40.7613; Solar 24.4526; Ling 32.6594; Nanbeige 14.8909/20.3566; Hy4 Flash 24.3039",
+      "evidenceType": "verified_fact_official_and_live_pages_fetched_2026-12-11",
+      "model": "muse-ember-1.1 / solar-mini-4-5 / ling-3.2-flash / nanbeige / hy4-flash",
+      "modelOrPlan": "Meta/OpenCode/GOAT/OR; Upstage; InclusionAI; Tencent",
+      "priceOrQuota": "See candidate summary",
+      "publishedPrice": "Ember $0.07/$0.35/c$0.002; Solar list $0.10/$0.40; Ling AA $0.075/$0.22",
+      "quotaOrLimits": "Ember free ends Dec 15 23:59 PST",
+      "status": "Verified live 2026-12-11",
+      "activeStatus": "active",
+      "satisfiesInclusion": false,
+      "rejectionReason": "未映射/被支配/无订阅/无价，详见 candidates 同名条。",
+      "factSummary": "五线索逐项今日状态：Ember 窗口坐实、Solar 机制查清、Ling 存续、Nanbeige 无价、hy4-flash 在役。",
+      "currentRepoState": "Only hy4-flash adopted among this set.",
+      "priority": "P1",
+      "rationale": "昨日线索的今日更新义务。"
+    },
+    {
+      "name": "[UPSTREAM PR #305] GOAT Ultrafast 价额同步腰斩、月 token 不变（Lead 同步决策，前沿中性）",
+      "provider": "Command Code GOAT (upstream)",
+      "vendor": "Command Code / DeepSeek",
+      "category": "upstream_pricing_change",
+      "eventType": "upstream_price_and_quota_halving",
+      "event_type": "upstream_price_and_quota_halving",
+      "date": "2026-12-11",
+      "summary": "三段价 $2.40/$9.60/c$0.048→$1.20/$4.80/c$0.024、额度 $20→$10 同步腰斩，无促销期；本地无该行，采纳即新建上游同步点（据 sibling 探针，未独立复抓）。",
+      "evidenceUrl": "https://commandcode.ai/docs/plans/goat",
+      "sourceUrl": "data/research/probe-pricing-2026-12-11.json",
+      "source_url": "https://commandcode.ai/docs/resources/pricing-limits",
+      "impact": "新增无分点不进榜；须 Lead 决定同步或留痕分叉。",
+      "impactAssessment": "零前沿变动。",
+      "impactOnFrontier": "无前沿变动。",
+      "impact_on_frontier": "无前沿变动。",
+      "recommendation": "adopt_now_candidate_for_lead_upstream_sync_decision",
+      "verdict": "adopt-now candidate (Lead decision) — frontier-neutral",
+      "aaScore": "no",
+      "evidenceType": "sibling_probe_transcribed",
+      "model": "deepseek-v4.1-flash-ultrafast",
+      "modelOrPlan": "Command Code GOAT upstream",
+      "priceOrQuota": "$1.20/$4.80/c$0.024 + $10 credits",
+      "publishedPrice": "$1.20/$4.80/$0.024",
+      "quotaOrLimits": "Monthly tokens invariant",
+      "status": "Live per sibling probe",
+      "activeStatus": "active_repriced",
+      "satisfiesInclusion": true,
+      "rejectionReason": null,
+      "factSummary": "Ultrafast 腰斩属永久重定价，交 Lead 同步决策。",
+      "currentRepoState": "No local row.",
+      "priority": "P1",
+      "rationale": "今日唯一可采纳数值项。"
+    },
+    {
+      "name": "[P0] Student 免费 promo 被改判 Trial（12-10 新证据，客服称 working as intended）；共享池官方口径不变",
+      "provider": "Google / OpenAI",
+      "vendor": "Google / OpenAI",
+      "category": "frontier_entitlement_risk",
+      "eventType": "p0_entitlement_evidence_update",
+      "event_type": "p0_entitlement_evidence_update",
+      "date": "2026-12-11",
+      "summary": "Reddit 12-10 一手帖：免费 1 年 Student promo 在 Antigravity 仅剩 Hydrogen、Case 6-9429000042272 答 working as intended；评论付费折扣档称未受影响。Help Center 共享池文本今日无改，无拆池公告；无日期 X 消耗摘要未核实不采纳。",
+      "evidenceUrl": "https://www.reddit.com/r/GoogleGeminiAI/comments/1ygx1re/google_quietly_reclassified_student_google_ai_pro/",
+      "sourceUrl": "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits",
+      "source_url": "https://discuss.ai.google.dev/t/bug-paid-google-ai-pro-student-5tb-plan-misclassified-as-trial-in-antigravity-cli-1-5-7-blocking-gemini-4-neon-paid-pro-models/210469",
+      "impact": "Student 风险收窄至免费 promo SKU 须分档定性；共享池维持审计。",
+      "impactAssessment": "P0 延续，数值不变可用性风险上升。",
+      "impactOnFrontier": "P0 风险延续。",
+      "impact_on_frontier": "P0 风险延续。",
+      "recommendation": "maintain_p0_audit_split_free_promo_vs_paid_student_in_lead_assessment",
+      "verdict": "watch — P0 maintained, narrowed to free promo SKU",
+      "aaScore": "n/a",
+      "evidenceType": "community_first_hand_plus_official_help_center",
+      "model": "google_ai_pro_student points; chatgpt_pro_20x/plus",
+      "modelOrPlan": "Google AI Pro Student; ChatGPT Plus/Pro",
+      "priceOrQuota": "Unchanged prices; entitlement at issue",
+      "publishedPrice": "Google Pro $19.99; Plus $20 / Pro $100-$500",
+      "quotaOrLimits": "Free promo locked to Hydrogen per post",
+      "status": "Ongoing P0 sharpened Dec 10",
+      "activeStatus": "active_admitted_with_entitlement_risk",
+      "satisfiesInclusion": true,
+      "rejectionReason": null,
+      "factSummary": "免费 promo 降层有新一手证据且客服称按预期；付费档未见同类新报告。",
+      "currentRepoState": "Unchanged numerically.",
+      "priority": "P0",
+      "rationale": "P0 须由笼统未修复升级为分 SKU 定性。"
+    }
+  ]
+}
