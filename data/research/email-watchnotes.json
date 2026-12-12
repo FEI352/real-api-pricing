@@ -1,46 +1,42 @@
 {
-  "snapshot_date": "2026-12-08",
+  "snapshot_date": "2026-12-12",
   "methodology_notes": [
-    "前沿变动与口径校准（2026-12-08）：今日任务成本前沿由 21 席收敛为 20 席，真实单价前沿维持 7 席不变，全库收录点位保持 487 个（本轮无新增模型入库，既有方案采用值与数据日期维持不变）。唯一退出任务成本前沿的方案为 OpenCode Go 渠道的 Muse Spark 1.3 Contributor（智力分 36.62）：此前该已下架模型在公开榜单缺失官方单任务费用，系统仅能按全榜中位消耗量做保守估算（约 $0.00319/任务）；完成详情页真实单任务费用补采后（官方单任务成本 $2.3858、对应基准混合价 $0.198/百万 token，实际单任务消耗量约为原估算值的 3.43 倍），其单任务成本校正为 $0.01093。",
-    "被支配关系与主力格局：校正后的 Muse Spark 1.3 Contributor（$0.01093 · 36.62 分 · 耗时约 8.6 分钟）在任务成本与 3D 综合两个维度上，均被 ChatGPT Pro 20x 渠道的 GPT-6.1 Terra 三个主力档位严格支配——medium 档（$0.00445 · 38.11 分 · 2.3 分钟）、high 档（$0.00684 · 42.54 分 · 3.5 分钟）与 xhigh 档（$0.01056 · 45.25 分 · 5.5 分钟）均更低价、更快且得分更高；该退出未在低价区形成新空档，故本轮无新方案递补进前沿。该方案在按百万 token 计价的真实单价前沿上仍稳居第 2 位（$0.000907/百万 token），仅因单任务消耗量大而在任务成本维度出局。此外，今日榜单补齐了 GLM-5.4 的 high（35.86 分）与 low（31.02 分）思考档位，并将 MiniMax M4 统一标注为 max 档（46.70 分），均位于现有前沿下方，日常主力选型格局稳固。",
-    "全库耗时刷新：今日已完成 OpenRouter 实时吞吐与首字延迟全量刷新（覆盖 42 个模型共 110 个思考档位），其中 GPT-6.1 Sol、GPT-6.2 Astra 与 GPT-6.2 Sol 吞吐回升、任务用时缩短约 26% 至 41%，Claude Fable 5.2 因上游吞吐回落耗时拉长约一倍，3D 综合前沿共 23 席（含 10 个成本与耗时双料赢家）。"
+    "前沿变动与口径校准（2026-12-12）：今日任务成本前沿由 20 席收敛为 19 席，真实单价前沿维持 7 席不变，全库收录点位保持 487 个（本轮无新增模型入库，既有方案采用值与数据日期维持不变）。全部在榜模型的智力分数与昨日逐行一致，本轮变动全部来自榜单成员增删与单任务成本的自然漂移，而非分数重算。",
+    "一进两出：退出与递补。ChatGPT Pro 20x 上的 GPT-6.2 Astra 最高思考档（62.19 分）已从公开榜单撤下、详情页同步下线，系 6.3 新旗舰 12 月 11 日发布后的正常退场（其余四档仍保留在榜），该档就此退出任务成本前沿；ChatGPT Plus 上的 GPT-6.1 Sol 中档（46.35 分）分数未变，但榜单记录的单任务平均消耗较昨日上升约 6%（单任务成本 $0.0241 → $0.0255），恰好跨过 Google AI Pro 学生版的 Gemini 4 Hydrogen 高档（50.99 分、$0.0246）——后者分数更高、价格反而更低，故中档被严格支配而退出。空出的位置由 Claude Pro 上的 Claude Fable 5.2 高档（61.87 分、$0.3909）递补：它此前恰被 Astra 最高档以约四分之一的成本压制，Astra 最高档撤下后成为非支配点，落在 Astra 次高档与 Fable 最高档之间；该递补发生在高价区，不影响日常低价选型。",
+    "全库耗时刷新：今日已完成 OpenRouter 实时吞吐与首字延迟全量刷新（覆盖 43 个模型共 114 个思考档位），任务用时前沿 11 席、3D 综合折中前沿 23 席。本轮主力选型格局未被撼动：低价区入口与中段主力档位全部留存，唯一值得跟进的变化是 6.3 新旗舰的建档评估，见候选区。"
   ],
   "candidates": [
-    "OpenDesign Go 渠道新增 MiniMax M4（$10/月档含 $60 常驻月额度，折合约 7.14 亿 token/月、真实单价 $0.0140/百万 token、单任务 $0.2896）：虽为当前 $10 档该模型最高倍率，但在任务成本与单价维度均位于现有双前沿下方，暂留作观测候选，待后续 OpenDesign 目录扩充时统一录入。",
-    "OpenCode Go 渠道 Step 5 限时提额（月额度临时上调至 Go $60 / Go Plus $180 / Go Teams $65，折合 $0.0226/百万 token）：官方明确标注为限时活动且未公布截止日期，按常规基线优先口径暂不覆盖常态额度，且提额后仍被阶跃星辰国区各档全面支配。",
-    "Amazon Ergo 1.0（智力分 38.02，Command Code GOAT 月额度约 2.89 亿 token）：榜单已出分但尚未完成跨渠道定价对齐建档，按现有分值与单价位于前沿下方，待后续补录。",
-    "Thinking Machines Inkling 2 Small（30.68 分）与 Inkling 2 Mini（20.13 分）：后者在 OpenRouter 降至 $0.02475/$0.099 后，与 Command Code GOAT 标价分歧扩大至 2 至 3 倍，继续暂缓采用待定价口径统一。",
-    "InclusionAI Ling 3.2 Flash（32.66 分，今日登陆 OpenRouter 标价 $0.30/$0.90/缓存 $0.06）与 Alibaba Qwen4 35B A3B（24.71 分）：目前暂无主流订阅套餐收录，且得分与性价比均严格位于现有前沿下方。",
-    "SubQ Savant 1.4（OpenCode Go 与 Command Code GOAT 限免至 12 月 13 日）、Reflection Beam 2（839B 开源基座今日完成预训练）与 StepFun Step 5 Pro（后训练中）：目前均暂无公开智力榜跑分，暂不参与前沿排序；另 OpenCode Go 已于 12 月 7 日下架 Hy4 Preview 与 Hy3，后续将与腾讯云已停服条目统筹清理。"
+    "GPT-6.3 Astra（OpenAI 12 月 11 日发布，智力榜最高档 64.03 分、单任务约 $6.13，API 标价 $8/$40/缓存 $0.40 与 6.2 同价）：同价下分数高于 6.2 Astra（62.19），按同额度克隆极可能压制现有 6.2 点位；但官方同时明确 ChatGPT 侧用量为 6.2 的 3 倍、超过 27.2 万 token 的长上下文另有 $16/$60 全请求价，直接克隆会把真实单价算错约 3 倍。本轮暂不建档，已裁定周一与 GOAT Ultrafast 价额腰斩一并完成人工校对后再定额度口径。",
+    "Muse Ember 1.1（Meta，智力分 40.76，付费 $0.07/$0.35）：免费窗口分渠道结束——Meta 直连至 12 月 14 日、GOAT 至 12 月 15 日凌晨（UTC）且已取消每日请求上限（官方渠道页今日实证）；付费口径不变、仍未入库，免费期满后再决定是否建档。",
+    "上游在途观测（12 月 11 日文件）：GOAT 的 Muse Ember 免费取消日上限为一手目录证据，已与实时渠道页双证一致，仅属限时免费不产生采用行；GOAT DeepSeek V4.1 Flash Ultrafast 价与额度同步腰斩（月 token 数数学中性、无榜单分数），已裁定延至周一人工校对时一并处理。",
+    "Beam 2.0 Pre-RL 检查点（31.42 分）与 Nex N3-Flash 预览（28.96 分）、Qwen4 35B A3B 三档（13.69–22.94 分）：均为榜单新增但无订阅套餐收录、无可用价格证据，继续观察不建档。榜单版本经官方页确认仍为 v5.0.2，无换榜动作。",
+    "MAI Code 2/2.1 维持不采（无分无价无 API）；Solar Mini 4.5、Ling 3.2 Flash、Nanbeige 沿用此前结论（无新价分证据）；腾讯 Hy4 退役清理与 Hy4-Flash 在役条目严格分开，留待统一清理。"
   ],
   "risks": [
-    "平台权限波动（P0）：Google AI Pro 学生版在 Antigravity 上的权限异常仍在延续，12 月 7 日官方开发者论坛再曝学生订阅退化为入门配额并出现服务端报错，直接影响双前沿主力 Gemini 4 Neon 与 Gemini 4 Hydrogen 学生档的实际可用性。",
-    "配额池规则变更（P0）：OpenAI 自 12 月起合并 Plus、Pro 与 Business 套餐的 ChatGPT 与 Codex 为单一共享额度池且暂未公布透明倍率表，待重推理周期样本稳定后将重估 ChatGPT Pro 20x 与 Plus 的实际额度。"
+    "平台权限波动（P0，维持收窄定性）：Google AI Pro 免费学生促销在 Antigravity 上被改判为试用配额（12 月 10 日一手证据，客服称按预期运行），付费学生档未见同类新报告；建议把免费促销版与付费学生版在学生点位上分开标注风险，Gemini 4 Neon 与 Hydrogen 学生档主力地位暂不变。",
+    "配额池规则变更（P0，新增倍率事实）：OpenAI 共享池文本今日无改，但官方发布页明示 6.3 在 ChatGPT 侧用量为 6.2 的 3 倍且 API 提速 25%——未来 6.3 的 ChatGPT 点位须按 3 倍用量折算注记，现有 6.2 与 6.1 点位口径不变，继续按周期样本审计 Pro 20x 与 Plus 额度。",
+    "静默换模型与文档滞后风险（12-15）：Gemini 4 Argon 请求自 12 月 15 日起自动路由 Carbon 并按 Carbon 价计费；另官方停服汇总表较模型页滞后（昨日已停服的旧版模型今日表格仍标待停），判断停服状态应以模型页为准；Ember 免费窗口须注渠道，勿混引单一截止时刻。"
   ],
   "countdowns": [
     {
-      "deadline": "2026-12-08",
-      "text": "OpenRouter 隐身测试模型 Tinsel Alpha 今日停服，OpenDesign 黑五促销活动今日截止"
-    },
-    {
-      "deadline": "2026-12-11",
-      "text": "OpenAI 旧版 GPT-5 与 o3 系列 API 接口正式停服"
-    },
-    {
       "deadline": "2026-12-13",
-      "text": "SubQ Savant 1.4（OpenCode Go 与 Command Code GOAT）及 SubQ Snap 1.3 限时免费试用期结束"
+      "text": "SubQ Savant 1.4 与 SubQ Snap 1.3 限时免费结束（00:00 UTC，GOAT 侧上限 2000 请求/日）；付费 $0.10/$0.50；Snap 的 77 分为决策榜非智力榜"
     },
     {
       "deadline": "2026-12-14",
-      "text": "GitHub Copilot 批量退役旧版模型（Fable 5、Haiku 4.5、Gemini 3.8 Flash、Argon、Grok 4.6 与 Kimi K3）"
+      "text": "GitHub Copilot 批量退役旧版模型（Fable 5、Haiku 4.5 年付个人豁免、Gemini 3.8 Flash、Argon、Grok 4.6、Kimi K3）；同日为周一上游同步日（GOAT Ultrafast 采纳决策 + GPT-6.3 Astra 建档评估）"
     },
     {
       "deadline": "2026-12-15",
-      "text": "Google AI Studio 停止选择 Gemini 4 Argon 并自动路由至 Gemini 4 Carbon"
+      "text": "Google AI Studio 停选 Gemini 4 Argon、API 自动路由 Carbon 按 Carbon 价计费；Muse Ember 1.1 免费分渠道结束（Meta 直连至 12-14，GOAT 至 12-15T00:00Z 且已无日上限）；OpenAI 自助 fine-tuning API 与仪表盘停服（由 2027-01-06 提前至 12-15）"
     },
     {
       "deadline": "2026-12-31",
-      "text": "GitHub Copilot Fusion 七折、腾讯云 Hy4 五折、Gemini 3.8 Flash 优惠、Kimi K2 系列退役与 OpenKodo Max 首月八折集中到期"
+      "text": "GitHub Copilot Fusion 七折、腾讯云 Hy4 五折、Gemini 3.8 Flash 优惠、Kimi K2 系列退役与 OpenKodo Max 首月八折集中到期（T-19）"
+    },
+    {
+      "deadline": "2027-01-06",
+      "text": "OpenAI 2027 波次启动：TTS 系列停服（01-14 GPT-4o/GPT-4.1、01-20 realtime/audio、02-01 gpt-5.5-cyber-preview、02-10 gpt-image-2、02-26 whisper/transcribe、04-01 gpt-5.3-codex 等、06-01 gpt-realtime-2/gpt-live-1），远期登记（fine-tuning 已提前至 2026-12-15，不在此列）"
     }
   ]
 }

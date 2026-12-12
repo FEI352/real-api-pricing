@@ -1,0 +1,223 @@
+{
+  "collectedAt": "2026-12-12",
+  "checkedAt": "2026-12-12T09:03:00+08:00",
+  "probeType": "daily-pricing-verification",
+  "scope": "2026-12-12 官方标价与采用值核查（Stage 2 Worker-Pricing）：1) 独立解析 /tmp/aa_models.html（sha256 a123dc7b05fbaee4261a1e1ea5b34272d14fc33f70974ec0ac3d449ea9387d1e，301 公开行）至 /tmp/pricing_aa_raw.json（自有路径，避免与 Worker-AA 并发写 /tmp/aa_models_raw.json 撞车；其并发产出同 sha 内容一致），与基线 data/research/scores-aa-round7-2026-12-11.json（287 scores，325 raw 行 = 295 live + 30 recovered；301 有序公开子集口径另行还原）逐 slug 比对三段价（price1mInputTokens/price1mOutputTokens/cacheHitPrice）与 intelligenceIndex；并读取 Worker-AA 今日并发终版 scores-aa-round7-2026-12-12.json（285 scores，301 raw 行，recoveredDeprecated=34，mappingAdditions={}）核对映射；2) 核查 derived/points.json（qwen 本地三行+swe-2 外 93/97 模型有 list_blended）、data/adopted.csv（487 行、97 served_model）、derived/list-price-divergence.json（generatedAt 2026-12-11）、scripts/compute.py LIST_PRICE_FILES（L117-142，24 份注册）/DISPLAY（L149-172，缺失=[]）；3) 评估 /tmp/upstream.json（169 提交至 7733dd2e，verdict=mergeable，维持不裸 merge），12-11 以来新增仅 PR #307（merge 7733dd2e + b364bd5d GOAT Muse Ember 1.1 free 每日上限取消，research-only 单文件），并复核 PR #305/#306 处置不变。",
+  "summary": "2026-12-12 结论：零改动（已审计的零改动）。1) 无需新建 data/research/list-prices-*.json，亦无需修改 scripts/build_adopted.py（py_compile 复核见下）。AA 今日 301 公开行相对昨日 live 295 行净增 6（+12/-6）：新增有分行 11（gpt-6-3-astra 六档、nex-n3-flash-preview-max、qwen4-35b-a3b 三档、reflection-beam-2-0-pre-rl-checkpoint）+ mai-code-2-1-max（无分全 null）；消失 live 6（gpt-6-2-astra 五档 + mai-code-2-1，详情页恢复已由 Worker-AA 补回 4/5 档 astra）。重叠行 intelligenceIndex 变动 0 条；三段价变动仅 1 条 gpt-oss-120b-low（$0.15/$0.60/$0.15→$0.125/$0.595/$0.125，该模型无任何订阅、idx=None），在役 97 模型价格零变动。关键新模型 gpt-6.3-astra（AA slug gpt-6-3-astra-*，max idx=64.0301 为今日全榜最高，$8/$40/$0.4）今日 Worker-AA mappingAdditions={} 未映射、adopted.csv/points.json 无任何 gpt-6.3-astra 订阅点，故按 §2.1 口径不建档、无消费方；若 Lead 日后映射并立订阅，ready 档见 candidates（项目 id 必须用 gpt-6.3-astra，价与 gpt-6.2-astra 的 curated 档相同 $8/$40/$0.4，但 load_list_prices 按 model 名查表，须自有条目，现行 AA 兜底回路 L236-250 在映射后亦可临时供给）。qwen4-35b-a3b 三档（$0.06/$0.36/$0.003）、nex/reflection（价全 null）、mai-code-2-1-max（无分）同理无订阅、不建档。claude-haiku-5-5（max）排名 53→54/140（新增 6 档 astra 全高于 36.535、消失 5 档 astra 同高于之，净 +1；今日终版快照 configurationRank=54 双证），scripts/checks/verify_aa_payload_fields.py L36 EXPECTED_HAIKU_RANK 须 Lead 改 53→54（在 Worker-Pricing 写作用域外，仅此行）。2) 上游 PR #307：RESEARCH_ONLY_DO_NOT_ADOPT——GOAT Muse Ember 1.1 free 取消每日 1000 请求上限，仍为 $0/$0/$0、至 2026-12-15T00:00Z 到期、付费本体 $0.07/$0.35/$0.002+$20 与 72 付费行全不变，无美元额度可采（与 #306 同类先例）；文件附带 MOAT Kimi K3.1 Pro 折扣 -30%→-50% 亦仅记录（GOAT 价不变、无仓库渠道），不采。3) PR #305（GOAT Ultrafast 腰斩）维持 12-11 结论但按 Lead 裁定 DEFERRED 至周一 2026-12-14 人工校准：已复核无前沿影响（AA 无 ultrafast slug、本地无该行、新旧档月 token 严格同为 1.294 亿），ready 行保留在 probe 不落 build_adopted.py；#307 文件今日亦确认 Ultrafast 新价持续第三日。4) 上游 flags：conflictRiskPrefixes=[]、localOverlap=[]、touchesDataSignificant=true（169 提交整体），维持不自动 merge；#307 增量 diff 仅 1 个 research JSON。",
+  "listPricesInventory": {
+    "existingRegisteredCount": 24,
+    "existingFilesOnDiskCount": 27,
+    "newFileToday": null,
+    "newFileReason": "无需新建：1) 在役 97 served_model 的价格今日零变动（重叠行价差仅 gpt-oss-120b-low 一条，非在役、无订阅），无改价需 round2 覆盖；2) 今日新增 12 行无一在 derived/points.json 或 data/adopted.csv 有订阅点：gpt-6-3-astra 六档今日未映射入 scores（mappingAdditions={}）、qwen4-35b-a3b 三档未映射、nex-n3-flash-preview-max 与 reflection-beam-2-0-pre-rl-checkpoint 未映射且三段价全 null、mai-code-2-1-max 无分全 null；3) 消失 live 的 gpt-6-2-astra 五档已由 Worker-AA deprecated 恢复补回 4 档（high/low/medium/xhigh，max 档详情页状态待其侧确认），其 curated 档 list-prices-gpt-62-round1-2026-11-18.json（$8/$40/$0.4）仍在册有效；4) 现有 93/97 模型经 curated 或 compute.load_list_prices() 的 AA/OpenCode/GOAT 兜底回路（scripts/compute.py L236-260）已有 list_blended，仅 4 个预期例外（gpt-6-astra 走 AA 兜底单独计、3 个本地单卡 qwen3.8-27b-*、swe-2 unmetered）无 curated 档，DISPLAY 缺失=[]。",
+    "adoptedCoverageCheck": {
+      "adoptedRows": 487,
+      "uniqueServedModels": 97,
+      "pointsJsonRows": 487,
+      "modelsWithListBlended": 93,
+      "missingListBlendedModels": [
+        "qwen3.8-27b-dflash-5090 (local hardware)",
+        "qwen3.8-27b-hyperqwen-3090 (local hardware)",
+        "qwen3.8-27b-rtx-pro-6000 (local hardware)",
+        "swe-2 (unmetered)"
+      ],
+      "missingFromDisplay": [],
+      "note": "gpt-6-astra 无 curated 档但 points.list_blended 非空（AA 兜底供给，沿用既有口径）。今日新模型 gpt-6.3-astra 不在 97 served_model 内、无 points 行，不触发建档门槛。"
+    },
+    "aaDailyDiffCheck": {
+      "todayModelsHtmlSha256": "a123dc7b05fbaee4261a1e1ea5b34272d14fc33f70974ec0ac3d449ea9387d1e",
+      "todayRawJsonSha256": "3985537bc92478f7444f3b4255fbf038754487c5c88e975f7ead815063dfa174",
+      "baselineFile": "data/research/scores-aa-round7-2026-12-11.json",
+      "workerAaTodayFile": "data/research/scores-aa-round7-2026-12-12.json",
+      "workerAaTodayFileSha256": "b7d241043e8bd3b1bd21aae204bd9d5da27b6cbff18140d1b22fda0ee8abb574",
+      "workerAaTodayScores": 285,
+      "workerAaTodayRawRows": 301,
+      "workerAaTodayMappingAdditions": {},
+      "workerAaTodayCounts": {
+        "intelligencePayloadModels": 301,
+        "intelligenceScored": 140,
+        "codingConfigurations": 77,
+        "adoptedServedModels": 44,
+        "recoveredDeprecated": 34
+      },
+      "todayLiveRows": 301,
+      "priorLiveRows": 295,
+      "priorRawRowsInclRecovered": 325,
+      "todayScoredLiveRows": 140,
+      "priorScoredLiveRows": 134,
+      "addedLiveVs1211": [
+        {"slug": "gpt-6-3-astra-low", "name": "GPT-6.3 Astra (Low)", "intelligenceIndex": 43.2449427404596, "prices": [8, 40, 0.4], "action": "REJECT 今日不建档：未映射、无订阅点；Lead 若映射+立订阅，项目 id=gpt-6.3-astra，ready 价 $8/$40/$0.4（见 candidates）"},
+        {"slug": "gpt-6-3-astra-medium", "name": "GPT-6.3 Astra (Medium)", "intelligenceIndex": 57.2415063948594, "prices": [8, 40, 0.4], "action": "同上"},
+        {"slug": "gpt-6-3-astra-high", "name": "GPT-6.3 Astra (High)", "intelligenceIndex": 61.0519718589323, "prices": [8, 40, 0.4], "action": "同上"},
+        {"slug": "gpt-6-3-astra-xhigh", "name": "GPT-6.3 Astra (Xhigh)", "intelligenceIndex": 62.1655488842943, "prices": [8, 40, 0.4], "action": "同上"},
+        {"slug": "gpt-6-3-astra-max", "name": "GPT-6.3 Astra (Max)", "intelligenceIndex": 64.0301395661311, "prices": [8, 40, 0.4], "action": "同上（今日全榜最高分，值得 Lead 注意：其六档全高于 haiku-5-5 max 36.535，是 haiku 排名 +1 的主因）"},
+        {"slug": "gpt-6-3-astra-persistent", "name": "GPT-6.3 Astra (Persistent)", "intelligenceIndex": 62.9643205480681, "prices": [8, 40, 0.4], "action": "同上（新增 persistent effort 变体，映射时 effort 解析需 AA 侧确认）"},
+        {"slug": "mai-code-2-1-max", "name": "MAI Code 2.1 (Max)", "intelligenceIndex": null, "prices": [null, null, null], "action": "REJECT：无分、三段价全 null、无订阅；取代昨日无分行 mai-code-2-1（今日消失）"},
+        {"slug": "nex-n3-flash-preview-max", "name": "Nex N3-Flash-Preview (max)", "intelligenceIndex": 28.9570435545383, "prices": [null, null, null], "action": "REJECT：有分但价全 null、未映射、无订阅"},
+        {"slug": "qwen4-35b-a3b-high", "name": "Qwen4 35B A3B (High)", "intelligenceIndex": 22.9378512379603, "prices": [0.06, 0.36, 0.003], "action": "REJECT 今日不建档：未映射、无订阅点（项目无 qwen4-35b-a3b 模型）；ready 价 $0.06/$0.36/$0.003 见 candidates"},
+        {"slug": "qwen4-35b-a3b-low", "name": "Qwen4 35B A3B (Low)", "intelligenceIndex": 22.8259662233738, "prices": [0.06, 0.36, 0.003], "action": "同上"},
+        {"slug": "qwen4-35b-a3b-non-reasoning", "name": "Qwen4 35B A3B (Non-reasoning)", "intelligenceIndex": 13.6945690761147, "prices": [0.06, 0.36, 0.003], "action": "同上"},
+        {"slug": "reflection-beam-2-0-pre-rl-checkpoint", "name": "Beam 2.0 (Pre-RL Checkpoint)", "intelligenceIndex": 31.4192550100397, "prices": [null, null, null], "action": "REJECT：有分但价全 null、未映射、无订阅"}
+      ],
+      "vanishedLiveVs1211": [
+        {"slug": "gpt-6-2-astra-* (low/medium/high/xhigh/max)", "prevIntelligenceIndex": [45.6504174923967, 57.0491302643707, 60.2902482358449, 61.762252739159, 62.189304109902], "prevPrices": [8, 40, 0.4], "action": "WATCH：今日从 live 榜消失、疑似被 gpt-6-3-astra 取代上榜；Worker-AA deprecated 恢复已补回 high/low/medium/xhigh 四档入今日快照（gpt-6.2-astra 在今日 scores 仍有 13 条含其他榜），max 档未补（详情页 404 与否待 AA 侧终报）；其订阅点与 curated 档不变，本探针不动作"},
+        {"slug": "mai-code-2-1", "prevIntelligenceIndex": null, "prevPrices": [null, null, null], "action": "无影响：昨日即无分未映射（今日以 mai-code-2-1-max 变体再现）"}
+      ],
+      "overlappingPriceDiffsVs1211": [
+        {"slug": "gpt-oss-120b-low", "prev": [0.15, 0.6, 0.15], "today": [0.125, 0.595, 0.125], "action": "REJECT/无影响：gpt-oss 系列无任何 adopted 点、非在役模型，idx=None；不建档、不改价"}
+      ],
+      "overlappingIntelligenceIndexDiffsVs1211": 0,
+      "netLiveDelta": "+6 (301 vs 295 = +12/-6)，有分行 134→140（+11 新增有分 −5 消失有分 astra）",
+      "checkedSpecificSlugs": {
+        "gpt-6-3-astra-*": "六档 idx 43.2449/57.2415/61.0520/62.1655/64.0301(max,全榜最高)/62.9643(persistent)，三段价全 $8/$40/$0.4；今日快照未映射（mappingAdditions={}）、无 adopted 点",
+        "gpt-6-2-astra-*": "live 消失五档（idx 45.6504/57.0491/60.2902/61.7623/62.1893，价 $8/$40/$0.4）；恢复补回四档，curated 档=list-prices-gpt-62-round1-2026-11-18.json + nov2026 文件（均 $8/$40/$0.4）",
+        "muse-ember-1-1-max": "idx=40.76129367865, $0.07/$0.35/cached $0.002 未变；仍未映射、无 adopted 点（本地 adopted.csv/build_adopted.py 均无 muse-ember 行，与昨日一致）",
+        "minimax-m4-{max,xhigh,medium,high,low}": "五档 idx 46.6983/41.6476/41.2744/40.2339/40.1594，价格全部仍为 $0.80/$3.10/$0.05，已由 list-prices-glm54-minimax-m4-round1-2026-12-05.json 覆盖，无新档位、无改价",
+        "amazon-ergo": "idx=38.0205690673569, $1.00/$3.00/cached $0.03，未变、仍未映射",
+        "deepseek-v4-1-flash-1017": "idx=32.4041772319906, $0.30/$1.20/$0.006 未变；AA 载荷无 ultrafast slug（仅 nemotron ultra 等无关行）",
+        "solar-mini-4-5 / ling-3-2-flash": "idx/价格与昨日完全一致（24.4526 $0.10/$0.40/$0.01；32.6594 $0.075/$0.22/$0.015），仍未映射、无订阅"
+      },
+      "claudeHaiku55RankShift": {
+        "baseline1211SnapshotRank": 53,
+        "todayLiveRank": 54,
+        "todayLiveScoredTotal": 140,
+        "todaySnapshotRank": 54,
+        "reason": "live 口径与今日终版快照双证 rank=54：新增 gpt-6-3-astra 六档全高于 haiku max 36.535（+6）、消失 gpt-6-2-astra 五档全高于之（−5），净 +1；scripts/checks/verify_aa_payload_fields.py L36 EXPECTED_HAIKU_RANK=53 须 Lead 改为 54（该文件不在本探针写作用域）",
+        "leadAction": "scripts/checks/verify_aa_payload_fields.py 第 36 行: EXPECTED_HAIKU_RANK = 53 → EXPECTED_HAIKU_RANK = 54（建议注释续记一行：2026-12-12 新增 GPT-6.3 Astra 六档、移除 GPT-6.2 Astra 五档 live 行后顺移至 54）"
+      }
+    },
+    "divergenceGuardCheck": {
+      "sourceFile": "derived/list-price-divergence.json",
+      "generatedAt": "2026-12-11",
+      "counts": {"consistent": 108, "data_quality_suspect": 0, "no_curated_baseline": 18, "cross_model_suspect": 5},
+      "note": "文件生成于 2026-12-11（今日 compute 未重跑，不更新）；在役价格今日零变动（gpt-6.3-astra 未映射不进 configurations），分歧集合无理由变化，待 Lead 重跑 compute 后刷新。cross_model_suspects 仍为 muse-spark-1.3-contributor 两渠道 36.3971x + deepseek-v4.1-flash-eco 三渠道 2.0x（与 12-11 探针一致）。"
+    }
+  },
+  "buildAdoptedChanges": [],
+  "buildAdoptedChangeReason": "今日零编辑：无 adoption-ready 的新套餐/改价（#307 为限时免费 research-only、#306 免费条目/#305 已裁定延至 12-14 周一人工校准且无前沿影响、新 AA 模型均无订阅）。PR #305 的 ready 行保留在 recommendationsForLead.crossScopeBuildAdoptedPlans Plan D，未落入 scripts/build_adopted.py。",
+  "upstreamEvaluation": {
+    "checkedAt": "2026-12-12T09:00:15+08:00",
+    "head": "8df25fcce8ee2c2e144c0b22d3e645776bce79df",
+    "upstreamHead": "7733dd2e515a3dd637cdc67a159f465963d22bb4",
+    "commitCount": 169,
+    "verdict": "mergeable_do_not_auto_merge",
+    "mergeBase": "ed33da5febba8c4e0b3315d02b881c64765bbaed",
+    "flags": {
+      "touchesDataSignificant": true,
+      "conflictRiskPrefixes": [],
+      "localOverlap": [],
+      "riskTouchedUpstreamCount": 34,
+      "riskTouchedUpstreamExamples": ["scripts/build_adopted.py", "scripts/compute.py", "scripts/checks/*.py (7)", "web/src/*.tsx/ts (13)"]
+    },
+    "newCommitsSince1211": [
+      "7733dd2e Merge pull request #307 from klarkxy/data/goat-muse-ember-free-daily-limit-2026-12-11",
+      "b364bd5d Research: Command Code GOAT removes Muse Ember 1.1 free tier daily request limit (2026-12-11, research-only)"
+    ],
+    "newFilesSince1211": [
+      "data/research/goat-muse-ember-1-1-free-daily-limit-round3-2026-12-11.json"
+    ],
+    "scanConclusion": "git log a84b555f..upstream/main 恰为上述 2 提交、diff 仅上述 1 个 research JSON（173 insertions），无其他新上游提交；167→169 的两项增量全部由 PR #307 构成。昨日已评估的 PR #287-#306 维持跨作用域清单不动；PR #305 按 Lead 裁定延至 2026-12-14（周一）人工校准，本轮仅复核无前沿影响。",
+    "newItems": [
+      {
+        "pr": "#307",
+        "commits": ["7733dd2e", "b364bd5d"],
+        "date": "2026-12-11",
+        "subject": "Research: Command Code GOAT removes Muse Ember 1.1 free tier daily request limit (2026-12-11, research-only)",
+        "file": "data/research/goat-muse-ember-1-1-free-daily-limit-round3-2026-12-11.json",
+        "disposition": "RESEARCH_ONLY_DO_NOT_ADOPT",
+        "details": "证据（上游研究文件全文核读，2026-12-11 官网 plans/pricing-limits//pricing/moat 五面抓取对 12-10 快照）：唯一变更为 GOAT 免费 SKU muse-ember-1-1-free 每日请求上限 1000→取消（billed rates 仍 $0/$0/$0、term 仍 until December 15 / expires 2026-12-15T00:00:00Z、deal details 三处文案同步）；付费本体 muse-ember-1.1（$0.07/$0.35/$0.002、$20 credits、88,500 req/mo）与 72 个付费 budgetUsd 行全无变化，Ultrafast 仍 $1.20/$4.80/$0.024+$10（#305 新档持续）。判定 research-only 不采：限时免费促销无美元额度、每日上限本就不折算月 token 额度（上游 computationNote 明示），且 12-15 即到期切换付费行；本地 adopted.csv 亦无 muse-ember-1.1/免费 SKU 任何行（grep=0），采纳无对象。附带观察（不采）：MOAT Kimi K3.1 Pro 会员折 -30%→-50%（$2→$1/$10→$5），但 GOAT 价不变、无仓库购买渠道，上游明示 recorded only；MOAT 新增 Gemini Nano Banana 3 按图计费、不在任何套餐额度内。维持 WATCH 至 12-15：到期后付费本体 muse-ember-1.1 若 Lead 决定与 ergo-1.0 一并映射导入，须先建 list-prices（model=muse-ember-1.1 项目 id，$0.07/$0.35/cached $0.002）再建 adopted 行。"
+      },
+      {
+        "pr": "#306 (carried, reaffirmed)",
+        "commits": ["a84b555f", "b1e5988c"],
+        "disposition": "RESEARCH_ONLY_DO_NOT_ADOPT (unchanged)",
+        "details": "OpenCode Go muse-ember-1.1-free 限免条目（$0 三段价、monthly_usage=null）。12-11 已判拒采，今日无新证据；与 #307 的 GOAT 侧免费 SKU 互为同模型不同渠道，均不采。"
+      },
+      {
+        "pr": "#305 (carried, DEFERRED by Lead to 2026-12-14)",
+        "commits": ["fe4f0839", "23c333e5"],
+        "disposition": "DEFERRED_TO_MONDAY_2026-12-14_MANUAL_CALIBRATION_NOT_ADOPTED_TODAY",
+        "details": "GOAT DeepSeek V4.1 Flash Ultrafast 永久重定价（$2.40/$9.60/$0.048+$20 → $1.20/$4.80/$0.024+$10）12-11 已判 adoption-ready，本轮按 Lead 裁定延至周一 12-14 人工校准、不今日采纳。今日复核确认无前沿影响：AA 载荷无 ultrafast slug（无分变体）、本地 adopted/build_adopted/compute 均无该行（grep=0）、新旧档 blended 0.15456→0.07728 与额度 $20→$10 同比腰斩使月 token 恒 1.294 亿（blended(0.024,1.2,4.8)=0.07728，$10÷0.07728÷100=1.294=$20÷0.15456÷100）。#307 文件亦确认新档在 12-11 官网持续在售。Ready 行完整保留于 Plan D（锚点行号今日复测未漂移：build_adopted.py L1055 deepseek-v4.1-flash-fast 元组、L1789 DATA_DATES minimax-m4 条目）。"
+      }
+    ],
+    "priorUnmergedPrsCarried": [
+      "PR #300/#301/#303: Claude Pro Sonnet 5.5 维护者 A-B-A 实测 38.26B/mo medium（待 Lead 导入，另复核 build_adopted $0.20->$0.10 缓存价）",
+      "PR #297/#299: 移除 OpenCode Go hy3 / hy4-preview（6 点退役，点数 487->481，待 Lead 统筹）",
+      "PR #294/#298: 移除 claude_pro::claude-fable-5.2（双前沿锚点，须拍板）及 12-03 新榜单重构",
+      "PR #295: Web UI 浮动工作台/缓存滑块/多选对比栏（前端合入）",
+      "PR #292: OpenCode Go Step 5 限时 4x（维持不采）",
+      "PR #287/#293/#296: Gemini 94% + Ultra 5x/Pro Neon + GOAT ergo-1.0（待 Lead 协同）",
+      "PR #304: GOAT Muse Ember 1.1 付费 SKU 限免窗口至 12-15（与 #306/#307 本体一并待到期评估）"
+    ]
+  },
+  "candidatesAndWatchlist": {
+    "readyOrPendingCandidates": [
+      {
+        "model": "gpt-6.3-astra (AA gpt-6-3-astra-*, 今日新增全榜最高 max=64.0301)",
+        "status": "WATCH_READY_PRICES_IF_LEAD_MAPS_AND_SUBSCRIBES_NOT_ADOPTED_TODAY",
+        "details": "今日六档全在 AA live 榜、价格统一 $8/$40/cached $0.4（与 gpt-6.2-astra curated 档相同），但 Worker-AA mappingAdditions={} 未映射、adopted/points 无订阅点。若 Lead 决定映射并立订阅：① 建 data/research/list-prices-gpt-63-astra-round1-<date>.json，models[].model=gpt-6.3-astra（项目 id，非 slug gpt-6-3-astra-max），input=8.0/output=40.0/cachedInput=0.4/currency=USD，source=https://artificialanalysis.ai/leaderboards/models；② compute.py LIST_PRICE_FILES 末尾追加该文件名；③ DISPLAY L151 gpt 集群追加 \"gpt-6.3-astra\": \"GPT-6.3 Astra\"。注：gpt-6-2-astra live 消失疑为被 6.3 取代，Lead 亦可考虑将 6.3 映射至既有 gpt-6.2-astra 模型（则 curated 档直接覆盖、无需新文件）——两种口径二选一须 Lead 拍板，本探针不预设。"
+      },
+      {
+        "model": "deepseek-v4.1-flash-ultrafast (Command Code GOAT)",
+        "status": "DEFERRED_TO_2026-12-14_PER_LEAD_NOT_ADOPTED_TODAY",
+        "details": "PR #305 永久重定价新档 $10 / $0.024/$1.20/$4.80、1.294 亿 token 已复核无前沿影响；ready 行见 Plan D（含 build_adopted 元组/DATA_DATES/compute DISPLAY 的精确锚点），待周一人工校准后由 Lead 跨作用域同步。无 AA 分，标价走 GOAT 兜底回路，无需 curated 文件。"
+      },
+      {
+        "model": "qwen4-35b-a3b (AA qwen4-35b-a3b-high/low/non-reasoning)",
+        "status": "REJECTED_TODAY_NO_SUBSCRIPTION_NO_MAPPING",
+        "details": "今日新增有分三档（22.9379/22.8260/13.6946，统一 $0.06/$0.36/cached $0.003），但未映射、无任何订阅渠道证据。若日后立订阅，项目 id 须为 qwen4-35b-a3b 并按上行 ready 价格建档。"
+      },
+      {
+        "model": "muse-ember-1.1 (AA muse-ember-1-1-max, idx=40.7613 未变)",
+        "status": "WATCH_UNTIL_DEC15_PROMO_EXPIRY",
+        "details": "#306（OpenCode Go 免费条目）与 #307（GOAT 免费 SKU 取消日限）均 research-only 不采；GOAT 付费行 $0.07/$0.35/$0.002+$20 至 12-15 限免期满后，若 Lead 与 ergo-1.0 一并映射，须先建 list-prices（model=muse-ember-1.1）再建 adopted 行。"
+      },
+      {
+        "model": "ergo-1.0 / mai-code-2-1-max / nex-n3-flash-preview-max / reflection-beam-2-0-pre-rl-checkpoint / gpt-oss-120b-low(改价)",
+        "status": "REJECTED_OR_OBSERVE",
+        "details": "ergo-1.0 证据沿用既有（仍未映射）；mai-code-2-1-max 无分全 null；nex/reflection 有分但价全 null；gpt-oss-120b-low 价变 $0.15/$0.60/$0.15→$0.125/$0.595/$0.125 但无订阅非在役。均不建档。"
+      },
+      {
+        "model": "hy4-preview (6 点退役) & claude-pro::claude-sonnet-5.5 (38.26B) & claude_pro::claude-fable-5.2",
+        "status": "PENDING_LEAD_CROSS_SCOPE_DECISION",
+        "details": "沿用跨作用域清单，本轮无新证据改变排序。"
+      }
+    ]
+  },
+  "recommendationsForLead": {
+    "listPrices": "今日无需新建或修改任何 data/research/list-prices-*.json（在役价格零变动；新模型均无订阅/未映射）。gpt-6.3-astra/muse-ember-1.1 若日后映射立订阅，ready 档价见 candidates。",
+    "buildAdopted": "今日未修改 scripts/build_adopted.py（零改动）。PR #305 Plan D 延至 2026-12-14 周一人工校准，ready 行保留不落盘。",
+    "computePy": [
+      {
+        "section": "SCORE_FILES",
+        "location": "scripts/compute.py 第 100 行之后（\"scores-aa-round7-2026-12-11.json\",）、第 101 行 \"scores-terminal-bench4-round3-2026-10-01.json\" 之前",
+        "change": "插入 \"scores-aa-round7-2026-12-12.json\",（今日 AA 终版文件已落盘：285 scores、301 raw、payloadSha256=a123dc7b... 与 /tmp/aa_models.html 一致；严禁插到 SCORE_FILES 末尾）"
+      },
+      {
+        "section": "LIST_PRICE_FILES",
+        "location": "scripts/compute.py 第 141 行（\"list-prices-glm54-minimax-m4-round1-2026-12-05.json\"，现末行）之后",
+        "change": "今日无需新增任何行（零）。仅当 Lead 映射 gpt-6.3-astra 为新项目模型并立订阅时，追加其 curated 文件 \"list-prices-gpt-63-astra-round1-<date>.json\"；若映射至既有 gpt-6.2-astra 则不加。"
+      },
+      {
+        "section": "DISPLAY & VENDOR",
+        "location": "scripts/compute.py DISPLAY 第 151 行（gpt 集群）",
+        "change": "今日无需新增（97 served_model DISPLAY 缺失=[]，VENDOR gpt 前缀已登记 OpenAI）。条件行：若立 gpt-6.3-astra 新模型，在 L151 \"gpt-6.2-astra\": \"GPT-6.2 Astra\", 之后追加 \"gpt-6.3-astra\": \"GPT-6.3 Astra\",；若周一同步 Plan D ultrafast，在 L158 \"deepseek-v4.1-flash-fast\": \"DeepSeek V4.1 Flash Fast\", 之后追加 \"deepseek-v4.1-flash-ultrafast\": \"DeepSeek V4.1 Flash Ultrafast\",。"
+      }
+    ],
+    "verifyAaPayloadFieldsPy": {
+      "file": "scripts/checks/verify_aa_payload_fields.py",
+      "line": 36,
+      "old": "EXPECTED_HAIKU_RANK = 53",
+      "new": "EXPECTED_HAIKU_RANK = 54",
+      "reason": "今日 live 载荷（140 有分行中 rank 54）与今日终版快照 configurationRank=54（claude-haiku-5-5 max）双证；新增 gpt-6-3-astra 六档全高于 haiku、消失 gpt-6-2-astra 五档全高于 haiku，净 +1。须改否则该守卫对新快照必 FAIL（非数据问题）。"
+    },
+    "conventionsNote": "data/conventions.json updatedAt 仍为 2026-12-11（今日未查其递增归属，Lead 在快照注册时一并处理为 2026-12-12）。",
+    "workerAaNote": "已核对 Worker-AA 今日终版文件 scores-aa-round7-2026-12-12.json（285 scores、mappingAdditions={}、recoveredDeprecated=34 含 gpt-6-2-astra 四档补回）：对 gpt-6-3-astra-*/qwen4-35b-a3b-*/nex-*/reflection-*/mai-code-2-1-max 均未新增映射，与本探针结论一致，无需补映射；codingConfigurations 72→77 为其侧变化，本探针未解析今日 agents 页。gpt-6-2-astra-max 未出现在恢复名单（详情页 404 或未探测），请 AA 侧终报确认。",
+    "crossScopeBuildAdoptedPlans": [
+      "Plan D (PR #305 GOAT Ultrafast 同步，DEFERRED 至 2026-12-14 周一人工校准，今日复测锚点未漂移)：① scripts/build_adopted.py 第 1055 行 deepseek-v4.1-flash-fast 元组之后追加：    (\"deepseek-v4.1-flash-ultrafast\", 10, 0.024, 1.2, 4.8, \"official row 'DeepSeek V4.1 Flash Ultrafast' repriced 2026-12-10: $2.40/$9.60/$0.048+$20 credits -> $1.20/$4.80/$0.024+$10 credits (both halved, monthly tokens unchanged 1.294亿); goat-dsv41-flash-ultrafast-round2-2026-12-10.json (upstream research, live-verified 2026-12-11)\"),  —— 经 command_code_goat_rows() 生成 1.294 亿行（blended=0.07728, $10÷0.07728÷100=1.294，与上游旧档严格相等），source 走 COMMAND_CODE_GOAT_DEEPSEEK_SOURCE；② DATA_DATES 第 1789 行 (\"command_code_goat\", \"minimax-m4\") 条目之后追加：    (\"command_code_goat\", \"deepseek-v4.1-flash-ultrafast\"): (\"2026-12-10\", \"official\"),；③ compute.py DISPLAY L158 后追加 ultrafast 显示名（见上），LIST_PRICE_FILES 不加文件（GOAT 兜底 L257-260 供给）；④ verify_i18n.py --sync 补英文、compute 后确认点 command_code_goat::deepseek-v4.1-flash-ultrafast（monthly_yi=1.294, list_blended=0.07728）并批准 Gate1 487->488。行号为今日实测，执行时以锚点字符串为准。",
+      "Plan A (PR #300/#301/#303 Claude Pro Sonnet 5.5 = 38.26B/mo): 沿用昨日清单，本轮无新证据。",
+      "Plan B (PR #297 hy3/hy4-preview 6 点退役): 沿用昨日清单。",
+      "Plan C (PR #294 claude_pro::claude-fable-5.2 移除): 须 Lead 与维护者明确拍板。沿用昨日清单。",
+      "Plan E (NEW, gpt-6.3-astra，若 Lead 决定跟进): 先定映射口径（新项目模型 gpt-6.3-astra vs 并入既有 gpt-6.2-astra）与订阅证据，再按 candidates 的 ready 价建 list-prices/DISPLAY/build_adopted 行；今日 AA 侧已有分数（max 64.0301 全榜最高），但无任何订阅定价证据，不预建。"
+    ]
+  }
+}
