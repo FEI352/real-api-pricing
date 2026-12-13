@@ -834,9 +834,10 @@ OPENCODE_GO_NOTES = {
         "cannot be added. Evidence: opencode-go-minimax-m31-flash-round1-2026-10-23.json"
     ),
     "deepseek-v4.1-flash": (
-        "62.112→82.816亿：模型月Usage $80 ÷ 统一标准负载加权价（2026-10-20 官网 Monthly limit $60→$80，"
+        "62.112→103.52亿：模型月Usage $100 ÷ 统一标准负载加权价（2026-10-20 官网 Monthly limit $60→$80 后，"
+        "2026-11-06 用户控制台实测、2026-12-13 models API monthly_usage 复核为 $100；$10 订阅换 $100 额度＝10×；"
         "共享月池$60已从文档移除，每模型月额度单独计）；"
-        "官网闲时 cached/input/output=$0.003/$0.15/$0.60，高峰2×。估算请求173,330/月。"
+        "官网闲时 cached/input/output=$0.003/$0.15/$0.60，高峰2×。估算请求216,670/月。"
         "官网 Model ID 为 deepseek-v4.1-flash。官方请求数仅作交叉检查，不作为额度主值；同套餐各模型额度不可相加"
     ),
     "glm-5.3": (
@@ -1873,6 +1874,13 @@ DATA_DATES = {
                                            "Claude Max 20x (9/14+) · claude-opus-5、claude-fable-5.1"),
 }
 # SUBS 里按官方倍率/档间比例派生的行：沿用锚点日期
+# DeepSeek V4.1 Flash on MiniMax M Plan (CN) — 2026-12-13 官方上线
+for _mmtier in ("go", "explore", "build", "scale"):
+    for _mmband in ("offpeak", "peak"):
+        for _mmcyc in ("", "_annual"):
+            DATA_DATES[(f"minimax_m_plan_{_mmtier}_cn_ds_{_mmband}{_mmcyc}", "deepseek-v4.1-flash")] = (
+                "2026-12-13", "official", "")
+
 DATA_DATE_INHERIT = {
     # ("google_ai_ultra_5x_us", "gemini-4-argon"): ("google_ai_pro_us", "gemini-4-argon"),
     # ("google_ai_ultra_20x_us", "gemini-4-argon"): ("google_ai_pro_us", "gemini-4-argon"),

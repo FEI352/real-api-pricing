@@ -1,0 +1,131 @@
+{
+  "date": "2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "title": "MiniMax M Plan 全档加入 DeepSeek V4.1 Flash（国内站，等额钱口径）",
+  "announcement": {
+    "primary": "https://x.com/VeknQAQ/status/2132044220357845220",
+    "quoted": "@Ronny_MiniMax",
+    "supporting": [
+      "https://www.ithome.com/1/041/188.htm",
+      "https://platform.minimaxi.com/docs/m-plan/intro",
+      "https://platform.minimaxi.com/docs/m-plan/faq"
+    ]
+  },
+  "factSummary": "2026-12-13 起 MiniMax M Plan Go/Explore/Build/Scale 四档均支持 DeepSeek V4.1 Flash（DeepSeek-V4.1-Flash-1017，跑在 DeepInfer）。M Plan 内 API 价与 DeepSeek 官方刊例完全一致、100% 对齐峰谷分时，另提供数倍用量倍率。Go/Explore/Build 中 DeepSeek 仅消耗周额度（不占 5 小时），Scale 所有模型仅消耗周额度；四档共用一个额度池，按各自目录价扣减。",
+  "tiers": [
+    {
+      "plan": "Go",
+      "monthlyCny": 49,
+      "annualCny": 490,
+      "m3AllowanceYi": 6.0,
+      "offpeakMonthlyYi": 38.652,
+      "peakMonthlyYi": 19.326
+    },
+    {
+      "plan": "Explore",
+      "monthlyCny": 119,
+      "annualCny": 1190,
+      "m3AllowanceYi": 18.0,
+      "offpeakMonthlyYi": 115.957,
+      "peakMonthlyYi": 57.978
+    },
+    {
+      "plan": "Build",
+      "monthlyCny": 469,
+      "annualCny": 4690,
+      "m3AllowanceYi": 72.0,
+      "offpeakMonthlyYi": 463.827,
+      "peakMonthlyYi": 231.914
+    },
+    {
+      "plan": "Scale",
+      "monthlyCny": 1299,
+      "annualCny": 12990,
+      "m3AllowanceYi": 198.0,
+      "offpeakMonthlyYi": 1275.526,
+      "peakMonthlyYi": 637.763
+    }
+  ],
+  "countryRatios": {
+    "Go": 1,
+    "Explore": 3,
+    "Build": 12,
+    "Scale": 33,
+    "note": "国内 1×/3×/12×/33×（platform.minimaxi.com/docs/m-plan/faq）；国际版 1×/3×/7.5×/11.5×，基准不同不并入"
+  },
+  "deepseekListUsd": {
+    "offpeak": {
+      "cached": 0.003,
+      "input": 0.15,
+      "output": 0.6
+    },
+    "peak": {
+      "cached": 0.006,
+      "input": 0.3,
+      "output": 1.2
+    }
+  },
+  "deepseekListCny": {
+    "offpeak": {
+      "cached": 0.02,
+      "input": 1,
+      "output": 4
+    },
+    "peak": {
+      "cached": 0.04,
+      "input": 2,
+      "output": 8
+    }
+  },
+  "m3ListUsd": {
+    "cached": 0.06,
+    "input": 0.3,
+    "output": 1.2
+  },
+  "m3BlendUsd": 0.0717,
+  "dsMixCache": 0.96,
+  "dsBlendOffpeakUsd": 0.01113,
+  "dsBlendPeakUsd": 0.02226,
+  "method": "equal-money: M3 absolute token allowance (亿) × M3 blended $0.07170/MTok = monthly USD worth; worth ÷ DeepSeek blended price (96% cache) = DeepSeek tokens. Same 96% M-Plan workload mix as the M3.1 rows.",
+  "communityWeeklyInputYi": {
+    "Go": {
+      "peak": 4.8,
+      "offpeak": 9.5
+    },
+    "Explore": {
+      "peak": 14.3,
+      "offpeak": 28.6
+    },
+    "Build": {
+      "peak": 57,
+      "offpeak": 114
+    },
+    "Scale": {
+      "peak": 157,
+      "offpeak": 315
+    },
+    "note": "社区（VeknQAQ 2026-12-13）按周额度估算。等额钱复核：Go 4.8/9.5 亿每周 ≈ 本口径 19.3/38.65 亿每月÷4，差 2% 内。"
+  },
+  "sourceWeightedWeeklyYi": {
+    "Go": 1.15,
+    "note": "Direct-API worth 加权周基线（未含 M Plan 数倍补贴），仅作交叉对照。"
+  },
+  "sources": [
+    {
+      "file": "data/research/minimax-m31-flash-preview-cn-round1-2026-10-01.json",
+      "usedFor": "M3 官方 token 额度与 M3/M3.1 混合价基线（等额钱口径来源）"
+    },
+    {
+      "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "usedFor": "DeepSeek V4.1 Flash 官方按量价（USD/CNY，峰谷 2×）"
+    },
+    {
+      "url": "https://www.ithome.com/1/041/188.htm",
+      "usedFor": "2026-12-13 上线公告与官方人民币价表"
+    },
+    {
+      "url": "https://platform.minimaxi.com/docs/m-plan/faq",
+      "usedFor": "四档用量倍率 1×/3×/12×/33× 与共享周额度"
+    }
+  ]
+}

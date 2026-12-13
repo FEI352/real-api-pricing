@@ -35,13 +35,10 @@ def main() -> None:
         assert int(r['monthly_tokens']) == tokens, pid
         assert r['currency'] == currency and r['confidence'] == confidence, pid
         assert r['workload'] == 'measured', pid
-        assert r['data_date'] == '2026-10-01', pid
-        if pid == 'minimax_m_plan_go_cn':
-            assert r['data_date_kind'] == 'sample' and not r['data_date_from'], pid
-        else:
-            assert r['data_date_kind'] == 'derived', pid
-            assert r['data_date_from'] == f'MiniMax M Plan Go (CN) · {MODEL}', pid
-        assert '未折算' in r['decision_note'] and '暂估' in r['decision_note'], pid
+        assert r['data_date'] == '2026-10-19', pid
+        assert r['data_date_kind'] == 'derived', pid
+        assert r['data_date_from'] == 'MiniMax M Plan Go (CN) · minimax-m3', pid
+        assert '等额的钱' in r['decision_note'] and '2026-10-19' in r['decision_note'], pid
         assert math.isclose(float(r['price']), price, rel_tol=1e-12), pid
         assert math.isclose(float(r['real_usd_per_mtok']), expected, rel_tol=1e-7), pid
         if pid.endswith('_annual'):
