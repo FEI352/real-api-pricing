@@ -2,11 +2,13 @@
 
 # Real API Pricing
 
+**[Live interactive site → https://real-plan.fja.su/](https://real-plan.fja.su/)** — English / 中文, no sign-up, open data and methodology.
+
 AI coding subscriptions sell a monthly fee, not a per-token price. This project works out what each plan actually costs per million tokens, then plots that price against public leaderboard scores to show which plans give the most capability for the money.
 
 **Real price = monthly fee ÷ tokens you can actually use in a month.**
 
-Interactive web UI (English / 中文) lets you pick models, filter channels, and compare prices and allowances.
+The [interactive web UI](https://real-plan.fja.su/) (English / 中文) lets you pick models, filter channels, and compare prices and allowances.
 
 ![Real price vs. AA Intelligence Index, Pareto frontier](charts/en/pareto/pareto-aa-intelligence.svg)
 
