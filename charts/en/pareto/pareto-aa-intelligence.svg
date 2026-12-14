@@ -66,7 +66,7 @@
 <text x="66.000" y="469.000" font-size="12" fill="#697169" text-anchor="middle" font-weight="400" transform="rotate(-90 66 469.0)">Intelligence Index</text>
 <text x="720.000" y="775.000" font-size="13" fill="#5D655E" text-anchor="middle" font-weight="400" >Real price · USD per million tokens</text>
 <text x="1338.000" y="775.000" font-size="12" fill="#737B74" text-anchor="end" font-weight="400" >Cheaper →</text>
-<path id="frontier" d="M120.000,248.509 L693.554,248.509 L868.333,270.831 L870.633,287.662 L907.810,318.181 L1021.218,322.745 L1117.628,443.892 L1288.217,444.463 L1338.000,444.463" fill="none" stroke="#303630" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="frontier" d="M120.000,248.509 L693.554,248.509 L789.710,253.615 L868.333,270.831 L870.633,287.662 L907.810,318.181 L1021.218,322.745 L1117.628,443.892 L1288.217,444.463 L1338.000,444.463" fill="none" stroke="#303630" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.12578616" data-score="56.8539" data-x="491.276" data-y="303.426" transform="translate(491.276 303.426)"><title>GPT-6 Astra · Plus · $0.12579/MTok · 56.8539 · highGPT-6 Astra (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#16A34A" opacity=".68"/>
 </g>
@@ -813,6 +813,16 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0025039299" data-score="32.4042" data-x="988.634" data-y="473.136" transform="translate(988.634 473.136)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Scale (CN) · DeepSeek V4.1 Flash Peak (Annual) · $159.69 / CN ¥1082.5 · $0.0025/MTok · 32.4042 · lowDeepSeek V4.1 Flash 1017 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
 </g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.024780077" data-score="64.0301" data-x="697.566" data-y="253.615" transform="translate(697.566 253.615)"><title>GPT-6.3 Astra · ChatGPT Plus · $0.02478/MTok · 64.0301 · mediumGPT-6.3 Astra (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#16A34A" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.012389885" data-score="64.0301" data-x="785.585" data-y="253.615" transform="translate(785.585 253.615)"><title>GPT-6.3 Astra · ChatGPT Pro 10x · $0.01239/MTok · 64.0301 · mediumGPT-6.3 Astra (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#16A34A" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="true" data-price="0.011993931" data-score="64.0301" data-x="789.710" data-y="253.615" transform="translate(789.710 253.615)"><title>GPT-6.3 Astra · ChatGPT Pro 20x · $0.01199/MTok · 64.0301 · mediumGPT-6.3 Astra (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-11" y="-11" width="22" height="22" rx="6" fill="#FFF" stroke="#16A34A" stroke-width="1.35"/>
+<circle r="4" fill="#16A34A"/>
+</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.016785564" data-score="32.2423" data-x="747.028" data-y="474.259" transform="translate(747.028 474.259)"><title>GPT 5.6 Terra · Plus · $0.01679/MTok · 32.2423 · mediumGPT-5.6 Terra (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#16A34A" opacity=".68"/>
 </g>
@@ -956,6 +966,12 @@
 <text x="673.554" y="216.509" font-size="11.5" fill="#8B9487" text-anchor="end" font-weight="400" >Pro</text>
 <text x="673.554" y="236.509" font-size="14" fill="#566150" text-anchor="end" font-weight="400" class="number">$0.02558</text>
 </g>
+<g class="front-label" data-model="gpt-6.3-astra">
+<path d="M802.849,246.379Q802.849,215.615 858.710,215.615" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
+<text x="852.710" y="196.615" font-size="16" fill="#343C34" text-anchor="end" font-weight="400" class="label-name">GPT-6.3 Astra · max</text>
+<text x="852.710" y="216.615" font-size="11.5" fill="#8B9487" text-anchor="end" font-weight="400" >ChatGPT Pro 20x</text>
+<text x="852.710" y="236.615" font-size="14" fill="#566150" text-anchor="end" font-weight="400" class="number">$0.01199</text>
+</g>
 <g class="front-label" data-model="gemini-4-neon">
 <path d="M873.904,256.904Q873.904,225.831 886.333,225.831" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
 <text x="892.333" y="206.831" font-size="16" fill="#343C34" text-anchor="start" font-weight="400" class="label-name">Gemini 4 Neon · xhigh</text>
@@ -963,10 +979,10 @@
 <text x="892.333" y="246.831" font-size="14" fill="#566150" text-anchor="start" font-weight="400" class="number">$0.00646</text>
 </g>
 <g class="front-label" data-model="claude-opus-5.5">
-<path d="M864.775,273.853Q864.775,254.662 856.633,254.662" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
-<text x="850.633" y="235.662" font-size="16" fill="#343C34" text-anchor="end" font-weight="400" class="label-name">Claude Opus 5.5 · max</text>
-<text x="850.633" y="255.662" font-size="11.5" fill="#8B9487" text-anchor="end" font-weight="400" >Max 5x / 20x · from Sep 14</text>
-<text x="850.633" y="275.662" font-size="14" fill="#566150" text-anchor="end" font-weight="400" class="number">$0.00634</text>
+<path d="M855.671,288.730Q855.671,288.662 856.633,288.662" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
+<text x="850.633" y="269.662" font-size="16" fill="#343C34" text-anchor="end" font-weight="400" class="label-name">Claude Opus 5.5 · max</text>
+<text x="850.633" y="289.662" font-size="11.5" fill="#8B9487" text-anchor="end" font-weight="400" >Max 5x / 20x · from Sep 14</text>
+<text x="850.633" y="309.662" font-size="14" fill="#566150" text-anchor="end" font-weight="400" class="number">$0.00634</text>
 </g>
 <g class="front-label" data-model="claude-sonnet-5.5">
 <path d="M917.572,306.792Q917.572,297.181 925.810,297.181" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
@@ -1033,7 +1049,7 @@
 <path d="M584.36 849l5 5-5 5-5-5Z" fill="none" stroke="#8B958D" stroke-width="1.2"/>
 <text x="598.360" y="858.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Metered API</text>
 <text x="56.000" y="898.000" font-size="12" fill="#727B72" text-anchor="start" font-weight="400" >Default month = 4 weeks; Kimi pool = 5×, Droid = 2× weekly · Dollar/credit: 97% cache / 2.5% input / 0.5% output · Direct totals unchanged</text>
-<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >272 subscription positions / 20 API positions / 7 frontier positions</text>
+<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >275 subscription positions / 20 API positions / 8 frontier positions</text>
 <text x="56.000" y="922.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >Claude Max: permanent allowance estimate from Sep 14; Pro: historical Opus 4.8 measurement. Y uses the top archived variant per model.</text>
 <text x="56.000" y="943.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >Subscriptions and metered APIs share one frontier; line segments are visual guides, not purchasable plans.</text>
 <text x="1384.000" y="943.000" font-size="11" fill="#929A90" text-anchor="end" font-weight="400" >artificialanalysis.ai/leaderboards/models</text>

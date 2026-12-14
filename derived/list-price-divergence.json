@@ -6,7 +6,7 @@
   "description": "informational（2026-10-08 修正）：前端每任务成本 = cost × real ÷ list，cost ÷ list 是 AA 任务的 token 数，list 必须是 AA 价（benchmark_list_price），换分母即篡改 token 数。比值在 [min, max] 内标 consistent；超界标 data_quality_suspect（提示**项目档价可能错**，人工核实，不改数据）；无项目档价标 no_curated_baseline（保留 AA 价）。"
  },
  "counts": {
-  "consistent": 107,
+  "consistent": 118,
   "data_quality_suspect": 0,
   "no_curated_baseline": 18,
   "cross_model_suspect": 5
@@ -1371,6 +1371,127 @@
    "benchmark_list_price": 0.1245,
    "curated_list_blended": 0.0638,
    "ratio": 1.9514,
+   "status": "consistent",
+   "affected_point_board_cells": 0
+  },
+  {
+   "configuration_id": "aa_intelligence_index:978838bc89bc0e3c",
+   "board": "aa_intelligence_index",
+   "model": "gpt-6.3-astra",
+   "variant": "GPT-6.3 Astra (low)",
+   "benchmark_list_price": 0.788,
+   "curated_list_blended": 0.788,
+   "ratio": 1.0,
+   "status": "consistent",
+   "affected_point_board_cells": 0
+  },
+  {
+   "configuration_id": "aa_intelligence_index:4480146aa8bf949a",
+   "board": "aa_intelligence_index",
+   "model": "gpt-6.3-astra",
+   "variant": "GPT-6.3 Astra (max)",
+   "benchmark_list_price": 0.788,
+   "curated_list_blended": 0.788,
+   "ratio": 1.0,
+   "status": "consistent",
+   "affected_point_board_cells": 0
+  },
+  {
+   "configuration_id": "aa_intelligence_index:ce82602fd58c89e2",
+   "board": "aa_intelligence_index",
+   "model": "gpt-6.3-astra",
+   "variant": "GPT-6.3 Astra (xhigh)",
+   "benchmark_list_price": 0.788,
+   "curated_list_blended": 0.788,
+   "ratio": 1.0,
+   "status": "consistent",
+   "affected_point_board_cells": 0
+  },
+  {
+   "configuration_id": "aa_intelligence_index:cadbd3cec25b3d4c",
+   "board": "aa_intelligence_index",
+   "model": "gpt-6.3-astra",
+   "variant": "GPT-6.3 Astra (persistent)",
+   "benchmark_list_price": 0.788,
+   "curated_list_blended": 0.788,
+   "ratio": 1.0,
+   "status": "consistent",
+   "affected_point_board_cells": 0
+  },
+  {
+   "configuration_id": "aa_intelligence_index:ba593bfbeb133779",
+   "board": "aa_intelligence_index",
+   "model": "gpt-6.3-astra",
+   "variant": "GPT-6.3 Astra (high)",
+   "benchmark_list_price": 0.788,
+   "curated_list_blended": 0.788,
+   "ratio": 1.0,
+   "status": "consistent",
+   "affected_point_board_cells": 0
+  },
+  {
+   "configuration_id": "aa_intelligence_index:e0678225c5241d49",
+   "board": "aa_intelligence_index",
+   "model": "gpt-6.3-astra",
+   "variant": "GPT-6.3 Astra (medium)",
+   "benchmark_list_price": 0.788,
+   "curated_list_blended": 0.788,
+   "ratio": 1.0,
+   "status": "consistent",
+   "affected_point_board_cells": 0
+  },
+  {
+   "configuration_id": "aa_coding_agent_index:fb477b6bb15cc9fd",
+   "board": "aa_coding_agent_index",
+   "model": "gpt-6.3-astra",
+   "variant": "Codex - GPT-6.3 Astra (Max)",
+   "benchmark_list_price": 0.788,
+   "curated_list_blended": 0.788,
+   "ratio": 1.0,
+   "status": "consistent",
+   "affected_point_board_cells": 0
+  },
+  {
+   "configuration_id": "aa_coding_agent_index:0c748cf842f35ac0",
+   "board": "aa_coding_agent_index",
+   "model": "gpt-6.3-astra",
+   "variant": "Codex - GPT-6.3 Astra (Xhigh)",
+   "benchmark_list_price": 0.788,
+   "curated_list_blended": 0.788,
+   "ratio": 1.0,
+   "status": "consistent",
+   "affected_point_board_cells": 0
+  },
+  {
+   "configuration_id": "aa_coding_agent_index:34865d3b97dd276c",
+   "board": "aa_coding_agent_index",
+   "model": "gpt-6.3-astra",
+   "variant": "Codex - GPT-6.3 Astra (High)",
+   "benchmark_list_price": 0.788,
+   "curated_list_blended": 0.788,
+   "ratio": 1.0,
+   "status": "consistent",
+   "affected_point_board_cells": 0
+  },
+  {
+   "configuration_id": "aa_coding_agent_index:0f75fe67f50d2c81",
+   "board": "aa_coding_agent_index",
+   "model": "gpt-6.3-astra",
+   "variant": "Codex - GPT-6.3 Astra (Medium)",
+   "benchmark_list_price": 0.788,
+   "curated_list_blended": 0.788,
+   "ratio": 1.0,
+   "status": "consistent",
+   "affected_point_board_cells": 0
+  },
+  {
+   "configuration_id": "aa_coding_agent_index:e08b876c84f41fe4",
+   "board": "aa_coding_agent_index",
+   "model": "gpt-6.3-astra",
+   "variant": "Codex - GPT-6.3 Astra (Low)",
+   "benchmark_list_price": 0.788,
+   "curated_list_blended": 0.788,
+   "ratio": 1.0,
    "status": "consistent",
    "affected_point_board_cells": 0
   },

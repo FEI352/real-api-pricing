@@ -1,0 +1,33 @@
+{
+  "collectedAt": "2026-12-14",
+  "sourceType": "official",
+  "source": "https://developers.openai.com/api/docs/pricing",
+  "sourceZh": "OpenAI 官方 API 定价页",
+  "checkedAt": "2026-12-14",
+  "launchAt": null,
+  "scope": "GPT-6.3 Astra 列表价；三段价与 GPT-6.2 Astra 一致（AA round7 快照 price1mInput=8/price1mOutput=40/cacheHitPrice=0.4）",
+  "models": [
+    {
+      "model": "gpt-6.3-astra",
+      "officialApiName": "gpt-6.3-astra",
+      "modelVersion": "GPT-6.3-Astra",
+      "vendor": "OpenAI",
+      "input": 8.0,
+      "cachedInput": 0.4,
+      "output": 40.0,
+      "currency": "USD",
+      "variants": {
+        "cacheWrite30m": {
+          "input": 10.0
+        },
+        "cacheWrite12h": {
+          "input": 20.0
+        }
+      },
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "checkedAt": "2026-12-14",
+      "note": "2026-12-14 建档：GPT-6.3 Astra 三段价沿用 GPT-6.2 Astra —— 输入 $8.00/MTok、输出 $40.00/MTok、缓存读 $0.40/MTok；按项目标准负载（97%缓存/2.5%输入/0.5%输出）混合价 $0.788/MTok。AA round7 快照 rawRecords 的 price1mInputTokens/price1mOutputTokens/cacheHitPrice 与本档一致。"
+    }
+  ],
+  "notFound": []
+}

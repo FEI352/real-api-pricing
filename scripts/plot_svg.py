@@ -221,11 +221,21 @@ def label_position(p, board, x, y, tier="main"):
                 # 左移 60px 让出整段横向余量，纵向保持原 -70。
                 return x - 64, y - 70, "end"
     if model == "claude-opus-5.5":
+        if board == "aa_intelligence_index":
+            # 2026-12-14：GPT-6.3 Astra（max）落在 Opus 5.5 与 Fable 5.2 之间，默认左上标签
+            # 与 GPT-6.3 标签互压；把 Opus 标签下移让出上方走廊，数据点不动。
+            return x - 20, y - 18, "end"
         if tier == "full":
             if board == "aa_terminal_bench_4":
                 return x + 12, y - 20, "start"
             if board == "aa_coding_agent_index":
                 return x + 12, y - 80, "start"
+    if model == "gpt-6.3-astra":
+        if board == "aa_intelligence_index":
+            # 2026-12-14：新订阅点夹在 Claude Fable 5.2 与 Gemini 4 Neon 之间，默认左上标签
+            # 同时压住 Fable 5.2 与 Opus 5.5；改到点右上，借用两标签之间的水平空隙，
+            # 引线向上避开已下移的 Opus 标签。数据点不动。
+            return x + 63, y - 57, "end"
     if model == "gpt-6.1-sol":
         if board == "open_design_arena" and tier == "full":
             # 与右侧 Claude Sonnet 5.5 的标签横向只差 12px：上移让出整行高度。

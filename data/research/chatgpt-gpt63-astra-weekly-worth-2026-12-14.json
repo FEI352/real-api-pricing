@@ -1,0 +1,66 @@
+{
+  "collectedAt": "2026-12-14",
+  "subject": "ChatGPT Plus / Pro 100 / Pro 200 的 GPT-6.3 Astra 满周 API 价值与折算月额度",
+  "primarySource": {
+    "kind": "X / Twitter 图表",
+    "author": "@texhnogatsby",
+    "url": "https://x.com/texhnogatsby/status/2132114864361374057",
+    "caption": "What a maxed-out week of each AI plan is worth at API prices — ChatGPT now with GPT-6.3 Astra's 3x usage; striped = before",
+    "figures": {
+      "chatgpt_plus_weekly_usd": 159,
+      "chatgpt_plus_before_usd": 53,
+      "chatgpt_pro_100_weekly_usd": 1590,
+      "chatgpt_pro_100_before_usd": 530,
+      "chatgpt_pro_200_weekly_usd": 3285,
+      "chatgpt_pro_200_before_usd": 1095
+    },
+    "footnote": "Wokey 实测周（Claude/ChatGPT Plus 2026-11-30~2026-12-07；ChatGPT Pro 2026-11-16~2026-11-23；Google AI Gemini 4 Neon 2026-12-01 后）；ChatGPT Pro 100 = Plus 的 10× 估算；ChatGPT GPT-6.3 Astra = 实测周 ×3（OpenAI 称『约 3×』，估算）。"
+  },
+  "openaiStatement": "OpenAI 称 GPT-6.3 Astra 用量约为旧档 3×（『about 3x』）。",
+  "modelListPriceUsdPerMtok": {
+    "input": 8.0,
+    "cachedInput": 0.4,
+    "output": 40.0,
+    "blendedStandardMix": 0.788,
+    "blendFormula": "0.97*0.40 + 0.025*8 + 0.005*40 = 0.788"
+  },
+  "conversion": {
+    "monthWeeks": 4,
+    "rule": "monthly_yi = weekly_usd * 4 / blended(0.788) / 100",
+    "rows": [
+      {
+        "plan_id": "chatgpt_plus",
+        "weekly_usd": 159,
+        "monthly_usd": 636,
+        "monthly_yi": 8.071,
+        "monthly_tokens": 807100000,
+        "real_usd_per_mtok": 0.024783
+      },
+      {
+        "plan_id": "chatgpt_pro_10x",
+        "weekly_usd": 1590,
+        "monthly_usd": 6360,
+        "monthly_yi": 80.711,
+        "monthly_tokens": 8071100000,
+        "real_usd_per_mtok": 0.01239
+      },
+      {
+        "plan_id": "chatgpt_pro_20x",
+        "weekly_usd": 3285,
+        "monthly_usd": 13140,
+        "monthly_yi": 166.751,
+        "monthly_tokens": 16675100000,
+        "real_usd_per_mtok": 0.011994
+      }
+    ]
+  },
+  "aaScores": {
+    "sourceArchive": "scores-aa-round7-2026-12-12.json",
+    "intelligenceIndexMax": 64.0301,
+    "codingAgentIndexMax": 55.2876,
+    "note": "GPT-6.3 Astra 各档见 scores-gpt63-astra-round1-2026-12-14.json（II 6 档 + coding 5 档）。"
+  },
+  "priorRows": {
+    "note": "旧 gpt-6.2-astra 订阅行为 2026-09-11 派生的占位基线，本次不套 3×，保留原值。"
+  }
+}

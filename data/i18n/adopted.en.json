@@ -2413,6 +2413,22 @@
     {
       "zh": "DeepSeek V4.1 Flash（快照 1017，跑在 DeepInfer 上）自 2026-12-13 起并入 MiniMax M Plan Scale（CN），只扣周额度、不占 5 小时窗口。按本项目 M Plan 的等额钱口径：M3 侧 198 亿 token × 混合价 0.0717 得月 worth，再除以 DeepSeek 96% 缓存混合价 0.01113（低谷）或 0.02226（高峰），得本行 1275.526 亿/月（低谷）或 637.763 亿/月（高峰）。峰谷按官方 2× 分时。M Plan 内 API 价与 DeepSeek 刊例一致：低谷 0.003/0.15/0.60、高峰 0.006/0.30/1.20 每 MTok。社区同期周额度估算与本口径相差 2% 内（详见研究 JSON）。",
       "en": "DeepSeek V4.1 Flash (snapshot 1017, served on DeepInfer) joins MiniMax M Plan Scale (CN) from 2026-12-13, charging weekly quota only and not the 5-hour window. On the project M Plan equal-money basis: the M3 side 19.8B token x blended 0.0717 gives monthly worth, then divided by DeepSeek 96% cache blended 0.01113 (off-peak) or 0.02226 (peak) gives 127.5526B per month (off-peak) or 63.7763B per month (peak). Peak/off-peak uses the official 2x split. Inside M Plan the API price matches DeepSeek list: off-peak 0.003/0.15/0.60, peak 0.006/0.30/1.20 per MTok. The same-period community weekly estimate is within 2% of this basis (details in the research JSON)."
+    },
+    {
+      "zh": "X @texhnogatsby 2026-12-12 满周 API 价值图 https://x.com/texhnogatsby/status/2132114864361374057 ：ChatGPT Plus 周 $159、Pro 100 周 $1590、Pro 200 周 $3285（GPT-6.3 Astra 3× 用量）；Wokey 实测周 ChatGPT Plus 2026-11-30~2026-12-07、ChatGPT Pro 2026-11-16~2026-11-23；OpenAI 称 GPT-6.3 Astra 用量约 3×；GPT-6.3 Astra 三段价 $8/$0.40/$40 per MTok，标准负载混合价 $0.788/MTok；证据 chatgpt-gpt63-astra-weekly-worth-2026-12-14.json、scores-aa-round7-2026-12-12.json",
+      "en": "X @texhnogatsby 2026-12-12 maxed-week API-worth chart https://x.com/texhnogatsby/status/2132114864361374057 : ChatGPT Plus $159/week, Pro 100 $1590/week, Pro 200 $3285/week (GPT-6.3 Astra 3x usage); Wokey measured weeks ChatGPT Plus 2026-11-30~2026-12-07, ChatGPT Pro 2026-11-16~2026-11-23; OpenAI says GPT-6.3 Astra usage about 3x; GPT-6.3 Astra three-part rates $8/$0.40/$40 per MTok, standard-workload blended price $0.788/MTok; evidence chatgpt-gpt63-astra-weekly-worth-2026-12-14.json, scores-aa-round7-2026-12-12.json"
+    },
+    {
+      "zh": "新增 8.071 亿：周 $159 × 4 周 = 月 $636 ÷ 标准负载混合价 $0.788/MTok（GPT-6.3 Astra 三段价 $8/$0.40/$40）；real = $0.024783/MTok。",
+      "en": "Added 807.1M: weekly $159 x 4 weeks = monthly $636 / standard-workload blended price $0.788/MTok (GPT-6.3 Astra three-part rates $8/$0.40/$40); real = $0.024783/MTok."
+    },
+    {
+      "zh": "新增 80.711 亿：周 $1590 × 4 周 = 月 $6360 ÷ $0.788/MTok；real = $0.012390/MTok。",
+      "en": "Added 8.0711B: weekly $1590 x 4 weeks = monthly $6360 / $0.788/MTok; real = $0.012390/MTok."
+    },
+    {
+      "zh": "新增 166.751 亿：周 $3285 × 4 周 = 月 $13140 ÷ $0.788/MTok；real = $0.011994/MTok。",
+      "en": "Added 16.6751B: weekly $3285 x 4 weeks = monthly $13140 / $0.788/MTok; real = $0.011994/MTok."
     }
   ]
 }

@@ -1,0 +1,224 @@
+{
+  "collectedAt": "2026-12-14",
+  "supplement": true,
+  "supplementNote": "GPT-6.3 Astra 榜分启用：round7 快照 rawRecords 已含 GPT-6.3 Astra 全档，但官方提取只映射 44 个 adopted 服务模型、未入 scores[]；现按『无 adopted 行时存档、入库后移入 scores[]』先例，把 round7 rawRecords 中 GPT-6.3 Astra 的 aa_intelligence_index 六档与 aa_coding_agent_index 五档原样移入 scores[]。原 round7 文件只追加不改。无 baseSnapshot → 追加到各板现行快照。分数口径与 6.2 一致：coding 取 indexScore×100。来源：@texhnogatsby 2026-12-12 满周 API 价值图 https://x.com/texhnogatsby/status/2132114864361374057（GPT-6.3 Astra 3× 用量）。",
+  "sourceArchive": "scores-aa-round7-2026-12-12.json",
+  "boards": [
+    {
+      "boardId": "aa_intelligence_index",
+      "name": "Artificial Analysis Intelligence Index v5.0.1",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "metric": "Intelligence Index",
+      "snapshotDate": "2026-12-12",
+      "note": "Fresh download 2026-12-12; scores from public HTML RSC embedded model payload; page UI rounds to integer."
+    },
+    {
+      "boardId": "aa_coding_agent_index",
+      "name": "Artificial Analysis Coding Agent Index v1.5",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "metric": "Coding Agent Index",
+      "snapshotDate": "2026-12-12",
+      "note": "Fresh download 2026-12-12; 77 configurations."
+    }
+  ],
+  "scores": [
+    {
+      "boardId": "aa_intelligence_index",
+      "model": "gpt-6.3-astra",
+      "variantLabel": "GPT-6.3 Astra (low)",
+      "score": 43.2449,
+      "source": "https://artificialanalysis.ai/models/gpt-6-3-astra-low",
+      "checkedAt": "2026-12-12",
+      "secondary": {
+        "slug": "gpt-6-3-astra-low",
+        "shortName": "GPT-6.3 Astra (low)",
+        "intelligenceIndexIsEstimated": false,
+        "effort": "low",
+        "costPerTaskUsd": 0.3854,
+        "price1mInputTokens": 8,
+        "price1mOutputTokens": 40,
+        "cacheHitPrice": 0.4
+      }
+    },
+    {
+      "boardId": "aa_intelligence_index",
+      "model": "gpt-6.3-astra",
+      "variantLabel": "GPT-6.3 Astra (max)",
+      "score": 64.0301,
+      "source": "https://artificialanalysis.ai/models/gpt-6-3-astra-max",
+      "checkedAt": "2026-12-12",
+      "secondary": {
+        "slug": "gpt-6-3-astra-max",
+        "shortName": "GPT-6.3 Astra (max)",
+        "intelligenceIndexIsEstimated": false,
+        "effort": "max",
+        "costPerTaskUsd": 6.1309,
+        "price1mInputTokens": 8,
+        "price1mOutputTokens": 40,
+        "cacheHitPrice": 0.4
+      }
+    },
+    {
+      "boardId": "aa_intelligence_index",
+      "model": "gpt-6.3-astra",
+      "variantLabel": "GPT-6.3 Astra (xhigh)",
+      "score": 62.1655,
+      "source": "https://artificialanalysis.ai/models/gpt-6-3-astra-xhigh",
+      "checkedAt": "2026-12-12",
+      "secondary": {
+        "slug": "gpt-6-3-astra-xhigh",
+        "shortName": "GPT-6.3 Astra (xhigh)",
+        "intelligenceIndexIsEstimated": false,
+        "effort": "xhigh",
+        "costPerTaskUsd": 2.7371,
+        "price1mInputTokens": 8,
+        "price1mOutputTokens": 40,
+        "cacheHitPrice": 0.4
+      }
+    },
+    {
+      "boardId": "aa_intelligence_index",
+      "model": "gpt-6.3-astra",
+      "variantLabel": "GPT-6.3 Astra (persistent)",
+      "score": 62.9643,
+      "source": "https://artificialanalysis.ai/models/gpt-6-3-astra-persistent",
+      "checkedAt": "2026-12-12",
+      "secondary": {
+        "slug": "gpt-6-3-astra-persistent",
+        "shortName": "GPT-6.3 Astra (persistent)",
+        "intelligenceIndexIsEstimated": false,
+        "effort": "persistent",
+        "costPerTaskUsd": 18.534,
+        "price1mInputTokens": 8,
+        "price1mOutputTokens": 40,
+        "cacheHitPrice": 0.4
+      }
+    },
+    {
+      "boardId": "aa_intelligence_index",
+      "model": "gpt-6.3-astra",
+      "variantLabel": "GPT-6.3 Astra (high)",
+      "score": 61.052,
+      "source": "https://artificialanalysis.ai/models/gpt-6-3-astra-high",
+      "checkedAt": "2026-12-12",
+      "secondary": {
+        "slug": "gpt-6-3-astra-high",
+        "shortName": "GPT-6.3 Astra (high)",
+        "intelligenceIndexIsEstimated": false,
+        "effort": "high",
+        "costPerTaskUsd": 1.951,
+        "price1mInputTokens": 8,
+        "price1mOutputTokens": 40,
+        "cacheHitPrice": 0.4
+      }
+    },
+    {
+      "boardId": "aa_intelligence_index",
+      "model": "gpt-6.3-astra",
+      "variantLabel": "GPT-6.3 Astra (medium)",
+      "score": 57.2415,
+      "source": "https://artificialanalysis.ai/models/gpt-6-3-astra-medium",
+      "checkedAt": "2026-12-12",
+      "secondary": {
+        "slug": "gpt-6-3-astra-medium",
+        "shortName": "GPT-6.3 Astra (medium)",
+        "intelligenceIndexIsEstimated": false,
+        "effort": "medium",
+        "costPerTaskUsd": 1.0136,
+        "price1mInputTokens": 8,
+        "price1mOutputTokens": 40,
+        "cacheHitPrice": 0.4
+      }
+    },
+    {
+      "boardId": "aa_coding_agent_index",
+      "model": "gpt-6.3-astra",
+      "variantLabel": "Codex - GPT-6.3 Astra (Max)",
+      "score": 55.2876,
+      "source": "https://artificialanalysis.ai/agents/coding-agents",
+      "checkedAt": "2026-12-12",
+      "secondary": {
+        "agentHarness": "Codex",
+        "provider": "openai",
+        "displayModel": "GPT-6.3 Astra (Max)",
+        "hostModelSlug": null,
+        "meanCostUsdPerTask": 6.1972,
+        "price1mInputTokens": 8.0,
+        "price1mOutputTokens": 40.0,
+        "cacheHitPrice": 0.4
+      }
+    },
+    {
+      "boardId": "aa_coding_agent_index",
+      "model": "gpt-6.3-astra",
+      "variantLabel": "Codex - GPT-6.3 Astra (Xhigh)",
+      "score": 53.6161,
+      "source": "https://artificialanalysis.ai/agents/coding-agents",
+      "checkedAt": "2026-12-12",
+      "secondary": {
+        "agentHarness": "Codex",
+        "provider": "openai",
+        "displayModel": "GPT-6.3 Astra (Xhigh)",
+        "hostModelSlug": null,
+        "meanCostUsdPerTask": 3.3478,
+        "price1mInputTokens": 8.0,
+        "price1mOutputTokens": 40.0,
+        "cacheHitPrice": 0.4
+      }
+    },
+    {
+      "boardId": "aa_coding_agent_index",
+      "model": "gpt-6.3-astra",
+      "variantLabel": "Codex - GPT-6.3 Astra (High)",
+      "score": 53.5786,
+      "source": "https://artificialanalysis.ai/agents/coding-agents",
+      "checkedAt": "2026-12-12",
+      "secondary": {
+        "agentHarness": "Codex",
+        "provider": "openai",
+        "displayModel": "GPT-6.3 Astra (High)",
+        "hostModelSlug": null,
+        "meanCostUsdPerTask": 2.1484,
+        "price1mInputTokens": 8.0,
+        "price1mOutputTokens": 40.0,
+        "cacheHitPrice": 0.4
+      }
+    },
+    {
+      "boardId": "aa_coding_agent_index",
+      "model": "gpt-6.3-astra",
+      "variantLabel": "Codex - GPT-6.3 Astra (Medium)",
+      "score": 49.9572,
+      "source": "https://artificialanalysis.ai/agents/coding-agents",
+      "checkedAt": "2026-12-12",
+      "secondary": {
+        "agentHarness": "Codex",
+        "provider": "openai",
+        "displayModel": "GPT-6.3 Astra (Medium)",
+        "hostModelSlug": null,
+        "meanCostUsdPerTask": 1.0543,
+        "price1mInputTokens": 8.0,
+        "price1mOutputTokens": 40.0,
+        "cacheHitPrice": 0.4
+      }
+    },
+    {
+      "boardId": "aa_coding_agent_index",
+      "model": "gpt-6.3-astra",
+      "variantLabel": "Codex - GPT-6.3 Astra (Low)",
+      "score": 34.3639,
+      "source": "https://artificialanalysis.ai/agents/coding-agents",
+      "checkedAt": "2026-12-12",
+      "secondary": {
+        "agentHarness": "Codex",
+        "provider": "openai",
+        "displayModel": "GPT-6.3 Astra (Low)",
+        "hostModelSlug": null,
+        "meanCostUsdPerTask": 0.5203,
+        "price1mInputTokens": 8.0,
+        "price1mOutputTokens": 40.0,
+        "cacheHitPrice": 0.4
+      }
+    }
+  ]
+}

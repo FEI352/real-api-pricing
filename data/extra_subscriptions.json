@@ -1106,6 +1106,45 @@
       "confidence": "low",
       "source": "MiniMax 官方 M Plan 四档上线 DeepSeek V4.1 Flash 的公告与价目：https://x.com/VeknQAQ/status/2132044220357845220（引 @Ronny_MiniMax）与 https://www.ithome.com/1/041/188.htm；档位与用量倍率 https://platform.minimaxi.com/docs/m-plan/intro 、https://platform.minimaxi.com/docs/m-plan/faq；DeepSeek 官方按量价 https://api-docs.deepseek.com/quick_start/pricing/ ；等额钱基线见 minimax-m31-flash-preview-cn-round1-2026-10-01.json 与 minimax-m-plan-deepseek-v41-flash-cn-round1-2026-12-13.json",
       "note": "DeepSeek V4.1 Flash（快照 1017，跑在 DeepInfer 上）自 2026-12-13 起并入 MiniMax M Plan Scale（CN），只扣周额度、不占 5 小时窗口。按本项目 M Plan 的等额钱口径：M3 侧 198 亿 token × 混合价 0.0717 得月 worth，再除以 DeepSeek 96% 缓存混合价 0.01113（低谷）或 0.02226（高峰），得本行 1275.526 亿/月（低谷）或 637.763 亿/月（高峰）。峰谷按官方 2× 分时。M Plan 内 API 价与 DeepSeek 刊例一致：低谷 0.003/0.15/0.60、高峰 0.006/0.30/1.20 每 MTok。社区同期周额度估算与本口径相差 2% 内（详见研究 JSON）。"
+    },
+    {
+      "plan_id": "chatgpt_plus",
+      "plan_name": "ChatGPT Plus",
+      "plan_name_en": "ChatGPT Plus",
+      "price": 20.0,
+      "currency": "USD",
+      "model": "gpt-6.3-astra",
+      "monthly_yi": 8.071,
+      "confidence": "medium",
+      "source": "X @texhnogatsby 2026-12-12 满周 API 价值图 https://x.com/texhnogatsby/status/2132114864361374057 ：ChatGPT Plus 周 $159、Pro 100 周 $1590、Pro 200 周 $3285（GPT-6.3 Astra 3× 用量）；Wokey 实测周 ChatGPT Plus 2026-11-30~2026-12-07、ChatGPT Pro 2026-11-16~2026-11-23；OpenAI 称 GPT-6.3 Astra 用量约 3×；GPT-6.3 Astra 三段价 $8/$0.40/$40 per MTok，标准负载混合价 $0.788/MTok；证据 chatgpt-gpt63-astra-weekly-worth-2026-12-14.json、scores-aa-round7-2026-12-12.json",
+      "note": "新增 8.071 亿：周 $159 × 4 周 = 月 $636 ÷ 标准负载混合价 $0.788/MTok（GPT-6.3 Astra 三段价 $8/$0.40/$40）；real = $0.024783/MTok。",
+      "main": true
+    },
+    {
+      "plan_id": "chatgpt_pro_10x",
+      "plan_name": "ChatGPT Pro 10x",
+      "plan_name_en": "ChatGPT Pro 10x",
+      "price": 100.0,
+      "currency": "USD",
+      "model": "gpt-6.3-astra",
+      "monthly_yi": 80.711,
+      "confidence": "medium",
+      "source": "X @texhnogatsby 2026-12-12 满周 API 价值图 https://x.com/texhnogatsby/status/2132114864361374057 ：ChatGPT Plus 周 $159、Pro 100 周 $1590、Pro 200 周 $3285（GPT-6.3 Astra 3× 用量）；Wokey 实测周 ChatGPT Plus 2026-11-30~2026-12-07、ChatGPT Pro 2026-11-16~2026-11-23；OpenAI 称 GPT-6.3 Astra 用量约 3×；GPT-6.3 Astra 三段价 $8/$0.40/$40 per MTok，标准负载混合价 $0.788/MTok；证据 chatgpt-gpt63-astra-weekly-worth-2026-12-14.json、scores-aa-round7-2026-12-12.json",
+      "note": "新增 80.711 亿：周 $1590 × 4 周 = 月 $6360 ÷ $0.788/MTok；real = $0.012390/MTok。",
+      "main": false
+    },
+    {
+      "plan_id": "chatgpt_pro_20x",
+      "plan_name": "ChatGPT Pro 20x",
+      "plan_name_en": "ChatGPT Pro 20x",
+      "price": 200.0,
+      "currency": "USD",
+      "model": "gpt-6.3-astra",
+      "monthly_yi": 166.751,
+      "confidence": "medium",
+      "source": "X @texhnogatsby 2026-12-12 满周 API 价值图 https://x.com/texhnogatsby/status/2132114864361374057 ：ChatGPT Plus 周 $159、Pro 100 周 $1590、Pro 200 周 $3285（GPT-6.3 Astra 3× 用量）；Wokey 实测周 ChatGPT Plus 2026-11-30~2026-12-07、ChatGPT Pro 2026-11-16~2026-11-23；OpenAI 称 GPT-6.3 Astra 用量约 3×；GPT-6.3 Astra 三段价 $8/$0.40/$40 per MTok，标准负载混合价 $0.788/MTok；证据 chatgpt-gpt63-astra-weekly-worth-2026-12-14.json、scores-aa-round7-2026-12-12.json",
+      "note": "新增 166.751 亿：周 $3285 × 4 周 = 月 $13140 ÷ $0.788/MTok；real = $0.011994/MTok。",
+      "main": true
     }
   ]
 }
