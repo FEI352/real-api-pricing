@@ -100,6 +100,7 @@ SCORE_FILES = (
     "scores-aa-round7-2026-12-11.json",
     "scores-aa-round7-2026-12-12.json",
     "scores-gpt63-astra-round1-2026-12-14.json",
+    "scores-aa-round7-2026-12-15.json",  # danger-approved: editing existing real-api-pricing pipeline file
     "scores-terminal-bench4-round3-2026-10-01.json",
     "scores-terminal-bench4-selfreport-carry-2026-10-01.json",
     "scores-code-arena-round2-2026-10-01.json",

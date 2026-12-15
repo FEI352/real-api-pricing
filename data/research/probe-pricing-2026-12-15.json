@@ -1,0 +1,272 @@
+{
+  "collectedAt": "2026-12-15",
+  "checkedAt": "2026-12-15T09:10:00+08:00",
+  "probeType": "daily-pricing-verification",
+  "scope": "2026-12-15 官方标价与采用值核查（Stage 2 Worker-Pricing）：1) 独立解析 /tmp/aa_models.html（sha256 4e15d513011e90e0b94d4d86b8544bdc458642424d5941e2142e86457058cd51，301 公开行、140 有分行）至 /tmp/aa_models_pricing_check.json（sha256 bc2b8123fd83049db46cb6148d4ee2f80dfd9090f46b3fca77e7340689691329，规避与 Worker-AA 的 /tmp/aa_models_raw.json 写冲突），逐 slug 对比 data/research/scores-aa-round7-2026-12-12.json（335 raw = 301 live + 34 recovered:true）及 Worker-AA 今日产出 data/research/scores-aa-round7-2026-12-15.json（296 scores，335 raw，已映射 gpt-6.3-astra 11 档）；2) 核查 scripts/compute.py（LIST_PRICE_FILES 25 份、DISPLAY 缺失=[]）、list-prices-gpt-63-round1-2026-12-14.json 完整性、MiniMax M Plan 新增 16 档 DeepSeek V4.1 Flash 的 list_blended、derived/points.json（506 点 / 98 模型）与 derived/list-price-divergence.json（generatedAt 2026-12-13）；3) 核查 12-14/12-15 三大关键节点（Google Gemini 4 Argon 路由 Carbon、Meta Muse Ember 1.1 免费截止、GitHub Copilot 12-14 退役），并直测 OpenCode Go models API 与 Command Code GOAT pricing-limits 实时页；4) 通过 GitHub REST API（Fei-Craft/real-api-pricing）检查自 2026-12-12 以来上游全部提交与开放 PR。",
+  "summary": "2026-12-15 结论：零改动（经审计的零改动）。1) 无需新建或修改 data/research/list-prices-*.json，亦无需改动 scripts/build_adopted.py（py_compile 通过）。AA 今日 301 公开行相对 12-12 live 301 行完全同集合（+0/-0）；重叠行三段价变动仅 1 条非在役停服模型 o3（$2/$8/$0.5 → null/null/null，idx=null，无订阅）；主分变动仅 1 条未映射模型 nex-n3-flash-preview-max（28.9570→30.3213，三段价全 null）；在役 98 个 served_model 官方标价零变动；claude-haiku-5-5 排名维持 54/140（verify_aa_payload_fields.py EXPECTED_HAIKU_RANK=54 无需改动）。2) 专项复核全绿：list-prices-gpt-63-round1-2026-12-14.json 已注册于 LIST_PRICE_FILES L144，项目 id gpt-6.3-astra 正确，三段价 $8/$40/c$0.40（blended $0.788）与 AA 六档完全一致，3 个 ChatGPT 订阅点 list_blended=0.788、11 个配置分歧比全 1.0 consistent；MiniMax M Plan 新增 16 档 deepseek-v4.1-flash 全部在 points.json 完好，0 缺失，list_blended=0.0193（对应官方忙时档 $0.30/$1.20/c$0.006，blended $0.01932 与 AA 1.0× 对齐）；derived/list-price-divergence.json 无异常分歧（data_quality_suspect=0，cross_model_suspect=5 均既定预期）。3) 重要排位提醒 Lead：Worker-AA 的 scores-aa-round7-2026-12-15.json 已在 scores[] 映射全部 11 条 gpt-6.3-astra（6 II + 5 Coding），注册进 scripts/compute.py SCORE_FILES 时必须插在 L102 scores-gpt63-astra-round1-2026-12-14.json 之后、L103 scores-terminal-bench4-round3-2026-10-01.json 之前，使其自动覆盖 12-14 supplement（避免 11 条重复行）。4) 上游 Fei-Craft/real-api-pricing 自 2026-12-12 仅新增 PR #308（f963d447/ca484a93，OpenCode Go 限时 DeepSeek V4.1 Flash Fast，research-only），之后 0 新提交、0 开放 PR；#308 判 RESEARCH_ONLY_DO_NOT_ADOPT（限时临时且 12-15 实测 models API 仍无此模型、无公开 token 价）。5) 12-14/12-15 三节点：Argon 路由 Carbon 与现行标准价同为 $0.20/$4.00/$20.00（$0.394），零标价变动、暂不改码待实测路由与 extra_subscriptions.json 统筹；Muse Ember 1.1 不在库，实测 OpenCode/GOAT 12-15 仍挂 free SKU、无新常设采纳条件，保持候选；GitHub Copilot 在 build_adopted.py/extra_subscriptions.json/adopted.csv 均为 0 行，退役无影响。",
+  "listPricesInventory": {
+    "existingRegisteredCount": 25,
+    "existingFilesOnDiskCount": 28,
+    "curatedModelsLoaded": 97,
+    "newFileToday": null,
+    "newFileReason": "无需新建或修改：1) 在役 98 served_model 的 AA 标价今日零变动（唯一价差为非在役停服模型 o3 归 null）；2) list-prices-gpt-63-round1-2026-12-14.json 已于 12-14 建档并注册至 compute.py LIST_PRICE_FILES L144，字段/模型ID/价格全完好；3) MiniMax M Plan 新增 16 档 deepseek-v4.1-flash 复用既有 list-prices-deepseek-v41-round2-2026-09-10.json，16/16 list_blended=0.0193 完好；4) 其余未映射 AA 模型（muse-ember-1-1-max / qwen4-35b-a3b-* / nex-n3-flash-preview-max / reflection-beam-2-0-pre-rl-checkpoint / mai-code-2-1-max）均无 adopted 订阅点，不建档。",
+    "adoptedCoverageCheck": {
+      "adoptedRows": 506,
+      "uniqueServedModels": 98,
+      "pointsJsonRows": 506,
+      "pointsJsonGeneratedAt": "2026-12-13",
+      "modelsWithListBlended": 94,
+      "missingListBlendedModels": [
+        "qwen3.8-27b-dflash-5090 (local hardware)",
+        "qwen3.8-27b-hyperqwen-3090 (local hardware)",
+        "qwen3.8-27b-rtx-pro-6000 (local hardware)",
+        "swe-2 (unmetered)"
+      ],
+      "missingFromDisplay": [],
+      "gpt63AstraVerification": {
+        "file": "data/research/list-prices-gpt-63-round1-2026-12-14.json",
+        "registeredInComputePy": true,
+        "computePyLine": 144,
+        "displayRegistered": true,
+        "modelIdCorrect": true,
+        "pricesUsd": {"input": 8.0, "cachedInput": 0.4, "output": 40.0, "blendedStandardMix": 0.788},
+        "matchesAaLiveSixVariants": true,
+        "pointsCount": 3,
+        "pointsListBlended": 0.788,
+        "divergenceConfigsCount": 11,
+        "divergenceAllConsistent": true,
+        "status": "OK_COMPLETE_AND_CORRECT",
+        "optionalNote": "标准 ≤272K 档与 AA/OpenAI 官网完全一致；>272K 长上下文档（$16/$60/c$0.80）及按量基线 openai_63_astra_api 可按需后续补记，不影响现有订阅点计算。"
+      },
+      "minimaxMPlanDeepSeekVerification": {
+        "pointsCount": 16,
+        "tiers": ["go", "explore", "build", "scale"],
+        "variantsPerTier": ["offpeak", "offpeak_annual", "peak", "peak_annual"],
+        "missingListBlendedCount": 0,
+        "listBlendedUsdPerMtok": 0.0193,
+        "curatedSourceFile": "data/research/list-prices-deepseek-v41-round2-2026-09-10.json",
+        "curatedBlendedExact": 0.01932,
+        "aaBenchmarkListPrice": 0.01932,
+        "status": "OK_ALL_16_INTACT"
+      }
+    },
+    "aaDailyDiffCheck": {
+      "todayModelsHtmlSha256": "4e15d513011e90e0b94d4d86b8544bdc458642424d5941e2142e86457058cd51",
+      "todayPricingCheckJsonPath": "/tmp/aa_models_pricing_check.json",
+      "todayPricingCheckJsonSha256": "bc2b8123fd83049db46cb6148d4ee2f80dfd9090f46b3fca77e7340689691329",
+      "baselineFile": "data/research/scores-aa-round7-2026-12-12.json",
+      "baselinePayloadSha256": "a123dc7b05fbaee4261a1e1ea5b34272d14fc33f70974ec0ac3d449ea9387d1e",
+      "workerAaTodayFile": "data/research/scores-aa-round7-2026-12-15.json",
+      "workerAaTodayFileSha256": "84ebbb287e77e94ec7f9e4cd4195e6b55dd9b7d42c192bbfbf8e29d8503b024a",
+      "workerAaTodayScores": 296,
+      "workerAaTodayRawRows": 335,
+      "workerAaTodayCounts": {
+        "intelligencePayloadModels": 301,
+        "intelligenceScored": 140,
+        "codingConfigurations": 78,
+        "adoptedServedModels": 45,
+        "recoveredDeprecated": 34
+      },
+      "workerAaTodayGpt63MappedCount": 11,
+      "todayLiveRows": 301,
+      "priorLiveRows": 301,
+      "priorRawRowsInclRecovered": 335,
+      "todayScoredLiveRows": 140,
+      "priorScoredLiveRows": 140,
+      "addedLiveVs1212": [],
+      "vanishedLiveVs1212": [],
+      "overlappingPriceDiffsVs1212": [
+        {
+          "slug": "o3",
+          "prev": [2.0, 8.0, 0.5],
+          "today": [null, null, null],
+          "intelligenceIndex": null,
+          "action": "NO_ACTION：OpenAI o3 已于 2026-12-11 停服，AA 将其三段价置 null；非在役模型、无订阅、不在 DISPLAY/LIST_PRICE_FILES。"
+        }
+      ],
+      "overlappingIntelligenceIndexDiffsVs1212": [
+        {
+          "slug": "nex-n3-flash-preview-max",
+          "prev": 28.9570435545383,
+          "today": 30.3212922123245,
+          "prices": [null, null, null],
+          "action": "NO_ACTION：未映射、三段价全 null、无订阅。"
+        }
+      ],
+      "activeModelsPriceChanges": 0,
+      "claudeHaiku55RankShift": {
+        "baseline1212Rank": 54,
+        "todayLiveRank": 54,
+        "todayLiveScoredTotal": 140,
+        "todaySnapshotRank": 54,
+        "verifyAaPayloadFieldsExpectedRank": 54,
+        "actionNeeded": false
+      },
+      "checkedSpecificSlugs": {
+        "gpt-6-3-astra-* (6)": "low 43.2449 / medium 57.2415 / high 61.0520 / xhigh 62.1655 / persistent 62.9643 / max 64.0301，三段价全 $8/$40/c$0.40 未变，与 list-prices-gpt-63-round1-2026-12-14.json 100% 一致",
+        "gemini-4-argon* (2)": "argon 50.5132 / argon-medium 47.7051，三段价仍 $4/$20/c$0.20（与 Carbon 同价），AA 尚未下架",
+        "gemini-4-carbon* (3)": "carbon 60.1267 / medium 58.3598 / low 54.1701，三段价仍 $4/$20/c$0.20",
+        "muse-ember-1-1-max": "idx=40.7613，三段价仍 $0.07/$0.35/c$0.002，costPerTask=$0.0773，未映射、无订阅",
+        "minimax-m4-* (5)": "40.1594~46.6983，三段价全 $0.80/$3.10/c$0.05 未变",
+        "deepseek-v4-1-flash-1017* (3)": "18.5132~32.4042，三段价全 $0.30/$1.20/c$0.006 未变",
+        "qwen4-35b-a3b-* (4)": "13.6946~24.7146，三段价全 $0.06/$0.36/c$0.003 未变，未映射、无订阅"
+      }
+    },
+    "divergenceGuardCheck": {
+      "sourceFile": "derived/list-price-divergence.json",
+      "generatedAt": "2026-12-13",
+      "counts": {
+        "consistent": 118,
+        "data_quality_suspect": 0,
+        "no_curated_baseline": 18,
+        "cross_model_suspect": 5
+      },
+      "suspectModels": [],
+      "crossModelSuspects": [
+        "opencode_go::muse-spark-1.3-contributor (36.3971x, expected contributor vs standard API)",
+        "command_code_goat::muse-spark-1.3-contributor (36.3971x, expected contributor vs standard API)",
+        "opendesign_go::deepseek-v4.1-flash-eco (2.0x, expected off-peak eco vs AA peak)",
+        "openkodo_go::deepseek-v4.1-flash-eco (2.0x, expected off-peak eco vs AA peak)",
+        "openkodo_pro::deepseek-v4.1-flash-eco (2.0x, expected off-peak eco vs AA peak)"
+      ],
+      "status": "HEALTHY_NO_ANOMALY",
+      "note": "所有 118 个有 curated 基线的配置均为 consistent（含新增 gpt-6.3-astra 11 档 ratio=1.0），data_quality_suspect=0；5 条 cross_model_suspect 均为既有已知结构差异。"
+    }
+  },
+  "milestoneChecks20261214_15": {
+    "googleGemini4ArgonRoutingToCarbon": {
+      "deadline": "2026-12-15",
+      "repoState": {
+        "listPrices": "list-prices-dec2026-round1-2026-12-03.json 已于 12-03 将 gemini-4-argon 与 gemini-4-carbon 均定为常设标准价 $4.00/$20.00/cached $0.20（blended $0.394/MTok），两者价格完全相同。",
+        "buildAdopted": "opencode_go::gemini-4-argon（L803，$15，$0.20/$4/$20）与 google_gemini4_argon_api（L1676，$0.20/$4/$20）均为标准价；旧 SUBS Google AI Pro/Ultra Argon 行已于 10-19 注释迁移至 extra_subscriptions.json。",
+        "extraSubscriptions": "data/extra_subscriptions.json（写作用域外）仍保留 9 条 gemini-4-argon 行（含促销口径 8.12/40.61/162.44 亿与 *_std 标准口径 4.06/20.30/81.22 亿，及 google_ai_pro_us 仅挂 Argon 未挂 Carbon）。",
+        "liveChannelCheck20261215": "2026-12-15 实测 OpenCode Go models API 仍列出 gemini-4-argon（$4/$20/c$0.20，go $15）；AA live 载荷仍保留 gemini-4-argon / gemini-4-argon-medium（$4/$20/c$0.20）。"
+      },
+      "actionToday": "NO_CODE_CHANGE_WATCH_AND_EMPIRICAL_VERIFY",
+      "reason": "Argon 与 Carbon 标准三段价完全一致（$0.20/$4.00/$20.00），静默路由按 Carbon 计费不引发任何标价变动；至于 Google AI 订阅池/OpenCode Go 实测是否仍可调 Argon、extra_subscriptions.json 中旧促销口径行与 Argon 行是否合并/下架，须待 12-15 切换生效后的实测信号且由 Lead 在 extra_subscriptions.json 作用域内统一裁决。"
+    },
+    "metaMuseEmber11FreeWindowExpiry": {
+      "deadline": "2026-12-14 (Meta direct) / 2026-12-15 (GOAT/OpenCode)",
+      "repoState": {
+        "inAdoptedCsv": false,
+        "inBuildAdoptedPy": false,
+        "inExtraSubscriptions": false,
+        "inListPriceFiles": false,
+        "inDisplay": false
+      },
+      "liveChannelCheck20261215": {
+        "aaLive": "muse-ember-1-1-max idx=40.7613, $0.07/$0.35/cached $0.002 (blended $0.00544/MTok), costPerTask=$0.0773（未变）",
+        "opencodeGoApi": "2026-12-15 实测仍仅列 muse-ember-1.1-free（$0/$0/$0，monthly_usage=null），无付费 muse-ember-1.1 条目",
+        "commandCodeGoat": "2026-12-15 实测 pricing-limits 页仍挂 DEAL: muse-ember-1.1:free is free till Dec 15, with no daily request limit；付费行仍为 $0.07/$0.35/$0.002、$20 credits"
+      },
+      "actionToday": "KEEP_AS_CANDIDATE_NO_ADOPTION",
+      "reason": "仓库尚无 muse-ember-1.1 映射与订阅行；12-15 当日 OpenCode/GOAT 限免横幅仍在且 OpenCode 无付费行，维持候选待限免完全结束后由 Lead 拍板是否与 ergo-1.0 一并映射导入。就绪标价（备查）：model=muse-ember-1.1，input=0.07 / cachedInput=0.002 / output=0.35 USD（blended=$0.00544/MTok）。",
+      "sideObservation": "2026-12-15 实测 GOAT pricing-limits 页显示 subq-savant-1.4:free 限免由原 Dec 13 延至 Dec 17 00:00 PST（每日上限 2000→1000 req/day）；该模型仍无 AA Intelligence 分，不采纳。"
+    },
+    "githubCopilot20261214Retirements": {
+      "deadline": "2026-12-14",
+      "retiredModelsAnnounced": ["claude-fable-5", "claude-haiku-4.5", "gemini-3.8-flash", "gemini-4-argon", "grok-4.6", "kimi-k3"],
+      "repoState": {
+        "copilotRowsInBuildAdoptedPy": 0,
+        "copilotRowsInExtraSubscriptions": 0,
+        "copilotRowsInAdoptedCsv": 0,
+        "note": "全仓订阅表零 Copilot 行（Copilot 仅作为 agent harness 出现在 AA Coding Agent Index 分数行如 Copilot Fusion，不涉及 build_adopted.py 或 list-prices）。"
+      },
+      "actionToday": "NO_ACTION_ZERO_IMPACT"
+    }
+  },
+  "buildAdoptedChanges": [],
+  "buildAdoptedChangeReason": "今日零改动：在役 98 模型标价零变动；gpt-6.3-astra 与 MiniMax M Plan 16 档 DeepSeek 已完备；12-15 三节点均无需改 build_adopted.py；上游 PR #308 为限时研究档且缺官方 token 价；PR #305（GOAT Ultrafast）仍待 Lead 跨作用域统筹。",
+  "upstreamEvaluation": {
+    "checkedAt": "2026-12-15T09:05:00+08:00",
+    "method": "GitHub REST API (https://api.github.com/repos/Fei-Craft/real-api-pricing/commits?sha=main&per_page=15 & /pulls?state=open&per_page=10 & /commits/ca484a93)",
+    "repoNote": "上游已从 FeiZhuLulu/real-api-pricing 301 更名为 Fei-Craft/real-api-pricing；本地 git fetch 代理超时，改走 REST API 完整核对。",
+    "upstreamHead": "f963d447",
+    "upstreamHeadDate": "2026-12-12T02:51:16Z",
+    "openPrCount": 0,
+    "newCommitsSince20261212": [
+      "f963d447 Merge pull request #308 from klarkxy/data/opencode-go-dsv41-flash-fast-2026-12-12",
+      "ca484a93 Research: OpenCode Go adds limited-time DeepSeek V4.1 Flash Fast (2026-12-12, research-only)"
+    ],
+    "newCommitsAfterPr308": [],
+    "items": [
+      {
+        "pr": "#308",
+        "commits": ["f963d447", "ca484a93"],
+        "date": "2026-12-12",
+        "subject": "Research: OpenCode Go adds limited-time DeepSeek V4.1 Flash Fast (2026-12-12, research-only)",
+        "files": ["data/research/opencode-go-dsv41-flash-fast-round1-2026-12-12.json (+160/-0)"],
+        "disposition": "RESEARCH_ONLY_DO_NOT_ADOPT",
+        "details": "单文件研究记录：OpenCode Go 落地页与文档于 2026-12-12 新增限时付费行 DeepSeek V4.1 Flash Fast（标记 New + Limited time，文档明示 temporary and only available for a limited time、无截止日；月限额 Go $20 / Go Plus $80，预估 4,330 / 17,300 req/5h）。拒采三重理由：1) 明示限时临时（违反常设定价采纳原则）；2) 2026-12-15 实测 https://opencode.ai/inference/go/v1/models 仍仅 37 条且不含 deepseek-v4.1-flash-fast，官方未发布三段 token 价，无法换算 monthly_yi；3) 上游自身亦标 adoptionStatus=research-only、不改脚本/CSV。文档附带观察（Gift Go 1/3/6/12月赠礼、Extra Usage 更名 Use balance、退款措辞）均不影响单价/额度。"
+      },
+      {
+        "pr": "#307 (carried from 12-12)",
+        "commits": ["7733dd2e", "b364bd5d"],
+        "disposition": "RESEARCH_ONLY_DO_NOT_ADOPT",
+        "details": "GOAT Muse Ember 1.1 free 移除 1000/day 上限（仍 $0 限免至 12-15，无美元额度）。12-15 实测 GOAT 官网仍挂同款 DEAL 横幅，维持不采。"
+      },
+      {
+        "pr": "#306 (carried from 12-11)",
+        "commits": ["a84b555f", "b1e5988c"],
+        "disposition": "RESEARCH_ONLY_DO_NOT_ADOPT",
+        "details": "OpenCode Go muse-ember-1.1-free（$0，monthly_usage=null）。12-15 实测 API 仍为 $0/null，维持不采。"
+      },
+      {
+        "pr": "#305 (carried from 12-11)",
+        "commits": ["fe4f0839", "23c333e5"],
+        "disposition": "DEFERRED_PENDING_LEAD_CROSS_SCOPE",
+        "details": "Command Code GOAT DeepSeek V4.1 Flash Ultrafast 永久重定价（$2.40/$9.60/$0.048+$20 → $1.20/$4.80/$0.024+$10，月 token 恒 1.294 亿）。本地无该行、AA 无 ultrafast 分数、不影响前沿；维持暂缓待 Lead 跨作用域合并时决定是否引入。"
+      },
+      {
+        "pr": "#287-#304 (earlier unmerged backlog)",
+        "disposition": "UNCHANGED_CARRIED",
+        "details": "含 PR #300/#301/#303（Claude Pro Sonnet 5.5 38.26B/mo）、#297/#299（hy3/hy4-preview 6 点退役）、#294/#298（claude_pro::fable-5.2 移除）、#295（Web UI）、#292（Step 5 限时 4x 不采），本轮无新提交，沿用既有待 Lead 统筹结论。"
+      }
+    ]
+  },
+  "candidatesAndWatchlist": [
+    {
+      "model": "muse-ember-1.1",
+      "status": "CANDIDATE_WATCH_POST_DEC15_EXPIRY",
+      "readyListPrice": {"model": "muse-ember-1.1", "input": 0.07, "cachedInput": 0.002, "output": 0.35, "currency": "USD", "blendedStandardMix": 0.00544},
+      "details": "AA muse-ember-1-1-max=40.7613（$0.0773/task），GOAT 付费行 $20 credits（常设价 $0.07/$0.35/$0.002）。待 12-15 限免完全到期、OpenCode Go 是否转付费明朗后，由 Lead 决定是否映射与建档。"
+    },
+    {
+      "model": "gemini-4-argon",
+      "status": "WATCH_POST_DEC15_ROUTING_VERIFICATION",
+      "details": "2026-12-15 起 Google API 静默路由至 Carbon 计费（同价 $0.20/$4/$20）。待实测 Google AI 订阅/OpenCode Go/AA 下架动态后，统筹处理 extra_subscriptions.json 中旧促销行与 Argon 行归属。"
+    },
+    {
+      "model": "deepseek-v4.1-flash-fast (OpenCode Go) & deepseek-v4.1-flash-ultrafast (GOAT)",
+      "status": "REJECT_OR_DEFER",
+      "details": "OpenCode Go Fast（PR #308）限时临时且缺 models API token 价 → 拒采；GOAT Ultrafast（PR #305）永久价额同步腰斩、无 AA 分、月 token 1.294 亿不变 → 维持暂缓待 Lead 统筹。"
+    },
+    {
+      "model": "qwen4-35b-a3b / amazon-ergo / solar-mini-4-5 / ling-3-2-flash / nex-n3-flash-preview / reflection-beam-2-0-pre-rl / subq-savant-1.4",
+      "status": "NO_SUBSCRIPTION_OR_UNSCORED",
+      "details": "均缺订阅渠道或三段价/AA 分（SubQ Savant 1.4 在 GOAT 限免延至 12-17 且仍无 AA 智力分），维持观察不建档。"
+    }
+  ],
+  "recommendationsForLead": {
+    "listPrices": "零改动（无需新建或修改 data/research/list-prices-*.json）。",
+    "buildAdopted": "零改动（无需修改 scripts/build_adopted.py）。",
+    "computePy": [
+      {
+        "section": "SCORE_FILES",
+        "location": "scripts/compute.py 第 102 行 \"scores-gpt63-astra-round1-2026-12-14.json\", 之后、第 103 行 \"scores-terminal-bench4-round3-2026-10-01.json\", 之前",
+        "change": "插入 \"scores-aa-round7-2026-12-15.json\",",
+        "criticalNote": "必须插在 scores-gpt63-astra-round1-2026-12-14.json 之后！因为 Worker-AA 的 round7-2026-12-15.json 已在 scores[] 映射全部 11 条 gpt-6.3-astra（6 II + 5 Coding）；插在它之后会自动作废无 baseSnapshot 的 12-14 supplement（避免 11 条重复行），同时插在 terminal-bench4 之前保留所有下游 supplement。"
+      },
+      {
+        "section": "LIST_PRICE_FILES",
+        "change": "无（保持 25 份不变）"
+      },
+      {
+        "section": "DISPLAY",
+        "change": "无（98 served_model 缺失=[]）"
+      }
+    ],
+    "verifyAaPayloadFieldsPy": "无改动（EXPECTED_HAIKU_RANK = 54 与今日 rank 54/140 一致）。",
+    "conventionsJson": "Lead 在注册快照时将 data/conventions.json updatedAt 由 2026-12-13 更新为 2026-12-15。"
+  }
+}

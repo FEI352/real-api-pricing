@@ -1751,6 +1751,42 @@
       "en": "Added 380.7M: Max 10x at $100/month includes $150 zero-markup credits, normalized at Muse Wonder standard-workload blended price $0.394/MTok ($0.20/$4.00/$20.00) to a 380.7M-token monthly pool (real = $0.262674/MTok, 1.5x subsidy); no usage-panel token+% screenshot — computed from official absolute credits + price list → medium."
     },
     {
+      "zh": "MiniMax 官方 M Plan 四档上线 DeepSeek V4.1 Flash 的公告与价目：https://x.com/VeknQAQ/status/2132044220357845220（引 @Ronny_MiniMax）与 https://www.ithome.com/1/041/188.htm；档位与用量倍率 https://platform.minimaxi.com/docs/m-plan/intro 、https://platform.minimaxi.com/docs/m-plan/faq；DeepSeek 官方按量价 https://api-docs.deepseek.com/quick_start/pricing/ ；等额钱基线见 minimax-m31-flash-preview-cn-round1-2026-10-01.json 与 minimax-m-plan-deepseek-v41-flash-cn-round1-2026-12-13.json",
+      "en": "MiniMax official announcement and price list for DeepSeek V4.1 Flash across all four M Plan tiers: https://x.com/VeknQAQ/status/2132044220357845220 (quoting @Ronny_MiniMax) and https://www.ithome.com/1/041/188.htm; tiers and usage multipliers https://platform.minimaxi.com/docs/m-plan/intro , https://platform.minimaxi.com/docs/m-plan/faq; DeepSeek official pay-as-you-go prices https://api-docs.deepseek.com/quick_start/pricing/ ; equal-money baseline in minimax-m31-flash-preview-cn-round1-2026-10-01.json and minimax-m-plan-deepseek-v41-flash-cn-round1-2026-12-13.json"
+    },
+    {
+      "zh": "DeepSeek V4.1 Flash（快照 1017，跑在 DeepInfer 上）自 2026-12-13 起并入 MiniMax M Plan Go（CN），只扣周额度、不占 5 小时窗口。按本项目 M Plan 的等额钱口径：M3 侧 6 亿 token × 混合价 0.0717 得月 worth，再除以 DeepSeek 96% 缓存混合价 0.01113（低谷）或 0.02226（高峰），得本行 38.652 亿/月（低谷）或 19.326 亿/月（高峰）。峰谷按官方 2× 分时。M Plan 内 API 价与 DeepSeek 刊例一致：低谷 0.003/0.15/0.60、高峰 0.006/0.30/1.20 每 MTok。社区同期周额度估算与本口径相差 2% 内（详见研究 JSON）。",
+      "en": "DeepSeek V4.1 Flash (snapshot 1017, served on DeepInfer) joins MiniMax M Plan Go (CN) from 2026-12-13, charging weekly quota only and not the 5-hour window. On the project M Plan equal-money basis: the M3 side 0.6B token x blended 0.0717 gives monthly worth, then divided by DeepSeek 96% cache blended 0.01113 (off-peak) or 0.02226 (peak) gives 3.8652B per month (off-peak) or 1.9326B per month (peak). Peak/off-peak uses the official 2x split. Inside M Plan the API price matches DeepSeek list: off-peak 0.003/0.15/0.60, peak 0.006/0.30/1.20 per MTok. The same-period community weekly estimate is within 2% of this basis (details in the research JSON)."
+    },
+    {
+      "zh": "DeepSeek V4.1 Flash（快照 1017，跑在 DeepInfer 上）自 2026-12-13 起并入 MiniMax M Plan Explore（CN），只扣周额度、不占 5 小时窗口。按本项目 M Plan 的等额钱口径：M3 侧 18 亿 token × 混合价 0.0717 得月 worth，再除以 DeepSeek 96% 缓存混合价 0.01113（低谷）或 0.02226（高峰），得本行 115.957 亿/月（低谷）或 57.978 亿/月（高峰）。峰谷按官方 2× 分时。M Plan 内 API 价与 DeepSeek 刊例一致：低谷 0.003/0.15/0.60、高峰 0.006/0.30/1.20 每 MTok。社区同期周额度估算与本口径相差 2% 内（详见研究 JSON）。",
+      "en": "DeepSeek V4.1 Flash (snapshot 1017, served on DeepInfer) joins MiniMax M Plan Explore (CN) from 2026-12-13, charging weekly quota only and not the 5-hour window. On the project M Plan equal-money basis: the M3 side 1.8B token x blended 0.0717 gives monthly worth, then divided by DeepSeek 96% cache blended 0.01113 (off-peak) or 0.02226 (peak) gives 11.5957B per month (off-peak) or 5.7978B per month (peak). Peak/off-peak uses the official 2x split. Inside M Plan the API price matches DeepSeek list: off-peak 0.003/0.15/0.60, peak 0.006/0.30/1.20 per MTok. The same-period community weekly estimate is within 2% of this basis (details in the research JSON)."
+    },
+    {
+      "zh": "DeepSeek V4.1 Flash（快照 1017，跑在 DeepInfer 上）自 2026-12-13 起并入 MiniMax M Plan Build（CN），只扣周额度、不占 5 小时窗口。按本项目 M Plan 的等额钱口径：M3 侧 72 亿 token × 混合价 0.0717 得月 worth，再除以 DeepSeek 96% 缓存混合价 0.01113（低谷）或 0.02226（高峰），得本行 463.827 亿/月（低谷）或 231.914 亿/月（高峰）。峰谷按官方 2× 分时。M Plan 内 API 价与 DeepSeek 刊例一致：低谷 0.003/0.15/0.60、高峰 0.006/0.30/1.20 每 MTok。社区同期周额度估算与本口径相差 2% 内（详见研究 JSON）。",
+      "en": "DeepSeek V4.1 Flash (snapshot 1017, served on DeepInfer) joins MiniMax M Plan Build (CN) from 2026-12-13, charging weekly quota only and not the 5-hour window. On the project M Plan equal-money basis: the M3 side 7.2B token x blended 0.0717 gives monthly worth, then divided by DeepSeek 96% cache blended 0.01113 (off-peak) or 0.02226 (peak) gives 46.3827B per month (off-peak) or 23.1914B per month (peak). Peak/off-peak uses the official 2x split. Inside M Plan the API price matches DeepSeek list: off-peak 0.003/0.15/0.60, peak 0.006/0.30/1.20 per MTok. The same-period community weekly estimate is within 2% of this basis (details in the research JSON)."
+    },
+    {
+      "zh": "DeepSeek V4.1 Flash（快照 1017，跑在 DeepInfer 上）自 2026-12-13 起并入 MiniMax M Plan Scale（CN），只扣周额度、不占 5 小时窗口。按本项目 M Plan 的等额钱口径：M3 侧 198 亿 token × 混合价 0.0717 得月 worth，再除以 DeepSeek 96% 缓存混合价 0.01113（低谷）或 0.02226（高峰），得本行 1275.526 亿/月（低谷）或 637.763 亿/月（高峰）。峰谷按官方 2× 分时。M Plan 内 API 价与 DeepSeek 刊例一致：低谷 0.003/0.15/0.60、高峰 0.006/0.30/1.20 每 MTok。社区同期周额度估算与本口径相差 2% 内（详见研究 JSON）。",
+      "en": "DeepSeek V4.1 Flash (snapshot 1017, served on DeepInfer) joins MiniMax M Plan Scale (CN) from 2026-12-13, charging weekly quota only and not the 5-hour window. On the project M Plan equal-money basis: the M3 side 19.8B token x blended 0.0717 gives monthly worth, then divided by DeepSeek 96% cache blended 0.01113 (off-peak) or 0.02226 (peak) gives 127.5526B per month (off-peak) or 63.7763B per month (peak). Peak/off-peak uses the official 2x split. Inside M Plan the API price matches DeepSeek list: off-peak 0.003/0.15/0.60, peak 0.006/0.30/1.20 per MTok. The same-period community weekly estimate is within 2% of this basis (details in the research JSON)."
+    },
+    {
+      "zh": "X @texhnogatsby 2026-12-12 满周 API 价值图 https://x.com/texhnogatsby/status/2132114864361374057 ：ChatGPT Plus 周 $159、Pro 100 周 $1590、Pro 200 周 $3285（GPT-6.3 Astra 3× 用量）；Wokey 实测周 ChatGPT Plus 2026-11-30~2026-12-07、ChatGPT Pro 2026-11-16~2026-11-23；OpenAI 称 GPT-6.3 Astra 用量约 3×；GPT-6.3 Astra 三段价 $8/$0.40/$40 per MTok，标准负载混合价 $0.788/MTok；证据 chatgpt-gpt63-astra-weekly-worth-2026-12-14.json、scores-aa-round7-2026-12-12.json",
+      "en": "X @texhnogatsby 2026-12-12 maxed-week API-worth chart https://x.com/texhnogatsby/status/2132114864361374057 : ChatGPT Plus $159/week, Pro 100 $1590/week, Pro 200 $3285/week (GPT-6.3 Astra 3x usage); Wokey measured weeks ChatGPT Plus 2026-11-30~2026-12-07, ChatGPT Pro 2026-11-16~2026-11-23; OpenAI says GPT-6.3 Astra usage about 3x; GPT-6.3 Astra three-part rates $8/$0.40/$40 per MTok, standard-workload blended price $0.788/MTok; evidence chatgpt-gpt63-astra-weekly-worth-2026-12-14.json, scores-aa-round7-2026-12-12.json"
+    },
+    {
+      "zh": "新增 8.071 亿：周 $159 × 4 周 = 月 $636 ÷ 标准负载混合价 $0.788/MTok（GPT-6.3 Astra 三段价 $8/$0.40/$40）；real = $0.024783/MTok。",
+      "en": "Added 807.1M: weekly $159 x 4 weeks = monthly $636 / standard-workload blended price $0.788/MTok (GPT-6.3 Astra three-part rates $8/$0.40/$40); real = $0.024783/MTok."
+    },
+    {
+      "zh": "新增 80.711 亿：周 $1590 × 4 周 = 月 $6360 ÷ $0.788/MTok；real = $0.012390/MTok。",
+      "en": "Added 8.0711B: weekly $1590 x 4 weeks = monthly $6360 / $0.788/MTok; real = $0.012390/MTok."
+    },
+    {
+      "zh": "新增 166.751 亿：周 $3285 × 4 周 = 月 $13140 ÷ $0.788/MTok；real = $0.011994/MTok。",
+      "en": "Added 16.6751B: weekly $3285 x 4 weeks = monthly $13140 / $0.788/MTok; real = $0.011994/MTok."
+    },
+    {
       "zh": "由同套餐 gpt-5.6-sol 6.16 亿 × 1.9342105263157894",
       "en": "Derived from same-plan gpt-5.6-sol 616M × 1.9342105263157894"
     },
@@ -2393,42 +2429,6 @@
     {
       "zh": "官方 Terminal-Bench 4.0 榜单行；分数属于该 harness × 模型 × effort 的具体配置。",
       "en": "Official Terminal-Bench 4.0 leaderboard row; score belongs to this harness × model × effort configuration."
-    },
-    {
-      "zh": "MiniMax 官方 M Plan 四档上线 DeepSeek V4.1 Flash 的公告与价目：https://x.com/VeknQAQ/status/2132044220357845220（引 @Ronny_MiniMax）与 https://www.ithome.com/1/041/188.htm；档位与用量倍率 https://platform.minimaxi.com/docs/m-plan/intro 、https://platform.minimaxi.com/docs/m-plan/faq；DeepSeek 官方按量价 https://api-docs.deepseek.com/quick_start/pricing/ ；等额钱基线见 minimax-m31-flash-preview-cn-round1-2026-10-01.json 与 minimax-m-plan-deepseek-v41-flash-cn-round1-2026-12-13.json",
-      "en": "MiniMax official announcement and price list for DeepSeek V4.1 Flash across all four M Plan tiers: https://x.com/VeknQAQ/status/2132044220357845220 (quoting @Ronny_MiniMax) and https://www.ithome.com/1/041/188.htm; tiers and usage multipliers https://platform.minimaxi.com/docs/m-plan/intro , https://platform.minimaxi.com/docs/m-plan/faq; DeepSeek official pay-as-you-go prices https://api-docs.deepseek.com/quick_start/pricing/ ; equal-money baseline in minimax-m31-flash-preview-cn-round1-2026-10-01.json and minimax-m-plan-deepseek-v41-flash-cn-round1-2026-12-13.json"
-    },
-    {
-      "zh": "DeepSeek V4.1 Flash（快照 1017，跑在 DeepInfer 上）自 2026-12-13 起并入 MiniMax M Plan Go（CN），只扣周额度、不占 5 小时窗口。按本项目 M Plan 的等额钱口径：M3 侧 6 亿 token × 混合价 0.0717 得月 worth，再除以 DeepSeek 96% 缓存混合价 0.01113（低谷）或 0.02226（高峰），得本行 38.652 亿/月（低谷）或 19.326 亿/月（高峰）。峰谷按官方 2× 分时。M Plan 内 API 价与 DeepSeek 刊例一致：低谷 0.003/0.15/0.60、高峰 0.006/0.30/1.20 每 MTok。社区同期周额度估算与本口径相差 2% 内（详见研究 JSON）。",
-      "en": "DeepSeek V4.1 Flash (snapshot 1017, served on DeepInfer) joins MiniMax M Plan Go (CN) from 2026-12-13, charging weekly quota only and not the 5-hour window. On the project M Plan equal-money basis: the M3 side 0.6B token x blended 0.0717 gives monthly worth, then divided by DeepSeek 96% cache blended 0.01113 (off-peak) or 0.02226 (peak) gives 3.8652B per month (off-peak) or 1.9326B per month (peak). Peak/off-peak uses the official 2x split. Inside M Plan the API price matches DeepSeek list: off-peak 0.003/0.15/0.60, peak 0.006/0.30/1.20 per MTok. The same-period community weekly estimate is within 2% of this basis (details in the research JSON)."
-    },
-    {
-      "zh": "DeepSeek V4.1 Flash（快照 1017，跑在 DeepInfer 上）自 2026-12-13 起并入 MiniMax M Plan Explore（CN），只扣周额度、不占 5 小时窗口。按本项目 M Plan 的等额钱口径：M3 侧 18 亿 token × 混合价 0.0717 得月 worth，再除以 DeepSeek 96% 缓存混合价 0.01113（低谷）或 0.02226（高峰），得本行 115.957 亿/月（低谷）或 57.978 亿/月（高峰）。峰谷按官方 2× 分时。M Plan 内 API 价与 DeepSeek 刊例一致：低谷 0.003/0.15/0.60、高峰 0.006/0.30/1.20 每 MTok。社区同期周额度估算与本口径相差 2% 内（详见研究 JSON）。",
-      "en": "DeepSeek V4.1 Flash (snapshot 1017, served on DeepInfer) joins MiniMax M Plan Explore (CN) from 2026-12-13, charging weekly quota only and not the 5-hour window. On the project M Plan equal-money basis: the M3 side 1.8B token x blended 0.0717 gives monthly worth, then divided by DeepSeek 96% cache blended 0.01113 (off-peak) or 0.02226 (peak) gives 11.5957B per month (off-peak) or 5.7978B per month (peak). Peak/off-peak uses the official 2x split. Inside M Plan the API price matches DeepSeek list: off-peak 0.003/0.15/0.60, peak 0.006/0.30/1.20 per MTok. The same-period community weekly estimate is within 2% of this basis (details in the research JSON)."
-    },
-    {
-      "zh": "DeepSeek V4.1 Flash（快照 1017，跑在 DeepInfer 上）自 2026-12-13 起并入 MiniMax M Plan Build（CN），只扣周额度、不占 5 小时窗口。按本项目 M Plan 的等额钱口径：M3 侧 72 亿 token × 混合价 0.0717 得月 worth，再除以 DeepSeek 96% 缓存混合价 0.01113（低谷）或 0.02226（高峰），得本行 463.827 亿/月（低谷）或 231.914 亿/月（高峰）。峰谷按官方 2× 分时。M Plan 内 API 价与 DeepSeek 刊例一致：低谷 0.003/0.15/0.60、高峰 0.006/0.30/1.20 每 MTok。社区同期周额度估算与本口径相差 2% 内（详见研究 JSON）。",
-      "en": "DeepSeek V4.1 Flash (snapshot 1017, served on DeepInfer) joins MiniMax M Plan Build (CN) from 2026-12-13, charging weekly quota only and not the 5-hour window. On the project M Plan equal-money basis: the M3 side 7.2B token x blended 0.0717 gives monthly worth, then divided by DeepSeek 96% cache blended 0.01113 (off-peak) or 0.02226 (peak) gives 46.3827B per month (off-peak) or 23.1914B per month (peak). Peak/off-peak uses the official 2x split. Inside M Plan the API price matches DeepSeek list: off-peak 0.003/0.15/0.60, peak 0.006/0.30/1.20 per MTok. The same-period community weekly estimate is within 2% of this basis (details in the research JSON)."
-    },
-    {
-      "zh": "DeepSeek V4.1 Flash（快照 1017，跑在 DeepInfer 上）自 2026-12-13 起并入 MiniMax M Plan Scale（CN），只扣周额度、不占 5 小时窗口。按本项目 M Plan 的等额钱口径：M3 侧 198 亿 token × 混合价 0.0717 得月 worth，再除以 DeepSeek 96% 缓存混合价 0.01113（低谷）或 0.02226（高峰），得本行 1275.526 亿/月（低谷）或 637.763 亿/月（高峰）。峰谷按官方 2× 分时。M Plan 内 API 价与 DeepSeek 刊例一致：低谷 0.003/0.15/0.60、高峰 0.006/0.30/1.20 每 MTok。社区同期周额度估算与本口径相差 2% 内（详见研究 JSON）。",
-      "en": "DeepSeek V4.1 Flash (snapshot 1017, served on DeepInfer) joins MiniMax M Plan Scale (CN) from 2026-12-13, charging weekly quota only and not the 5-hour window. On the project M Plan equal-money basis: the M3 side 19.8B token x blended 0.0717 gives monthly worth, then divided by DeepSeek 96% cache blended 0.01113 (off-peak) or 0.02226 (peak) gives 127.5526B per month (off-peak) or 63.7763B per month (peak). Peak/off-peak uses the official 2x split. Inside M Plan the API price matches DeepSeek list: off-peak 0.003/0.15/0.60, peak 0.006/0.30/1.20 per MTok. The same-period community weekly estimate is within 2% of this basis (details in the research JSON)."
-    },
-    {
-      "zh": "X @texhnogatsby 2026-12-12 满周 API 价值图 https://x.com/texhnogatsby/status/2132114864361374057 ：ChatGPT Plus 周 $159、Pro 100 周 $1590、Pro 200 周 $3285（GPT-6.3 Astra 3× 用量）；Wokey 实测周 ChatGPT Plus 2026-11-30~2026-12-07、ChatGPT Pro 2026-11-16~2026-11-23；OpenAI 称 GPT-6.3 Astra 用量约 3×；GPT-6.3 Astra 三段价 $8/$0.40/$40 per MTok，标准负载混合价 $0.788/MTok；证据 chatgpt-gpt63-astra-weekly-worth-2026-12-14.json、scores-aa-round7-2026-12-12.json",
-      "en": "X @texhnogatsby 2026-12-12 maxed-week API-worth chart https://x.com/texhnogatsby/status/2132114864361374057 : ChatGPT Plus $159/week, Pro 100 $1590/week, Pro 200 $3285/week (GPT-6.3 Astra 3x usage); Wokey measured weeks ChatGPT Plus 2026-11-30~2026-12-07, ChatGPT Pro 2026-11-16~2026-11-23; OpenAI says GPT-6.3 Astra usage about 3x; GPT-6.3 Astra three-part rates $8/$0.40/$40 per MTok, standard-workload blended price $0.788/MTok; evidence chatgpt-gpt63-astra-weekly-worth-2026-12-14.json, scores-aa-round7-2026-12-12.json"
-    },
-    {
-      "zh": "新增 8.071 亿：周 $159 × 4 周 = 月 $636 ÷ 标准负载混合价 $0.788/MTok（GPT-6.3 Astra 三段价 $8/$0.40/$40）；real = $0.024783/MTok。",
-      "en": "Added 807.1M: weekly $159 x 4 weeks = monthly $636 / standard-workload blended price $0.788/MTok (GPT-6.3 Astra three-part rates $8/$0.40/$40); real = $0.024783/MTok."
-    },
-    {
-      "zh": "新增 80.711 亿：周 $1590 × 4 周 = 月 $6360 ÷ $0.788/MTok；real = $0.012390/MTok。",
-      "en": "Added 8.0711B: weekly $1590 x 4 weeks = monthly $6360 / $0.788/MTok; real = $0.012390/MTok."
-    },
-    {
-      "zh": "新增 166.751 亿：周 $3285 × 4 周 = 月 $13140 ÷ $0.788/MTok；real = $0.011994/MTok。",
-      "en": "Added 16.6751B: weekly $3285 x 4 weeks = monthly $13140 / $0.788/MTok; real = $0.011994/MTok."
     }
   ]
 }
