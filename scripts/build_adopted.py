@@ -886,7 +886,11 @@ def opencode_go_rows() -> list[tuple]:
 # 额度按统一标准负载加权价换算：yi = 120 / blended(0.003, 0.15, 0.60) / 100 = 124.224 亿。
 OPENDESIGN_GO_DEEPSEEK_SOURCE = (
     "https://open-design.ai/pricing/ 与 https://open-design.ai/model-credits/ 官方 Design Plan 与 Model credits 规则；"
-    "100K stars 活动宣布 DeepSeek V4.1 Flash 额度翻倍至每月最高 $120"
+    "100K stars 活动宣布 DeepSeek V4.1 Flash 额度翻倍至每月最高 $120；"
+    "X 社区一手速测（2026-12-15，@tam5s5 与 @uU2md84FxJSPeq3）：$120 档已切换至 1214 版，实测约 250-300 tok/s；"
+    "@tam5s5：「120刀的1214目前接近280-300tps，220刀的基本100-120」；"
+    "@uU2md84FxJSPeq3：「120刀的有250+，220刀的100左右，还有现在，220的不是1214版本的。」；"
+    "截图 data/research/x-opendesign-speed-2026-12-15.png；详见 data/research/opendesign-speed-x-2026-12-15.json"
 )
 OPENDESIGN_GO_DEEPSEEK_NOTE = (
     "新增124.224亿：首月促销$8/常态月费$10（项目按常态$10收录）；基础月额度$60，针对 DeepSeek V4.1 Flash 专项2×翻倍至$120；"
@@ -898,7 +902,12 @@ OPENDESIGN_GO_DEEPSEEK_NOTE = (
 OPENDESIGN_GO_ECO_SOURCE = (
     "OpenDesign 官方 X @OpenDesignDevs 2026-11-06 发布贴（DeepSeek V4.1 Flash Eco on OpenDesign Go："
     "$220 monthly usage credits，首月 $8 之后 $10/mo，明示 27.5× 首月杠杆，定位非紧急任务）；"
-    "标价与 V4.1 Flash 同档，见 list-prices-deepseek-v41-eco-round1-2026-11-06.json"
+    "标价与 V4.1 Flash 同档，见 list-prices-deepseek-v41-eco-round1-2026-11-06.json；"
+    "X 社区一手速测（2026-12-15，@tam5s5 与 @uU2md84FxJSPeq3）：$220 档当前不是 1214 版本，实测约 100-120 tok/s"
+    "（$120 档已切换至 1214 版，约 250-300 tok/s）；"
+    "@tam5s5：「120刀的1214目前接近280-300tps，220刀的基本100-120」；"
+    "@uU2md84FxJSPeq3：「120刀的有250+，220刀的100左右，还有现在，220的不是1214版本的。」；"
+    "截图 data/research/x-opendesign-speed-2026-12-15.png；详见 data/research/opendesign-speed-x-2026-12-15.json"
 )
 OPENDESIGN_GO_ECO_NOTE = (
     "新增227.743亿：月费常态 $10（首月 $8 为促销，不采用）；月额度 $220 为官方明示的 DeepSeek V4.1 Flash Eco 专项额度；"

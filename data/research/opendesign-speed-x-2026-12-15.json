@@ -1,0 +1,47 @@
+{
+  "collectedAt": "2026-12-15",
+  "capturedAt": "2026-12-15 16:04-16:05 CST",
+  "method": "Manual capture of two public X/Twitter replies from the user-provided screenshot; screenshot archived in the repo as data/research/x-opendesign-speed-2026-12-15.png. Community observations of OpenDesign Go usage-speed tiers; research-only, no adopted allowance or price changed.",
+  "screenshot": "data/research/x-opendesign-speed-2026-12-15.png",
+  "sources": [
+    {
+      "platform": "X",
+      "authorName": "Jason",
+      "authorHandle": "@tam5s5",
+      "date": "2026-12-15",
+      "replyContext": "Replying to @Yamagamimirai @uU2md84FxJSPeq3 and 2 others",
+      "quote": "120刀的1214目前接近280-300tps，220刀的基本100-120",
+      "coreClaim": "$120 tier (OpenDesign Go Official API) runs the 1214 version at close to 280-300 tps; $220 tier (OpenDesign Go Self-hosted Eco) is basically 100-120 tok/s."
+    },
+    {
+      "platform": "X",
+      "authorName": "PaiPai wj",
+      "authorHandle": "@uU2md84FxJSPeq3",
+      "date": "2026-12-15",
+      "replyContext": "Replying to @Yamagamimirai @tam5s5 and 2 others",
+      "quote": "120刀的有250+，220刀的100左右，还有现在，220的不是1214版本的。",
+      "coreClaim": "$120 tier is 250+ tok/s; $220 tier is around 100 tok/s and is currently NOT the 1214 version."
+    }
+  ],
+  "conclusions": {
+    "tier_120": {
+      "planId": "opendesign_go",
+      "planName": "OpenDesign Go (Official API)",
+      "model": "deepseek-v4.1-flash",
+      "monthlyAllowanceUsd": 120,
+      "version": "1214",
+      "speedTokPerSec": "250-300",
+      "notes": "@tam5s5 reports close to 280-300 tps; @uU2md84FxJSPeq3 reports 250+."
+    },
+    "tier_220": {
+      "planId": "opendesign_go",
+      "planName": "OpenDesign Go (Self-hosted Eco)",
+      "model": "deepseek-v4.1-flash-eco",
+      "monthlyAllowanceUsd": 220,
+      "version": "not 1214 currently",
+      "speedTokPerSec": "about 100-120",
+      "notes": "@tam5s5 reports basically 100-120; @uU2md84FxJSPeq3 reports around 100 and states the $220 tier is not the 1214 version currently."
+    }
+  },
+  "adoptionStatus": "Research-only community speed-test evidence appended to the opendesign_go source strings. No adopted price/allowance changed; the project has no structured speed/version field for subscription points, and the served model identity remains deepseek-v4.1-flash / deepseek-v4.1-flash-eco."
+}
