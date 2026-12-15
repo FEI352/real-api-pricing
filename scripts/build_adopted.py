@@ -818,6 +818,15 @@ OPENCODE_GO_DEEPSEEK_SOURCE = (
     "https://opencode.ai/docs/go/ 官方每模型 Usage 与三段价格；"
     "opencode-go-deepseek-round7-2026-09-30.json"
 )
+# danger-approved: editing existing real-api-pricing pipeline file (maintainer telemetry speed source/note)
+OPENCODE_GO_DEEPSEEK_V41_SOURCE = (
+    "https://opencode.ai/docs/go/ 官方每模型 Usage 与三段价格；"
+    "opencode-go-deepseek-round7-2026-09-30.json；"
+    "维护者控制台大样本实测截图（2026-12-15）：OpenCode Go 122 token/秒、首字 4.5 秒、"
+    "2,219 次计时（2,598 个请求、5.92 亿 tokens、$6.84、命中率 97.62%、占比 54%）；"
+    "截图 data/research/maintainer-speed-opencode-opendesign-2026-12-15.png；"
+    "详见 data/research/opencode-opendesign-speed-measured-2026-12-15.json"
+)
 OPENCODE_GO_GLM53_SOURCE = (
     "https://opencode.ai/console/go 与 https://opencode.ai/inference/go/v1/models 官方每模型 Usage 与三段价（2026-12-03 实测确认常态 $200）；"
     "opencode-go-glm53-boost-round1-2026-11-19.json"
@@ -833,12 +842,18 @@ OPENCODE_GO_NOTES = {
         "kept distinct from the previously adopted preview model. Per-model allowances "
         "cannot be added. Evidence: opencode-go-minimax-m31-flash-round1-2026-10-23.json"
     ),
+    # danger-approved: editing existing real-api-pricing pipeline file (maintainer telemetry speed source/note)
     "deepseek-v4.1-flash": (
         "62.112→103.52亿：模型月Usage $100 ÷ 统一标准负载加权价（2026-10-20 官网 Monthly limit $60→$80 后，"
         "2026-11-06 用户控制台实测、2026-12-13 models API monthly_usage 复核为 $100；$10 订阅换 $100 额度＝10×；"
         "共享月池$60已从文档移除，每模型月额度单独计）；"
         "官网闲时 cached/input/output=$0.003/$0.15/$0.60，高峰2×。估算请求216,670/月。"
-        "官网 Model ID 为 deepseek-v4.1-flash。官方请求数仅作交叉检查，不作为额度主值；同套餐各模型额度不可相加"
+        "官网 Model ID 为 deepseek-v4.1-flash。官方请求数仅作交叉检查，不作为额度主值；同套餐各模型额度不可相加；"
+        "维护者控制台大样本实测（2026-12-15）：122 token/秒、首字 4.5 秒、2,219 次计时"
+        "（2,598 个请求、5.92 亿 tokens、$6.84、命中率 97.62%、占比 54%）；"
+        "站点 TPS/任务用时按该实测覆盖 OpenRouter 别名值；"
+        "详见 data/research/opencode-opendesign-speed-measured-2026-12-15.json；"
+        "截图 data/research/maintainer-speed-opencode-opendesign-2026-12-15.png"
     ),
     "glm-5.3": (
         "促销期16.171亿（$500，至11-22）→6.468亿（$200常设）：模型月Usage $200 ÷ 统一标准负载加权价 $0.3092（2026-12-03 models API 与落地页确认 Go $200 / Plus $400 / Teams $205）；"
@@ -864,6 +879,9 @@ def opencode_go_rows() -> list[tuple]:
             source = "https://opencode.ai/console/go ; https://opencode.ai/inference/go/v1/models ; https://opencode.ai/docs/console/go"
         elif model == "minimax-m3.1-flash":
             source = "https://opencode.ai/v2/docs/console/go/"
+        elif model == "deepseek-v4.1-flash":
+            # danger-approved: editing existing real-api-pricing pipeline file (maintainer telemetry speed source/note)
+            source = OPENCODE_GO_DEEPSEEK_V41_SOURCE
         elif model.startswith("deepseek-"):
             source = OPENCODE_GO_DEEPSEEK_SOURCE
         else:
@@ -884,21 +902,32 @@ def opencode_go_rows() -> list[tuple]:
 # 官方证据：https://open-design.ai/pricing/ 与 https://open-design.ai/model-credits/
 # 7天窗口上限 $30（基础 $15），5小时窗口上限 $10（基础 $5）；首月 $8，续费 $10/月（收录按常态 $10，在备注注明首月 $8）。
 # 额度按统一标准负载加权价换算：yi = 120 / blended(0.003, 0.15, 0.60) / 100 = 124.224 亿。
+# danger-approved: editing existing real-api-pricing pipeline file (maintainer telemetry speed source/note)
 OPENDESIGN_GO_DEEPSEEK_SOURCE = (
     "https://open-design.ai/pricing/ 与 https://open-design.ai/model-credits/ 官方 Design Plan 与 Model credits 规则；"
     "100K stars 活动宣布 DeepSeek V4.1 Flash 额度翻倍至每月最高 $120；"
     "X 社区一手速测（2026-12-15，@tam5s5 与 @uU2md84FxJSPeq3）：$120 档已切换至 1214 版，实测约 250-300 tok/s；"
     "@tam5s5：「120刀的1214目前接近280-300tps，220刀的基本100-120」；"
     "@uU2md84FxJSPeq3：「120刀的有250+，220刀的100左右，还有现在，220的不是1214版本的。」；"
-    "截图 data/research/x-opendesign-speed-2026-12-15.png；详见 data/research/opendesign-speed-x-2026-12-15.json"
+    "截图 data/research/x-opendesign-speed-2026-12-15.png；详见 data/research/opendesign-speed-x-2026-12-15.json；"
+    "维护者控制台大样本实测截图（2026-12-15，用户确认该 Open Design 行对应本 Official API $120 档）："
+    "225 token/秒、首字 2.9 秒、1,708 次计时（2,194 个请求、4.32 亿 tokens、$4.09、命中率 97.79%、占比 39%），"
+    "较 X 社区 250-300 tok/s 估测更保守、以大样本实测为准；"
+    "截图 data/research/maintainer-speed-opencode-opendesign-2026-12-15.png；"
+    "详见 data/research/opencode-opendesign-speed-measured-2026-12-15.json"
 )
 OPENDESIGN_GO_DEEPSEEK_NOTE = (
     "新增124.224亿：首月促销$8/常态月费$10（项目按常态$10收录）；基础月额度$60，针对 DeepSeek V4.1 Flash 专项2×翻倍至$120；"
     "**官方 API 通道**（不是自建推理）；官网闲时三段价 cached/input/output=$0.003/$0.15/$0.60；按统一标准负载加权价折算；"
-    "官方预估 145600 请求/7天（582400/月）作为交叉校验。5小时窗口硬顶$10，7天窗口硬顶$30，同套餐各模型额度不可相加"
+    "官方预估 145600 请求/7天（582400/月）作为交叉校验。5小时窗口硬顶$10，7天窗口硬顶$30，同套餐各模型额度不可相加；"
+    "维护者控制台大样本实测（2026-12-15）：225 token/秒、首字 2.9 秒、1,708 次计时"
+    "（2,194 个请求、4.32 亿 tokens、$4.09、命中率 97.79%、占比 39%）；"
+    "站点 TPS/任务用时按该实测覆盖 OpenRouter 别名值；"
+    "详见 data/research/opencode-opendesign-speed-measured-2026-12-15.json"
 )
 
 
+# danger-approved: editing existing real-api-pricing pipeline file (maintainer telemetry speed source/note)
 OPENDESIGN_GO_ECO_SOURCE = (
     "OpenDesign 官方 X @OpenDesignDevs 2026-11-06 发布贴（DeepSeek V4.1 Flash Eco on OpenDesign Go："
     "$220 monthly usage credits，首月 $8 之后 $10/mo，明示 27.5× 首月杠杆，定位非紧急任务）；"
@@ -907,12 +936,21 @@ OPENDESIGN_GO_ECO_SOURCE = (
     "（$120 档已切换至 1214 版，约 250-300 tok/s）；"
     "@tam5s5：「120刀的1214目前接近280-300tps，220刀的基本100-120」；"
     "@uU2md84FxJSPeq3：「120刀的有250+，220刀的100左右，还有现在，220的不是1214版本的。」；"
-    "截图 data/research/x-opendesign-speed-2026-12-15.png；详见 data/research/opendesign-speed-x-2026-12-15.json"
+    "截图 data/research/x-opendesign-speed-2026-12-15.png；详见 data/research/opendesign-speed-x-2026-12-15.json；"
+    "维护者控制台大样本实测截图（2026-12-15）中的「Open Design」行（225 token/秒、首字 2.9 秒、1,708 次计时）"
+    "经用户确认对应 Official API $120 档，不适用于本 Self-hosted Eco $220 档；"
+    "Eco 无控制台实测行，与 OpenCode Go 同档（约 100-122 tok/s），"
+    "站点 TPS 覆盖按 X 社区区间 100-120 tok/s 中值 110 tok/s 估算（首字按同档 4.5 秒代理，标注为社区估算，待实测校准）；"
+    "截图 data/research/maintainer-speed-opencode-opendesign-2026-12-15.png；"
+    "详见 data/research/opencode-opendesign-speed-measured-2026-12-15.json"
 )
 OPENDESIGN_GO_ECO_NOTE = (
     "新增227.743亿：月费常态 $10（首月 $8 为促销，不采用）；月额度 $220 为官方明示的 DeepSeek V4.1 Flash Eco 专项额度；"
     "按官网闲时三段价 cached/input/output=$0.003/$0.15/$0.60 与项目统一标准负载折算（混合价 $0.00966/MTok）；"
-    "**自建推理通道**，与同一套餐下的「Official API」是两条并行通道，不是新旧替代关系，两者不可直接比较；Eco 与 V4.1 Flash 同权重同价，差别在推理速度（官方定位非紧急任务），额度更高不等于单位算力更便宜"
+    "**自建推理通道**，与同一套餐下的「Official API」是两条并行通道，不是新旧替代关系，两者不可直接比较；Eco 与 V4.1 Flash 同权重同价，差别在推理速度（官方定位非紧急任务），额度更高不等于单位算力更便宜；"
+    "维护者控制台大样本实测的 225 token/秒行对应 Official API $120 档，不适用于 Eco；"
+    "Eco 无控制台实测行，TPS 按 X 社区 100-120 tok/s 区间中值 110 tok/s 估算（首字按同档 4.5 秒代理），标注为社区估算；"
+    "详见 data/research/opencode-opendesign-speed-measured-2026-12-15.json"
 )
 
 

@@ -2046,7 +2046,32 @@ function Details({
                         </dd>
                       </>
                     )}
-                    {speedDetail?.source === "openrouter" && speedDetail.tokens_per_task != null && (
+                    {(speedDetail?.source === "maintainer_measured" ||
+                      speedDetail?.source === "community_estimate") && (
+                      <>
+                        <dt>
+                          {t("Measured sample / TTFT / cache hit", "实测样本 / 首字 / 缓存命中")}
+                        </dt>
+                        <dd>
+                          {speedDetail.source === "maintainer_measured"
+                            ? `${number(speedDetail.timed_requests ?? null, lang, 0)} ${t("timed", "次计时")} / ${number(speedDetail.requests ?? null, lang, 0)} ${t("reqs", "请求")}`
+                            : `${t("community range", "社区区间")} ${speedDetail.tps_range?.join("–") ?? "—"} tok/s`}
+                          {speedDetail.ttft_s != null
+                            ? ` · ${t("TTFT", "首字")} ${number(speedDetail.ttft_s, lang, 1)}s`
+                            : ""}
+                          {speedDetail.cache_hit_rate_pct != null
+                            ? ` · ${t("cache hit", "命中率")} ${number(speedDetail.cache_hit_rate_pct, lang, 2)}%`
+                            : ""}
+                          {speedDetail.source === "community_estimate" && speedDetail.ttft_basis
+                            ? ` (${t("TTFT tier proxy estimate", "首字按同档代理估算")})`
+                            : ""}
+                        </dd>
+                      </>
+                    )}
+                    {(speedDetail?.source === "openrouter" ||
+                      speedDetail?.source === "maintainer_measured" ||
+                      speedDetail?.source === "community_estimate") &&
+                      speedDetail.tokens_per_task != null && (
                       <>
                         <dt>{t("Task time formula", "用时计算拆解")}</dt>
                         <dd>
@@ -2067,6 +2092,16 @@ function Details({
                       </>
                     )}
                   </dl>
+                  {(speedDetail?.source === "maintainer_measured" ||
+                    speedDetail?.source === "community_estimate") &&
+                    (speedDetail.evidence || speedDetail.screenshot) && (
+                      <p className="original-text">
+                        {t("Speed evidence: ", "速度证据：")}
+                        {[speedDetail.evidence, speedDetail.screenshot]
+                          .filter(Boolean)
+                          .join(" · ")}
+                      </p>
+                    )}
                   {speedDetail?.source === "openrouter" && (speedDetail.or_url || orEndpoints.length > 0) && (
                     <details className="evidence-fold" open>
                       <summary>

@@ -89,6 +89,8 @@ test("Packed website mappings restore every original field without data loss", (
   const raw = JSON.parse(readFileSync(new URL("../../derived/benchmark-points.json", import.meta.url), "utf8"));
   // Website-only display fields (translations, provenance inherited from the
   // shared configuration) are added on top of the original mapping records.
+  // Per-point measured-speed overrides (speed_source / speed_detail) are part of
+  // the raw mapping schema and are kept on both sides when present.
   const unpacked = data.mappings.map(
     ({
       source_en: _se,
@@ -98,8 +100,6 @@ test("Packed website mappings restore every original field without data loss", (
       board_label: _b,
       record_note_zh: _rz,
       record_note_en: _re,
-      speed_source: _ss,
-      speed_detail: _sd,
       ...m
     }) => m,
   );
@@ -107,8 +107,11 @@ test("Packed website mappings restore every original field without data loss", (
   // in <10ms instead of triggering Node assert's O(N^2) Myers diff on 3700+ rows.
   assert.equal(unpacked.length, raw.length);
   for (let i = 0; i < raw.length; i++) {
+    const actual = { ...unpacked[i] };
+    if (!Object.prototype.hasOwnProperty.call(raw[i], "speed_source")) delete actual.speed_source;
+    if (!Object.prototype.hasOwnProperty.call(raw[i], "speed_detail")) delete actual.speed_detail;
     assert.deepEqual(
-      unpacked[i],
+      actual,
       raw[i],
       `mapping[${i}] (${unpacked[i]?.point_id ?? "?"} / ${unpacked[i]?.configuration_id ?? "?"})`,
     );

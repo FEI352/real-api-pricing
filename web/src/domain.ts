@@ -337,6 +337,12 @@ export function speedSourceShortLabel(
   if (src === "antigravity_measured") {
     return lang === "zh" ? "Antigravity 实测" : "Antigravity measured";
   }
+  if (src === "maintainer_measured") {
+    return lang === "zh" ? "维护者控制台实测" : "Maintainer telemetry";
+  }
+  if (src === "community_estimate") {
+    return lang === "zh" ? "X 社区估算" : "X community estimate";
+  }
   if (src === "reference_fallback") {
     return lang === "zh" ? "参考兜底" : "Reference fallback";
   }

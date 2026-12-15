@@ -9,7 +9,8 @@ from __future__ import annotations
 import csv
 import json
 from pathlib import Path
-from benchmark_configs import configuration, candidates, routed_board, score_fields, alias_for
+# danger-approved: editing existing real-api-pricing pipeline file (maintainer telemetry speed override)
+from benchmark_configs import configuration, candidates, routed_board, score_fields, alias_for, measured_speed_overrides
 from build_adopted import OPENCODE_GO_MODELS, COMMAND_CODE_GOAT_MODELS
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -318,6 +319,60 @@ def audit_price_divergence(scores: list[dict], curated: dict[str, dict]) -> list
     return audit
 
 
+# danger-approved: editing existing real-api-pricing pipeline file (maintainer telemetry speed override)
+def _with_measured_speed(fields, option, override):
+    """Apply a point-level console-measured speed override without mutating shared configurations."""
+    if not override or option is None:
+        return fields
+    detail = option.get("speed_detail") or {}
+    tokens = detail.get("tokens_per_task")
+    tps = round(float(override["tps"]), 1)
+    ttft = float(override["ttft_seconds"])
+    out = dict(fields)
+    out["output_speed_tps"] = tps
+    generation = tokens / tps if isinstance(tokens, (int, float)) else None
+    task_time = round(ttft + generation, 2) if generation is not None else None
+    if task_time is not None:
+        out["response_time_seconds"] = task_time
+    kind = override.get("kind", "measured")
+    source = "maintainer_measured" if kind == "measured" else "community_estimate"
+    out["speed_source"] = source
+    speed_detail = {
+        "source": source,
+        "collected_at": override.get("measured_at"),
+        "evidence": override.get("evidence"),
+        "screenshot": override.get("screenshot"),
+        "p50_tps": tps,
+        "p50_latency_ms": round(ttft * 1000, 1),
+        "ttft_s": ttft,
+        "tokens_per_task": tokens,
+        "tokens_source": detail.get("tokens_source"),
+        "reasoning_tokens": detail.get("reasoning_tokens"),
+        "answer_tokens": detail.get("answer_tokens"),
+        "generation_s": round(generation, 2) if generation is not None else None,
+        "task_time_s": task_time,
+        "timed_requests": override.get("timed_requests"),
+        "requests": override.get("requests"),
+        "tokens": override.get("tokens"),
+        "tokens_label": override.get("tokens_label"),
+        "cost_usd": override.get("cost_usd"),
+        "cache_hit_rate_pct": override.get("cache_hit_rate_pct"),
+        "share_pct": override.get("share_pct"),
+        "baseline_openrouter": {
+            "p50_tps": detail.get("p50_tps"),
+            "p50_latency_ms": detail.get("p50_latency_ms"),
+            "task_time_s": detail.get("task_time_s"),
+            "or_provider": detail.get("or_provider"),
+        } if detail else None,
+    }
+    if kind != "measured":
+        speed_detail["tps_range"] = override.get("tps_range")
+        speed_detail["ttft_basis"] = override.get("ttft_basis")
+        speed_detail["community_evidence"] = override.get("community_evidence")
+    out["speed_detail"] = speed_detail
+    return out
+
+
 def main() -> None:
     scores = load_scores()
     list_prices = load_list_prices(scores)
@@ -331,8 +386,10 @@ def main() -> None:
             for b in archive["boards"]:
                 boards_meta.setdefault(b["boardId"], b)
 
+    # danger-approved: editing existing real-api-pricing pipeline file (maintainer telemetry speed override)
     points, configuration_points = [], []
     cross_model: list[dict] = []
+    speed_overrides = measured_speed_overrides()
     with (DATA / "adopted.csv").open(encoding="utf-8-sig") as f:
         for r in csv.DictReader(f):
             model = r["served_model"]
@@ -357,6 +414,8 @@ def main() -> None:
                 data_date=r.get("data_date") or None, data_date_kind=r.get("data_date_kind") or None,
                 data_date_from=r.get("data_date_from") or None,
             )
+            # danger-approved: editing existing real-api-pricing pipeline file (maintainer telemetry speed override)
+            override = speed_overrides.get(p["id"])
             for b in BOARDS:
                 # 渠道别名按榜启用（见 benchmark_configs.ALIAS_BOARDS）；未启用榜 alias 为 None。
                 alias = alias_for(model, b)
@@ -365,7 +424,10 @@ def main() -> None:
                 selected = max(options, key=lambda s: s["score"], default=None)
                 p[f"{b}__selection"] = "highest_archived_reference" if selected else None
                 p[f"{b}__configuration_count"] = len(options)
-                for field, value in score_fields(selected, model).items():
+                selected_fields = _with_measured_speed(score_fields(selected, model), selected, override)
+                for field, value in selected_fields.items():
+                    if field in ("speed_source", "speed_detail"):
+                        continue  # point summary keeps its existing flat schema; mappings carry the override detail
                     p[f"{b}__{field}"] = value
                 # 跨模型价差报告（informational）：点的 model 与选中配置的 model 不同时，
                 # 配置的 AA 价来自另一个模型的价目（如 muse-spark-1.3 的 $1.25/$4.25 vs
@@ -386,7 +448,9 @@ def main() -> None:
                                     else "consistent"),
                         ))
                 for option in options:
-                    configuration_points.append(dict(point_id=p["id"], board=b, **score_fields(option, model)))
+                    # danger-approved: editing existing real-api-pricing pipeline file (maintainer telemetry speed override)
+                    option_fields = _with_measured_speed(score_fields(option, model), option, override)
+                    configuration_points.append(dict(point_id=p["id"], board=b, **option_fields))
             points.append(p)
 
     OUT.mkdir(exist_ok=True)

@@ -84,6 +84,62 @@ def or_tasktime():
         _OR_TASKTIME_CACHE["stamp"] = stamp
     return _OR_TASKTIME_CACHE.get("data", {})
 
+
+# danger-approved: editing existing real-api-pricing pipeline file (maintainer telemetry speed override)
+# 维护者控制台大样本实测（按点位覆盖 TPS / 首字 / 任务用时）。
+# 证据：data/research/opencode-opendesign-speed-measured-2026-12-15.json
+# （rows = 控制台实测；communityEstimate = 带明确标注的社区区间估算）。
+# 只覆盖点位 / mapping 的展示速度字段；共享的 benchmark configuration 保持不变，
+# 因此 verify_benchmark_configs 的 configurations == expected 校验不受影响。
+MEASURED_SPEED_FILE = "opencode-opendesign-speed-measured-2026-12-15.json"
+_MEASURED_SPEED_CACHE = {}
+
+
+def measured_speed_overrides():
+    """point_id -> measured/estimate speed override; cached by file mtime."""
+    path = RESEARCH / MEASURED_SPEED_FILE
+    if not path.exists():
+        return {}
+    stamp = path.stat().st_mtime
+    if _MEASURED_SPEED_CACHE.get("stamp") != stamp:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        out = {}
+        for row in data.get("rows", []):
+            if row.get("kind") == "measured" and row.get("pointId"):
+                out[row["pointId"]] = {
+                    "kind": "measured",
+                    "tps": float(row["tps"]),
+                    "ttft_seconds": float(row["ttftSeconds"]),
+                    "timed_requests": row.get("timedRequests"),
+                    "requests": row.get("requests"),
+                    "tokens": row.get("tokens"),
+                    "tokens_label": row.get("tokensLabel"),
+                    "cost_usd": row.get("costUsd"),
+                    "cache_hit_rate_pct": row.get("cacheHitRatePct"),
+                    "share_pct": row.get("sharePct"),
+                    "measured_at": data.get("collectedAt"),
+                    "evidence": f"data/research/{MEASURED_SPEED_FILE}",
+                    "screenshot": data.get("screenshot"),
+                }
+        est = data.get("communityEstimate")
+        if isinstance(est, dict) and est.get("pointId"):
+            out[est["pointId"]] = {
+                "kind": "community_estimate",
+                "tps": float(est["tps"]),
+                "ttft_seconds": float(est["ttftSeconds"]),
+                "tps_range": est.get("tpsRange"),
+                "ttft_basis": est.get("ttftBasis"),
+                "measured_at": data.get("collectedAt"),
+                "evidence": f"data/research/{MEASURED_SPEED_FILE}",
+                "community_evidence": est.get("evidence"),
+                "screenshot": est.get("screenshot"),
+            }
+        _MEASURED_SPEED_CACHE.clear()
+        _MEASURED_SPEED_CACHE["stamp"] = stamp
+        _MEASURED_SPEED_CACHE["data"] = out
+    return _MEASURED_SPEED_CACHE["data"]
+
+
 # AA 自家 harness（agentHarness=Artificial Analysis）跑的 TB4 与 tbench.ai 官方榜分开计分：
 # 同一套题、不同 agent 配置，两边分数不可互换（实测对拍中位差 ~2.6 分，Grok 4.7 差 11.8）。
 AA_TB4_BOARD = "aa_terminal_bench_4"

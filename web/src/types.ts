@@ -84,6 +84,26 @@ export interface SpeedDetail {
   task_time_s?: number | null;
   archive?: string | null;
   tps?: number | null;
+  /** Console telemetry (maintainer measured) or community-estimate speed fields. */
+  ttft_s?: number | null;
+  evidence?: string | null;
+  screenshot?: string | null;
+  timed_requests?: number | null;
+  requests?: number | null;
+  tokens?: number | null;
+  tokens_label?: string | null;
+  cost_usd?: number | null;
+  cache_hit_rate_pct?: number | null;
+  share_pct?: number | null;
+  tps_range?: number[] | null;
+  ttft_basis?: string | null;
+  community_evidence?: string | null;
+  baseline_openrouter?: {
+    p50_tps?: number | null;
+    p50_latency_ms?: number | null;
+    task_time_s?: number | null;
+    or_provider?: string | null;
+  } | null;
   endpoints?: SpeedEndpoint[];
 }
 export interface Configuration {
