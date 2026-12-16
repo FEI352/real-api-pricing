@@ -53,6 +53,21 @@ def effort_of(label: str) -> str | None:
     return m.group(1).lower() if m else None
 
 
+# danger-approved: editing existing real-api-pricing pipeline file (AA v5.0.2 TB4.1 support + board label)
+def tb4_of(row: dict) -> tuple[float | None, str | None]:
+    """AA v5.0.2+ moved the AA-harness Terminal-Bench metric to 4.1
+    (`scores["terminalbench-4-1"]`); older payloads carry top-level `terminalBench40`
+    or `scores["terminalbench-4-0"]`. Prefer 4.1 when present, else fall back to 4.0."""
+    scores = row.get("scores") or {}
+    if scores.get("terminalbench-4-1") is not None:
+        return scores["terminalbench-4-1"], "4.1"
+    if row.get("terminalBench40") is not None:
+        return row["terminalBench40"], "4.0"
+    if scores.get("terminalbench-4-0") is not None:
+        return scores["terminalbench-4-0"], "4.0"
+    return None, None
+
+
 def resolve_prior(name: str) -> Path:
     p = Path(name)
     if p.is_file():
@@ -176,6 +191,8 @@ def main() -> int:
         model = slug_map.get(r["slug"])
         if not model or r.get("intelligenceIndex") is None:
             continue
+        # danger-approved: editing existing real-api-pricing pipeline file (AA v5.0.2 TB4.1 support)
+        tb4_val, tb4_ver = tb4_of(r)
         sec = {
             "configurationRank": rank[r["slug"]],
             "costPerTaskUsd": (round(r["intelligenceIndexCostPerTask"], 4)
@@ -188,7 +205,8 @@ def main() -> int:
             "deprecated": r.get("deprecated"),
             "modelCreatorName": r.get("modelCreatorName"),
             "effort": effort_of(r.get("shortName") or r["name"]),
-            "terminalBench40": r.get("terminalBench40") if r.get("terminalBench40") is not None else (r.get("scores") or {}).get("terminalbench-4-0"),
+            "terminalBench40": tb4_val,
+            "terminalBenchVersion": tb4_ver,
             "scicode": r.get("scicode"),
             "hle": r.get("hle"),
             # AA 载荷自带的三段价，纯附加字段：benchmark_configs.configuration() 用它算
@@ -210,7 +228,8 @@ def main() -> int:
     tb = 0
     for r in payload:
         model = slug_map.get(r["slug"])
-        tb4_val = r.get("terminalBench40") if r.get("terminalBench40") is not None else (r.get("scores") or {}).get("terminalbench-4-0")
+        # danger-approved: editing existing real-api-pricing pipeline file (AA v5.0.2 TB4.1 support)
+        tb4_val, tb4_ver = tb4_of(r)
         if not model or tb4_val is None:
             continue
         scores.append({
@@ -223,9 +242,10 @@ def main() -> int:
                 "reasoningEffort": effort_of(r.get("shortName") or r["name"]),
                 "slug": r["slug"], "shortName": r.get("shortName") or r["name"],
                 "terminalBench40Fraction": tb4_val,
+                "terminalBenchVersion": tb4_ver,
             },
             "source": args.models_url, "checkedAt": args.collected_at,
-            "note": "AA 自家 harness 独立实测的 Terminal-Bench 4.0（models 榜载荷 terminalBench40 字段，fraction×100）；与 tbench.ai 官方榜分开计分。",
+            "note": f"AA 自家 harness 独立实测的 Terminal-Bench {tb4_ver or '4.x'}（models 榜载荷 scores.terminalbench-4-1 优先、缺失回退 terminalBench40/4.0，fraction×100）；与 tbench.ai 官方榜分开计分。",
         })
         tb += 1
     print(f"curated tb4 rows: {tb}", file=sys.stderr)
@@ -299,16 +319,18 @@ def main() -> int:
             "mappingRule": "沿用 prior 快照的 slug 与 hostModelSlug 映射；新增项见 mappingAdditions，仅精确同名匹配，不做近似。",
             "mappingAdditions": {"intelligenceSlug": new_slugs, "codingHost": new_hosts, "inheritedFiles": inherited},
         },
+        # danger-approved: editing existing real-api-pricing pipeline file (AA v5.0.2 board labels + TB4.1)
         "boards": [
-            {"boardId": "aa_intelligence_index", "name": "Artificial Analysis Intelligence Index v5.0.1",
+            {"boardId": "aa_intelligence_index", "name": "Artificial Analysis Intelligence Index v5.0.2",
              "url": args.models_url, "metric": "Intelligence Index", "snapshotDate": args.collected_at,
              "note": f"Fresh download {args.collected_at}; scores from public HTML RSC embedded model payload; page UI rounds to integer."},
-            {"boardId": "aa_coding_agent_index", "name": "Artificial Analysis Coding Agent Index v1.5",
+            # danger-approved: editing existing real-api-pricing pipeline file (AA Coding Agent Index v2.1 label)
+            {"boardId": "aa_coding_agent_index", "name": "Artificial Analysis Coding Agent Index v2.1",
              "url": args.agents_url, "metric": "Coding Agent Index", "snapshotDate": args.collected_at,
              "note": f"Fresh download {args.collected_at}; {len(agents)} configurations."},
-            {"boardId": "aa_terminal_bench_4", "name": "Terminal-Bench 4.0 (AA)", "url": args.models_url,
+            {"boardId": "aa_terminal_bench_4", "name": "Terminal-Bench 4.1 (AA)", "url": args.models_url,
              "metric": "Resolution Rate %", "snapshotDate": args.collected_at,
-             "note": "AA 自家 harness 独立实测的 Terminal-Bench 4.0：取 models 榜载荷 terminalBench40 字段（fraction×100）；与 tbench.ai 官方榜分开计分。"},
+             "note": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（AA v5.0.2 起；取 models 榜载荷 scores.terminalbench-4-1，缺失回退 terminalBench40/4.0，fraction×100）；与 tbench.ai 官方榜分开计分。"},
         ],
         "scores": scores,
         "unmappedPublicRows": {"aa_coding_agent_index": unmatched},

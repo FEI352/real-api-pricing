@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-16",
+  "probeDate": "2026-12-16",
+  "checkedDate": "2026-12-16",
+  "checkedAt": "2026-12-16T09:20:00+08:00",
+  "collectedAt": "2026-12-16T09:20:00+08:00",
+  "scannedAt": "2026-12-16T09:20:00+08:00",
+  "collector": "Worker-Search (real-api-pricing automated daily sync agent team)",
+  "scope": "evidence-only; no adopted values modified",
+  "inheritFrom": "probe-search-2026-12-15.json",
+  "notes": "只收集证据，未改动任何 adopted.csv / derived / 采用值。",
+
+  "sourcesChecked": [
+    {
+      "id": "AA_DeepSeek_V41_Flash_1214_page",
+      "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+      "fetched": "2026-12-16 fetchweb live",
+      "findings": [
+        "DeepSeek V4.1 Flash 1214 (Max) 现已在 AA Intelligence Index v5.0.2 上有分：41（页面显著展示 '41'），开放权重合计 #2 / 38，仅次于 Kimi K3.1 Pro。",
+        "lead 所称 40.64 应为未四舍五入原始值；AA 展示为 41。二者不矛盾，采用值不得据此改动，仅供核对。",
+        "指标：#23/35 性能（TTFT 25.70s，output 235 tok/s，14.7 min/task）；#18/36 成本（in $0.30 / out $1.20，cache discount 98%，$0.86 cost/task）；#37/38 冗长度（208k output tokens/task，极冗长）。",
+        "技术规格：552B total / 16B active MoE，1M context，MIT，HuggingFace deepseek-ai/DeepSeek-V4.1-Flash-1214，支持 text+image 输入。",
+        "AA 指数仍为 v5.0.2（9 evals 含 Terminal-Bench 4.1、Terminal-Bench-Science 0.1）。"
+      ]
+    },
+    {
+      "id": "AA_changelog_and_home",
+      "url": "https://artificialanalysis.ai/changelog + https://artificialanalysis.ai/",
+      "fetched": "2026-12-16 search snippets live",
+      "findings": [
+        "Changelog 15 Dec：'New language model evaluation · 15 Dec DeepSeek V4.1 Flash 1214 (Max)' —— 即 1214 是 12-15 才正式上榜（12-15 探针当时尚未出分）。",
+        "Changelog 15 Dec 另有文章 'NVIDIA's Nemotron 3.5 Decision lands on the open weights Decision Index frontier'。",
+        "无证据显示 AA Intelligence Index 版本变更（仍 v5.0.2），无 v5.0.3。"
+      ]
+    },
+    {
+      "id": "DeepSeek_api_pricing_docs",
+      "url": "https://api-docs.deepseek.com/quick_start/pricing/ + https://api-docs.deepseek.com/quick_start/pricing",
+      "fetched": "2026-12-16 search snippets live",
+      "findings": [
+        "deepseek-flash 的 MODEL VERSION 明确写入 'DeepSeek-V4.1-Flash-1214'。",
+        "价格未变：off-peak $0.15 in / $0.60 out / cache $0.003；peak $0.30 in / $1.20 out（BenchLM 复核一致）。1214 以同价替换同 ID 上的 1017。"
+      ]
+    },
+    {
+      "id": "OpenRouter_DeepSeek_V41_Flash_1214",
+      "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
+      "fetched": "2026-12-16 fetchweb live",
+      "findings": [
+        "OpenRouter 已上架 deepseek/deepseek-v4.1-flash-1214，头部显示 In $0.034 / Out $0.40 per 1M（最便宜路由），1.0M context，Released Dec 14 2026。",
+        "provider 众多（40+ 路由）：最便宜 Tenstorrent $0.05/$0.20；DeepSeek 官方在 OpenRouter 为 $0.30/$1.20；Fast 档 Particle AI/Morph $0.60/$2.40；Ultrafast Fireworks $0.375/$1.50。",
+        "加权均价（实际支付）Input $0.00745/M、Output $0.4469/M。"
+      ]
+    },
+    {
+      "id": "OpenCode_Go_deepseek_upgrade",
+      "url": "https://alphasignal.ai/news/opencode-upgrades-deepseek-v4-1-flash-to-tackle-complex-agent-tasks",
+      "fetched": "2026-12-16 search snippet",
+      "findings": [
+        "OpenCode 将 DeepSeek V4.1 Flash 升级到 1214；standard / Fast / Ultra Fast 三个端点保留原 model ID、请求格式、1M 上下文与价格（无需迁移）。",
+        "一致性延续昨日发现：Go 端 deepseek-v4.1-flash 已指向 1214，$0.15/$0.60/c$0.003 off-peak 不变。"
+      ]
+    },
+    {
+      "id": "CommandCode_GOAT_pricing_limits",
+      "url": "https://commandcode.ai/docs/resources/pricing-limits",
+      "fetched": "2026-12-16 search snippet live",
+      "findings": [
+        "DEAL subq-savant-1.4:free：免费至 'Dec 17, up to 1000 requests a day, until 00:00 PST on December 17'（12-15 已从 2000 降至 1000/d）。",
+        "DEAL muse-ember-1.1:free：'free till Dec 15' —— 免费窗口应已于 12-15 结束，转付费 $0.07/$0.35/c$0.002。",
+        "DEAL beam-contributor:free 免费 1000 req/day。"
+      ]
+    },
+    {
+      "id": "SubQ_and_Muse_free_windows",
+      "url": "https://subq.ai + https://opentools.ai/news/muse-ember-1-1-pricing-free-week-benchmarks-api-guide + https://models.litellm.ai/models/subq-savant-1.4-free",
+      "fetched": "2026-12-16 search snippets",
+      "findings": [
+        "SubQ Savant 1.4 官方 banner 已改为 'free for a limited time'；付费 $0.10/$0.50/c$0.01，4M context。still no AA Intelligence Index score。",
+        "Muse Ember 1.1：Meta 12-08 发布，免费至 12-15（Muse Code + Meta Model API），之后 $0.07/$0.35（1M ctx，512K out）；Meta Model API Contributor mode 于 12-16 结束。"
+      ]
+    },
+    {
+      "id": "GitHub_Copilot_model_deprecation",
+      "url": "https://blog.github.com/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/ + https://dev.to/paullovelace/github-copilot-retires-six-models-today-the-replacements-and-what-each-swap-costs-43jj",
+      "fetched": "2026-12-16 search snippets",
+      "findings": [
+        "GitHub Copilot 于 2026-12-14 退役 6 款模型（含 Gemini 3.8 Flash、Grok 4.6 等），覆盖 Chat/inline edits/ask/agent/completions —— 已落地。",
+        "替换：Claude Fable 5→Fable 5.2（$10/$1/$50 → $8/$0.20/$40，输入输出约降 20%）；Haiku 4.5→Haiku 5.5（$1/$0.10/$5 → $0.10/$0.01/... 大幅降）。"
+      ]
+    },
+    {
+      "id": "OpenAI_fine_tuning_shutdown",
+      "url": "https://developers.openai.com/api/docs/deprecations + https://opentools.ai/news/openai-fine-tuning-api-shutdown-december-15-export-jobs-checkpoints-guide",
+      "fetched": "2026-12-16 search snippets",
+      "findings": [
+        "Deprecations 表：'Dec 15, 2026 | Self-serve fine-tuning API and dashboard | Restricted access'。",
+        "12-15 起停止接受新的 self-serve fine-tuning job、移除 dashboard Fine-tuning 标签、关闭 job 端点；已存在的 fine-tuned 模型可继续推理至 base 模型关闭。T-0 已落地。"
+      ]
+    },
+    {
+      "id": "Anthropic_and_xAI_status",
+      "url": "https://www.parikshitkhanna.com/post/claude-december-2026-duet-design-auto-router + https://docs.grok.com/developers/release-notes",
+      "fetched": "2026-12-16 search snippets",
+      "findings": [
+        "Anthropic：12 月无新 Claude 模型（最新仍 Claude Fable 5.2 / Mythos 5.2，11-09 发布）；12 月只发功能（Duet 12-10 出 research preview、Design、Auto router）。",
+        "xAI：Grok 4.7 已在 docs.grok.com 出现（grok-4.7），Grok Build 持续更新至 2.0.13。"
+      ]
+    },
+    {
+      "id": "Google_student_offer_and_gemini_pricing",
+      "url": "https://felloai.com/how-to-claim-your-free-google-ai-pro-for-students/ + https://benchlm.ai/google/api-pricing",
+      "fetched": "2026-12-16 search snippets",
+      "findings": [
+        "Google AI Pro Student：美国高校学生 12 个月免费（$19.99/月价值），领取窗至 2026-12-31；全球 140+ 国家学生可领 1 年 Google AI Plus。未见官方修复/收窄新声明，维持『领取窗 12-31 截止』定性。",
+        "Gemini 4 Argon 定价上行（从 $2/$10 起，BenchLM 显示 'Up from'）；Gemini 3.8 Flash / 3.7 Flash / CodeMender 介绍价 $0.75/$3.75 至 2026-12-31。"
+      ]
+    }
+  ],
+
+  "candidateModels": [
+    {
+      "model": "DeepSeek-V4.1-Flash-1214",
+      "aaScore": 41,
+      "aaIndexVersion": "v5.0.2",
+      "aaRankOpenWeights": "#2/38 behind Kimi K3.1 Pro",
+      "aaCostPerTaskUsd": 0.86,
+      "aaTimePerTaskMin": 14.7,
+      "aaOutputTokensPerTask": 208000,
+      "officialPrice": "off-peak $0.15/$0.60/c$0.003; peak $0.30/$1.20",
+      "status": "已上线 web/app/API，OpenRouter 已上架，OpenCode Go/Console 已切 1214，AA 12-15 正式出分",
+      "action": "仅证据；是否登榜/改 adopted 由 lead 裁决，采用值未动"
+    }
+  ],
+
+  "channelPricingSnapshot": {
+    "OpenCodeGo": "deepseek-v4.1-flash → 1214 同价 $0.15/$0.60/c$0.003 off-peak；deepseek-v4.1-flash-fast 仍不在 Go；Go 月度池 $100/$200/$105 不变",
+    "OpenRouter": "1214 最便宜 $0.034/$0.40（Relace/Inferact），官方路由 $0.30/$1.20",
+    "CommandCodeGOAT": "subq-savant-1.4:free 延至 12-17 00:00 PST，1000 req/d；muse-ember-1.1:free 已于 12-15 结束转付费 $0.07/$0.35",
+    "SubQ": "Savant 1.4 官方 banner 改 'limited time'；$0.10/$0.50，无 AA 分",
+    "MetaMuse": "Muse Ember 1.1 免费至 12-15，之后 $0.07/$0.35；Contributor mode 12-16 结束"
+  },
+
+  "countdownAndRiskStatus": [
+    {"item": "Muse Ember 1.1 免费窗口", "deadline": "2026-12-15", "status": "已结束/收尾", "evidence": "CommandCode & Meta 口径均 'free till Dec 15'，现 $0.07/$0.35"},
+    {"item": "Google Gemini 4 Argon → Carbon 路由计费", "deadline": "2026-12-15", "status": "已生效（12-15 按期）", "evidence": "12-15 探针记录按期停选自动路由 Carbon；今日无反转证据"},
+    {"item": "OpenAI self-serve fine-tuning 停服", "deadline": "2026-12-15", "status": "T-0 已落地", "evidence": "deprecations 表 Status=Restricted access"},
+    {"item": "SubQ Savant 1.4 免费截止", "deadline": "2026-12-17 00:00 PST", "status": "倒计时 T-1，延期中", "evidence": "CommandCode 延至 12-17，1000 req/d；SubQ 官网仍 'limited time'"},
+    {"item": "GitHub Copilot 6 款模型退役", "deadline": "2026-12-14", "status": "已落地", "evidence": "GitHub Changelog + 多源确认 12-14 退役"},
+    {"item": "Google AI Pro Student SKU", "deadline": "2026-12-31（领取窗）", "status": "开放中，无新修复声明", "evidence": "US 学生免费 1 年，至 12-31 领取"},
+    {"item": "OpenAI 12 月共享池", "deadline": "持续", "status": "本轮无新进展证据", "evidence": "未找到共享池口径变更的一手更新，待明日复核"},
+    {"item": "AA Intelligence Index 版本", "deadline": "-", "status": "仍 v5.0.2", "evidence": "AA changelog/models 页无 v5.0.3"},
+    {"item": "AA Coding Agent Index v2.1", "deadline": "-", "status": "本轮未见版本变更证据", "evidence": "未检索到 v2.2 或重磅登顶新证据，待复核"}
+  ],
+
+  "pendingWatch": [
+    "DeepSeek V4.1 Flash 1214 在 OpenCode Go / OpenDesign Go / WorkBuddy 是否有额外限速或免费档位变化（本轮仅确认 OpenCode 切 1214 同价）。",
+    "SubQ Savant 1.4 免费 12-17 到期后是否再次延期或获 AA 分。",
+    "OpenAI 12 月共享池最新进展（本轮无一手证据）。",
+    "AA Coding Agent Index 是否有 v2.2 变更（本轮未见）。",
+    "NVIDIA Nemotron 3.5 Decision 是否进入定价候选（AA Decision Index frontier 新条目）。"
+  ]
+}

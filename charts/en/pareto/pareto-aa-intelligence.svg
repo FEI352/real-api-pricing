@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="964" viewBox="0 0 1440 964" role="img" aria-labelledby="title desc">
-<title id="title">Artificial Analysis Intelligence Index v5.0.1 · Pareto frontier · Full</title>
+<title id="title">Artificial Analysis Intelligence Index v5.0.2 · Pareto frontier · Full</title>
 <desc id="desc">Real unit price uses a logarithmic scale and gets cheaper to the right. Higher scores are better. Subscriptions and metered APIs both participate in the Pareto frontier.</desc>
 <style>text{font-family:"Microsoft YaHei","Segoe UI",sans-serif} .serif{font-family:"Times New Roman",serif} .number{font-family:"Segoe UI",sans-serif;font-variant-numeric:tabular-nums} .label-name{paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round} .point:hover{opacity:1}</style>
 <rect width="1440" height="964" fill="#FAF9F6"/>
@@ -9,8 +9,8 @@
 <text x="56.000" y="146.000" font-size="44" fill="#35483E" text-anchor="start" font-weight="400" class="serif" font-style="italic">Pareto frontier</text>
 <text x="384.000" y="143.000" font-size="16" fill="#858B81" text-anchor="start" font-weight="300" >Pareto frontier · Full</text>
 <text x="1388.000" y="76.000" font-size="31" fill="#343A33" text-anchor="end" font-weight="400" class="serif">Artificial Analysis</text>
-<text x="1388.000" y="107.000" font-size="12" fill="#737771" text-anchor="end" font-weight="400" >Leaderboard snapshot  2026-12-15</text>
-<text x="1388.000" y="136.000" font-size="12" fill="#737771" text-anchor="end" font-weight="400" >Intelligence Index v5.0.1</text>
+<text x="1388.000" y="107.000" font-size="12" fill="#737771" text-anchor="end" font-weight="400" >Leaderboard snapshot  2026-12-16</text>
+<text x="1388.000" y="136.000" font-size="12" fill="#737771" text-anchor="end" font-weight="400" >Intelligence Index v5.0.2</text>
 <rect x="40" y="184" width="1360" height="612" rx="20" fill="#FFFFFF"/>
 <path d="M1105.187 233V705" stroke="#E8EBE7" stroke-dasharray="2 7" opacity=".8"/>
 <text x="1105.187" y="735.000" font-size="12" fill="#747B74" text-anchor="middle" font-weight="400" class="number">$0.001</text>
@@ -66,7 +66,7 @@
 <text x="66.000" y="469.000" font-size="12" fill="#697169" text-anchor="middle" font-weight="400" transform="rotate(-90 66 469.0)">Intelligence Index</text>
 <text x="720.000" y="775.000" font-size="13" fill="#5D655E" text-anchor="middle" font-weight="400" >Real price · USD per million tokens</text>
 <text x="1338.000" y="775.000" font-size="12" fill="#737B74" text-anchor="end" font-weight="400" >Cheaper →</text>
-<path id="frontier" d="M120.000,248.509 L693.554,248.509 L789.710,253.615 L868.333,270.831 L870.633,287.662 L907.810,318.181 L1021.218,322.745 L1117.628,443.892 L1288.217,444.463 L1338.000,444.463" fill="none" stroke="#303630" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="frontier" d="M120.000,248.509 L693.554,248.509 L789.710,253.615 L868.333,270.831 L870.633,287.662 L907.810,318.181 L1021.218,322.745 L1209.700,415.953 L1288.217,444.463 L1338.000,444.463" fill="none" stroke="#303630" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.12578616" data-score="56.8539" data-x="491.276" data-y="303.426" transform="translate(491.276 303.426)"><title>GPT-6 Astra · Plus · $0.12579/MTok · 56.8539 · highGPT-6 Astra (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#16A34A" opacity=".68"/>
 </g>
@@ -297,14 +297,13 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.055991041" data-score="46.6983" data-x="594.055" data-y="373.918" transform="translate(594.055 373.918)"><title>MiniMax M4 · OpenCode Go · $0.05599/MTok · 46.6983 · mediumMiniMax-M4 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#0F766E" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="true" data-price="0.00090666763" data-score="36.6172" data-x="1117.628" data-y="443.892" transform="translate(1117.628 443.892)"><title>Muse Spark 1.3 Contributor · OpenCode Go · $0.00091/MTok · 36.6172 · mediumMuse Spark 1.3 (max) · Served-model alias: muse-spark-1.3-contributor is the same model as muse-spark-1.3 (user decision 2026-09-30); reference inherited. Exact served-model reference; quota-measurement effort is unverified.</title>
-<rect x="-11" y="-11" width="22" height="22" rx="6" fill="#FFF" stroke="#0F766E" stroke-width="1.35"/>
-<circle r="4" fill="#0F766E"/>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.00090666763" data-score="36.6172" data-x="1117.628" data-y="443.892" transform="translate(1117.628 443.892)"><title>Muse Spark 1.3 Contributor · OpenCode Go · $0.00091/MTok · 36.6172 · mediumMuse Spark 1.3 (max) · Served-model alias: muse-spark-1.3-contributor is the same model as muse-spark-1.3 (user decision 2026-09-30); reference inherited. Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#0F766E" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0072066878" data-score="28.474" data-x="854.394" data-y="500.416" transform="translate(854.394 500.416)"><title>Qwen3.8 Flash · OpenCode Go · $0.00721/MTok · 28.474 · mediumQwen3.8-Flash-Next · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#0F766E" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.00096599691" data-score="32.4042" data-x="1109.579" data-y="473.136" transform="translate(1109.579 473.136)"><title>DeepSeek V4.1 Flash · OpenCode Go / DeepSeek V4.1 Flash · Command Code GOAT · $0.00097/MTok · 32.4042 · mediumDeepSeek V4.1 Flash 1017 (max) · Exact served-model reference; quota-measurement effort is unverified. / DeepSeek V4.1 Flash 1017 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.00096599691" data-score="40.6424" data-x="1109.579" data-y="415.953" transform="translate(1109.579 415.953)"><title>DeepSeek V4.1 Flash · OpenCode Go / DeepSeek V4.1 Flash · Command Code GOAT · $0.00097/MTok · 40.6424 · mediumDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified. / DeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#0F766E" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.031826862" data-score="23.0633" data-x="665.786" data-y="537.972" transform="translate(665.786 537.972)"><title>DeepSeek V4 Pro · OpenCode Go · $0.03183/MTok · 23.0633 · mediumDeepSeek V4 Pro 0813 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
@@ -325,16 +324,17 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.26246719" data-score="50.5132" data-x="397.875" data-y="347.438" transform="translate(397.875 347.438)"><title>Gemini 4 Argon · OpenCode Go · $0.26247/MTok · 50.5132 · mediumGemini 4 Argon (high) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#0F766E" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.00080499742" data-score="32.4042" data-x="1132.731" data-y="473.136" transform="translate(1132.731 473.136)"><title>DeepSeek V4.1 Flash · OpenDesign Go (Official API) · $0.0008/MTok · 32.4042 · mediumDeepSeek V4.1 Flash 1017 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.00080499742" data-score="40.6424" data-x="1132.731" data-y="415.953" transform="translate(1132.731 415.953)"><title>DeepSeek V4.1 Flash · OpenDesign Go (Official API) · $0.0008/MTok · 40.6424 · mediumDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8A94A6" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.00043909143" data-score="32.4042" data-x="1209.700" data-y="473.136" transform="translate(1209.700 473.136)"><title>DeepSeek V4.1 Flash Eco · OpenDesign Go (Self-hosted Eco) · $0.00044/MTok · 32.4042 · mediumDeepSeek V4.1 Flash 1017 (max) · Served-model alias: deepseek-v4.1-flash-eco is the same model as deepseek-v4.1-flash (user decision 2026-09-30); reference inherited. Exact served-model reference; quota-measurement effort is unverified.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8A94A6" opacity=".68"/>
+<g class="point" data-billing="subscription" data-frontier="true" data-price="0.00043909143" data-score="40.6424" data-x="1209.700" data-y="415.953" transform="translate(1209.700 415.953)"><title>DeepSeek V4.1 Flash Eco · OpenDesign Go (Self-hosted Eco) · $0.00044/MTok · 40.6424 · mediumDeepSeek V4.1 Flash 1214 (max) · Served-model alias: deepseek-v4.1-flash-eco is the same model as deepseek-v4.1-flash (user decision 2026-09-30); reference inherited. Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-11" y="-11" width="22" height="22" rx="6" fill="#FFF" stroke="#8A94A6" stroke-width="1.35"/>
+<circle r="4" fill="#8A94A6"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.00076506955" data-score="32.4042" data-x="1139.191" data-y="473.136" transform="translate(1139.191 473.136)"><title>DeepSeek V4.1 Flash Eco · OpenKodo Go · $0.00077/MTok · 32.4042 · mediumDeepSeek V4.1 Flash 1017 (max) · Served-model alias: deepseek-v4.1-flash-eco is the same model as deepseek-v4.1-flash (user decision 2026-09-30); reference inherited. Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.00076506955" data-score="40.6424" data-x="1139.191" data-y="415.953" transform="translate(1139.191 415.953)"><title>DeepSeek V4.1 Flash Eco · OpenKodo Go · $0.00077/MTok · 40.6424 · mediumDeepSeek V4.1 Flash 1214 (max) · Served-model alias: deepseek-v4.1-flash-eco is the same model as deepseek-v4.1-flash (user decision 2026-09-30); reference inherited. Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#6B4423" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0019126739" data-score="32.4042" data-x="1022.838" data-y="473.136" transform="translate(1022.838 473.136)"><title>DeepSeek V4.1 Flash · OpenKodo Go · $0.00191/MTok · 32.4042 · mediumDeepSeek V4.1 Flash 1017 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0019126739" data-score="40.6424" data-x="1022.838" data-y="415.953" transform="translate(1022.838 415.953)"><title>DeepSeek V4.1 Flash · OpenKodo Go · $0.00191/MTok · 40.6424 · mediumDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#6B4423" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.027801179" data-score="23.0633" data-x="682.958" data-y="537.972" transform="translate(682.958 537.972)"><title>DeepSeek V4 Pro · OpenKodo Go · $0.0278/MTok · 23.0633 · mediumDeepSeek V4 Pro 0813 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
@@ -376,10 +376,10 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.087610619" data-score="34.5714" data-x="537.204" data-y="458.093" transform="translate(537.204 458.093)"><title>Hy4 · OpenKodo Go · $0.08761/MTok · 34.5714 · mediumTencent Hy4 · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#6B4423" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.00076893651" data-score="32.4042" data-x="1138.551" data-y="473.136" transform="translate(1138.551 473.136)"><title>DeepSeek V4.1 Flash Eco · OpenKodo Pro · $0.00077/MTok · 32.4042 · mediumDeepSeek V4.1 Flash 1017 (max) · Served-model alias: deepseek-v4.1-flash-eco is the same model as deepseek-v4.1-flash (user decision 2026-09-30); reference inherited. Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.00076893651" data-score="40.6424" data-x="1138.551" data-y="415.953" transform="translate(1138.551 415.953)"><title>DeepSeek V4.1 Flash Eco · OpenKodo Pro · $0.00077/MTok · 40.6424 · mediumDeepSeek V4.1 Flash 1214 (max) · Served-model alias: deepseek-v4.1-flash-eco is the same model as deepseek-v4.1-flash (user decision 2026-09-30); reference inherited. Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#6B4423" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0019223338" data-score="32.4042" data-x="1022.198" data-y="473.136" transform="translate(1022.198 473.136)"><title>DeepSeek V4.1 Flash · OpenKodo Pro · $0.00192/MTok · 32.4042 · mediumDeepSeek V4.1 Flash 1017 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0019223338" data-score="40.6424" data-x="1022.198" data-y="415.953" transform="translate(1022.198 415.953)"><title>DeepSeek V4.1 Flash · OpenKodo Pro · $0.00192/MTok · 40.6424 · mediumDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#6B4423" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.027941589" data-score="23.0633" data-x="682.318" data-y="537.972" transform="translate(682.318 537.972)"><title>DeepSeek V4 Pro · OpenKodo Pro · $0.02794/MTok · 23.0633 · mediumDeepSeek V4 Pro 0813 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
@@ -421,7 +421,7 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.070442478" data-score="34.5714" data-x="564.899" data-y="458.093" transform="translate(564.899 458.093)"><title>Hy4 · OpenKodo Pro · $0.07044/MTok · 34.5714 · mediumTencent Hy4 · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#6B4423" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0091141086" data-score="17.5023" data-x="824.576" data-y="576.572" transform="translate(824.576 576.572)"><title>Qwen3.8 27B · Command Code GOAT · $0.00911/MTok · 17.5023 · mediumQwen3.8 27B (medium) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.042535091" data-score="17.5023" data-x="628.958" data-y="576.572" transform="translate(628.958 576.572)"><title>Qwen3.8 27B · Command Code GOAT · $0.04254/MTok · 17.5023 · mediumQwen3.8 27B (medium) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#DBA6FA" opacity=".68" stroke="#9571AA" stroke-width=".9"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.01525553" data-score="19.0484" data-x="759.165" data-y="565.841" transform="translate(759.165 565.841)"><title>MiniMax M3 · Command Code GOAT · $0.01526/MTok · 19.0484 · mediumMiniMax-M3 · Exact served-model reference; quota-measurement effort is unverified.</title>
@@ -487,7 +487,7 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0073502389" data-score="36.535" data-x="851.889" data-y="444.463" transform="translate(851.889 444.463)"><title>Claude Haiku 5.5 · Command Code GOAT · $0.00735/MTok · 36.535 · mediumClaude Haiku 5.5 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#DBA6FA" opacity=".68" stroke="#9571AA" stroke-width=".9"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0032199897" data-score="32.4042" data-x="956.695" data-y="473.136" transform="translate(956.695 473.136)"><title>DeepSeek V4.1 Flash · Ollama Pro · $0.00322/MTok · 32.4042 · mediumDeepSeek V4.1 Flash 1017 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0032199897" data-score="40.6424" data-x="956.695" data-y="415.953" transform="translate(956.695 415.953)"><title>DeepSeek V4.1 Flash · Ollama Pro · $0.00322/MTok · 40.6424 · mediumDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FC8EA7" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.015913431" data-score="23.0633" data-x="753.804" data-y="537.972" transform="translate(753.804 537.972)"><title>DeepSeek V4 Pro · Ollama Pro / DeepSeek V4 Pro · Ollama Max · $0.01591/MTok · 23.0633 · mediumDeepSeek V4 Pro 0813 (max) · Exact served-model reference; quota-measurement effort is unverified. / DeepSeek V4 Pro 0813 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
@@ -502,7 +502,7 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.047801147" data-score="19.0484" data-x="614.137" data-y="565.841" transform="translate(614.137 565.841)"><title>MiniMax M3 · Ollama Pro · $0.0478/MTok · 19.0484 · mediumMiniMax-M3 · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FC8EA7" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0032200001" data-score="32.4042" data-x="956.695" data-y="473.136" transform="translate(956.695 473.136)"><title>DeepSeek V4.1 Flash · Ollama Max · $0.00322/MTok · 32.4042 · mediumDeepSeek V4.1 Flash 1017 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0032200001" data-score="40.6424" data-x="956.695" data-y="415.953" transform="translate(956.695 415.953)"><title>DeepSeek V4.1 Flash · Ollama Max · $0.00322/MTok · 40.6424 · mediumDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FC8EA7" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.10307153" data-score="31.5524" data-x="516.566" data-y="479.048" transform="translate(516.566 479.048)"><title>GLM 5.3 · Ollama Max · $0.10307/MTok · 31.5524 · mediumGLM-5.3 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
@@ -670,16 +670,16 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0088803318" data-score="31.5524" data-x="827.876" data-y="479.048" transform="translate(827.876 479.048)"><title>GLM 5.3 · Mistral Vibe Pro · $0.00888/MTok · 31.5524 · lowGLM-5.3 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8A94A6" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.00070257611" data-score="32.4042" data-x="1150.012" data-y="473.136" transform="translate(1150.012 473.136)"><title>DeepSeek V4.1 Flash · Mistral Vibe Student · $0.0007/MTok · 32.4042 · lowDeepSeek V4.1 Flash 1017 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.00070257611" data-score="40.6424" data-x="1150.012" data-y="415.953" transform="translate(1150.012 415.953)"><title>DeepSeek V4.1 Flash · Mistral Vibe Student · $0.0007/MTok · 40.6424 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8A94A6" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.00088971985" data-score="32.4042" data-x="1120.024" data-y="473.136" transform="translate(1120.024 473.136)"><title>DeepSeek V4.1 Flash · Mistral Vibe Pro · $0.00089/MTok · 32.4042 · lowDeepSeek V4.1 Flash 1017 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.00088971985" data-score="40.6424" data-x="1120.024" data-y="415.953" transform="translate(1120.024 415.953)"><title>DeepSeek V4.1 Flash · Mistral Vibe Pro · $0.00089/MTok · 40.6424 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8A94A6" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.00056088993" data-score="32.4042" data-x="1178.612" data-y="473.136" transform="translate(1178.612 473.136)"><title>DeepSeek V4.1 Flash · Mistral Vibe Student (Annual) · $0.00056/MTok · 32.4042 · lowDeepSeek V4.1 Flash 1017 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.00056088993" data-score="40.6424" data-x="1178.612" data-y="415.953" transform="translate(1178.612 415.953)"><title>DeepSeek V4.1 Flash · Mistral Vibe Student (Annual) · $0.00056/MTok · 40.6424 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8A94A6" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.00071165717" data-score="32.4042" data-x="1148.381" data-y="473.136" transform="translate(1148.381 473.136)"><title>DeepSeek V4.1 Flash · Mistral Vibe Pro (Annual) · $0.00071/MTok · 32.4042 · lowDeepSeek V4.1 Flash 1017 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.00071165717" data-score="40.6424" data-x="1148.381" data-y="415.953" transform="translate(1148.381 415.953)"><title>DeepSeek V4.1 Flash · Mistral Vibe Pro (Annual) · $0.00071/MTok · 40.6424 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8A94A6" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0077450601" data-score="54.0707" data-x="845.245" data-y="322.745" transform="translate(845.245 322.745)"><title>Gemini 4 Hydrogen · Google AI Pro · $0.00775/MTok · 54.0707 · lowGemini 4 Hydrogen (xhigh) · Exact served-model reference; quota-measurement effort is unverified.</title>
@@ -765,52 +765,52 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.26267402" data-score="43.7263" data-x="397.775" data-y="394.547" transform="translate(397.775 394.547)"><title>Muse Wonder · Command Code Max 10× · $0.26267/MTok · 43.7263 · mediumMuse Wonder (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#DBA6FA" opacity=".68" stroke="#9571AA" stroke-width=".9"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0018701554" data-score="32.4042" data-x="1025.692" data-y="473.136" transform="translate(1025.692 473.136)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Go (CN) · DeepSeek V4.1 Flash Off-peak · $7.23 / CN ¥49.0 · $0.00187/MTok · 32.4042 · lowDeepSeek V4.1 Flash 1017 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0018701554" data-score="40.6424" data-x="1025.692" data-y="415.953" transform="translate(1025.692 415.953)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Go (CN) · DeepSeek V4.1 Flash Off-peak · $7.23 / CN ¥49.0 · $0.00187/MTok · 40.6424 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0015584628" data-score="32.4042" data-x="1048.844" data-y="473.136" transform="translate(1048.844 473.136)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Go (CN) · DeepSeek V4.1 Flash Off-peak (Annual) · $6.02 / CN ¥40.833333333333336 · $0.00156/MTok · 32.4042 · lowDeepSeek V4.1 Flash 1017 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0015584628" data-score="40.6424" data-x="1048.844" data-y="415.953" transform="translate(1048.844 415.953)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Go (CN) · DeepSeek V4.1 Flash Off-peak (Annual) · $6.02 / CN ¥40.833333333333336 · $0.00156/MTok · 40.6424 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0037403108" data-score="32.4042" data-x="937.674" data-y="473.136" transform="translate(937.674 473.136)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Go (CN) · DeepSeek V4.1 Flash Peak · $7.23 / CN ¥49.0 · $0.00374/MTok · 32.4042 · lowDeepSeek V4.1 Flash 1017 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0037403108" data-score="40.6424" data-x="937.674" data-y="415.953" transform="translate(937.674 415.953)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Go (CN) · DeepSeek V4.1 Flash Peak · $7.23 / CN ¥49.0 · $0.00374/MTok · 40.6424 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0031169257" data-score="32.4042" data-x="960.826" data-y="473.136" transform="translate(960.826 473.136)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Go (CN) · DeepSeek V4.1 Flash Peak (Annual) · $6.02 / CN ¥40.833333333333336 · $0.00312/MTok · 32.4042 · lowDeepSeek V4.1 Flash 1017 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0031169257" data-score="40.6424" data-x="960.826" data-y="415.953" transform="translate(960.826 415.953)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Go (CN) · DeepSeek V4.1 Flash Peak (Annual) · $6.02 / CN ¥40.833333333333336 · $0.00312/MTok · 40.6424 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0015139223" data-score="32.4042" data-x="1052.526" data-y="473.136" transform="translate(1052.526 473.136)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Explore (CN) · DeepSeek V4.1 Flash Off-peak · $17.55 / CN ¥119.0 · $0.00151/MTok · 32.4042 · lowDeepSeek V4.1 Flash 1017 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0015139223" data-score="40.6424" data-x="1052.526" data-y="415.953" transform="translate(1052.526 415.953)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Explore (CN) · DeepSeek V4.1 Flash Off-peak · $17.55 / CN ¥119.0 · $0.00151/MTok · 40.6424 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0012616019" data-score="32.4042" data-x="1075.678" data-y="473.136" transform="translate(1075.678 473.136)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Explore (CN) · DeepSeek V4.1 Flash Off-peak (Annual) · $14.63 / CN ¥99.16666666666667 · $0.00126/MTok · 32.4042 · lowDeepSeek V4.1 Flash 1017 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0012616019" data-score="40.6424" data-x="1075.678" data-y="415.953" transform="translate(1075.678 415.953)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Explore (CN) · DeepSeek V4.1 Flash Off-peak (Annual) · $14.63 / CN ¥99.16666666666667 · $0.00126/MTok · 40.6424 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0030278706" data-score="32.4042" data-x="964.507" data-y="473.136" transform="translate(964.507 473.136)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Explore (CN) · DeepSeek V4.1 Flash Peak · $17.55 / CN ¥119.0 · $0.00303/MTok · 32.4042 · lowDeepSeek V4.1 Flash 1017 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0030278706" data-score="40.6424" data-x="964.507" data-y="415.953" transform="translate(964.507 415.953)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Explore (CN) · DeepSeek V4.1 Flash Peak · $17.55 / CN ¥119.0 · $0.00303/MTok · 40.6424 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0025232255" data-score="32.4042" data-x="987.659" data-y="473.136" transform="translate(987.659 473.136)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Explore (CN) · DeepSeek V4.1 Flash Peak (Annual) · $14.63 / CN ¥99.16666666666667 · $0.00252/MTok · 32.4042 · lowDeepSeek V4.1 Flash 1017 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0025232255" data-score="40.6424" data-x="987.659" data-y="415.953" transform="translate(987.659 415.953)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Explore (CN) · DeepSeek V4.1 Flash Peak (Annual) · $14.63 / CN ¥99.16666666666667 · $0.00252/MTok · 40.6424 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0014916619" data-score="32.4042" data-x="1054.407" data-y="473.136" transform="translate(1054.407 473.136)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Build (CN) · DeepSeek V4.1 Flash Off-peak · $69.19 / CN ¥469.0 · $0.00149/MTok · 32.4042 · lowDeepSeek V4.1 Flash 1017 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0014916619" data-score="40.6424" data-x="1054.407" data-y="415.953" transform="translate(1054.407 415.953)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Build (CN) · DeepSeek V4.1 Flash Off-peak · $69.19 / CN ¥469.0 · $0.00149/MTok · 40.6424 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0012430516" data-score="32.4042" data-x="1077.559" data-y="473.136" transform="translate(1077.559 473.136)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Build (CN) · DeepSeek V4.1 Flash Off-peak (Annual) · $57.66 / CN ¥390.8333333333333 · $0.00124/MTok · 32.4042 · lowDeepSeek V4.1 Flash 1017 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0012430516" data-score="40.6424" data-x="1077.559" data-y="415.953" transform="translate(1077.559 415.953)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Build (CN) · DeepSeek V4.1 Flash Off-peak (Annual) · $57.66 / CN ¥390.8333333333333 · $0.00124/MTok · 40.6424 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0029833174" data-score="32.4042" data-x="966.389" data-y="473.136" transform="translate(966.389 473.136)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Build (CN) · DeepSeek V4.1 Flash Peak · $69.19 / CN ¥469.0 · $0.00298/MTok · 32.4042 · lowDeepSeek V4.1 Flash 1017 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0029833174" data-score="40.6424" data-x="966.389" data-y="415.953" transform="translate(966.389 415.953)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Build (CN) · DeepSeek V4.1 Flash Peak · $69.19 / CN ¥469.0 · $0.00298/MTok · 40.6424 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0024860978" data-score="32.4042" data-x="989.541" data-y="473.136" transform="translate(989.541 473.136)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Build (CN) · DeepSeek V4.1 Flash Peak (Annual) · $57.66 / CN ¥390.8333333333333 · $0.00249/MTok · 32.4042 · lowDeepSeek V4.1 Flash 1017 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0024860978" data-score="40.6424" data-x="989.541" data-y="415.953" transform="translate(989.541 415.953)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Build (CN) · DeepSeek V4.1 Flash Peak (Annual) · $57.66 / CN ¥390.8333333333333 · $0.00249/MTok · 40.6424 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.001502358" data-score="32.4042" data-x="1053.500" data-y="473.136" transform="translate(1053.500 473.136)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Scale (CN) · DeepSeek V4.1 Flash Off-peak · $191.63 / CN ¥1299.0 · $0.0015/MTok · 32.4042 · lowDeepSeek V4.1 Flash 1017 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.001502358" data-score="40.6424" data-x="1053.500" data-y="415.953" transform="translate(1053.500 415.953)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Scale (CN) · DeepSeek V4.1 Flash Off-peak · $191.63 / CN ¥1299.0 · $0.0015/MTok · 40.6424 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.001251965" data-score="32.4042" data-x="1076.652" data-y="473.136" transform="translate(1076.652 473.136)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Scale (CN) · DeepSeek V4.1 Flash Off-peak (Annual) · $159.69 / CN ¥1082.5 · $0.00125/MTok · 32.4042 · lowDeepSeek V4.1 Flash 1017 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.001251965" data-score="40.6424" data-x="1076.652" data-y="415.953" transform="translate(1076.652 415.953)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Scale (CN) · DeepSeek V4.1 Flash Off-peak (Annual) · $159.69 / CN ¥1082.5 · $0.00125/MTok · 40.6424 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0030047159" data-score="32.4042" data-x="965.482" data-y="473.136" transform="translate(965.482 473.136)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Scale (CN) · DeepSeek V4.1 Flash Peak · $191.63 / CN ¥1299.0 · $0.003/MTok · 32.4042 · lowDeepSeek V4.1 Flash 1017 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0030047159" data-score="40.6424" data-x="965.482" data-y="415.953" transform="translate(965.482 415.953)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Scale (CN) · DeepSeek V4.1 Flash Peak · $191.63 / CN ¥1299.0 · $0.003/MTok · 40.6424 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0025039299" data-score="32.4042" data-x="988.634" data-y="473.136" transform="translate(988.634 473.136)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Scale (CN) · DeepSeek V4.1 Flash Peak (Annual) · $159.69 / CN ¥1082.5 · $0.0025/MTok · 32.4042 · lowDeepSeek V4.1 Flash 1017 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0025039299" data-score="40.6424" data-x="988.634" data-y="415.953" transform="translate(988.634 415.953)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Scale (CN) · DeepSeek V4.1 Flash Peak (Annual) · $159.69 / CN ¥1082.5 · $0.0025/MTok · 40.6424 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.024780077" data-score="64.0301" data-x="697.566" data-y="253.615" transform="translate(697.566 253.615)"><title>GPT-6.3 Astra · ChatGPT Plus · $0.02478/MTok · 64.0301 · mediumGPT-6.3 Astra (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
@@ -894,16 +894,16 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.011876485" data-score="11.7593" data-x="790.959" data-y="616.435" transform="translate(790.959 616.435)"><title>Nemotron 3 Ultra · Droid Max · $0.01188/MTok · 11.7593 · mediumNemotron 3 Ultra · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#0A0ABF" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0059382423" data-score="32.4042" data-x="878.977" data-y="473.136" transform="translate(878.977 473.136)"><title>DeepSeek V4.1 Flash · Droid Max · $0.00594/MTok · 32.4042 · mediumDeepSeek V4.1 Flash 1017 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0059382423" data-score="40.6424" data-x="878.977" data-y="415.953" transform="translate(878.977 415.953)"><title>DeepSeek V4.1 Flash · Droid Max · $0.00594/MTok · 40.6424 · mediumDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#0A0ABF" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0059382423" data-score="19.0484" data-x="878.977" data-y="565.841" transform="translate(878.977 565.841)"><title>MiniMax M3 · Droid Max · $0.00594/MTok · 19.0484 · mediumMiniMax-M3 · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#0A0ABF" opacity=".68"/>
 </g>
-<g class="point" data-billing="metered" data-frontier="false" data-price="0.00966" data-score="32.4042" data-x="817.190" data-y="473.136" transform="translate(817.190 473.136)"><title>DeepSeek V4.1 Flash · DeepSeek V4.1 Flash API off-peak · $0.00966/MTok · 32.4042 · highDeepSeek V4.1 Flash 1017 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="metered" data-frontier="false" data-price="0.00966" data-score="40.6424" data-x="817.190" data-y="415.953" transform="translate(817.190 415.953)"><title>DeepSeek V4.1 Flash · DeepSeek V4.1 Flash API off-peak · $0.00966/MTok · 40.6424 · highDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#4D6BFE" stroke-width="1.5" opacity=".68"/>
 </g>
-<g class="point" data-billing="metered" data-frontier="false" data-price="0.01932" data-score="32.4042" data-x="729.172" data-y="473.136" transform="translate(729.172 473.136)"><title>DeepSeek V4.1 Flash · DeepSeek V4.1 Flash API peak · $0.01932/MTok · 32.4042 · highDeepSeek V4.1 Flash 1017 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="metered" data-frontier="false" data-price="0.01932" data-score="40.6424" data-x="729.172" data-y="415.953" transform="translate(729.172 415.953)"><title>DeepSeek V4.1 Flash · DeepSeek V4.1 Flash API peak · $0.01932/MTok · 40.6424 · highDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#4D6BFE" stroke-width="1.5" opacity=".68"/>
 </g>
 <g class="point" data-billing="metered" data-frontier="false" data-price="0.04774" data-score="23.0633" data-x="614.299" data-y="537.972" transform="translate(614.299 537.972)"><title>DeepSeek V4 Pro · DeepSeek V4 Pro API off-peak · $0.04774/MTok · 23.0633 · highDeepSeek V4 Pro 0813 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
@@ -996,11 +996,11 @@
 <text x="1001.218" y="350.745" font-size="11.5" fill="#8B9487" text-anchor="end" font-weight="400" >Google AI Pro (Student)</text>
 <text x="1001.218" y="370.745" font-size="14" fill="#566150" text-anchor="end" font-weight="400" class="number">$0.00194</text>
 </g>
-<g class="front-label" data-model="muse-spark-1.3-contributor">
-<path d="M1106.865,433.445Q1106.865,410.892 1083.628,410.892" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
-<text x="1077.628" y="391.892" font-size="16" fill="#343C34" text-anchor="end" font-weight="400" class="label-name">Muse Spark 1.3 Contributor · max</text>
-<text x="1077.628" y="411.892" font-size="11.5" fill="#8B9487" text-anchor="end" font-weight="400" >OpenCode Go</text>
-<text x="1077.628" y="431.892" font-size="14" fill="#566150" text-anchor="end" font-weight="400" class="number">$0.00091</text>
+<g class="front-label" data-model="deepseek-v4.1-flash-eco">
+<path d="M1198.311,425.715Q1198.311,427.953 1195.700,427.953" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
+<text x="1189.700" y="408.953" font-size="16" fill="#343C34" text-anchor="end" font-weight="400" class="label-name">DeepSeek V4.1 Flash Eco · max</text>
+<text x="1189.700" y="428.953" font-size="11.5" fill="#8B9487" text-anchor="end" font-weight="400" >OpenDesign Go (Self-hosted Eco)</text>
+<text x="1189.700" y="448.953" font-size="14" fill="#566150" text-anchor="end" font-weight="400" class="number">$0.00044</text>
 </g>
 <g class="front-label" data-model="claude-haiku-5.5">
 <path d="M1283.370,430.268Q1283.370,403.463 1274.217,403.463" stroke="#C4CDC3" stroke-width=".8" fill="none"/>

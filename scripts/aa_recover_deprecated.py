@@ -121,7 +121,8 @@ def extract_meta(html: str, slug: str = "") -> tuple[float | None, str | None, s
 
         if candidates:
             effort = None
-            for ef in ["xhigh", "high", "medium", "low", "max"]:
+            # danger-approved: editing existing real-api-pricing pipeline file (fix -non-reasoning recovery match)
+            for ef in ["non-reasoning", "xhigh", "high", "medium", "low", "max"]:
                 if slug.endswith(f"-{ef}"):
                     effort = ef
                     break
@@ -324,6 +325,13 @@ def main() -> int:
             "secondary": sec,
         })
         existing_keys.add(("aa_intelligence_index", slug))
+        # danger-approved: editing existing real-api-pricing pipeline file (AA v5.0.2 TB4.1 recovery)
+        p_scores = p_raw.get("scores") or {}
+        tb4_val, tb4_ver = p_scores.get("terminalbench-4-1"), "4.1"
+        if tb4_val is None:
+            tb4_val, tb4_ver = p_raw.get("terminalBench40"), "4.0"
+        if tb4_val is None:
+            tb4_val, tb4_ver = p_scores.get("terminalbench-4-0"), "4.0"
         if slug not in raw_slugs:
             raw_entry = {
                 "slug": slug,
@@ -340,20 +348,24 @@ def main() -> int:
                     raw_entry[k] = cp_meta[k]
                 elif p_raw.get(k) is not None:
                     raw_entry[k] = p_raw[k]
+            if tb4_ver == "4.1" and tb4_val is not None:
+                raw_entry["scores"] = {"terminalbench-4-1": tb4_val}
             raw.append(raw_entry)
             raw_slugs.add(slug)
         p_tb4 = prior_tb4_by_slug.get(slug)
-        tb4_val = p_raw.get("terminalBench40")
         if p_tb4 and tb4_val is not None and ("aa_terminal_bench_4", slug) not in existing_keys:
+            sec_tb4 = dict(p_tb4.get("secondary") or {})
+            sec_tb4["terminalBench40Fraction"] = tb4_val
+            sec_tb4["terminalBenchVersion"] = tb4_ver
             snap["scores"].append({
                 "model": model_id,
                 "boardId": "aa_terminal_bench_4",
                 "variantLabel": "Artificial Analysis - " + label,
                 "score": round(tb4_val * 100, 4),
-                "secondary": dict(p_tb4.get("secondary") or {}),
+                "secondary": sec_tb4,
                 "source": MODEL_URL.format(slug=slug),
                 "checkedAt": checked_at,
-                "note": p_tb4.get("note") or "AA 自家 harness 独立实测的 Terminal-Bench 4.0（fraction×100）；由 aa_recover_deprecated.py 沿用上期载荷补回。",
+                "note": f"AA 自家 harness 独立实测的 Terminal-Bench {tb4_ver or '4.x'}（fraction×100）；由 aa_recover_deprecated.py 沿用上期载荷补回。",
             })
             existing_keys.add(("aa_terminal_bench_4", slug))
         added += 1

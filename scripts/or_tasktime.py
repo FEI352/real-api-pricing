@@ -123,11 +123,12 @@ def aa_derived_tokens() -> dict[str, float]:
 
 
 def latest_snapshot() -> dict:
-    """Newest dated round6 snapshot. The supplement files sort after the dated ones
-    lexicographically, so pick by the date in the name, not by string order."""
+    """Newest dated AA snapshot across all rounds (round6/round7/...). The supplement
+    files sort after the dated ones lexicographically, so pick by the date in the name."""
+    # danger-approved: editing existing real-api-pricing pipeline file (round7 metadata)
     best, best_path = "", ""
-    for path in glob.glob(os.path.join(RESEARCH, "scores-aa-round6-*.json")):
-        found = re.search(r"scores-aa-round6-(\d{4}-\d{2}-\d{2})\.json$", os.path.basename(path))
+    for path in glob.glob(os.path.join(RESEARCH, "scores-aa-round*-*.json")):
+        found = re.search(r"scores-aa-round\d+-(\d{4}-\d{2}-\d{2})\.json$", os.path.basename(path))
         if found and found.group(1) > best:
             best, best_path = found.group(1), path
     if not best_path:
@@ -263,6 +264,9 @@ def project_models() -> list[str]:
 
 OR_ALIASES = {
     "mistral-large-4": "mistralai/mistral-large-4-0",
+    # danger-approved: editing existing real-api-pricing pipeline file (1214 AA slug -> OR 1214 endpoint)
+    "deepseek-v4-1-flash-max": "deepseek/deepseek-v4.1-flash-1214",
+    "deepseek-v4-1-flash-1214": "deepseek/deepseek-v4.1-flash-1214",
 }
 
 

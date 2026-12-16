@@ -1096,11 +1096,13 @@ COMMAND_CODE_GOAT_MODELS = (
     ("gpt-5.6-sol", 20, 0.5, 5.0, 30.0, "官网三段价；credits $70→$20（2026-10-20）"),
     ("glm-5.2", 70, 0.26, 1.4, 4.4, "官网三段价"),
     ("hy3", 70, 0.035, 0.14, 0.58, "官网三段价"),
-    ("qwen3.8-27b", 70, 0.04, 0.4, 3.0, "官网三段价"),
+    # danger-approved: editing existing real-api-pricing pipeline file (2026-12-16 GOAT credits cut: qwen3.8-27b $70->$15)
+    ("qwen3.8-27b", 15, 0.04, 0.4, 3.0, "官网三段价；2026-12-16 官网 Every model 表 credits $70→$15（无 DEAL，常态额度调整）"),
     ("deepseek-v4.1-flash", 100, 0.003, 0.15, 0.60, "官网 pricing 页 per-model allowance $100 on DeepSeek V4.1 Flash（2026-10-16 实测；原 $60）；Off-Peak；Peak=2×保留在 research variants"),
     ("kimi-k2.7-code", 60, 0.19, 0.95, 4.0, "官网三段价"),
     ("deepseek-v4-flash", 60, 0.003, 0.15, 0.60, "back in official catalog as 'V4 Flash (latest)' at $60 (restored after the 9/10 removal); Off-Peak; Peak=2x kept in research variants; goat-opencode-catalogs-round3-2026-09-30.json"),
-    ("deepseek-v4.1-flash-fast", 60, 0.016, 0.16, 0.58, "new official row 'V4.1 Flash Fast' at $60 (off-peak $0.016/$0.16/$0.58, 57,500 requests/mo); goat-opencode-catalogs-round3-2026-09-30.json"),
+    # danger-approved: editing existing real-api-pricing pipeline file (2026-12-16 GOAT credits cut: deepseek-v4.1-flash-fast $60->$45)
+    ("deepseek-v4.1-flash-fast", 45, 0.016, 0.16, 0.58, "官网三段价；2026-12-16 官网 Every model 表 credits $60→$45（无 DEAL，常态额度调整）；2026-09-30 建档时 off-peak $0.016/$0.16/$0.58, 57,500 requests/mo"),
     ("minimax-m3", 47, 0.06, 0.3, 1.2, "官网页成交/折扣三段价（-50%类）"),
     ("glm-5.3-flash", 100, 0.03, 0.15, 0.5, "官网三段价；Every model 表常设 credits $100（高于共享池 $80 时直接取 $100）"),
     ("gemini-3.8-flash", 40, 0.15, 1.5, 7.5, "官网三段价"),
@@ -1835,6 +1837,9 @@ DATA_DATES = {
     ("command_code_goat", "step-5"): ("2026-12-01", "official"),
     ("command_code_goat", "glm-5.4"): ("2026-12-03", "official"),
     ("command_code_goat", "minimax-m4"): ("2026-12-04", "official"),
+    # danger-approved: editing existing real-api-pricing pipeline file (2026-12-16 GOAT per-model credits cut observed on official page)
+    ("command_code_goat", "qwen3.8-27b"): ("2026-12-16", "official"),
+    ("command_code_goat", "deepseek-v4.1-flash-fast"): ("2026-12-16", "official"),
     ("stepfun_plus_cn_offpeak", "step-5"): ("2026-12-01~2026-12-02", "sample"),
     ("stepfun_plus_cn_peak", "step-5"): ("2026-12-01~2026-12-02", "sample"),
     ("command_code_max_10x", "muse-wonder"): ("2026-11-19", "official"),

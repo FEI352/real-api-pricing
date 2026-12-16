@@ -1,6 +1,6 @@
 # Data / 数据
 
-Current snapshot: <!-- stat:snapshot -->2026-12-15<!-- /stat -->. The adopted dataset contains <!-- stat:points_total -->506<!-- /stat --> plan × model rows: <!-- stat:points_subscription -->475<!-- /stat --> subscription rows (<!-- stat:points_allowance -->474<!-- /stat --> with a monthly allowance plus one unmetered promotional row, Devin Pro × SWE-2 at ≈$0/MTok until 2026-10-31) and <!-- stat:points_metered -->31<!-- /stat --> metered API rows. This covers the project's adopted sample, not every plan or model on the market.
+Current snapshot: <!-- stat:snapshot -->2026-12-16<!-- /stat -->. The adopted dataset contains <!-- stat:points_total -->506<!-- /stat --> plan × model rows: <!-- stat:points_subscription -->475<!-- /stat --> subscription rows (<!-- stat:points_allowance -->474<!-- /stat --> with a monthly allowance plus one unmetered promotional row, Devin Pro × SWE-2 at ≈$0/MTok until 2026-10-31) and <!-- stat:points_metered -->31<!-- /stat --> metered API rows. This covers the project's adopted sample, not every plan or model on the market.
 
 These files are the public redacted edition. Original local evidence is backed up outside Git; see [PUBLICATION.md](../PUBLICATION.md). 本目录为公开脱敏版，保留数值、来源与取舍记录，原件仅存于 Git 忽略的本地备份。
 
@@ -16,7 +16,7 @@ These files are the public redacted edition. Original local evidence is backed u
 | Agent Arena | <!-- stat:scored_arena_agent_mode -->333<!-- /stat --> / <!-- stat:points_total -->506<!-- /stat --> | <!-- stat:unscored_arena_agent_mode -->173<!-- /stat --> |
 | OpenDesign Arena | <!-- stat:scored_open_design_arena -->128<!-- /stat --> / <!-- stat:points_total -->506<!-- /stat --> | <!-- stat:unscored_open_design_arena -->378<!-- /stat --> |
 | Terminal-Bench 4.0 | <!-- stat:scored_terminal_bench_4 -->197<!-- /stat --> / <!-- stat:points_total -->506<!-- /stat --> | <!-- stat:unscored_terminal_bench_4 -->309<!-- /stat --> |
-| Terminal-Bench 4.0 (AA) | <!-- stat:scored_aa_terminal_bench_4 -->287<!-- /stat --> / <!-- stat:points_total -->506<!-- /stat --> | <!-- stat:unscored_aa_terminal_bench_4 -->219<!-- /stat --> |
+| Terminal-Bench 4.0 (AA) | <!-- stat:scored_aa_terminal_bench_4 -->306<!-- /stat --> / <!-- stat:points_total -->506<!-- /stat --> | <!-- stat:unscored_aa_terminal_bench_4 -->200<!-- /stat --> |
 | DeepSWE v1.1 | <!-- stat:scored_deepswe_1_1 -->250<!-- /stat --> / <!-- stat:points_total -->506<!-- /stat --> | <!-- stat:unscored_deepswe_1_1 -->256<!-- /stat --> |
 
 具体缺分模型以 [`points.csv`](../derived/points.csv) / [`points.json`](../derived/points.json) 的空分数字段为准；不为缺失模型补造分数。

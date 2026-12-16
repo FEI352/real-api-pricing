@@ -23,7 +23,14 @@ for name, row in current_score_records(archives):
     raw = raw_archives[name]["rawRecords"]["aa_intelligence_index" if row["boardId"] == "aa_terminal_bench_4" else row["boardId"]]
     if row["boardId"] == "aa_terminal_bench_4":
         source = next(r for r in raw if r["slug"] == secondary["slug"])
-        expected = source["terminalBench40"] * 100
+        # danger-approved: editing existing real-api-pricing pipeline file (AA v5.0.2 TB4.1 cross-check)
+        sc = source.get("scores") or {}
+        tb_val = sc.get("terminalbench-4-1")
+        if tb_val is None:
+            tb_val = source.get("terminalBench40")
+        if tb_val is None:
+            tb_val = sc.get("terminalbench-4-0")
+        expected = tb_val * 100
         assert secondary["agentHarness"] == "Artificial Analysis"
         assert row["variantLabel"] == "Artificial Analysis - " + (source.get("shortName") or source["name"])
     elif row["boardId"] == "aa_intelligence_index":

@@ -923,8 +923,8 @@
       "en": "Added 1.7348B: min(shared monthly pool $70, model allowance $70) ÷ project standard-workload weighted price; official three-part pricing. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
     {
-      "zh": "新增10.972亿：min(共享月池$70, 模型allowance $70) ÷ 统一标准负载加权价；官网三段价。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 1.0972B: min(shared monthly pool $70, model allowance $70) ÷ project standard-workload weighted price; official three-part pricing. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
+      "zh": "新增2.351亿：min(共享月池$70, 模型allowance $15) ÷ 统一标准负载加权价；官网三段价；2026-12-16 官网 Every model 表 credits $70→$15（无 DEAL，常态额度调整）。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "en": "Added 235.1M: min(shared monthly pool $70, model allowance $15) ÷ project standard-workload weighted price; official three-part pricing; 2026-12-16 official Every model table credits $70→$15 (no DEAL, a normal allowance adjustment). Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
     {
       "zh": "https://commandcode.ai/docs/plans/goat 官方每模型 allowance 与三段价；https://commandcode.ai/pricing；$10→$70 credits；command-code-goat-deepseek-round2-2026-09-30.json",
@@ -939,8 +939,8 @@
       "en": "Added 263.1M: min(shared monthly pool $70, model allowance $60) ÷ project standard-workload weighted price; official three-part pricing. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
     {
-      "zh": "新增26.762亿：min(共享月池$70, 模型allowance $60) ÷ 统一标准负载加权价；new official row 'V4.1 Flash Fast' at $60 (off-peak $0.016/$0.16/$0.58, 57,500 requests/mo); goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 2.6762B: min(shared monthly pool $70, model allowance $60) ÷ project standard-workload weighted price; new official row 'V4.1 Flash Fast' at $60 (off-peak $0.016/$0.16/$0.58, 57,500 requests/mo); goat-opencode-catalogs-round3-2026-09-30.json. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
+      "zh": "新增20.071亿：min(共享月池$70, 模型allowance $45) ÷ 统一标准负载加权价；官网三段价；2026-12-16 官网 Every model 表 credits $60→$45（无 DEAL，常态额度调整）；2026-09-30 建档时 off-peak $0.016/$0.16/$0.58, 57,500 requests/mo。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "en": "Added 2.0071B: min(shared monthly pool $70, model allowance $45) ÷ project standard-workload weighted price; official three-part pricing; 2026-12-16 official Every model table credits $60→$45 (no DEAL, a normal allowance adjustment); when first filed on 2026-09-30 the off-peak rate was $0.016/$0.16/$0.58, 57,500 requests/mo. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
     {
       "zh": "新增6.555亿：min(共享月池$70, 模型allowance $47) ÷ 统一标准负载加权价；官网页成交/折扣三段价（-50%类）。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
@@ -2407,8 +2407,16 @@
       "en": "The xAI release page (2026-09-21) benchmark table's DeepSWE v1.1 row shows 71.0%*, footnoted as high effort. The same table's Grok 4.6 High 65.2 differs from the official board's mini-swe-agent - grok-4-6 (high) 65.188 by 0.012 — judged same harness, same basis. The official board has no grok-4.7 row; the model was previously absent from the DeepSWE board. The same table's self-reported Terminal-Bench 4.0 38.0% is not adopted — the board already has the official row Grok Build - Grok 4.7 (xhigh) 37.6%, and official readings take precedence over vendor self-reports; the same table's Grok 4.6 TB4 20.3 matches the official board's Grok Build - Grok 4.6 (high) 20.3 exactly, further corroborating that the two tables share a source."
     },
     {
-      "zh": "AA 自家 harness 独立实测的 Terminal-Bench 4.0（models 榜载荷 terminalBench40 字段，fraction×100）；与 tbench.ai 官方榜分开计分。",
-      "en": "AA's own-harness independent measurement of Terminal-Bench 4.0 (the terminalBench40 field in the models-board payload, fraction×100); scored separately from the official tbench.ai board."
+      "zh": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（models 榜载荷 scores.terminalbench-4-1 优先、缺失回退 terminalBench40/4.0，fraction×100）；与 tbench.ai 官方榜分开计分。",
+      "en": "AA harness Terminal-Bench 4.1 (models leaderboard payload scores.terminalbench-4-1 preferred, falling back to terminalBench40/4.0; fraction × 100); scored separately from the official tbench.ai leaderboard."
+    },
+    {
+      "zh": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（fraction×100）；由 aa_recover_deprecated.py 沿用上期载荷补回。",
+      "en": "AA harness Terminal-Bench 4.1 (fraction × 100); backfilled by aa_recover_deprecated.py from the prior payload."
+    },
+    {
+      "zh": "AA 自家 harness 独立实测的 Terminal-Bench 4.0（fraction×100）；由 aa_recover_deprecated.py 沿用上期载荷补回。",
+      "en": "AA harness Terminal-Bench 4.0 (fraction × 100); backfilled by aa_recover_deprecated.py from the prior payload."
     },
     {
       "zh": "测算环境与纯硬件依据：纯单卡 NVIDIA RTX 5090 (32GB GDDR7, sm_120) 本地运行环境。基于开源仓库 shiftedx/Qwen3.8-27B-RTX5090-SGLang-DFlash 实测：Qwen3.8-27B NVFP4 主模型配合 SGLang 运行时与 DFlash2 投机草稿头。在 8,187-in / 1,024-out 标准编码任务评测下，投机命中峰值 405.5 tok/s，AA 综合基准折算端到端 Task Time 为 14.8 秒；满血 155K~256K 上下文实测解码速率 193 tok/s。",
@@ -2429,6 +2437,10 @@
     {
       "zh": "厂商自报，非 tbench.ai 官方榜运行。HF 模型卡 Terminal-Bench 4.0 列 42.3。",
       "en": "Vendor self-report, not an official tbench.ai leaderboard run. The HF model card lists Terminal-Bench 4.0 at 42.3."
+    },
+    {
+      "zh": "AA 自家 harness 独立实测的 Terminal-Bench 4.0（models 榜载荷 terminalBench40 字段，fraction×100）；与 tbench.ai 官方榜分开计分。",
+      "en": "AA's own-harness independent measurement of Terminal-Bench 4.0 (the terminalBench40 field in the models-board payload, fraction×100); scored separately from the official tbench.ai board."
     },
     {
       "zh": "官方 Terminal-Bench 4.0 榜单行；分数属于该 harness × 模型 × effort 的具体配置。",

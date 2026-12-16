@@ -1,0 +1,169 @@
+{
+  "collectedAt": "2026-12-16",
+  "checkedAt": "2026-12-16T09:20:00+08:00",
+  "probeType": "daily-pricing-verification",
+  "scope": "2026-12-16 官方标价与采用值核查（Stage 2 Worker-Pricing，本机 Jaupuihing）：1) 独立解析 /tmp/aa_models.html（sha256 fa230a7dd80e1a20f5c2d88f8493a6171a958c05e97964ad2ebfdd70fd97e87a）至 /tmp/aa_models_pricing_check_1216.json（sha256 dc3f86fe28eeb6f909494112f5c241a669500be486871113dbc4cb0b97f795f0），与 12-15 同口径载荷逐 slug 对比；2) 与 25 份 data/research/list-prices-*.json（63 个 model 键）、derived/list-price-divergence.json（generatedAt 2026-12-16）、derived/points.json（506 点，generatedAt 2026-12-16）交叉比对，逐项核实 DeepSeek V4.1 Flash 1214；3) 核查 scripts/compute.py / scripts/checks/*（只读）与昨日 probe-pricing-2026-12-15.json 待观察项；4) 通过 GitHub REST API 只读核对上游 Fei-Craft/real-api-pricing 自 2026-12-15 以来提交与 PR；5) 直抓 commandcode.ai 官方 GOAT 页复核上游 PR #309 的额度变动。",
+  "summary": "2026-12-16 结论：1) list-prices 零改动——今日 AA 唯一新增行 deepseek-v4-1-flash-max（DeepSeek V4.1 Flash 1214 (max)）三段价 $0.30/$1.20/c$0.006，与项目既有 list-prices-deepseek-v41-round2-2026-09-10.json 的 deepseek-v4.1-flash 档 100% 一致（blended $0.01932，AA ÷ 项目 = 1.0，不触发 [0.5, 2.0] 分歧守卫），无需新建标价档；在役 98 个 served_model 的 AA 标价今日零变动（唯一价差为未服役模型 gemma-4-26b-a4b input $0.09→$0.08）。2) build_adopted.py 有 2 处常态额度调整（经官方页直抓确认、无 DEAL 标记，非限时促销）：Command Code GOAT 的 qwen3.8-27b credits $70→$15、deepseek-v4.1-flash-fast credits $60→$45，已按规范改码并补 DATA_DATES=2026-12-16（同步新增 2 条中文 note，英文 i18n 待 Worker-Verify 阶段补齐）。3) 上游自 f963d447 仅新增 PR #309（506a3130 / a576dd79，research-only 单文件 data/research/goat-qwen38-27b-dsv41-flash-fast-credits-subq-free-round1-2026-12-15.json），不改 list-prices / build_adopted.py，本地无须同步。4) 守卫常量已被并行 worker 更新到工作区（未提交）：verify_benchmark_configs.py L112 = 40.6424、verify_aa_payload_fields.py L39 EXPECTED_HAIKU_RANK = 55、compute.py L106 已注册 scores-aa-round7-2026-12-16.json；本轮复核这些数值与今日快照（DeepSeek 1214 max 40.6424 rank 47；haiku rank 55/139）一致。",
+  "listPricesInventory": {
+    "existingRegisteredCount": 25,
+    "listPriceModelKeys": 63,
+    "newFileToday": null,
+    "newFileReason": "无需新建或修改：唯一新增 AA 行 deepseek-v4-1-flash-max 的价格与项目 deepseek-v4.1-flash 既有标价档完全相同（$0.30/$1.20/c$0.006），属同一项目模型的新版本代号（1017→1214）而非新模型/新价；其余在役模型 AA 标价零变动。",
+    "adoptedCoverageCheck": {
+      "adoptedRows": 506,
+      "uniqueServedModels": 98,
+      "pointsJsonRows": 506,
+      "pointsJsonGeneratedAt": "2026-12-16",
+      "activeModelPriceChanges": 0
+    }
+  },
+  "priceReconciliation": {
+    "aaHtmlSha256": "fa230a7dd80e1a20f5c2d88f8493a6171a958c05e97964ad2ebfdd70fd97e87a",
+    "aaPayloadJson": "/tmp/aa_models_pricing_check_1216.json",
+    "aaPayloadSha256": "dc3f86fe28eeb6f909494112f5c241a669500be486871113dbc4cb0b97f795f0",
+    "priorPayloadJson": "/tmp/aa_models_pricing_check.json (2026-12-15, 301 行)",
+    "todayLiveRows": 299,
+    "priorLiveRows": 301,
+    "todayScoredLiveRows": 139,
+    "priorScoredLiveRows": 140,
+    "addedSlugs": ["deepseek-v4-1-flash-max"],
+    "vanishedSlugs": ["deepseek-v4-1-flash-1017", "deepseek-v4-1-flash-1017-high", "deepseek-v4-1-flash-1017-non-reasoning"],
+    "priceDiffsVs1215": [
+      {
+        "slug": "gemma-4-26b-a4b",
+        "prev": [0.09, 0.3, 0.05],
+        "today": [0.08, 0.3, 0.05],
+        "intelligenceIndex": 3.97138310569178,
+        "action": "NO_ACTION：gemma-4-26b-a4b 在 data/adopted.csv 与 scripts/build_adopted.py 均 0 行，非在役模型、无订阅、无标价档。"
+      }
+    ],
+    "intelligenceIndexDiffsVs1215": [
+      {"slug": "gemma-4-12b", "prev": null, "today": 3.43327730055662, "action": "NO_ACTION：未映射、无订阅。"}
+    ],
+    "divergenceGuardCheck": {
+      "sourceFile": "derived/list-price-divergence.json",
+      "generatedAt": "2026-12-16",
+      "counts": {"consistent": 114, "data_quality_suspect": 0, "no_curated_baseline": 18, "cross_model_suspect": 5},
+      "suspectModels": [],
+      "deepseekV41Configs": "4 条配置（1214 (max) / 1017 (max)/(high)/(non-reasoning)）全部 ratio=1.0 consistent，benchmark_list_price=curated_list_blended=0.01932",
+      "status": "HEALTHY_NO_ANOMALY"
+    }
+  },
+  "deepseek1214Check": {
+    "aaNewSlug": "deepseek-v4-1-flash-max",
+    "aaRelease": {"slug": "deepseek-v4-1-flash", "name": "DeepSeek V4.1 Flash 1214"},
+    "aaName": "DeepSeek V4.1 Flash 1214 (max)",
+    "aaPrices": {"input": 0.3, "output": 1.2, "cacheHit": 0.006},
+    "aaIntelligenceIndex": 40.6424,
+    "aaCostPerTaskUsd": 0.8575,
+    "aaRank": 47,
+    "projectModelId": "deepseek-v4.1-flash",
+    "projectListPriceFile": "data/research/list-prices-deepseek-v41-round2-2026-09-10.json",
+    "projectPrices": {"input": 0.3, "output": 1.2, "cachedInput": 0.006},
+    "blendedStandardMix": 0.01932,
+    "aaOverProjectRatio": 1.0,
+    "divergenceGuardTriggered": false,
+    "newListPricesFileNeeded": false,
+    "mappingNote": "scores-aa-round7-2026-12-16.json 已把该 slug 映射到项目模型 deepseek-v4.1-flash（scores II 126 行，含 1214 max 40.6424 与经 aa_recover_deprecated 补回的 1017 三档 32.4042/28.7447/18.5132）；AA 榜已把 1017 三行移出公开 API 榜，详情页仍 200（见 data/research/aa-v5.0.2-deepseek-v4.1-flash-1214-2026-12-16.png 截图，图上 1017 与 1214 同时存在）。"
+  },
+  "buildAdoptedChanges": [
+    {
+      "file": "scripts/build_adopted.py",
+      "line": 1100,
+      "change": "COMMAND_CODE_GOAT_MODELS 的 (\"qwen3.8-27b\", 70, ...) 改为 (\"qwen3.8-27b\", 15, 0.04, 0.4, 3.0, ...)，note 增加「2026-12-16 官网 Every model 表 credits $70→$15（无 DEAL，常态额度调整）」。",
+      "effect": "monthly_yi 10.972 → 2.351（monthly_tokens 1,097,200,000 → 235,109,718）；real_usd_per_mtok 0.0091141086 → 0.0425（$10 月费）。",
+      "evidence": "https://commandcode.ai/docs/plans/goat 2026-12-16 直抓：Every model 表「Qwen 3.8 27B | $0.40 | $3.00 | $0.04 | - | $15」；deals 列表无 qwen3.8-27b。上游 PR #309 同步记录（research-only）。"
+    },
+    {
+      "file": "scripts/build_adopted.py",
+      "line": 1105,
+      "change": "COMMAND_CODE_GOAT_MODELS 的 (\"deepseek-v4.1-flash-fast\", 60, ...) 改为 (\"deepseek-v4.1-flash-fast\", 45, 0.016, 0.16, 0.58, ...)，note 增加「2026-12-16 官网 Every model 表 credits $60→$45（无 DEAL，常态额度调整）」。",
+      "effect": "monthly_yi 26.762 → 20.071（monthly_tokens 2,676,200,000 → 2,007,136,485）；real_usd_per_mtok 0.0037366415 → 0.004982。",
+      "evidence": "https://commandcode.ai/docs/plans/goat 2026-12-16 直抓：Every model 表「DeepSeek V4.1 Flash Fast (latest) | $0.16 | $0.58 | $0.016 | - | $45」；无 DEAL。上游 PR #309 同步记录。"
+    },
+    {
+      "file": "scripts/build_adopted.py",
+      "line": "1841-1842",
+      "change": "DATA_DATES 新增 (\"command_code_goat\", \"qwen3.8-27b\") 与 (\"command_code_goat\", \"deepseek-v4.1-flash-fast\") 均为 (\"2026-12-16\", \"official\")，替代原先 family_data_date 默认 2026-09-30。"
+    }
+  ],
+  "buildAdoptedChangeReason": "两项 GOAT 每模型月度 credits 下调出现在官网 Every model 常设表（非 DEAL、非限时），属常态额度调整，须同步 adopted 值；其余 GOAT 行与官方今日表逐项比对无变化（Kimi K3.1 Pro 官网 $50 属 DEAL boosted usage，本地维持常设 $20；Muse Ember 1.1 付费行与 inkling-2 / ergo / ornith 等新行本地尚无订阅点位，列入候选待 Lead 决策）。",
+  "buildAdoptedVerification": {
+    "pyCompile": "PASS",
+    "expectedNewMonthlyYi": {"qwen3.8-27b": 2.351, "deepseek-v4.1-flash-fast": 20.071},
+    "i18nNote": "两条中文 decision_note 变更会新增 2 条 data/i18n/adopted.en.json 待译条目，按流水线由 Worker-Verify 阶段（real_plan_i18n_sync / verify_i18n --sync）补齐英文；本 worker 写作用域不含 data/i18n。",
+    "rebuildRequired": "需 Worker-Verify 重跑 build_adopted.py → compute.py（当前 adopted.csv 仍是 12-16 上午的旧值 10.972 / 26.762）。"
+  },
+  "upstreamEvaluation": {
+    "checkedAt": "2026-12-16T09:12:00+08:00",
+    "method": "GitHub REST API 只读：/commits?sha=main&per_page=15、/pulls?state=all&per_page=10&sort=updated、/commits/a576dd79、raw.githubusercontent 取 PR #309 新增文件；未执行 git fetch/merge/checkout/改 remote。",
+    "repo": "Fei-Craft/real-api-pricing",
+    "knownPriorHead": "f963d447",
+    "upstreamHead": "506a3130",
+    "newCommitsSince1215": [
+      {"sha": "506a3130", "date": "2026-12-15T02:56:57Z", "subject": "Merge pull request #309 from klarkxy/data/goat-qwen38-27b-dsv41-flash-fast-credits-subq-free-2026-12-15"},
+      {"sha": "a576dd79", "date": "2026-12-15T02:53:00Z", "subject": "Research: Command Code GOAT cuts Qwen 3.8 27B and DeepSeek V4.1 Flash Fast credits and relists SubQ Savant 1.4 free tier (2026-12-15, research-only)"}
+    ],
+    "openPrCount": 0,
+    "pr309": {
+      "files": ["data/research/goat-qwen38-27b-dsv41-flash-fast-credits-subq-free-round1-2026-12-15.json (+536/-0)"],
+      "touchesListPrices": false,
+      "touchesBuildAdopted": false,
+      "content": "官方页 12-15 对比 12-14：(1) GOAT Qwen 3.8 27B credits $70→$15（三段价不变 $0.40/$3.00/$0.04）；(2) GOAT DeepSeek V4.1 Flash Fast credits $60→$45（off-peak 三段价不变 $0.16/$0.58/$0.016）；(3) SubQ Savant 1.4:free 重新挂出至 12-17 00:00 PST（日限 1000）；另记 Muse Ember 1.1 free 于 12-15 到期并从 /pricing 与 /moat 下架。上游自身标 research-only、未改脚本/CSV。",
+      "disposition": "RESEARCH_ONLY，但其两项额度变动已由本 worker 直抓官方页复核后落入 scripts/build_adopted.py（常态额度，见 buildAdoptedChanges）。"
+    },
+    "otherPrsCarried": "PR #305（GOAT DeepSeek V4.1 Flash Ultrafast 半价至 $1.20/$4.80/$0.024 + $10 credits，本地无该行、AA 无分）与 #306/#307（Muse Ember 1.1 free 限免）维持既有结论；#309 之后无新提交、无开放 PR。"
+  },
+  "guardChecks": {
+    "verifyBenchmarkConfigs": "scripts/checks/verify_benchmark_configs.py L112 已由并行 worker 改为 assert indexed[\"opencode_go::deepseek-v4.1-flash\"][\"aa_intelligence_index__score\"] == 40.6424（原 L111 为 32.4042），L110 注释同步追加 1214 记录；与今日快照一致。",
+    "verifyAaPayloadFields": "scripts/checks/verify_aa_payload_fields.py L39 EXPECTED_HAIKU_RANK = 55（原 54）；今日 AA live 有分 139 行、claude-haiku-5-5 rank 55，快照 scores 中 configurationRank 亦为 55，一致。",
+    "verifyAaSnapshot": "scripts/checks/verify_aa_snapshot.py 已加 AA v5.0.2 TB4.1 兼容（terminalbench-4-1 → terminalBench40 → terminalbench-4-0 回退），已核对无误。",
+    "computeScoreFiles": "scripts/compute.py L106 已注册 \"scores-aa-round7-2026-12-16.json\"（位于 L105 scores-gpt63-astra-round1-2026-12-14.json 之后、terminal-bench4 之前，符合插位规则）；LIST_PRICE_FILES 仍为 25 份（L121-L147），无需新增。",
+    "conventionsJson": "data/conventions.json updatedAt 已为 2026-12-16；derived/points.json generatedAt 2026-12-16（506 点）——但须在 build_adopted 重跑后由 Verify 再跑一次 compute 才含新 GOAT 额度。"
+  },
+  "candidatesAndWatchlist": [
+    {
+      "model": "muse-ember-1.1",
+      "status": "CANDIDATE_READY_PAID_ROW",
+      "details": "GOAT 免费限免已于 2026-12-15 到期并下架；官网付费行常态存在：$0.07/$0.35/c$0.002，GOAT monthly credits $20（Every/New models 表）。AA muse-ember-1-1-max idx=40.7613，$0.07/$0.35/c$0.002。若 Lead 决定建档：项目模型 id 建议 muse-ember-1.1，blended=$0.00544，GOAT 点位 monthly_yi=20/0.00544/100≈36.765；需同步 DISPLAY / AA slug-map(muse-ember-1-1-max) / i18n，属跨作用域新增行。"
+    },
+    {
+      "model": "inkling-2-small / inkling-2-mini",
+      "status": "CANDIDATE_NEW_SUBSCRIPTION_ROW",
+      "details": "GOAT 官网已有付费行：Inkling 2 Small $0.30/$1.00/c$0.03、$20 credits；Inkling 2 Mini $0.075/$0.30/c$0.015、$15 credits。AA 今日有分：inkling-2-small 30.6792、inkling-2-mini 20.1315（价格与 GOAT 一致）。本地 adopted.csv / build_adopted.py / DISPLAY 均 0 行，需 Lead 统筹新增。"
+    },
+    {
+      "model": "amazon-ergo",
+      "status": "CANDIDATE_NEW_SUBSCRIPTION_ROW",
+      "details": "GOAT 官网 Ergo 1.0 $1.00/$3.00/c$0.03、$20 credits；AA amazon-ergo idx=38.0206（同价）。本地 0 行，沿用昨日候选，待 Lead 决策。"
+    },
+    {
+      "model": "deepseek-v4.1-flash-ultrafast",
+      "status": "DEFERRED_NO_AA_SCORE",
+      "details": "GOAT 官网 DeepSeek V4.1 Flash Ultrafast $1.20/$4.80/c$0.024、$10 credits；AA 今日仍无该模型分数，本地 0 行，维持暂缓。"
+    },
+    {
+      "model": "ling-3.1-flash / ling-3.1-flash-1019 / ornith-1.5-122b / qwen3.8-max-prime / subq-savant-1.4",
+      "status": "NO_AA_SCORE_OR_FREE_ONLY",
+      "details": "GOAT 官网挂出但 AA 今日无分（或仅限免：subq-savant-1.4:free 至 12-17 00:00 PST、日限 1000）；本地 0 行，维持观察不建档。"
+    },
+    {
+      "model": "gemini-4-argon",
+      "status": "WATCH_NO_PRICE_CHANGE",
+      "details": "AA 今日仍列 gemini-4-argon / argon-medium，$4/$20/c$0.20 与 Carbon 同价；昨日路由观察项无新标价变动，无需改码。"
+    }
+  ],
+  "observations": [
+    "GOAT 官方 pricing-limits 页今日写 GOAT「Credits/mo: Up to $100」，而 scripts/build_adopted.py 的 COMMAND_CODE_GOAT_SHARED_USD 仍为 80（2026-10-16 注释）。因所有 per-model allowance ≤100 且逻辑为 allowance>共享池时直接取 allowance，本轮对任何 adopted 数值均无影响，未改该常量，仅记录供 Lead 复核。",
+    "工作区另有未跟踪文件 data/research/aa-v5.0.2-deepseek-v4.1-flash-1214-2026-12-16.png（他人产出，非本 worker 写入），已用作 1017/1214 并存证据。",
+    "scripts/or_tasktime.py L268-269 已含 danger-approved 的 deepseek-v4-1-flash-max → openrouter deepseek/deepseek-v4.1-flash-1214 映射（并行 worker 已处理），与今日 AA 新 slug 对应。"
+  ],
+  "recommendationsForLead": {
+    "listPrices": "零改动（不新建、不修改 data/research/list-prices-*.json）。",
+    "buildAdopted": "已改 scripts/build_adopted.py 3 处（2 条 GOAT 额度 + 2 条 DATA_DATES，行号 1100 / 1105 / 1841-1842）；请 Worker-Verify 重跑 build_adopted.py 与 compute.py，并补 2 条英文 i18n note。",
+    "computePy": "无需再改：SCORE_FILES 已含 scores-aa-round7-2026-12-16.json（L106）；LIST_PRICE_FILES 保持 25 份；DISPLAY 无缺失。",
+    "guards": "无需再改：verify_benchmark_configs.py L112=40.6424、verify_aa_payload_fields.py L39=55 已在工作区更新并与快照一致。",
+    "i18n": "Worker-Verify 阶段需为新增的两条 GOAT decision_note 填英文（zh 前缀分别含「新增2.351亿：min(共享月池$70, 模型allowance $15)」与「新增20.071亿：min(共享月池$70, 模型allowance $45)」）。",
+    "candidates": "Muse Ember 1.1（付费常态 $20 credits）与 Inkling 2 Small/Mini、Ergo 1.0 具备 AA 分数与 GOAT 付费行，可交 Lead 决定是否新增订阅点位。"
+  }
+}

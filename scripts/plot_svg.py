@@ -171,6 +171,13 @@ FULL_TIER_LABEL_OFFSETS = {
     ("claude-sonnet-5.5", "terminal_bench_4"): (40, -40, "middle"),
     ("deepseek-v4.1-flash", "terminal_bench_4"): (-32, -20, "end"),
     ("mimo-v2.6-flash", "open_design_arena"): (-8, -140, "end"),
+    # danger-approved: editing existing real-api-pricing pipeline file (2026-12-16 DeepSeek 1214 frontier label offsets)
+    ("deepseek-v4.1-flash-eco", "aa_intelligence_index"): (-20, -7, "end"),
+    ("deepseek-v4.1-flash-eco", "aa_coding_agent_index"): (-20, 45, "end"),
+    ("deepseek-v4.1-flash-eco", "aa_terminal_bench_4"): (-20, -70, "end"),
+    ("kimi-k3.1-pro", "aa_terminal_bench_4"): (-20, -110, "end"),
+    # danger-approved: editing existing real-api-pricing pipeline file (2026-12-16 TB4.1 gemini-4-carbon label offset)
+    ("gemini-4-carbon", "aa_terminal_bench_4"): (-250, 40, "end"),
 }
 
 def label_position(p, board, x, y, tier="main"):
