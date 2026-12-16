@@ -20,7 +20,8 @@ STANDARD_MIX = CONVENTIONS["standardTokenMix"]
 # terminal_bench_4 只收 tbench.ai 官方 harness 行（含厂商自报附录行）；
 # AA 自家 harness 的 TB4 运行拆到 aa_terminal_bench_4（benchmark_configs.configuration 路由）。
 BOARDS = ("aa_intelligence_index", "terminal_bench_4", "aa_terminal_bench_4", "arena_code", "arena_agent_mode", "aa_coding_agent_index", "open_design_arena", "deepswe_1_1")
-SCORE_FILES = (
+# danger-approved: editing existing real-api-pricing pipeline file (manifest-driven SCORE_FILES/LIST_PRICE_FILES registry)
+_FALLBACK_SCORE_FILES = (
     "scores-2026-09.json",
     "scores-code-arena-round1-2026-09-06.json",
     "scores-aa-coding-agent-round1-2026-09-06.json",
@@ -120,7 +121,8 @@ SCORE_FILES = (
     "scores-hy4-round1-2026-11-19.json",
     "scores-muse-wonder-round1-2026-11-19.json",
 )
-LIST_PRICE_FILES = (
+# danger-approved: editing existing real-api-pricing pipeline file (manifest-driven SCORE_FILES/LIST_PRICE_FILES registry)
+_FALLBACK_LIST_PRICE_FILES = (
     "list-prices-2026-09.json",
     "list-prices-deepseek-v41-round1-2026-09-09.json",
     "list-prices-deepseek-v41-round2-2026-09-10.json",
@@ -147,6 +149,35 @@ LIST_PRICE_FILES = (
     "list-prices-glm54-minimax-m4-round1-2026-12-05.json",
     "list-prices-gpt-63-round1-2026-12-14.json",
 )
+
+
+# danger-approved: editing existing real-api-pricing pipeline file (manifest-driven SCORE_FILES/LIST_PRICE_FILES registry)
+def _load_research_manifest():
+    """Load data/research/manifest.json (data-driven registry) with fallback.
+
+    Adding a new AA snapshot or list-price file must never require editing this
+    file again: `realplan sync-aa` updates the manifest and compute.py reads it.
+    Falls back to the legacy tuples above when the manifest is missing/invalid.
+    """
+    path = RESEARCH / "manifest.json"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None, None
+    if not isinstance(data, dict):
+        return None, None
+    scores = data.get("scoreFiles")
+    prices = data.get("listPriceFiles")
+    if not isinstance(scores, list) or not scores or not all(isinstance(x, str) for x in scores):
+        scores = None
+    if not isinstance(prices, list) or not prices or not all(isinstance(x, str) for x in prices):
+        prices = None
+    return scores, prices
+
+
+_MANIFEST_SCORE_FILES, _MANIFEST_LIST_PRICE_FILES = _load_research_manifest()
+SCORE_FILES = tuple(_MANIFEST_SCORE_FILES or _FALLBACK_SCORE_FILES)
+LIST_PRICE_FILES = tuple(_MANIFEST_LIST_PRICE_FILES or _FALLBACK_LIST_PRICE_FILES)
 
 
 def score_archives():

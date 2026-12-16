@@ -180,12 +180,45 @@ FULL_TIER_LABEL_OFFSETS = {
     ("gemini-4-carbon", "aa_terminal_bench_4"): (-250, 40, "end"),
 }
 
+
+# danger-approved: editing existing real-api-pricing pipeline file (config/label-offsets.json overrides)
+def _load_config_label_offsets():
+    """Load deterministic full-tier offsets written by `realplan fix-labels`."""
+    path = ROOT / "config" / "label-offsets.json"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    offsets = data.get("offsets", data) if isinstance(data, dict) else {}
+    out = {}
+    if isinstance(offsets, dict):
+        for key, val in offsets.items():
+            if not isinstance(val, dict) or "::" not in key:
+                continue
+            board, model = key.split("::", 1)
+            try:
+                dx, dy = float(val["dx"]), float(val["dy"])
+            except (KeyError, TypeError, ValueError):
+                continue
+            anchor = val.get("anchor", "start")
+            if anchor not in ("start", "middle", "end"):
+                anchor = "start"
+            out[(model, board)] = (dx, dy, anchor)
+    return out
+
+
+CONFIG_LABEL_OFFSETS = _load_config_label_offsets()
+
 def label_position(p, board, x, y, tier="main"):
     # 仅调标签；绝不移动数据点。按这组已核对前沿的邻近关系安排引线和对齐。
     model = p["model"]
-    if tier == "full" and (model, board) in FULL_TIER_LABEL_OFFSETS:
-        dx, dy, anchor = FULL_TIER_LABEL_OFFSETS[(model, board)]
-        return x + dx, y + dy, anchor
+    if tier == "full":
+        if (model, board) in CONFIG_LABEL_OFFSETS:
+            dx, dy, anchor = CONFIG_LABEL_OFFSETS[(model, board)]
+            return x + dx, y + dy, anchor
+        if (model, board) in FULL_TIER_LABEL_OFFSETS:
+            dx, dy, anchor = FULL_TIER_LABEL_OFFSETS[(model, board)]
+            return x + dx, y + dy, anchor
     if model == "claude-opus-5":
         if board == "aa_coding_agent_index":
             return x + 24, y - 72, "start"
@@ -539,7 +572,8 @@ def draw(board, meta, points, tier, language="zh"):
         length = math.hypot(vx, vy)
         start_x, start_y = x + vx / length * 15, y + vy / length * 15
         s += [f'<g class="front-label" data-model="{p["model"]}">',
-              f'<path d="M{start_x:.3f},{start_y:.3f}Q{start_x:.3f},{end_y:.3f} {end_x:.3f},{end_y:.3f}" stroke="#C4CDC3" stroke-width=".8" fill="none"/>',
+              # danger-approved: editing existing real-api-pricing pipeline file (label geometry coordinates for realplan fix-labels)
+              f'<path data-board="{board}" data-x="{x:.3f}" data-y="{y:.3f}" d="M{start_x:.3f},{start_y:.3f}Q{start_x:.3f},{end_y:.3f} {end_x:.3f},{end_y:.3f}" stroke="#C4CDC3" stroke-width=".8" fill="none"/>',
               text(lx, ly, name, 16, "#343C34", anchor, 400, 'class="label-name"'),
               text(lx, ly + 20, plan, 11.5, "#8B9487", anchor),
               text(lx, ly + 40, price, 14, "#566150", anchor, 400, 'class="number"'), '</g>']

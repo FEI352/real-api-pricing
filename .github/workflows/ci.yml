@@ -18,6 +18,19 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  go:
+    name: Go engine tests & build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+          cache: false
+      - run: go test ./...
+      - run: go build ./cmd/realplan
+
   data:
     name: Data pipeline & committed outputs
     runs-on: ubuntu-latest

@@ -9,6 +9,20 @@ Task Prompt 只写编排与门禁，所有"具体怎么做"都在这里；改口
 
 ---
 
+## Go 引擎（`realplan`，2026-12-16 起首选）
+
+> 注意与说明：新增 Go 1.24 引擎 `cmd/realplan/`（纯标准库、静态二进制 `bin/realplan`）；
+
+- `./bin/realplan sync-aa [--date YYYY-MM-DD] [--skip-fetch] [--dry-run] [--deploy]`：原生抓取 `leaderboards/models` 与 `agents/coding-agents`；按日期动态发现最新 `scores-aa-round*.json` 作为 prior（不写死日期或轮次）；解析 RSC、按 `config/aa-slug-map.json` 精确映射 slug、构建快照并原生恢复 deprecated 模型（含 `-non-reasoning` 变体）；更新 `data/conventions.json` 的 `updatedAt` 与 `data/research/manifest.json`（自动登记新快照与 `list-prices-*.json`）；刷新 `scripts/or_tasktime.py`；运行 `fix-labels`；`--deploy` 再触发完整构建、部署与守卫检查。stdout 输出单个紧凑 JSON 摘要（<1.5 KB）。
+- `./bin/realplan fix-labels [--check]`：按 `scripts/checks/verify_front_label_overlap.py` 同一几何规则（阈值 8×5px、宽度系数 0.92、画布留白 30px）读取已渲染 SVG 与点位坐标，确定性求解无碰撞偏移并写入 `config/label-offsets.json`（`scripts/plot_svg.py` 加载覆盖默认值）；不再手调 `plot_svg.py` 常量。
+- `./bin/realplan check`：运行全套 `scripts/checks/run_all.py`，只输出 OK / KNOWN-NOISE / FAIL 计数与失败行。
+- `./bin/realplan query <model>`：紧凑 JSON 查询 `derived/points.json` 与 `/var/www/real-plan/data/site.json`（输出上限 1900 字节）。
+- `data/research/manifest.json` 是 `SCORE_FILES` / `LIST_PRICE_FILES` 的数据化注册表：`scripts/compute.py` 优先读取（缺失/非法回退旧元组），所以新增快照/标价档无需改 `.py`。
+- `config/aa-slug-map.json`：`intelligenceSlug` 与 `codingHost` 精确映射（取代硬编码 `--slug-map` / `--host-map` 参数）；新模型只需补一行数据。
+- `Makefile`：`make build-go`、`make test-go`、`make sync-aa ARGS="--dry-run"`、`make check`、`make web`、`make deploy`。
+
+---
+
 ## 0. 阶段 0 · 预检（Lead 独占，不写任何文件）
 
 固定中间路径（全文统一，不要换名字）：`/tmp/aa_models.html`（models 榜原始 HTML）、`/tmp/aa_agents.html`（coding-agents 原始 HTML）、`/tmp/aa_models_raw.json`（解析后的载荷 JSON）、`/tmp/upstream.json`（上游检查结果）。

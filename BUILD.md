@@ -90,6 +90,44 @@ and automatically fall back to validated cache or the bundled snapshot.
 `--data <site.json>` reads only that local file. Usage and output contracts are in
 [cli/README.md](cli/README.md) and [docs/cli-design.md](docs/cli-design.md).
 
+## Go engine (`realplan`)
+
+The Go 1.24 engine (`cmd/realplan/`) owns AA sync, deterministic chart-label
+layout, compact queries and the check summary. It uses only the standard library:
+
+```bash
+go test ./...
+CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o bin/realplan ./cmd/realplan
+./bin/realplan sync-aa --skip-fetch --dry-run
+./bin/realplan fix-labels --check
+./bin/realplan query deepseek-v4.1-flash
+./bin/realplan check
+```
+
+- `realplan sync-aa [--date YYYY-MM-DD] [--skip-fetch] [--dry-run] [--deploy]`
+  fetches both AA pages natively, discovers the latest `scores-aa-round*.json`
+  prior by date (no hardcoded date/round), parses RSC payloads, maps slugs via
+  `config/aa-slug-map.json`, builds the snapshot, recovers deprecated models,
+  updates `data/conventions.json` `updatedAt` and `data/research/manifest.json`,
+  refreshes `scripts/or_tasktime.py`, runs `fix-labels`, and with `--deploy`
+  triggers the full build/deploy/check chain. stdout is one compact JSON
+  summary (<1.5 KB).
+- `realplan fix-labels [--check]` reads the rendered SVGs and applies the exact
+  `scripts/checks/verify_front_label_overlap.py` geometry (8×5px threshold, 0.92
+  width factor, 30px canvas margin) to write deterministic full-tier offsets
+  into `config/label-offsets.json`; `scripts/plot_svg.py` loads these overrides
+  on top of its built-in defaults.
+- `realplan check` runs `scripts/checks/run_all.py` and prints only the compact
+  OK / KNOWN-NOISE / FAIL counts plus failing lines.
+- `realplan query <model>` prints a compact JSON query (≤1900 bytes) against
+  `derived/points.json` and `/var/www/real-plan/data/site.json`.
+- `data/research/manifest.json` is the data-driven `SCORE_FILES` /
+  `LIST_PRICE_FILES` registry read by `scripts/compute.py` (legacy tuples remain
+  as fallback); `config/aa-slug-map.json` replaces the old hardcoded slug flags.
+  `config/label-offsets.json` stores the solved layout offsets.
+- `Makefile` shortcuts: `make build-go`, `make test-go`, `make sync-aa ARGS=...`,
+  `make check`, `make web`, `make deploy`.
+
 ## Layout
 
 - `data/research/`: append-only evidence and dated leaderboard snapshots. Historical claims may disagree with current adoption decisions.
