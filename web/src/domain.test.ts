@@ -201,8 +201,8 @@ test("All source point values and stable IDs survive the adapter, including null
   }
 });
 test("DeepSeek V4.1 Flash uses official USD off-peak and peak API prices", () => {
-  const offPeak = data.points.find((p) => p.id === "deepseek_v41_flash_offpeak::deepseek-v4.1-flash")!;
-  const peak = data.points.find((p) => p.id === "deepseek_v41_flash_peak::deepseek-v4.1-flash")!;
+  const offPeak = data.points.find((p) => p.id === "deepseek_v41_flash_offpeak::deepseek-v4.1-flash-1214")!;
+  const peak = data.points.find((p) => p.id === "deepseek_v41_flash_peak::deepseek-v4.1-flash-1214")!;
   // Standard mix 97/2.5/0.5 × list $0.006/$0.30/$1.20 = $0.01932 peak; off-peak is half.
   assert.equal(offPeak.real_usd_per_mtok, 0.00966);
   assert.equal(peak.real_usd_per_mtok, 0.01932);
@@ -249,16 +249,45 @@ test("DeepSWE keeps effort levels and vendor provenance through the adapter", ()
   assert.equal(astra.reduce((best, r) => r.score! > best.score! ? r : best).mapping?.reasoning_effort, "xhigh");
   const low = rowsFor(data, { ...state, effort: ["low"] });
   assert.equal(low.filter((r) => r.point.id === "chatgpt_plus::gpt-6-astra").length, 1);
-  const deepseek = rows.find((r) => r.point.id === "opencode_go::deepseek-v4.1-flash")!;
-  assert.equal(deepseek.score, 74.2);
+  const deepseek = rows.find(
+    (r) => r.point.id === "mistral_vibe_pro::deepseek-v4.1-flash-1017" && r.score === 77,
+  )!;
+  assert.ok(deepseek);
+  assert.equal(deepseek.score, 77);
   assert.equal(deepseek.mapping?.score_is_self_reported, true);
   assert.equal(deepseek.mapping?.agent_harness, "mini-SWE");
 });
 test("Command Code GOAT DeepSeek V4.1 Flash uses official $100 allowance", () => {
-  const p = data.points.find((p) => p.id === "command_code_goat::deepseek-v4.1-flash")!;
+  const p = data.points.find((p) => p.id === "command_code_goat::deepseek-v4.1-flash-1214")!;
   assert.equal(p.monthly_yi, 103.52);
   assert.equal(p.real_usd_per_mtok, 0.00096599691);
   assert.equal(price(p.real_usd_per_mtok), "$0.00097");
+});
+test("DeepSeek V4.1 Flash 1214 and 1017 are distinct models with explicit display names", () => {
+  assert.equal(data.points.some((p) => p.model === "deepseek-v4.1-flash"), false);
+  const best = (id: string, board: string) => {
+    const rows = rowsFor(data, { ...defaultState(), board, configuration: "all" as const });
+    return Math.max(
+      ...rows
+        .filter((r) => r.point.id === id && r.score !== null)
+        .map((r) => r.score as number),
+    );
+  };
+  const lite = data.points.find((p) => p.id === "openkodo_lite::deepseek-v4.1-flash-1214")!;
+  assert.equal(lite.model_display, "DeepSeek V4.1 Flash 1214");
+  assert.equal(best(lite.id, "aa_intelligence_index"), 40.6424);
+  assert.equal(best(lite.id, "aa_coding_agent_index"), 48.9892);
+  const mistral = data.points.find((p) => p.id === "mistral_vibe_pro::deepseek-v4.1-flash-1017")!;
+  assert.equal(mistral.model_display, "DeepSeek V4.1 Flash 1017");
+  assert.equal(best(mistral.id, "aa_intelligence_index"), 32.4042);
+  assert.equal(best(mistral.id, "aa_terminal_bench_4"), 32.3232);
+  assert.equal(best(mistral.id, "aa_coding_agent_index"), 36.8337);
+  const official = data.points.find((p) => p.id === "opendesign_go::deepseek-v4.1-flash-1214")!;
+  assert.equal(official.model_display, "DeepSeek V4.1 Flash 1214");
+  assert.equal(best(official.id, "aa_intelligence_index"), 40.6424);
+  const eco = data.points.find((p) => p.id === "opendesign_go::deepseek-v4.1-flash-eco")!;
+  assert.equal(eco.model_display, "DeepSeek V4.1 Flash 1017 Eco");
+  assert.equal(best(eco.id, "aa_intelligence_index"), 32.4042);
 });
 test("Default selection includes every visible adopted point, including unscored models", () => {
   const s = { ...defaultState(), showHidden: true, hideOld: false };

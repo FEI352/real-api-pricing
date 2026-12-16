@@ -272,9 +272,9 @@ func TestRecoverDeprecatedFull(t *testing.T) {
 	prior := &Snapshot{
 		CollectedAt: "2026-12-15",
 		Scores: []Score{
-			{Model: "deepseek-v4.1-flash", BoardID: "aa_intelligence_index", VariantLabel: "DeepSeek V4.1 Flash 1017 (non-reasoning)",
+			{Model: "deepseek-v4.1-flash-1017", BoardID: "aa_intelligence_index", VariantLabel: "DeepSeek V4.1 Flash 1017 (non-reasoning)",
 				Secondary: map[string]any{"slug": "deepseek-v4-1-flash-1017-non-reasoning", "effort": nil, "terminalBench40": 0.0909}},
-			{Model: "deepseek-v4.1-flash", BoardID: "aa_terminal_bench_4", VariantLabel: "Artificial Analysis - DeepSeek V4.1 Flash 1017 (non-reasoning)",
+			{Model: "deepseek-v4.1-flash-1017", BoardID: "aa_terminal_bench_4", VariantLabel: "Artificial Analysis - DeepSeek V4.1 Flash 1017 (non-reasoning)",
 				Secondary: map[string]any{"slug": "deepseek-v4-1-flash-1017-non-reasoning", "agentHarness": "Artificial Analysis"}},
 		},
 		RawRecords: map[string]any{
@@ -322,7 +322,7 @@ func TestRecoverDeprecatedFull(t *testing.T) {
 	}
 	var recovered *Score
 	for i := range snap.Scores {
-		if strings.Contains(snap.Scores[i].BoardID, "intelligence") && snap.Scores[i].Model == "deepseek-v4.1-flash" {
+		if strings.Contains(snap.Scores[i].BoardID, "intelligence") && snap.Scores[i].Model == "deepseek-v4.1-flash-1017" {
 			recovered = &snap.Scores[i]
 		}
 	}
@@ -339,7 +339,7 @@ func TestRecoverDeprecatedFull(t *testing.T) {
 	// TB4 row preserved from prior payload.
 	foundTB := false
 	for _, s := range snap.Scores {
-		if s.BoardID == "aa_terminal_bench_4" && s.Model == "deepseek-v4.1-flash" {
+		if s.BoardID == "aa_terminal_bench_4" && s.Model == "deepseek-v4.1-flash-1017" {
 			foundTB = true
 			if s.Score != 9.09 || s.Secondary["terminalBenchVersion"] != "4.1" {
 				t.Fatalf("tb recovery = %+v", s)

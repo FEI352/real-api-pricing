@@ -1,0 +1,57 @@
+{
+  "collectedAt": "2026-12-16",
+  "sourceType": "official-docs + model-split reconciliation",
+  "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+  "sourceZh": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+  "checkedAt": "2026-12-16",
+  "officialNotes": [
+    "DeepSeek API Docs (2026-12-16): deepseek-flash is now served by DeepSeek-V4.1-Flash-1214. Off-peak rates are half of peak rates; peak hours are 01:00-04:00 and 06:00-10:00 UTC Monday-Friday excluding Chinese public holidays.",
+    "Split: 1214 and 1017 are distinct first-class project models. Both share the same list prices ($0.30 input / $1.20 output / $0.006 cache hit; off-peak $0.15 / $0.60 / $0.003)."
+  ],
+  "models": [
+    {
+      "model": "deepseek-v4.1-flash-1214",
+      "officialApiName": "deepseek-flash",
+      "modelVersion": "DeepSeek-V4.1-Flash-1214",
+      "vendor": "DeepSeek",
+      "input": 0.3,
+      "cachedInput": 0.006,
+      "output": 1.2,
+      "currency": "USD",
+      "variants": {
+        "offPeak": {
+          "input": 0.15,
+          "cachedInput": 0.003,
+          "output": 0.6,
+          "currency": "USD"
+        }
+      },
+      "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "sourceZh": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+      "checkedAt": "2026-12-16",
+      "confidence": "high",
+      "note": "Official API docs on 2026-12-16 state MODEL VERSION DeepSeek-V4.1-Flash-1214 for deepseek-flash; same three-part prices as the prior V4.1 Flash listing."
+    },
+    {
+      "model": "deepseek-v4.1-flash-1017",
+      "modelVersion": "DeepSeek-V4.1-Flash-1017",
+      "vendor": "DeepSeek",
+      "input": 0.3,
+      "cachedInput": 0.006,
+      "output": 1.2,
+      "currency": "USD",
+      "variants": {
+        "offPeak": {
+          "input": 0.15,
+          "cachedInput": 0.003,
+          "output": 0.6,
+          "currency": "USD"
+        }
+      },
+      "source": "https://docs.mistral.ai/models/deepseek-v4-flash-1017",
+      "checkedAt": "2026-12-16",
+      "confidence": "high",
+      "note": "Archived 1017 snapshot keeps the same list prices for benchmark and Cost/Task denominator parity; Mistral lists DeepSeek V4.1 Flash 1017 at matching rates."
+    }
+  ]
+}

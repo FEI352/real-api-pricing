@@ -80,6 +80,9 @@ var orAliases = map[string]string{
 	"mistral-large-4":             "mistralai/mistral-large-4-0",
 	"deepseek-v4-1-flash-max":     "deepseek/deepseek-v4.1-flash-1214",
 	"deepseek-v4-1-flash-1214":    "deepseek/deepseek-v4.1-flash-1214",
+	"deepseek-v4-1-flash-1017":    "deepseek/deepseek-v4.1-flash-1214",
+	"deepseek-v4-1-flash-1017-high": "deepseek/deepseek-v4.1-flash-1214",
+	"deepseek-v4-1-flash-1017-non-reasoning": "deepseek/deepseek-v4.1-flash-1214",
 }
 
 func norm(name string) string {

@@ -1,56 +1,59 @@
 {
   "collectedAt": "2026-12-15",
-  "source": "Maintainer-provided large-sample console telemetry screenshot (usage statistics panel)",
-  "screenshot": "data/research/maintainer-speed-opencode-opendesign-2026-12-15.png",
+  "communityEstimate": {
+    "evidence": "data/research/opendesign-speed-x-2026-12-15.json",
+    "kind": "community_estimate",
+    "note": "Self-hosted Eco ($220) is not the 225 tok/s row. X community reports 100-120 tok/s, aligned with the OpenCode Go ~122 tok/s tier. The site override uses the range midpoint 110 tok/s for TPS and OpenCode Go's measured 4.5s TTFT as tier proxy, clearly labelled as a community estimate pending direct telemetry.",
+    "planName": "OpenDesign Go (Self-hosted Eco)",
+    "pointId": "opendesign_go::deepseek-v4.1-flash-eco",
+    "screenshot": "data/research/x-opendesign-speed-2026-12-15.png",
+    "servedModel": "deepseek-v4.1-flash-eco",
+    "tps": 110,
+    "tpsRange": [
+      100,
+      120
+    ],
+    "ttftBasis": "OpenCode Go tier proxy (maintainer measured 4.5s); Eco has no console telemetry row in the maintainer screenshot.",
+    "ttftSeconds": 4.5
+  },
+  "correction": "Earlier X community estimate (opendesign-speed-x-2026-12-15.json) reported the $220 Self-hosted Eco tier at about 100-120 tok/s and the $120 Official API tier at 250-300 tok/s. The maintainer's large-sample console telemetry (1,708 timed samples for Open Design) measures 225 tok/s with TTFT 2.9s; per user correction 2026-12-15 that row belongs to OpenDesign Go (Official API) $120 (opendesign_go::deepseek-v4.1-flash-1214), correcting the community 250-300 tok/s estimate. The Eco $220 tier has no console row here and stays in the community 100-120 tok/s / OpenCode Go ~122 tok/s tier (never 225 tok/s). OpenCode Go measured 122 tok/s with TTFT 4.5s across 2,219 timed samples.",
   "method": "Manual transcription of the two console rows in the maintainer screenshot, verified against the archived PNG. These numbers feed per-point TPS/TTFT overrides in scripts/benchmark_configs.py -> scripts/compute.py. No adopted allowance, price, or score is changed.",
   "rows": [
     {
+      "cacheHitRatePct": 97.62,
+      "costUsd": 6.84,
       "displayName": "OpenCode Go",
-      "pointId": "opencode_go::deepseek-v4.1-flash",
-      "planName": "OpenCode Go",
-      "servedModel": "deepseek-v4.1-flash",
       "kind": "measured",
+      "mappingNote": "Console row labelled OpenCode Go maps to the opencode_go::deepseek-v4.1-flash-1214 point (the only DeepSeek V4.1 Flash point under opencode_go).",
+      "planName": "OpenCode Go",
+      "pointId": "opencode_go::deepseek-v4.1-flash-1214",
+      "requests": 2598,
+      "servedModel": "deepseek-v4.1-flash-1214",
+      "sharePct": 54,
+      "timedRequests": 2219,
       "tokens": 592000000,
       "tokensLabel": "5.92 亿",
-      "requests": 2598,
-      "costUsd": 6.84,
       "tps": 122,
-      "timedRequests": 2219,
-      "ttftSeconds": 4.5,
-      "cacheHitRatePct": 97.62,
-      "sharePct": 54,
-      "mappingNote": "Console row labelled OpenCode Go maps to the opencode_go::deepseek-v4.1-flash point (the only DeepSeek V4.1 Flash point under opencode_go)."
+      "ttftSeconds": 4.5
     },
     {
+      "cacheHitRatePct": 97.79,
+      "costUsd": 4.09,
       "displayName": "Open Design",
-      "pointId": "opendesign_go::deepseek-v4.1-flash",
-      "planName": "OpenDesign Go (Official API)",
-      "servedModel": "deepseek-v4.1-flash",
       "kind": "measured",
+      "mappingNote": "User correction 2026-12-15: the console row labelled Open Design is the OpenDesign Go (Official API) $120 tier (opendesign_go::deepseek-v4.1-flash-1214), NOT the Self-hosted Eco $220 tier.",
+      "planName": "OpenDesign Go (Official API)",
+      "pointId": "opendesign_go::deepseek-v4.1-flash-1214",
+      "requests": 2194,
+      "servedModel": "deepseek-v4.1-flash-1214",
+      "sharePct": 39,
+      "timedRequests": 1708,
       "tokens": 432000000,
       "tokensLabel": "4.32 亿",
-      "requests": 2194,
-      "costUsd": 4.09,
       "tps": 225,
-      "timedRequests": 1708,
-      "ttftSeconds": 2.9,
-      "cacheHitRatePct": 97.79,
-      "sharePct": 39,
-      "mappingNote": "User correction 2026-12-15: the console row labelled Open Design is the OpenDesign Go (Official API) $120 tier (opendesign_go::deepseek-v4.1-flash), NOT the Self-hosted Eco $220 tier."
+      "ttftSeconds": 2.9
     }
   ],
-  "communityEstimate": {
-    "pointId": "opendesign_go::deepseek-v4.1-flash-eco",
-    "planName": "OpenDesign Go (Self-hosted Eco)",
-    "servedModel": "deepseek-v4.1-flash-eco",
-    "kind": "community_estimate",
-    "tps": 110,
-    "tpsRange": [100, 120],
-    "ttftSeconds": 4.5,
-    "ttftBasis": "OpenCode Go tier proxy (maintainer measured 4.5s); Eco has no console telemetry row in the maintainer screenshot.",
-    "evidence": "data/research/opendesign-speed-x-2026-12-15.json",
-    "screenshot": "data/research/x-opendesign-speed-2026-12-15.png",
-    "note": "Self-hosted Eco ($220) is not the 225 tok/s row. X community reports 100-120 tok/s, aligned with the OpenCode Go ~122 tok/s tier. The site override uses the range midpoint 110 tok/s for TPS and OpenCode Go's measured 4.5s TTFT as tier proxy, clearly labelled as a community estimate pending direct telemetry."
-  },
-  "correction": "Earlier X community estimate (opendesign-speed-x-2026-12-15.json) reported the $220 Self-hosted Eco tier at about 100-120 tok/s and the $120 Official API tier at 250-300 tok/s. The maintainer's large-sample console telemetry (1,708 timed samples for Open Design) measures 225 tok/s with TTFT 2.9s; per user correction 2026-12-15 that row belongs to OpenDesign Go (Official API) $120 (opendesign_go::deepseek-v4.1-flash), correcting the community 250-300 tok/s estimate. The Eco $220 tier has no console row here and stays in the community 100-120 tok/s / OpenCode Go ~122 tok/s tier (never 225 tok/s). OpenCode Go measured 122 tok/s with TTFT 4.5s across 2,219 timed samples."
+  "screenshot": "data/research/maintainer-speed-opencode-opendesign-2026-12-15.png",
+  "source": "Maintainer-provided large-sample console telemetry screenshot (usage statistics panel)"
 }

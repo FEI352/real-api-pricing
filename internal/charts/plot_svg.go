@@ -241,19 +241,19 @@ func shade(hexColor string, amount float64) string {
 }
 
 var fullTierLabelOffsets = map[string][3]any{
-	"deepseek-v4.1-flash::aa_intelligence_index": {40.0, 40.0, "middle"},
+	"deepseek-v4.1-flash-1214::aa_intelligence_index": {40.0, 40.0, "middle"},
 	"claude-haiku-5.5::aa_intelligence_index": { -8.0, -60.0, "middle"},
-	"deepseek-v4.1-flash::aa_terminal_bench_4": { -32.0, -20.0, "end"},
+	"deepseek-v4.1-flash-1214::aa_terminal_bench_4": { -32.0, -20.0, "end"},
 	"claude-haiku-5.5::aa_terminal_bench_4": { -8.0, 40.0, "end"},
 	"claude-sonnet-5.5::arena_agent_mode": { -220.0, 20.0, "end"},
-	"deepseek-v4.1-flash::arena_agent_mode": {40.0, 60.0, "middle"},
+	"deepseek-v4.1-flash-1017::arena_agent_mode": {40.0, 60.0, "middle"},
 	"claude-haiku-5.5::arena_agent_mode": { -8.0, -60.0, "middle"},
 	"claude-sonnet-5.5::arena_code": { -8.0, 20.0, "end"},
-	"deepseek-v4.1-flash::arena_code": { -8.0, -60.0, "start"},
+	"deepseek-v4.1-flash-1017::arena_code": { -8.0, -60.0, "start"},
 	"claude-haiku-5.5::arena_code": { -8.0, 20.0, "end"},
 	"claude-opus-5.5::terminal_bench_4": {16.0, 40.0, "end"},
 	"claude-sonnet-5.5::terminal_bench_4": {40.0, -40.0, "middle"},
-	"deepseek-v4.1-flash::terminal_bench_4": { -32.0, -20.0, "end"},
+	"deepseek-v4.1-flash-1017::terminal_bench_4": { -32.0, -20.0, "end"},
 	"mimo-v2.6-flash::open_design_arena": { -8.0, -140.0, "end"},
 	"deepseek-v4.1-flash-eco::aa_intelligence_index": { -20.0, -7.0, "end"},
 	"deepseek-v4.1-flash-eco::aa_coding_agent_index": { -20.0, 45.0, "end"},
@@ -358,17 +358,19 @@ func (c *svgCtx) labelPosition(model, board string, x, y float64, tier string) (
 		}
 		if board == "aa_terminal_bench_4" && tier == "full" { return off(-292, 20, "end") }
 		return off(23, -40, "start")
-	case "deepseek-v4-flash", "deepseek-v4.1-flash":
-		if model == "deepseek-v4.1-flash" && board == "aa_intelligence_index" {
+	case "deepseek-v4-flash":
+		return off(-24, 49, "end")
+	case "deepseek-v4.1-flash-1214", "deepseek-v4.1-flash-1017":
+		if board == "aa_intelligence_index" {
 			if tier == "full" { return off(-20, 25, "end") }
 			return off(10, -50, "start")
 		}
-		if model == "deepseek-v4.1-flash" && board == "deepswe_1_1" { return off(-24, -52, "end") }
-		if model == "deepseek-v4.1-flash" && board == "terminal_bench_4" { return off(-141, 21, "end") }
-		if model == "deepseek-v4.1-flash" && board == "arena_agent_mode" && tier == "full" { return off(0, -170, "middle") }
-		if model == "deepseek-v4.1-flash" && board == "arena_code" && tier == "full" { return off(0, -160, "middle") }
-		if model == "deepseek-v4.1-flash" && board == "aa_terminal_bench_4" && tier == "full" { return off(-4, 124, "end") }
-		if model == "deepseek-v4.1-flash" && board == "aa_coding_agent_index" { return off(-20, -60, "end") }
+		if model == "deepseek-v4.1-flash-1017" && board == "deepswe_1_1" { return off(-24, -52, "end") }
+		if model == "deepseek-v4.1-flash-1017" && board == "terminal_bench_4" { return off(-141, 21, "end") }
+		if model == "deepseek-v4.1-flash-1017" && board == "arena_agent_mode" && tier == "full" { return off(0, -170, "middle") }
+		if model == "deepseek-v4.1-flash-1017" && board == "arena_code" && tier == "full" { return off(0, -160, "middle") }
+		if board == "aa_terminal_bench_4" && tier == "full" { return off(-4, 124, "end") }
+		if board == "aa_coding_agent_index" { return off(-20, -60, "end") }
 		return off(-24, 49, "end")
 	case "gpt-6-luna":
 		if board == "aa_terminal_bench_4" {

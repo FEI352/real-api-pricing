@@ -4675,9 +4675,9 @@
     }
   },
   {
-    "configuration_id": "deepswe_1_1:3d9b43ea1f40d6be",
+    "configuration_id": "deepswe_1_1:862644424178df76",
     "board": "deepswe_1_1",
-    "model": "deepseek-v4.1-flash",
+    "model": "deepseek-v4.1-flash-1017",
     "variant": "mini-SWE - DeepSeek V4.1 Flash (max) [vendor self-report]",
     "score_is_estimated": null,
     "score_is_self_reported": true,
@@ -4690,7 +4690,7 @@
     "mean_cost_usd_per_task": null,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 383.99,
+    "response_time_seconds": 256.8,
     "output_speed_tps": 542.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -4702,12 +4702,12 @@
       "or_provider": "Fireworks",
       "p50_tps": 542.0,
       "p50_latency_ms": 416.0,
-      "tokens_per_task": 207898.9,
+      "tokens_per_task": 138961.7,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 145887.0,
-      "answer_tokens": 62011.9,
-      "generation_s": 383.58,
-      "task_time_s": 383.99,
+      "reasoning_tokens": 90615.0,
+      "answer_tokens": 48346.7,
+      "generation_s": 256.39,
+      "task_time_s": 256.8,
       "endpoints": [
         {
           "p50_latency_ms": 416.0,
@@ -4825,7 +4825,7 @@
     "raw_record": {
       "boardId": "deepswe_1_1",
       "checkedAt": "2026-09-12",
-      "model": "deepseek-v4.1-flash",
+      "model": "deepseek-v4.1-flash-1017",
       "score": 74.2,
       "secondary": {
         "agentHarness": "mini-SWE",
@@ -5098,7 +5098,7 @@
     "mean_cost_usd_per_task": null,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 310.5,
+    "response_time_seconds": 758.77,
     "output_speed_tps": 138.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -5110,12 +5110,12 @@
       "or_provider": "Amazon Bedrock",
       "p50_tps": 138.0,
       "p50_latency_ms": 1299.0,
-      "tokens_per_task": 42669.6,
+      "tokens_per_task": 104530.9,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 21673.6,
-      "answer_tokens": 20996.0,
-      "generation_s": 309.2,
-      "task_time_s": 310.5,
+      "reasoning_tokens": 69440.5,
+      "answer_tokens": 35090.4,
+      "generation_s": 757.47,
+      "task_time_s": 758.77,
       "endpoints": [
         {
           "p50_latency_ms": 1299.0,
@@ -11013,9 +11013,9 @@
     }
   },
   {
-    "configuration_id": "aa_intelligence_index:55a1c58504f85e9b",
+    "configuration_id": "aa_intelligence_index:cdb73b4a3722e9aa",
     "board": "aa_intelligence_index",
-    "model": "deepseek-v4.1-flash",
+    "model": "deepseek-v4.1-flash-1214",
     "variant": "DeepSeek V4.1 Flash 1214 (max)",
     "score_is_estimated": null,
     "score_is_self_reported": false,
@@ -11163,7 +11163,7 @@
     "raw_record": {
       "boardId": "aa_intelligence_index",
       "checkedAt": "2026-12-16",
-      "model": "deepseek-v4.1-flash",
+      "model": "deepseek-v4.1-flash-1214",
       "score": 40.6424,
       "secondary": {
         "cacheHitPrice": 0.006,
@@ -22649,9 +22649,9 @@
     }
   },
   {
-    "configuration_id": "aa_terminal_bench_4:cafadf142c32370b",
+    "configuration_id": "aa_terminal_bench_4:8158b8edeab40bb7",
     "board": "aa_terminal_bench_4",
-    "model": "deepseek-v4.1-flash",
+    "model": "deepseek-v4.1-flash-1214",
     "variant": "Artificial Analysis - DeepSeek V4.1 Flash 1214 (max)",
     "score_is_estimated": null,
     "score_is_self_reported": false,
@@ -22799,7 +22799,7 @@
     "raw_record": {
       "boardId": "aa_terminal_bench_4",
       "checkedAt": "2026-12-16",
-      "model": "deepseek-v4.1-flash",
+      "model": "deepseek-v4.1-flash-1214",
       "note": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（models 榜载荷 scores.terminalbench-4-1 优先、缺失回退 terminalBench40/4.0，fraction×100）；与 tbench.ai 官方榜分开计分。",
       "score": 53.0303,
       "secondary": {
@@ -28529,7 +28529,7 @@
     "mean_cost_usd_per_task": 6.860329686294014,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 205.06,
+    "response_time_seconds": 838.96,
     "output_speed_tps": 108.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -28541,12 +28541,12 @@
       "or_provider": "Google AI Studio",
       "p50_tps": 108.0,
       "p50_latency_ms": 3891.0,
-      "tokens_per_task": 21725.8,
+      "tokens_per_task": 90187.8,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 8903.8,
-      "answer_tokens": 12822.0,
-      "generation_s": 201.16,
-      "task_time_s": 205.06,
+      "reasoning_tokens": 46280.3,
+      "answer_tokens": 43907.5,
+      "generation_s": 835.07,
+      "task_time_s": 838.96,
       "endpoints": [
         {
           "p50_latency_ms": 3891.0,
@@ -28680,7 +28680,7 @@
     "mean_cost_usd_per_task": 6.19719049464992,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 42.51,
+    "response_time_seconds": 183.61,
     "output_speed_tps": 77.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -28692,12 +28692,12 @@
       "or_provider": "OpenAI",
       "p50_tps": 77.0,
       "p50_latency_ms": 1894.0,
-      "tokens_per_task": 3127.7,
+      "tokens_per_task": 13992.2,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 191.1,
-      "answer_tokens": 2936.6,
-      "generation_s": 40.62,
-      "task_time_s": 42.51,
+      "reasoning_tokens": 3654.4,
+      "answer_tokens": 10337.8,
+      "generation_s": 181.72,
+      "task_time_s": 183.61,
       "endpoints": [
         {
           "p50_latency_ms": 1894.0,
@@ -28822,7 +28822,7 @@
     "mean_cost_usd_per_task": 1.34308297720647,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 581.42,
+    "response_time_seconds": 845.61,
     "output_speed_tps": 97.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -28834,12 +28834,12 @@
       "or_provider": "Mistral",
       "p50_tps": 97.0,
       "p50_latency_ms": 759.5,
-      "tokens_per_task": 56324.5,
+      "tokens_per_task": 81950.7,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 35760.5,
-      "answer_tokens": 20564.0,
-      "generation_s": 580.66,
-      "task_time_s": 581.42,
+      "reasoning_tokens": 54500.4,
+      "answer_tokens": 27450.4,
+      "generation_s": 844.85,
+      "task_time_s": 845.61,
       "endpoints": [
         {
           "p50_latency_ms": 759.5,
@@ -28937,7 +28937,7 @@
     "mean_cost_usd_per_task": 15.3499017442707,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 310.5,
+    "response_time_seconds": 758.77,
     "output_speed_tps": 138.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -28949,12 +28949,12 @@
       "or_provider": "Amazon Bedrock",
       "p50_tps": 138.0,
       "p50_latency_ms": 1299.0,
-      "tokens_per_task": 42669.6,
+      "tokens_per_task": 104530.9,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 21673.6,
-      "answer_tokens": 20996.0,
-      "generation_s": 309.2,
-      "task_time_s": 310.5,
+      "reasoning_tokens": 69440.5,
+      "answer_tokens": 35090.4,
+      "generation_s": 757.47,
+      "task_time_s": 758.77,
       "endpoints": [
         {
           "p50_latency_ms": 1299.0,
@@ -29097,7 +29097,7 @@
     "mean_cost_usd_per_task": 15.469299652229711,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 230.11,
+    "response_time_seconds": 1447.24,
     "output_speed_tps": 189.5,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -29109,12 +29109,12 @@
       "or_provider": "Anthropic",
       "p50_tps": 189.5,
       "p50_latency_ms": 2512.0,
-      "tokens_per_task": 43130.6,
+      "tokens_per_task": 273776.0,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 20674.6,
-      "answer_tokens": 22456.0,
-      "generation_s": 227.6,
-      "task_time_s": 230.11,
+      "reasoning_tokens": 192700.5,
+      "answer_tokens": 81075.4,
+      "generation_s": 1444.73,
+      "task_time_s": 1447.24,
       "endpoints": [
         {
           "p50_latency_ms": 2512.0,
@@ -29429,9 +29429,9 @@
     }
   },
   {
-    "configuration_id": "aa_coding_agent_index:f2a37c1b898a36c8",
+    "configuration_id": "aa_coding_agent_index:15e8a7bf84f04f04",
     "board": "aa_coding_agent_index",
-    "model": "deepseek-v4.1-flash",
+    "model": "deepseek-v4.1-flash-1214",
     "variant": "DSH - DeepSeek V4.1 Flash 1214 (Max)",
     "score_is_estimated": null,
     "score_is_self_reported": false,
@@ -29579,7 +29579,7 @@
     "raw_record": {
       "boardId": "aa_coding_agent_index",
       "checkedAt": "2026-12-16",
-      "model": "deepseek-v4.1-flash",
+      "model": "deepseek-v4.1-flash-1214",
       "score": 48.9892,
       "secondary": {
         "agentHarness": "DeepSeek Harness",
@@ -29649,7 +29649,7 @@
     "mean_cost_usd_per_task": 0.5717863807280066,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 273.93,
+    "response_time_seconds": 227.17,
     "output_speed_tps": 89.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -29661,12 +29661,12 @@
       "or_provider": "OpenAI",
       "p50_tps": 89.0,
       "p50_latency_ms": 645.0,
-      "tokens_per_task": 24322.6,
+      "tokens_per_task": 20160.5,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 11054.9,
-      "answer_tokens": 13267.6,
-      "generation_s": 273.29,
-      "task_time_s": 273.93,
+      "reasoning_tokens": 8116.3,
+      "answer_tokens": 12044.1,
+      "generation_s": 226.52,
+      "task_time_s": 227.17,
       "endpoints": [
         {
           "p50_latency_ms": 645.0,
@@ -29836,7 +29836,7 @@
     "mean_cost_usd_per_task": 1.2157296114476108,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 273.93,
+    "response_time_seconds": 227.17,
     "output_speed_tps": 89.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -29848,12 +29848,12 @@
       "or_provider": "OpenAI",
       "p50_tps": 89.0,
       "p50_latency_ms": 645.0,
-      "tokens_per_task": 24322.6,
+      "tokens_per_task": 20160.5,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 11054.9,
-      "answer_tokens": 13267.6,
-      "generation_s": 273.29,
-      "task_time_s": 273.93,
+      "reasoning_tokens": 8116.3,
+      "answer_tokens": 12044.1,
+      "generation_s": 226.52,
+      "task_time_s": 227.17,
       "endpoints": [
         {
           "p50_latency_ms": 645.0,
@@ -30023,7 +30023,7 @@
     "mean_cost_usd_per_task": 0.8980194131553201,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 273.93,
+    "response_time_seconds": 227.17,
     "output_speed_tps": 89.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -30035,12 +30035,12 @@
       "or_provider": "OpenAI",
       "p50_tps": 89.0,
       "p50_latency_ms": 645.0,
-      "tokens_per_task": 24322.6,
+      "tokens_per_task": 20160.5,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 11054.9,
-      "answer_tokens": 13267.6,
-      "generation_s": 273.29,
-      "task_time_s": 273.93,
+      "reasoning_tokens": 8116.3,
+      "answer_tokens": 12044.1,
+      "generation_s": 226.52,
+      "task_time_s": 227.17,
       "endpoints": [
         {
           "p50_latency_ms": 645.0,
@@ -30850,7 +30850,7 @@
     "mean_cost_usd_per_task": 0.5203116861696314,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 42.51,
+    "response_time_seconds": 183.61,
     "output_speed_tps": 77.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -30862,12 +30862,12 @@
       "or_provider": "OpenAI",
       "p50_tps": 77.0,
       "p50_latency_ms": 1894.0,
-      "tokens_per_task": 3127.7,
+      "tokens_per_task": 13992.2,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 191.1,
-      "answer_tokens": 2936.6,
-      "generation_s": 40.62,
-      "task_time_s": 42.51,
+      "reasoning_tokens": 3654.4,
+      "answer_tokens": 10337.8,
+      "generation_s": 181.72,
+      "task_time_s": 183.61,
       "endpoints": [
         {
           "p50_latency_ms": 1894.0,
@@ -30992,7 +30992,7 @@
     "mean_cost_usd_per_task": 1.0543284135146012,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 42.51,
+    "response_time_seconds": 183.61,
     "output_speed_tps": 77.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -31004,12 +31004,12 @@
       "or_provider": "OpenAI",
       "p50_tps": 77.0,
       "p50_latency_ms": 1894.0,
-      "tokens_per_task": 3127.7,
+      "tokens_per_task": 13992.2,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 191.1,
-      "answer_tokens": 2936.6,
-      "generation_s": 40.62,
-      "task_time_s": 42.51,
+      "reasoning_tokens": 3654.4,
+      "answer_tokens": 10337.8,
+      "generation_s": 181.72,
+      "task_time_s": 183.61,
       "endpoints": [
         {
           "p50_latency_ms": 1894.0,
@@ -31134,7 +31134,7 @@
     "mean_cost_usd_per_task": 2.1484115453991723,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 42.51,
+    "response_time_seconds": 183.61,
     "output_speed_tps": 77.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -31146,12 +31146,12 @@
       "or_provider": "OpenAI",
       "p50_tps": 77.0,
       "p50_latency_ms": 1894.0,
-      "tokens_per_task": 3127.7,
+      "tokens_per_task": 13992.2,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 191.1,
-      "answer_tokens": 2936.6,
-      "generation_s": 40.62,
-      "task_time_s": 42.51,
+      "reasoning_tokens": 3654.4,
+      "answer_tokens": 10337.8,
+      "generation_s": 181.72,
+      "task_time_s": 183.61,
       "endpoints": [
         {
           "p50_latency_ms": 1894.0,
@@ -31276,7 +31276,7 @@
     "mean_cost_usd_per_task": 3.3477724256660575,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 42.51,
+    "response_time_seconds": 183.61,
     "output_speed_tps": 77.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -31288,12 +31288,12 @@
       "or_provider": "OpenAI",
       "p50_tps": 77.0,
       "p50_latency_ms": 1894.0,
-      "tokens_per_task": 3127.7,
+      "tokens_per_task": 13992.2,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 191.1,
-      "answer_tokens": 2936.6,
-      "generation_s": 40.62,
-      "task_time_s": 42.51,
+      "reasoning_tokens": 3654.4,
+      "answer_tokens": 10337.8,
+      "generation_s": 181.72,
+      "task_time_s": 183.61,
       "endpoints": [
         {
           "p50_latency_ms": 1894.0,
@@ -31729,7 +31729,7 @@
     "mean_cost_usd_per_task": 1.02273104493918,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 581.42,
+    "response_time_seconds": 845.61,
     "output_speed_tps": 97.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -31741,12 +31741,12 @@
       "or_provider": "Mistral",
       "p50_tps": 97.0,
       "p50_latency_ms": 759.5,
-      "tokens_per_task": 56324.5,
+      "tokens_per_task": 81950.7,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 35760.5,
-      "answer_tokens": 20564.0,
-      "generation_s": 580.66,
-      "task_time_s": 581.42,
+      "reasoning_tokens": 54500.4,
+      "answer_tokens": 27450.4,
+      "generation_s": 844.85,
+      "task_time_s": 845.61,
       "endpoints": [
         {
           "p50_latency_ms": 759.5,
@@ -32040,7 +32040,7 @@
     "mean_cost_usd_per_task": 1.5308471982459535,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 114.51,
+    "response_time_seconds": 714.46,
     "output_speed_tps": 84.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -32052,12 +32052,12 @@
       "or_provider": "OpenAI",
       "p50_tps": 84.0,
       "p50_latency_ms": 1560.0,
-      "tokens_per_task": 9488.0,
+      "tokens_per_task": 59883.2,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 0.0,
-      "answer_tokens": 9488.0,
-      "generation_s": 112.95,
-      "task_time_s": 114.51,
+      "reasoning_tokens": 39361.9,
+      "answer_tokens": 20521.3,
+      "generation_s": 712.9,
+      "task_time_s": 714.46,
       "endpoints": [
         {
           "p50_latency_ms": 1560.0,
@@ -32227,7 +32227,7 @@
     "mean_cost_usd_per_task": 0.32526370956583217,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 273.93,
+    "response_time_seconds": 227.17,
     "output_speed_tps": 89.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -32239,12 +32239,12 @@
       "or_provider": "OpenAI",
       "p50_tps": 89.0,
       "p50_latency_ms": 645.0,
-      "tokens_per_task": 24322.6,
+      "tokens_per_task": 20160.5,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 11054.9,
-      "answer_tokens": 13267.6,
-      "generation_s": 273.29,
-      "task_time_s": 273.93,
+      "reasoning_tokens": 8116.3,
+      "answer_tokens": 12044.1,
+      "generation_s": 226.52,
+      "task_time_s": 227.17,
       "endpoints": [
         {
           "p50_latency_ms": 645.0,
@@ -32414,7 +32414,7 @@
     "mean_cost_usd_per_task": 0.7638440246776945,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 273.93,
+    "response_time_seconds": 227.17,
     "output_speed_tps": 89.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -32426,12 +32426,12 @@
       "or_provider": "OpenAI",
       "p50_tps": 89.0,
       "p50_latency_ms": 645.0,
-      "tokens_per_task": 24322.6,
+      "tokens_per_task": 20160.5,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 11054.9,
-      "answer_tokens": 13267.6,
-      "generation_s": 273.29,
-      "task_time_s": 273.93,
+      "reasoning_tokens": 8116.3,
+      "answer_tokens": 12044.1,
+      "generation_s": 226.52,
+      "task_time_s": 227.17,
       "endpoints": [
         {
           "p50_latency_ms": 645.0,
@@ -32806,7 +32806,7 @@
     "mean_cost_usd_per_task": 4.452750169905282,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 100.28,
+    "response_time_seconds": 1074.8,
     "output_speed_tps": 144.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -32818,12 +32818,12 @@
       "or_provider": "Google AI Studio",
       "p50_tps": 144.0,
       "p50_latency_ms": 2541.5,
-      "tokens_per_task": 14073.8,
+      "tokens_per_task": 154405.6,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 6102.8,
-      "answer_tokens": 7971.0,
-      "generation_s": 97.73,
-      "task_time_s": 100.28,
+      "reasoning_tokens": 96901.8,
+      "answer_tokens": 57503.8,
+      "generation_s": 1072.26,
+      "task_time_s": 1074.8,
       "endpoints": [
         {
           "p50_latency_ms": 2541.5,
@@ -32966,7 +32966,7 @@
     "mean_cost_usd_per_task": 44.22449825671103,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 230.11,
+    "response_time_seconds": 1447.24,
     "output_speed_tps": 189.5,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -32978,12 +32978,12 @@
       "or_provider": "Anthropic",
       "p50_tps": 189.5,
       "p50_latency_ms": 2512.0,
-      "tokens_per_task": 43130.6,
+      "tokens_per_task": 273776.0,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 20674.6,
-      "answer_tokens": 22456.0,
-      "generation_s": 227.6,
-      "task_time_s": 230.11,
+      "reasoning_tokens": 192700.5,
+      "answer_tokens": 81075.4,
+      "generation_s": 1444.73,
+      "task_time_s": 1447.24,
       "endpoints": [
         {
           "p50_latency_ms": 2512.0,
@@ -33108,7 +33108,7 @@
     "mean_cost_usd_per_task": 2.89038509425835,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 230.11,
+    "response_time_seconds": 1447.24,
     "output_speed_tps": 189.5,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -33120,12 +33120,12 @@
       "or_provider": "Anthropic",
       "p50_tps": 189.5,
       "p50_latency_ms": 2512.0,
-      "tokens_per_task": 43130.6,
+      "tokens_per_task": 273776.0,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 20674.6,
-      "answer_tokens": 22456.0,
-      "generation_s": 227.6,
-      "task_time_s": 230.11,
+      "reasoning_tokens": 192700.5,
+      "answer_tokens": 81075.4,
+      "generation_s": 1444.73,
+      "task_time_s": 1447.24,
       "endpoints": [
         {
           "p50_latency_ms": 2512.0,
@@ -33455,7 +33455,7 @@
     "mean_cost_usd_per_task": 2.4949967536178352,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 230.11,
+    "response_time_seconds": 1447.24,
     "output_speed_tps": 189.5,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -33467,12 +33467,12 @@
       "or_provider": "Anthropic",
       "p50_tps": 189.5,
       "p50_latency_ms": 2512.0,
-      "tokens_per_task": 43130.6,
+      "tokens_per_task": 273776.0,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 20674.6,
-      "answer_tokens": 22456.0,
-      "generation_s": 227.6,
-      "task_time_s": 230.11,
+      "reasoning_tokens": 192700.5,
+      "answer_tokens": 81075.4,
+      "generation_s": 1444.73,
+      "task_time_s": 1447.24,
       "endpoints": [
         {
           "p50_latency_ms": 2512.0,
@@ -33597,7 +33597,7 @@
     "mean_cost_usd_per_task": 7.506833848955203,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 230.11,
+    "response_time_seconds": 1447.24,
     "output_speed_tps": 189.5,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -33609,12 +33609,12 @@
       "or_provider": "Anthropic",
       "p50_tps": 189.5,
       "p50_latency_ms": 2512.0,
-      "tokens_per_task": 43130.6,
+      "tokens_per_task": 273776.0,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 20674.6,
-      "answer_tokens": 22456.0,
-      "generation_s": 227.6,
-      "task_time_s": 230.11,
+      "reasoning_tokens": 192700.5,
+      "answer_tokens": 81075.4,
+      "generation_s": 1444.73,
+      "task_time_s": 1447.24,
       "endpoints": [
         {
           "p50_latency_ms": 2512.0,
@@ -33739,7 +33739,7 @@
     "mean_cost_usd_per_task": 9.459023214443901,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 2096.24,
+    "response_time_seconds": 2428.76,
     "output_speed_tps": 48.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -33751,12 +33751,12 @@
       "or_provider": "Google AI Studio",
       "p50_tps": 48.0,
       "p50_latency_ms": 4422.0,
-      "tokens_per_task": 100407.2,
+      "tokens_per_task": 116368.0,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 55065.0,
-      "answer_tokens": 45342.3,
-      "generation_s": 2091.82,
-      "task_time_s": 2096.24,
+      "reasoning_tokens": 68300.9,
+      "answer_tokens": 48067.2,
+      "generation_s": 2424.33,
+      "task_time_s": 2428.76,
       "endpoints": [
         {
           "p50_latency_ms": 4422.0,
@@ -33890,7 +33890,7 @@
     "mean_cost_usd_per_task": 9.750051288560172,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 1985.25,
+    "response_time_seconds": 2365.15,
     "output_speed_tps": 52.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -33902,12 +33902,12 @@
       "or_provider": "Google AI Studio",
       "p50_tps": 52.0,
       "p50_latency_ms": 4235.5,
-      "tokens_per_task": 103012.5,
+      "tokens_per_task": 122767.8,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 56204.3,
-      "answer_tokens": 46808.2,
-      "generation_s": 1981.01,
-      "task_time_s": 1985.25,
+      "reasoning_tokens": 72177.9,
+      "answer_tokens": 50589.9,
+      "generation_s": 2360.92,
+      "task_time_s": 2365.15,
       "endpoints": [
         {
           "p50_latency_ms": 4235.5,
@@ -34050,7 +34050,7 @@
     "mean_cost_usd_per_task": 0.19217143913196935,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 285.61,
+    "response_time_seconds": 489.53,
     "output_speed_tps": 154.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -34062,12 +34062,12 @@
       "or_provider": "Google Vertex",
       "p50_tps": 154.0,
       "p50_latency_ms": 593.0,
-      "tokens_per_task": 43893.2,
+      "tokens_per_task": 75296.1,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 30020.4,
-      "answer_tokens": 13872.8,
-      "generation_s": 285.02,
-      "task_time_s": 285.61,
+      "reasoning_tokens": 57562.2,
+      "answer_tokens": 17733.8,
+      "generation_s": 488.94,
+      "task_time_s": 489.53,
       "endpoints": [
         {
           "p50_latency_ms": 593.0,
@@ -34379,7 +34379,7 @@
     "mean_cost_usd_per_task": 2.25403965932735,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 372.44,
+    "response_time_seconds": 954.3,
     "output_speed_tps": 237.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -34391,12 +34391,12 @@
       "or_provider": "Amazon Bedrock",
       "p50_tps": 237.0,
       "p50_latency_ms": 857.0,
-      "tokens_per_task": 88064.3,
+      "tokens_per_task": 225966.0,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 57528.9,
-      "answer_tokens": 30535.4,
-      "generation_s": 371.58,
-      "task_time_s": 372.44,
+      "reasoning_tokens": 172814.5,
+      "answer_tokens": 53151.5,
+      "generation_s": 953.44,
+      "task_time_s": 954.3,
       "endpoints": [
         {
           "p50_latency_ms": 857.0,
@@ -34838,7 +34838,7 @@
     "mean_cost_usd_per_task": 11.39857189877927,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 240.26,
+    "response_time_seconds": 2214.23,
     "output_speed_tps": 129.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -34850,12 +34850,12 @@
       "or_provider": "Amazon Bedrock",
       "p50_tps": 129.0,
       "p50_latency_ms": 1922.0,
-      "tokens_per_task": 30745.9,
+      "tokens_per_task": 285387.1,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 14368.7,
-      "answer_tokens": 16377.2,
-      "generation_s": 238.34,
-      "task_time_s": 240.26,
+      "reasoning_tokens": 206361.7,
+      "answer_tokens": 79025.4,
+      "generation_s": 2212.3,
+      "task_time_s": 2214.23,
       "endpoints": [
         {
           "p50_latency_ms": 1922.0,
@@ -35282,9 +35282,9 @@
     }
   },
   {
-    "configuration_id": "aa_coding_agent_index:3b993e358fcf7a99",
+    "configuration_id": "aa_coding_agent_index:30d7bb69dba56574",
     "board": "aa_coding_agent_index",
-    "model": "deepseek-v4.1-flash",
+    "model": "deepseek-v4.1-flash-1017",
     "variant": "DSH - DeepSeek V4.1 Flash 1017 (Max)",
     "score_is_estimated": null,
     "score_is_self_reported": false,
@@ -35297,7 +35297,7 @@
     "mean_cost_usd_per_task": 0.320957200254154,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 383.99,
+    "response_time_seconds": 256.8,
     "output_speed_tps": 542.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -35309,12 +35309,12 @@
       "or_provider": "Fireworks",
       "p50_tps": 542.0,
       "p50_latency_ms": 416.0,
-      "tokens_per_task": 207898.9,
+      "tokens_per_task": 138961.7,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 145887.0,
-      "answer_tokens": 62011.9,
-      "generation_s": 383.58,
-      "task_time_s": 383.99,
+      "reasoning_tokens": 90615.0,
+      "answer_tokens": 48346.7,
+      "generation_s": 256.39,
+      "task_time_s": 256.8,
       "endpoints": [
         {
           "p50_latency_ms": 416.0,
@@ -35432,7 +35432,7 @@
     "raw_record": {
       "boardId": "aa_coding_agent_index",
       "checkedAt": "2026-12-16",
-      "model": "deepseek-v4.1-flash",
+      "model": "deepseek-v4.1-flash-1017",
       "score": 36.8337,
       "secondary": {
         "agentHarness": "DeepSeek Harness",
@@ -35617,7 +35617,7 @@
     "mean_cost_usd_per_task": 7.591950058121872,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 437.14,
+    "response_time_seconds": 617.5,
     "output_speed_tps": 156.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -35629,12 +35629,12 @@
       "or_provider": "Meta",
       "p50_tps": 156.0,
       "p50_latency_ms": 1711.0,
-      "tokens_per_task": 67926.9,
+      "tokens_per_task": 96063.1,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 38749.9,
-      "answer_tokens": 29177.0,
-      "generation_s": 435.43,
-      "task_time_s": 437.14,
+      "reasoning_tokens": 58584.4,
+      "answer_tokens": 37478.7,
+      "generation_s": 615.79,
+      "task_time_s": 617.5,
       "endpoints": [
         {
           "p50_latency_ms": 1711.0,
@@ -35732,7 +35732,7 @@
     "mean_cost_usd_per_task": 0.22556261788037113,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 285.61,
+    "response_time_seconds": 489.53,
     "output_speed_tps": 154.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -35744,12 +35744,12 @@
       "or_provider": "Google Vertex",
       "p50_tps": 154.0,
       "p50_latency_ms": 593.0,
-      "tokens_per_task": 43893.2,
+      "tokens_per_task": 75296.1,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 30020.4,
-      "answer_tokens": 13872.8,
-      "generation_s": 285.02,
-      "task_time_s": 285.61,
+      "reasoning_tokens": 57562.2,
+      "answer_tokens": 17733.8,
+      "generation_s": 488.94,
+      "task_time_s": 489.53,
       "endpoints": [
         {
           "p50_latency_ms": 593.0,
@@ -35937,7 +35937,7 @@
     "mean_cost_usd_per_task": 0.16936169040922974,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 285.61,
+    "response_time_seconds": 489.53,
     "output_speed_tps": 154.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -35949,12 +35949,12 @@
       "or_provider": "Google Vertex",
       "p50_tps": 154.0,
       "p50_latency_ms": 593.0,
-      "tokens_per_task": 43893.2,
+      "tokens_per_task": 75296.1,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 30020.4,
-      "answer_tokens": 13872.8,
-      "generation_s": 285.02,
-      "task_time_s": 285.61,
+      "reasoning_tokens": 57562.2,
+      "answer_tokens": 17733.8,
+      "generation_s": 488.94,
+      "task_time_s": 489.53,
       "endpoints": [
         {
           "p50_latency_ms": 593.0,
@@ -36142,7 +36142,7 @@
     "mean_cost_usd_per_task": 0.1572089555512118,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 285.61,
+    "response_time_seconds": 489.53,
     "output_speed_tps": 154.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -36154,12 +36154,12 @@
       "or_provider": "Google Vertex",
       "p50_tps": 154.0,
       "p50_latency_ms": 593.0,
-      "tokens_per_task": 43893.2,
+      "tokens_per_task": 75296.1,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 30020.4,
-      "answer_tokens": 13872.8,
-      "generation_s": 285.02,
-      "task_time_s": 285.61,
+      "reasoning_tokens": 57562.2,
+      "answer_tokens": 17733.8,
+      "generation_s": 488.94,
+      "task_time_s": 489.53,
       "endpoints": [
         {
           "p50_latency_ms": 593.0,
@@ -36347,7 +36347,7 @@
     "mean_cost_usd_per_task": 0.16358884704784749,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 285.61,
+    "response_time_seconds": 489.53,
     "output_speed_tps": 154.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -36359,12 +36359,12 @@
       "or_provider": "Google Vertex",
       "p50_tps": 154.0,
       "p50_latency_ms": 593.0,
-      "tokens_per_task": 43893.2,
+      "tokens_per_task": 75296.1,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 30020.4,
-      "answer_tokens": 13872.8,
-      "generation_s": 285.02,
-      "task_time_s": 285.61,
+      "reasoning_tokens": 57562.2,
+      "answer_tokens": 17733.8,
+      "generation_s": 488.94,
+      "task_time_s": 489.53,
       "endpoints": [
         {
           "p50_latency_ms": 593.0,
@@ -36552,7 +36552,7 @@
     "mean_cost_usd_per_task": 0.19758779266677196,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 285.61,
+    "response_time_seconds": 489.53,
     "output_speed_tps": 154.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -36564,12 +36564,12 @@
       "or_provider": "Google Vertex",
       "p50_tps": 154.0,
       "p50_latency_ms": 593.0,
-      "tokens_per_task": 43893.2,
+      "tokens_per_task": 75296.1,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 30020.4,
-      "answer_tokens": 13872.8,
-      "generation_s": 285.02,
-      "task_time_s": 285.61,
+      "reasoning_tokens": 57562.2,
+      "answer_tokens": 17733.8,
+      "generation_s": 488.94,
+      "task_time_s": 489.53,
       "endpoints": [
         {
           "p50_latency_ms": 593.0,
@@ -36757,7 +36757,7 @@
     "mean_cost_usd_per_task": 0.11366298978026668,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 285.61,
+    "response_time_seconds": 489.53,
     "output_speed_tps": 154.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -36769,12 +36769,12 @@
       "or_provider": "Google Vertex",
       "p50_tps": 154.0,
       "p50_latency_ms": 593.0,
-      "tokens_per_task": 43893.2,
+      "tokens_per_task": 75296.1,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 30020.4,
-      "answer_tokens": 13872.8,
-      "generation_s": 285.02,
-      "task_time_s": 285.61,
+      "reasoning_tokens": 57562.2,
+      "answer_tokens": 17733.8,
+      "generation_s": 488.94,
+      "task_time_s": 489.53,
       "endpoints": [
         {
           "p50_latency_ms": 593.0,
@@ -36962,7 +36962,7 @@
     "mean_cost_usd_per_task": 0.9679342176799564,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 285.61,
+    "response_time_seconds": 489.53,
     "output_speed_tps": 154.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -36974,12 +36974,12 @@
       "or_provider": "Google Vertex",
       "p50_tps": 154.0,
       "p50_latency_ms": 593.0,
-      "tokens_per_task": 43893.2,
+      "tokens_per_task": 75296.1,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 30020.4,
-      "answer_tokens": 13872.8,
-      "generation_s": 285.02,
-      "task_time_s": 285.61,
+      "reasoning_tokens": 57562.2,
+      "answer_tokens": 17733.8,
+      "generation_s": 488.94,
+      "task_time_s": 489.53,
       "endpoints": [
         {
           "p50_latency_ms": 593.0,
@@ -37167,7 +37167,7 @@
     "mean_cost_usd_per_task": 0.2766015281612806,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 285.61,
+    "response_time_seconds": 489.53,
     "output_speed_tps": 154.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -37179,12 +37179,12 @@
       "or_provider": "Google Vertex",
       "p50_tps": 154.0,
       "p50_latency_ms": 593.0,
-      "tokens_per_task": 43893.2,
+      "tokens_per_task": 75296.1,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 30020.4,
-      "answer_tokens": 13872.8,
-      "generation_s": 285.02,
-      "task_time_s": 285.61,
+      "reasoning_tokens": 57562.2,
+      "answer_tokens": 17733.8,
+      "generation_s": 488.94,
+      "task_time_s": 489.53,
       "endpoints": [
         {
           "p50_latency_ms": 593.0,
@@ -37372,7 +37372,7 @@
     "mean_cost_usd_per_task": 0.6122951620342975,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 285.61,
+    "response_time_seconds": 489.53,
     "output_speed_tps": 154.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -37384,12 +37384,12 @@
       "or_provider": "Google Vertex",
       "p50_tps": 154.0,
       "p50_latency_ms": 593.0,
-      "tokens_per_task": 43893.2,
+      "tokens_per_task": 75296.1,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 30020.4,
-      "answer_tokens": 13872.8,
-      "generation_s": 285.02,
-      "task_time_s": 285.61,
+      "reasoning_tokens": 57562.2,
+      "answer_tokens": 17733.8,
+      "generation_s": 488.94,
+      "task_time_s": 489.53,
       "endpoints": [
         {
           "p50_latency_ms": 593.0,
@@ -37577,7 +37577,7 @@
     "mean_cost_usd_per_task": 0.3360543932423373,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 285.61,
+    "response_time_seconds": 489.53,
     "output_speed_tps": 154.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -37589,12 +37589,12 @@
       "or_provider": "Google Vertex",
       "p50_tps": 154.0,
       "p50_latency_ms": 593.0,
-      "tokens_per_task": 43893.2,
+      "tokens_per_task": 75296.1,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 30020.4,
-      "answer_tokens": 13872.8,
-      "generation_s": 285.02,
-      "task_time_s": 285.61,
+      "reasoning_tokens": 57562.2,
+      "answer_tokens": 17733.8,
+      "generation_s": 488.94,
+      "task_time_s": 489.53,
       "endpoints": [
         {
           "p50_latency_ms": 593.0,
@@ -37782,7 +37782,7 @@
     "mean_cost_usd_per_task": 0.17850353848202455,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 285.61,
+    "response_time_seconds": 489.53,
     "output_speed_tps": 154.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -37794,12 +37794,12 @@
       "or_provider": "Google Vertex",
       "p50_tps": 154.0,
       "p50_latency_ms": 593.0,
-      "tokens_per_task": 43893.2,
+      "tokens_per_task": 75296.1,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 30020.4,
-      "answer_tokens": 13872.8,
-      "generation_s": 285.02,
-      "task_time_s": 285.61,
+      "reasoning_tokens": 57562.2,
+      "answer_tokens": 17733.8,
+      "generation_s": 488.94,
+      "task_time_s": 489.53,
       "endpoints": [
         {
           "p50_latency_ms": 593.0,
@@ -37987,7 +37987,7 @@
     "mean_cost_usd_per_task": 0.35317848085849857,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 285.61,
+    "response_time_seconds": 489.53,
     "output_speed_tps": 154.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -37999,12 +37999,12 @@
       "or_provider": "Google Vertex",
       "p50_tps": 154.0,
       "p50_latency_ms": 593.0,
-      "tokens_per_task": 43893.2,
+      "tokens_per_task": 75296.1,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 30020.4,
-      "answer_tokens": 13872.8,
-      "generation_s": 285.02,
-      "task_time_s": 285.61,
+      "reasoning_tokens": 57562.2,
+      "answer_tokens": 17733.8,
+      "generation_s": 488.94,
+      "task_time_s": 489.53,
       "endpoints": [
         {
           "p50_latency_ms": 593.0,
@@ -38192,7 +38192,7 @@
     "mean_cost_usd_per_task": 0.16017974401548615,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 285.61,
+    "response_time_seconds": 489.53,
     "output_speed_tps": 154.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -38204,12 +38204,12 @@
       "or_provider": "Google Vertex",
       "p50_tps": 154.0,
       "p50_latency_ms": 593.0,
-      "tokens_per_task": 43893.2,
+      "tokens_per_task": 75296.1,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 30020.4,
-      "answer_tokens": 13872.8,
-      "generation_s": 285.02,
-      "task_time_s": 285.61,
+      "reasoning_tokens": 57562.2,
+      "answer_tokens": 17733.8,
+      "generation_s": 488.94,
+      "task_time_s": 489.53,
       "endpoints": [
         {
           "p50_latency_ms": 593.0,
@@ -41306,9 +41306,9 @@
     }
   },
   {
-    "configuration_id": "aa_intelligence_index:7a22fc91ffd3cc13",
+    "configuration_id": "aa_intelligence_index:7e2dbc46f06cc373",
     "board": "aa_intelligence_index",
-    "model": "deepseek-v4.1-flash",
+    "model": "deepseek-v4.1-flash-1017",
     "variant": "DeepSeek V4.1 Flash 1017 (max)",
     "score_is_estimated": false,
     "score_is_self_reported": false,
@@ -41456,7 +41456,7 @@
     "raw_record": {
       "boardId": "aa_intelligence_index",
       "checkedAt": "2026-12-16",
-      "model": "deepseek-v4.1-flash",
+      "model": "deepseek-v4.1-flash-1017",
       "score": 32.4042,
       "secondary": {
         "cacheHitPrice": 0.006,
@@ -41476,9 +41476,9 @@
     }
   },
   {
-    "configuration_id": "aa_terminal_bench_4:a5768f7bfdc6083c",
+    "configuration_id": "aa_terminal_bench_4:5019dce20f3fc2f9",
     "board": "aa_terminal_bench_4",
-    "model": "deepseek-v4.1-flash",
+    "model": "deepseek-v4.1-flash-1017",
     "variant": "Artificial Analysis - DeepSeek V4.1 Flash 1017 (max)",
     "score_is_estimated": null,
     "score_is_self_reported": false,
@@ -41626,7 +41626,7 @@
     "raw_record": {
       "boardId": "aa_terminal_bench_4",
       "checkedAt": "2026-12-16",
-      "model": "deepseek-v4.1-flash",
+      "model": "deepseek-v4.1-flash-1017",
       "note": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（fraction×100）；由 aa_recover_deprecated.py 沿用上期载荷补回。",
       "score": 32.3232,
       "secondary": {
@@ -41643,9 +41643,9 @@
     }
   },
   {
-    "configuration_id": "aa_intelligence_index:1875421255562e9b",
+    "configuration_id": "aa_intelligence_index:e91e366340c5c851",
     "board": "aa_intelligence_index",
-    "model": "deepseek-v4.1-flash",
+    "model": "deepseek-v4.1-flash-1017",
     "variant": "DeepSeek V4.1 Flash 1017 (high)",
     "score_is_estimated": false,
     "score_is_self_reported": false,
@@ -41793,7 +41793,7 @@
     "raw_record": {
       "boardId": "aa_intelligence_index",
       "checkedAt": "2026-12-16",
-      "model": "deepseek-v4.1-flash",
+      "model": "deepseek-v4.1-flash-1017",
       "score": 28.7447,
       "secondary": {
         "cacheHitPrice": 0.006,
@@ -41813,9 +41813,9 @@
     }
   },
   {
-    "configuration_id": "aa_terminal_bench_4:ab57cdf7e0225096",
+    "configuration_id": "aa_terminal_bench_4:1053f0bdd5276f02",
     "board": "aa_terminal_bench_4",
-    "model": "deepseek-v4.1-flash",
+    "model": "deepseek-v4.1-flash-1017",
     "variant": "Artificial Analysis - DeepSeek V4.1 Flash 1017 (high)",
     "score_is_estimated": null,
     "score_is_self_reported": false,
@@ -41963,7 +41963,7 @@
     "raw_record": {
       "boardId": "aa_terminal_bench_4",
       "checkedAt": "2026-12-16",
-      "model": "deepseek-v4.1-flash",
+      "model": "deepseek-v4.1-flash-1017",
       "note": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（fraction×100）；由 aa_recover_deprecated.py 沿用上期载荷补回。",
       "score": 29.798,
       "secondary": {
@@ -41980,9 +41980,9 @@
     }
   },
   {
-    "configuration_id": "aa_intelligence_index:9f623c7ba03712a1",
+    "configuration_id": "aa_intelligence_index:4bfd5784801de682",
     "board": "aa_intelligence_index",
-    "model": "deepseek-v4.1-flash",
+    "model": "deepseek-v4.1-flash-1017",
     "variant": "DeepSeek V4.1 Flash 1017 (non-reasoning)",
     "score_is_estimated": false,
     "score_is_self_reported": false,
@@ -42130,7 +42130,7 @@
     "raw_record": {
       "boardId": "aa_intelligence_index",
       "checkedAt": "2026-12-16",
-      "model": "deepseek-v4.1-flash",
+      "model": "deepseek-v4.1-flash-1017",
       "score": 18.5132,
       "secondary": {
         "cacheHitPrice": 0.006,
@@ -42149,9 +42149,9 @@
     }
   },
   {
-    "configuration_id": "aa_terminal_bench_4:39f8462f211eaa99",
+    "configuration_id": "aa_terminal_bench_4:1c400b6e4b5b6c42",
     "board": "aa_terminal_bench_4",
-    "model": "deepseek-v4.1-flash",
+    "model": "deepseek-v4.1-flash-1017",
     "variant": "Artificial Analysis - DeepSeek V4.1 Flash 1017 (non-reasoning)",
     "score_is_estimated": null,
     "score_is_self_reported": false,
@@ -42299,7 +42299,7 @@
     "raw_record": {
       "boardId": "aa_terminal_bench_4",
       "checkedAt": "2026-12-16",
-      "model": "deepseek-v4.1-flash",
+      "model": "deepseek-v4.1-flash-1017",
       "note": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（fraction×100）；由 aa_recover_deprecated.py 沿用上期载荷补回。",
       "score": 9.0909,
       "secondary": {
@@ -48954,7 +48954,7 @@
     "mean_cost_usd_per_task": 0.573814,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 240.26,
+    "response_time_seconds": 2214.23,
     "output_speed_tps": 129.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -48966,12 +48966,12 @@
       "or_provider": "Amazon Bedrock",
       "p50_tps": 129.0,
       "p50_latency_ms": 1922.0,
-      "tokens_per_task": 30745.9,
+      "tokens_per_task": 285387.1,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 14368.7,
-      "answer_tokens": 16377.2,
-      "generation_s": 238.34,
-      "task_time_s": 240.26,
+      "reasoning_tokens": 206361.7,
+      "answer_tokens": 79025.4,
+      "generation_s": 2212.3,
+      "task_time_s": 2214.23,
       "endpoints": [
         {
           "p50_latency_ms": 1922.0,
@@ -49389,7 +49389,7 @@
     "mean_cost_usd_per_task": 0.015871,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 285.61,
+    "response_time_seconds": 489.53,
     "output_speed_tps": 154.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -49401,12 +49401,12 @@
       "or_provider": "Google Vertex",
       "p50_tps": 154.0,
       "p50_latency_ms": 593.0,
-      "tokens_per_task": 43893.2,
+      "tokens_per_task": 75296.1,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 30020.4,
-      "answer_tokens": 13872.8,
-      "generation_s": 285.02,
-      "task_time_s": 285.61,
+      "reasoning_tokens": 57562.2,
+      "answer_tokens": 17733.8,
+      "generation_s": 488.94,
+      "task_time_s": 489.53,
       "endpoints": [
         {
           "p50_latency_ms": 593.0,
@@ -49647,7 +49647,7 @@
     "mean_cost_usd_per_task": 0.662291,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 310.5,
+    "response_time_seconds": 758.77,
     "output_speed_tps": 138.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -49659,12 +49659,12 @@
       "or_provider": "Amazon Bedrock",
       "p50_tps": 138.0,
       "p50_latency_ms": 1299.0,
-      "tokens_per_task": 42669.6,
+      "tokens_per_task": 104530.9,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 21673.6,
-      "answer_tokens": 20996.0,
-      "generation_s": 309.2,
-      "task_time_s": 310.5,
+      "reasoning_tokens": 69440.5,
+      "answer_tokens": 35090.4,
+      "generation_s": 757.47,
+      "task_time_s": 758.77,
       "endpoints": [
         {
           "p50_latency_ms": 1299.0,
@@ -50049,9 +50049,9 @@
     }
   },
   {
-    "configuration_id": "open_design_arena:050e7234636e98be",
+    "configuration_id": "open_design_arena:221449a2a03cdacb",
     "board": "open_design_arena",
-    "model": "deepseek-v4.1-flash",
+    "model": "deepseek-v4.1-flash-1017",
     "variant": "DeepSeek V4.1 Flash",
     "score_is_estimated": null,
     "score_is_self_reported": false,
@@ -50064,7 +50064,7 @@
     "mean_cost_usd_per_task": 0.023264,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 383.99,
+    "response_time_seconds": 256.8,
     "output_speed_tps": 542.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -50076,12 +50076,12 @@
       "or_provider": "Fireworks",
       "p50_tps": 542.0,
       "p50_latency_ms": 416.0,
-      "tokens_per_task": 207898.9,
+      "tokens_per_task": 138961.7,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 145887.0,
-      "answer_tokens": 62011.9,
-      "generation_s": 383.58,
-      "task_time_s": 383.99,
+      "reasoning_tokens": 90615.0,
+      "answer_tokens": 48346.7,
+      "generation_s": 256.39,
+      "task_time_s": 256.8,
       "endpoints": [
         {
           "p50_latency_ms": 416.0,
@@ -50199,7 +50199,7 @@
     "raw_record": {
       "boardId": "open_design_arena",
       "checkedAt": "2026-10-01",
-      "model": "deepseek-v4.1-flash",
+      "model": "deepseek-v4.1-flash-1017",
       "score": 81.2,
       "secondary": {
         "cacheHit": 89,
@@ -51811,7 +51811,7 @@
     "mean_cost_usd_per_task": null,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 240.26,
+    "response_time_seconds": 2214.23,
     "output_speed_tps": 129.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -51823,12 +51823,12 @@
       "or_provider": "Amazon Bedrock",
       "p50_tps": 129.0,
       "p50_latency_ms": 1922.0,
-      "tokens_per_task": 30745.9,
+      "tokens_per_task": 285387.1,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 14368.7,
-      "answer_tokens": 16377.2,
-      "generation_s": 238.34,
-      "task_time_s": 240.26,
+      "reasoning_tokens": 206361.7,
+      "answer_tokens": 79025.4,
+      "generation_s": 2212.3,
+      "task_time_s": 2214.23,
       "endpoints": [
         {
           "p50_latency_ms": 1922.0,
@@ -53847,7 +53847,7 @@
     "mean_cost_usd_per_task": null,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 310.5,
+    "response_time_seconds": 758.77,
     "output_speed_tps": 138.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -53859,12 +53859,12 @@
       "or_provider": "Amazon Bedrock",
       "p50_tps": 138.0,
       "p50_latency_ms": 1299.0,
-      "tokens_per_task": 42669.6,
+      "tokens_per_task": 104530.9,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 21673.6,
-      "answer_tokens": 20996.0,
-      "generation_s": 309.2,
-      "task_time_s": 310.5,
+      "reasoning_tokens": 69440.5,
+      "answer_tokens": 35090.4,
+      "generation_s": 757.47,
+      "task_time_s": 758.77,
       "endpoints": [
         {
           "p50_latency_ms": 1299.0,
@@ -54731,7 +54731,7 @@
     "mean_cost_usd_per_task": null,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 285.61,
+    "response_time_seconds": 489.53,
     "output_speed_tps": 154.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -54743,12 +54743,12 @@
       "or_provider": "Google Vertex",
       "p50_tps": 154.0,
       "p50_latency_ms": 593.0,
-      "tokens_per_task": 43893.2,
+      "tokens_per_task": 75296.1,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 30020.4,
-      "answer_tokens": 13872.8,
-      "generation_s": 285.02,
-      "task_time_s": 285.61,
+      "reasoning_tokens": 57562.2,
+      "answer_tokens": 17733.8,
+      "generation_s": 488.94,
+      "task_time_s": 489.53,
       "endpoints": [
         {
           "p50_latency_ms": 593.0,
@@ -55176,9 +55176,9 @@
     }
   },
   {
-    "configuration_id": "terminal_bench_4:0cf7add2bf7f5948",
+    "configuration_id": "terminal_bench_4:f714e8605ee8dd3a",
     "board": "terminal_bench_4",
-    "model": "deepseek-v4.1-flash",
+    "model": "deepseek-v4.1-flash-1017",
     "variant": "DeepSeek Harness Minimal - DeepSeek V4.1 Flash (max) [vendor self-report]",
     "score_is_estimated": null,
     "score_is_self_reported": true,
@@ -55191,7 +55191,7 @@
     "mean_cost_usd_per_task": null,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 383.99,
+    "response_time_seconds": 256.8,
     "output_speed_tps": 542.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -55203,12 +55203,12 @@
       "or_provider": "Fireworks",
       "p50_tps": 542.0,
       "p50_latency_ms": 416.0,
-      "tokens_per_task": 207898.9,
+      "tokens_per_task": 138961.7,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 145887.0,
-      "answer_tokens": 62011.9,
-      "generation_s": 383.58,
-      "task_time_s": 383.99,
+      "reasoning_tokens": 90615.0,
+      "answer_tokens": 48346.7,
+      "generation_s": 256.39,
+      "task_time_s": 256.8,
       "endpoints": [
         {
           "p50_latency_ms": 416.0,
@@ -55327,7 +55327,7 @@
       "boardId": "terminal_bench_4",
       "carriedFrom": "scores-terminal-bench4-round2-selfreport-2026-09-12.json",
       "checkedAt": "2026-09-12",
-      "model": "deepseek-v4.1-flash",
+      "model": "deepseek-v4.1-flash-1017",
       "score": 31.2,
       "secondary": {
         "agentHarness": "DeepSeek Harness Minimal",
@@ -55384,9 +55384,9 @@
     }
   },
   {
-    "configuration_id": "terminal_bench_4:a9b907654a184b81",
+    "configuration_id": "terminal_bench_4:4d9e8625b50201a6",
     "board": "terminal_bench_4",
-    "model": "deepseek-v4.1-flash",
+    "model": "deepseek-v4.1-flash-1017",
     "variant": "Claude Code - DeepSeek V4.1 Flash 1017 (max) - self-reported [vendor self-report]",
     "score_is_estimated": null,
     "score_is_self_reported": true,
@@ -55399,7 +55399,7 @@
     "mean_cost_usd_per_task": null,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 383.99,
+    "response_time_seconds": 256.8,
     "output_speed_tps": 542.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -55411,12 +55411,12 @@
       "or_provider": "Fireworks",
       "p50_tps": 542.0,
       "p50_latency_ms": 416.0,
-      "tokens_per_task": 207898.9,
+      "tokens_per_task": 138961.7,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 145887.0,
-      "answer_tokens": 62011.9,
-      "generation_s": 383.58,
-      "task_time_s": 383.99,
+      "reasoning_tokens": 90615.0,
+      "answer_tokens": 48346.7,
+      "generation_s": 256.39,
+      "task_time_s": 256.8,
       "endpoints": [
         {
           "p50_latency_ms": 416.0,
@@ -55534,7 +55534,7 @@
     "raw_record": {
       "boardId": "terminal_bench_4",
       "checkedAt": "2026-10-20",
-      "model": "deepseek-v4.1-flash",
+      "model": "deepseek-v4.1-flash-1017",
       "note": "厂商自报，非 tbench.ai 官方榜运行。HF 模型卡 Terminal-Bench 4.0 列 42.3。",
       "score": 42.3,
       "secondary": {
@@ -55835,7 +55835,7 @@
     "mean_cost_usd_per_task": null,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 240.26,
+    "response_time_seconds": 2214.23,
     "output_speed_tps": 129.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -55847,12 +55847,12 @@
       "or_provider": "Amazon Bedrock",
       "p50_tps": 129.0,
       "p50_latency_ms": 1922.0,
-      "tokens_per_task": 30745.9,
+      "tokens_per_task": 285387.1,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 14368.7,
-      "answer_tokens": 16377.2,
-      "generation_s": 238.34,
-      "task_time_s": 240.26,
+      "reasoning_tokens": 206361.7,
+      "answer_tokens": 79025.4,
+      "generation_s": 2212.3,
+      "task_time_s": 2214.23,
       "endpoints": [
         {
           "p50_latency_ms": 1922.0,
@@ -56243,7 +56243,7 @@
     "mean_cost_usd_per_task": null,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 240.26,
+    "response_time_seconds": 2214.23,
     "output_speed_tps": 129.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -56255,12 +56255,12 @@
       "or_provider": "Amazon Bedrock",
       "p50_tps": 129.0,
       "p50_latency_ms": 1922.0,
-      "tokens_per_task": 30745.9,
+      "tokens_per_task": 285387.1,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 14368.7,
-      "answer_tokens": 16377.2,
-      "generation_s": 238.34,
-      "task_time_s": 240.26,
+      "reasoning_tokens": 206361.7,
+      "answer_tokens": 79025.4,
+      "generation_s": 2212.3,
+      "task_time_s": 2214.23,
       "endpoints": [
         {
           "p50_latency_ms": 1922.0,
@@ -56585,9 +56585,9 @@
     }
   },
   {
-    "configuration_id": "arena_code:860240e365155a6c",
+    "configuration_id": "arena_code:05f377e38f43fb4b",
     "board": "arena_code",
-    "model": "deepseek-v4.1-flash",
+    "model": "deepseek-v4.1-flash-1017",
     "variant": "DeepSeek-V4.1-Flash-20261017 (Max)",
     "score_is_estimated": null,
     "score_is_self_reported": false,
@@ -56600,7 +56600,7 @@
     "mean_cost_usd_per_task": null,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 383.99,
+    "response_time_seconds": 256.8,
     "output_speed_tps": 542.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -56612,12 +56612,12 @@
       "or_provider": "Fireworks",
       "p50_tps": 542.0,
       "p50_latency_ms": 416.0,
-      "tokens_per_task": 207898.9,
+      "tokens_per_task": 138961.7,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 145887.0,
-      "answer_tokens": 62011.9,
-      "generation_s": 383.58,
-      "task_time_s": 383.99,
+      "reasoning_tokens": 90615.0,
+      "answer_tokens": 48346.7,
+      "generation_s": 256.39,
+      "task_time_s": 256.8,
       "endpoints": [
         {
           "p50_latency_ms": 416.0,
@@ -56735,7 +56735,7 @@
     "raw_record": {
       "boardId": "arena_code",
       "checkedAt": "2026-10-20",
-      "model": "deepseek-v4.1-flash",
+      "model": "deepseek-v4.1-flash-1017",
       "score": 1664,
       "secondary": {
         "ciMinus": 14.3,
@@ -56958,7 +56958,7 @@
     "mean_cost_usd_per_task": null,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 310.5,
+    "response_time_seconds": 758.77,
     "output_speed_tps": 138.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -56970,12 +56970,12 @@
       "or_provider": "Amazon Bedrock",
       "p50_tps": 138.0,
       "p50_latency_ms": 1299.0,
-      "tokens_per_task": 42669.6,
+      "tokens_per_task": 104530.9,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 21673.6,
-      "answer_tokens": 20996.0,
-      "generation_s": 309.2,
-      "task_time_s": 310.5,
+      "reasoning_tokens": 69440.5,
+      "answer_tokens": 35090.4,
+      "generation_s": 757.47,
+      "task_time_s": 758.77,
       "endpoints": [
         {
           "p50_latency_ms": 1299.0,
@@ -57623,9 +57623,9 @@
     }
   },
   {
-    "configuration_id": "arena_code:1ff7974ccb36862d",
+    "configuration_id": "arena_code:7d5161abc9d5bf92",
     "board": "arena_code",
-    "model": "deepseek-v4.1-flash",
+    "model": "deepseek-v4.1-flash-1017",
     "variant": "DeepSeek-V4.1-Flash-20260910 (Max)",
     "score_is_estimated": null,
     "score_is_self_reported": false,
@@ -57638,7 +57638,7 @@
     "mean_cost_usd_per_task": null,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 383.99,
+    "response_time_seconds": 256.8,
     "output_speed_tps": 542.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -57650,12 +57650,12 @@
       "or_provider": "Fireworks",
       "p50_tps": 542.0,
       "p50_latency_ms": 416.0,
-      "tokens_per_task": 207898.9,
+      "tokens_per_task": 138961.7,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 145887.0,
-      "answer_tokens": 62011.9,
-      "generation_s": 383.58,
-      "task_time_s": 383.99,
+      "reasoning_tokens": 90615.0,
+      "answer_tokens": 48346.7,
+      "generation_s": 256.39,
+      "task_time_s": 256.8,
       "endpoints": [
         {
           "p50_latency_ms": 416.0,
@@ -57773,7 +57773,7 @@
     "raw_record": {
       "boardId": "arena_code",
       "checkedAt": "2026-10-20",
-      "model": "deepseek-v4.1-flash",
+      "model": "deepseek-v4.1-flash-1017",
       "score": 1618,
       "secondary": {
         "ciMinus": 11.0,
@@ -58362,7 +58362,7 @@
     "mean_cost_usd_per_task": null,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 372.44,
+    "response_time_seconds": 954.3,
     "output_speed_tps": 237.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -58374,12 +58374,12 @@
       "or_provider": "Amazon Bedrock",
       "p50_tps": 237.0,
       "p50_latency_ms": 857.0,
-      "tokens_per_task": 88064.3,
+      "tokens_per_task": 225966.0,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 57528.9,
-      "answer_tokens": 30535.4,
-      "generation_s": 371.58,
-      "task_time_s": 372.44,
+      "reasoning_tokens": 172814.5,
+      "answer_tokens": 53151.5,
+      "generation_s": 953.44,
+      "task_time_s": 954.3,
       "endpoints": [
         {
           "p50_latency_ms": 857.0,
@@ -58773,7 +58773,7 @@
     "mean_cost_usd_per_task": null,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 285.61,
+    "response_time_seconds": 489.53,
     "output_speed_tps": 154.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -58785,12 +58785,12 @@
       "or_provider": "Google Vertex",
       "p50_tps": 154.0,
       "p50_latency_ms": 593.0,
-      "tokens_per_task": 43893.2,
+      "tokens_per_task": 75296.1,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 30020.4,
-      "answer_tokens": 13872.8,
-      "generation_s": 285.02,
-      "task_time_s": 285.61,
+      "reasoning_tokens": 57562.2,
+      "answer_tokens": 17733.8,
+      "generation_s": 488.94,
+      "task_time_s": 489.53,
       "endpoints": [
         {
           "p50_latency_ms": 593.0,
@@ -61120,7 +61120,7 @@
     "mean_cost_usd_per_task": null,
     "median_cost_usd_per_task": 7.48,
     "benchmark_list_price": null,
-    "response_time_seconds": 230.11,
+    "response_time_seconds": 1447.24,
     "output_speed_tps": 189.5,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -61132,12 +61132,12 @@
       "or_provider": "Anthropic",
       "p50_tps": 189.5,
       "p50_latency_ms": 2512.0,
-      "tokens_per_task": 43130.6,
+      "tokens_per_task": 273776.0,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 20674.6,
-      "answer_tokens": 22456.0,
-      "generation_s": 227.6,
-      "task_time_s": 230.11,
+      "reasoning_tokens": 192700.5,
+      "answer_tokens": 81075.4,
+      "generation_s": 1444.73,
+      "task_time_s": 1447.24,
       "endpoints": [
         {
           "p50_latency_ms": 2512.0,
@@ -61385,7 +61385,7 @@
     "mean_cost_usd_per_task": null,
     "median_cost_usd_per_task": 1.43,
     "benchmark_list_price": null,
-    "response_time_seconds": 1985.25,
+    "response_time_seconds": 2365.15,
     "output_speed_tps": 52.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -61397,12 +61397,12 @@
       "or_provider": "Google AI Studio",
       "p50_tps": 52.0,
       "p50_latency_ms": 4235.5,
-      "tokens_per_task": 103012.5,
+      "tokens_per_task": 122767.8,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 56204.3,
-      "answer_tokens": 46808.2,
-      "generation_s": 1981.01,
-      "task_time_s": 1985.25,
+      "reasoning_tokens": 72177.9,
+      "answer_tokens": 50589.9,
+      "generation_s": 2360.92,
+      "task_time_s": 2365.15,
       "endpoints": [
         {
           "p50_latency_ms": 4235.5,
@@ -61513,7 +61513,7 @@
     "mean_cost_usd_per_task": null,
     "median_cost_usd_per_task": 3.35,
     "benchmark_list_price": null,
-    "response_time_seconds": 240.26,
+    "response_time_seconds": 2214.23,
     "output_speed_tps": 129.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -61525,12 +61525,12 @@
       "or_provider": "Amazon Bedrock",
       "p50_tps": 129.0,
       "p50_latency_ms": 1922.0,
-      "tokens_per_task": 30745.9,
+      "tokens_per_task": 285387.1,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 14368.7,
-      "answer_tokens": 16377.2,
-      "generation_s": 238.34,
-      "task_time_s": 240.26,
+      "reasoning_tokens": 206361.7,
+      "answer_tokens": 79025.4,
+      "generation_s": 2212.3,
+      "task_time_s": 2214.23,
       "endpoints": [
         {
           "p50_latency_ms": 1922.0,
@@ -61668,7 +61668,7 @@
     "mean_cost_usd_per_task": null,
     "median_cost_usd_per_task": 1.61,
     "benchmark_list_price": null,
-    "response_time_seconds": 100.28,
+    "response_time_seconds": 1074.8,
     "output_speed_tps": 144.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -61680,12 +61680,12 @@
       "or_provider": "Google AI Studio",
       "p50_tps": 144.0,
       "p50_latency_ms": 2541.5,
-      "tokens_per_task": 14073.8,
+      "tokens_per_task": 154405.6,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 6102.8,
-      "answer_tokens": 7971.0,
-      "generation_s": 97.73,
-      "task_time_s": 100.28,
+      "reasoning_tokens": 96901.8,
+      "answer_tokens": 57503.8,
+      "generation_s": 1072.26,
+      "task_time_s": 1074.8,
       "endpoints": [
         {
           "p50_latency_ms": 2541.5,
@@ -62326,7 +62326,7 @@
     "mean_cost_usd_per_task": null,
     "median_cost_usd_per_task": 0.89,
     "benchmark_list_price": null,
-    "response_time_seconds": 114.51,
+    "response_time_seconds": 714.46,
     "output_speed_tps": 84.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -62338,12 +62338,12 @@
       "or_provider": "OpenAI",
       "p50_tps": 84.0,
       "p50_latency_ms": 1560.0,
-      "tokens_per_task": 9488.0,
+      "tokens_per_task": 59883.2,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 0.0,
-      "answer_tokens": 9488.0,
-      "generation_s": 112.95,
-      "task_time_s": 114.51,
+      "reasoning_tokens": 39361.9,
+      "answer_tokens": 20521.3,
+      "generation_s": 712.9,
+      "task_time_s": 714.46,
       "endpoints": [
         {
           "p50_latency_ms": 1560.0,
@@ -62481,7 +62481,7 @@
     "mean_cost_usd_per_task": null,
     "median_cost_usd_per_task": 0.71,
     "benchmark_list_price": null,
-    "response_time_seconds": 2096.24,
+    "response_time_seconds": 2428.76,
     "output_speed_tps": 48.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -62493,12 +62493,12 @@
       "or_provider": "Google AI Studio",
       "p50_tps": 48.0,
       "p50_latency_ms": 4422.0,
-      "tokens_per_task": 100407.2,
+      "tokens_per_task": 116368.0,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 55065.0,
-      "answer_tokens": 45342.3,
-      "generation_s": 2091.82,
-      "task_time_s": 2096.24,
+      "reasoning_tokens": 68300.9,
+      "answer_tokens": 48067.2,
+      "generation_s": 2424.33,
+      "task_time_s": 2428.76,
       "endpoints": [
         {
           "p50_latency_ms": 4422.0,
@@ -62764,7 +62764,7 @@
     "mean_cost_usd_per_task": null,
     "median_cost_usd_per_task": 0.87,
     "benchmark_list_price": null,
-    "response_time_seconds": 240.26,
+    "response_time_seconds": 2214.23,
     "output_speed_tps": 129.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -62776,12 +62776,12 @@
       "or_provider": "Amazon Bedrock",
       "p50_tps": 129.0,
       "p50_latency_ms": 1922.0,
-      "tokens_per_task": 30745.9,
+      "tokens_per_task": 285387.1,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 14368.7,
-      "answer_tokens": 16377.2,
-      "generation_s": 238.34,
-      "task_time_s": 240.26,
+      "reasoning_tokens": 206361.7,
+      "answer_tokens": 79025.4,
+      "generation_s": 2212.3,
+      "task_time_s": 2214.23,
       "endpoints": [
         {
           "p50_latency_ms": 1922.0,
@@ -63126,7 +63126,7 @@
     "mean_cost_usd_per_task": null,
     "median_cost_usd_per_task": 0.16,
     "benchmark_list_price": null,
-    "response_time_seconds": 114.51,
+    "response_time_seconds": 714.46,
     "output_speed_tps": 84.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -63138,12 +63138,12 @@
       "or_provider": "OpenAI",
       "p50_tps": 84.0,
       "p50_latency_ms": 1560.0,
-      "tokens_per_task": 9488.0,
+      "tokens_per_task": 59883.2,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 0.0,
-      "answer_tokens": 9488.0,
-      "generation_s": 112.95,
-      "task_time_s": 114.51,
+      "reasoning_tokens": 39361.9,
+      "answer_tokens": 20521.3,
+      "generation_s": 712.9,
+      "task_time_s": 714.46,
       "endpoints": [
         {
           "p50_latency_ms": 1560.0,
@@ -63581,7 +63581,7 @@
     "mean_cost_usd_per_task": null,
     "median_cost_usd_per_task": 2.83,
     "benchmark_list_price": null,
-    "response_time_seconds": 310.5,
+    "response_time_seconds": 758.77,
     "output_speed_tps": 138.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -63593,12 +63593,12 @@
       "or_provider": "Amazon Bedrock",
       "p50_tps": 138.0,
       "p50_latency_ms": 1299.0,
-      "tokens_per_task": 42669.6,
+      "tokens_per_task": 104530.9,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 21673.6,
-      "answer_tokens": 20996.0,
-      "generation_s": 309.2,
-      "task_time_s": 310.5,
+      "reasoning_tokens": 69440.5,
+      "answer_tokens": 35090.4,
+      "generation_s": 757.47,
+      "task_time_s": 758.77,
       "endpoints": [
         {
           "p50_latency_ms": 1299.0,
@@ -63921,9 +63921,9 @@
     }
   },
   {
-    "configuration_id": "arena_agent_mode:e6b64fc183ef1532",
+    "configuration_id": "arena_agent_mode:85b53c2ab1c2b6f1",
     "board": "arena_agent_mode",
-    "model": "deepseek-v4.1-flash",
+    "model": "deepseek-v4.1-flash-1017",
     "variant": "DeepSeek-V4.1-Flash-20261017 (Max)",
     "score_is_estimated": null,
     "score_is_self_reported": false,
@@ -63936,7 +63936,7 @@
     "mean_cost_usd_per_task": null,
     "median_cost_usd_per_task": 0.14,
     "benchmark_list_price": null,
-    "response_time_seconds": 383.99,
+    "response_time_seconds": 256.8,
     "output_speed_tps": 542.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -63948,12 +63948,12 @@
       "or_provider": "Fireworks",
       "p50_tps": 542.0,
       "p50_latency_ms": 416.0,
-      "tokens_per_task": 207898.9,
+      "tokens_per_task": 138961.7,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 145887.0,
-      "answer_tokens": 62011.9,
-      "generation_s": 383.58,
-      "task_time_s": 383.99,
+      "reasoning_tokens": 90615.0,
+      "answer_tokens": 48346.7,
+      "generation_s": 256.39,
+      "task_time_s": 256.8,
       "endpoints": [
         {
           "p50_latency_ms": 416.0,
@@ -64071,7 +64071,7 @@
     "raw_record": {
       "boardId": "arena_agent_mode",
       "checkedAt": "2026-11-13",
-      "model": "deepseek-v4.1-flash",
+      "model": "deepseek-v4.1-flash-1017",
       "score": 2.01,
       "secondary": {
         "ciMinus": 0.52,
@@ -64162,7 +64162,7 @@
     "mean_cost_usd_per_task": null,
     "median_cost_usd_per_task": 0.08,
     "benchmark_list_price": null,
-    "response_time_seconds": 285.61,
+    "response_time_seconds": 489.53,
     "output_speed_tps": 154.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -64174,12 +64174,12 @@
       "or_provider": "Google Vertex",
       "p50_tps": 154.0,
       "p50_latency_ms": 593.0,
-      "tokens_per_task": 43893.2,
+      "tokens_per_task": 75296.1,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 30020.4,
-      "answer_tokens": 13872.8,
-      "generation_s": 285.02,
-      "task_time_s": 285.61,
+      "reasoning_tokens": 57562.2,
+      "answer_tokens": 17733.8,
+      "generation_s": 488.94,
+      "task_time_s": 489.53,
       "endpoints": [
         {
           "p50_latency_ms": 593.0,
@@ -64609,7 +64609,7 @@
     "mean_cost_usd_per_task": null,
     "median_cost_usd_per_task": 0.08,
     "benchmark_list_price": null,
-    "response_time_seconds": 372.44,
+    "response_time_seconds": 954.3,
     "output_speed_tps": 237.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -64621,12 +64621,12 @@
       "or_provider": "Amazon Bedrock",
       "p50_tps": 237.0,
       "p50_latency_ms": 857.0,
-      "tokens_per_task": 88064.3,
+      "tokens_per_task": 225966.0,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 57528.9,
-      "answer_tokens": 30535.4,
-      "generation_s": 371.58,
-      "task_time_s": 372.44,
+      "reasoning_tokens": 172814.5,
+      "answer_tokens": 53151.5,
+      "generation_s": 953.44,
+      "task_time_s": 954.3,
       "endpoints": [
         {
           "p50_latency_ms": 857.0,
@@ -65161,7 +65161,7 @@
     "mean_cost_usd_per_task": null,
     "median_cost_usd_per_task": 0.03,
     "benchmark_list_price": null,
-    "response_time_seconds": 285.61,
+    "response_time_seconds": 489.53,
     "output_speed_tps": 154.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -65173,12 +65173,12 @@
       "or_provider": "Google Vertex",
       "p50_tps": 154.0,
       "p50_latency_ms": 593.0,
-      "tokens_per_task": 43893.2,
+      "tokens_per_task": 75296.1,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 30020.4,
-      "answer_tokens": 13872.8,
-      "generation_s": 285.02,
-      "task_time_s": 285.61,
+      "reasoning_tokens": 57562.2,
+      "answer_tokens": 17733.8,
+      "generation_s": 488.94,
+      "task_time_s": 489.53,
       "endpoints": [
         {
           "p50_latency_ms": 593.0,
@@ -66051,7 +66051,7 @@
     "mean_cost_usd_per_task": null,
     "median_cost_usd_per_task": 0.32,
     "benchmark_list_price": null,
-    "response_time_seconds": 581.42,
+    "response_time_seconds": 845.61,
     "output_speed_tps": 97.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -66063,12 +66063,12 @@
       "or_provider": "Mistral",
       "p50_tps": 97.0,
       "p50_latency_ms": 759.5,
-      "tokens_per_task": 56324.5,
+      "tokens_per_task": 81950.7,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 35760.5,
-      "answer_tokens": 20564.0,
-      "generation_s": 580.66,
-      "task_time_s": 581.42,
+      "reasoning_tokens": 54500.4,
+      "answer_tokens": 27450.4,
+      "generation_s": 844.85,
+      "task_time_s": 845.61,
       "endpoints": [
         {
           "p50_latency_ms": 759.5,
@@ -66134,7 +66134,7 @@
     "mean_cost_usd_per_task": null,
     "median_cost_usd_per_task": 0.01,
     "benchmark_list_price": null,
-    "response_time_seconds": 285.61,
+    "response_time_seconds": 489.53,
     "output_speed_tps": 154.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -66146,12 +66146,12 @@
       "or_provider": "Google Vertex",
       "p50_tps": 154.0,
       "p50_latency_ms": 593.0,
-      "tokens_per_task": 43893.2,
+      "tokens_per_task": 75296.1,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 30020.4,
-      "answer_tokens": 13872.8,
-      "generation_s": 285.02,
-      "task_time_s": 285.61,
+      "reasoning_tokens": 57562.2,
+      "answer_tokens": 17733.8,
+      "generation_s": 488.94,
+      "task_time_s": 489.53,
       "endpoints": [
         {
           "p50_latency_ms": 593.0,
@@ -66982,9 +66982,9 @@
     }
   },
   {
-    "configuration_id": "deepswe_1_1:ca4a68f3cc7cc04f",
+    "configuration_id": "deepswe_1_1:b0d83afed5a226fa",
     "board": "deepswe_1_1",
-    "model": "deepseek-v4.1-flash",
+    "model": "deepseek-v4.1-flash-1017",
     "variant": "mini-SWE - DeepSeek V4.1 Flash 1017 (max) [vendor self-report]",
     "score_is_estimated": null,
     "score_is_self_reported": true,
@@ -66997,7 +66997,7 @@
     "mean_cost_usd_per_task": null,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 383.99,
+    "response_time_seconds": 256.8,
     "output_speed_tps": 542.0,
     "speed_source": "openrouter",
     "speed_detail": {
@@ -67009,12 +67009,12 @@
       "or_provider": "Fireworks",
       "p50_tps": 542.0,
       "p50_latency_ms": 416.0,
-      "tokens_per_task": 207898.9,
+      "tokens_per_task": 138961.7,
       "tokens_source": "aa-page",
-      "reasoning_tokens": 145887.0,
-      "answer_tokens": 62011.9,
-      "generation_s": 383.58,
-      "task_time_s": 383.99,
+      "reasoning_tokens": 90615.0,
+      "answer_tokens": 48346.7,
+      "generation_s": 256.39,
+      "task_time_s": 256.8,
       "endpoints": [
         {
           "p50_latency_ms": 416.0,
@@ -67132,7 +67132,7 @@
     "raw_record": {
       "boardId": "deepswe_1_1",
       "checkedAt": "2026-10-20",
-      "model": "deepseek-v4.1-flash",
+      "model": "deepseek-v4.1-flash-1017",
       "score": 77.0,
       "secondary": {
         "agentHarness": "mini-SWE",
