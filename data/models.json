@@ -1,0 +1,889 @@
+{
+  "commandCodeGoatModels": [
+    [
+      "gpt-5.6-sol",
+      20,
+      0.5,
+      5,
+      30
+    ],
+    [
+      "glm-5.2",
+      70,
+      0.26,
+      1.4,
+      4.4
+    ],
+    [
+      "hy3",
+      70,
+      0.035,
+      0.14,
+      0.58
+    ],
+    [
+      "qwen3.8-27b",
+      15,
+      0.04,
+      0.4,
+      3
+    ],
+    [
+      "deepseek-v4.1-flash",
+      100,
+      0.003,
+      0.15,
+      0.6
+    ],
+    [
+      "kimi-k2.7-code",
+      60,
+      0.19,
+      0.95,
+      4
+    ],
+    [
+      "deepseek-v4-flash",
+      60,
+      0.003,
+      0.15,
+      0.6
+    ],
+    [
+      "deepseek-v4.1-flash-fast",
+      45,
+      0.016,
+      0.16,
+      0.58
+    ],
+    [
+      "minimax-m3",
+      47,
+      0.06,
+      0.3,
+      1.2
+    ],
+    [
+      "glm-5.3-flash",
+      100,
+      0.03,
+      0.15,
+      0.5
+    ],
+    [
+      "gemini-3.8-flash",
+      40,
+      0.15,
+      1.5,
+      7.5
+    ],
+    [
+      "qwen3.7-max",
+      33,
+      0.5,
+      2.5,
+      7.5
+    ],
+    [
+      "qwen3.7-plus",
+      33,
+      0.08,
+      0.4,
+      1.6
+    ],
+    [
+      "qwen3.6-plus",
+      33,
+      0.1,
+      0.5,
+      3
+    ],
+    [
+      "mimo-v2.5",
+      30,
+      0.0028,
+      0.14,
+      0.28
+    ],
+    [
+      "deepseek-v4-pro",
+      20,
+      0.022,
+      0.66,
+      1.98
+    ],
+    [
+      "gpt-5.6-luna",
+      20,
+      0.02,
+      0.2,
+      1.2
+    ],
+    [
+      "qwen3.8-max",
+      20,
+      0.25,
+      2,
+      6
+    ],
+    [
+      "mimo-v2.5-pro",
+      20,
+      0.0036,
+      0.435,
+      0.87
+    ],
+    [
+      "grok-4.7",
+      20,
+      0.5,
+      2,
+      6
+    ],
+    [
+      "gpt-6-luna",
+      20,
+      0.01,
+      0.1,
+      0.5
+    ],
+    [
+      "qwen3.8-omni-flash",
+      20,
+      0.016,
+      0.15,
+      0.47
+    ],
+    [
+      "qwen3.8-max-0902",
+      20,
+      0.25,
+      2,
+      6
+    ],
+    [
+      "hy4",
+      20,
+      0.042,
+      0.834,
+      2.501
+    ],
+    [
+      "hy4-flash",
+      15,
+      0.003,
+      0.07,
+      0.281
+    ],
+    [
+      "hy4-preview",
+      20,
+      0.042,
+      0.834,
+      2.501
+    ],
+    [
+      "qwen4-max",
+      15,
+      0.075,
+      1.5,
+      4.5
+    ],
+    [
+      "qwen3.8-flash",
+      20,
+      0.016,
+      0.16,
+      0.47
+    ],
+    [
+      "glm-5.3-flashx",
+      20,
+      0.075,
+      0.37,
+      1.25
+    ],
+    [
+      "deepseek-v4-flash-vision-exp",
+      20,
+      0.003,
+      0.15,
+      0.6
+    ],
+    [
+      "deepseek-v4-flash-fast",
+      20,
+      0.07,
+      0.28,
+      0.56
+    ],
+    [
+      "glm-5.3",
+      70,
+      0.26,
+      1.4,
+      4.4
+    ],
+    [
+      "glm-5.4",
+      15,
+      0.26,
+      1.4,
+      4.4
+    ],
+    [
+      "kimi-k3.1-pro",
+      20,
+      0.2,
+      2,
+      10
+    ],
+    [
+      "minimax-m3.1-flash",
+      20,
+      0.015,
+      0.15,
+      0.6
+    ],
+    [
+      "minimax-m4",
+      20,
+      0.05,
+      0.8,
+      3.1
+    ],
+    [
+      "muse-spark-1.3",
+      20,
+      0.15,
+      1.25,
+      4.25
+    ],
+    [
+      "muse-spark-1.3-contributor",
+      20,
+      0.002,
+      0.1,
+      0.2
+    ],
+    [
+      "muse-spark-1.2",
+      20,
+      0.15,
+      1.25,
+      4.25
+    ],
+    [
+      "muse-spark-1.2-contributor",
+      20,
+      0.002,
+      0.1,
+      0.2
+    ],
+    [
+      "kimi-k3",
+      20,
+      0.3,
+      3,
+      15
+    ],
+    [
+      "kimi-k2.7-code-highspeed",
+      20,
+      0.38,
+      1.9,
+      8
+    ],
+    [
+      "grok-4.5",
+      20,
+      0.5,
+      2,
+      6
+    ],
+    [
+      "grok-4.6",
+      20,
+      0.5,
+      2,
+      6
+    ],
+    [
+      "mimo-v2.6-pro",
+      20,
+      0.0036,
+      0.435,
+      0.87
+    ],
+    [
+      "mimo-v2.6-flash",
+      20,
+      0.0028,
+      0.14,
+      0.28
+    ],
+    [
+      "mimo-v2.6-pro-ultraspeed",
+      10,
+      0.036,
+      4.35,
+      8.7
+    ],
+    [
+      "gemini-3.7-flash",
+      40,
+      0.15,
+      1.5,
+      7.5
+    ],
+    [
+      "glm-5.2-fast",
+      20,
+      0.5,
+      3,
+      10.25
+    ],
+    [
+      "inkling",
+      20,
+      0.17,
+      1,
+      4.05
+    ],
+    [
+      "inkling-small",
+      20,
+      0.1,
+      0.5,
+      1.2
+    ],
+    [
+      "step-5",
+      20,
+      0.1,
+      1,
+      2.7
+    ],
+    [
+      "step-3.7-flash",
+      20,
+      0.04,
+      0.2,
+      1.15
+    ],
+    [
+      "step-3.5-flash",
+      20,
+      0.02,
+      0.09,
+      0.3
+    ],
+    [
+      "nemotron-3-ultra",
+      20,
+      0.12,
+      0.6,
+      2.4
+    ],
+    [
+      "jev",
+      20,
+      0,
+      0.042,
+      0
+    ],
+    [
+      "longcat-2.0",
+      50,
+      0.006,
+      0.3,
+      1.2
+    ],
+    [
+      "claude-sonnet-5.5",
+      10,
+      0.1,
+      2,
+      10
+    ],
+    [
+      "claude-haiku-5.5",
+      20,
+      0.01,
+      0.1,
+      0.5
+    ],
+    [
+      "kimi-k2.6",
+      20,
+      0.16,
+      0.95,
+      4
+    ],
+    [
+      "kimi-k2.5",
+      20,
+      0.1,
+      0.6,
+      3
+    ],
+    [
+      "glm-5.1",
+      20,
+      0.26,
+      1.4,
+      4.4
+    ],
+    [
+      "glm-5",
+      20,
+      0.2,
+      1,
+      3.2
+    ],
+    [
+      "qwen3.7-flash",
+      20,
+      0.006,
+      0.03,
+      0.13
+    ],
+    [
+      "qwen3.6-max-preview",
+      20,
+      0.26,
+      1.3,
+      7.8
+    ],
+    [
+      "minimax-m2.7",
+      20,
+      0.06,
+      0.3,
+      1.2
+    ],
+    [
+      "minimax-m2.5",
+      20,
+      0.03,
+      0.3,
+      1.2
+    ]
+  ],
+  "display": {
+    "claude-fable-5": "Claude Fable 5",
+    "claude-fable-5.1": "Claude Fable 5.1",
+    "claude-fable-5.2": "Claude Fable 5.2",
+    "claude-haiku-5.5": "Claude Haiku 5.5",
+    "claude-opus-4.8": "Claude Opus 4.8",
+    "claude-opus-5": "Claude Opus 5",
+    "claude-opus-5.5": "Claude Opus 5.5",
+    "claude-sonnet-5": "Claude Sonnet 5",
+    "claude-sonnet-5.5": "Claude Sonnet 5.5",
+    "composer-2.5": "Composer 2.5",
+    "deepseek-v4-flash": "DeepSeek V4 Flash",
+    "deepseek-v4-flash-fast": "DeepSeek V4 Flash Fast",
+    "deepseek-v4-flash-vision-exp": "DeepSeek V4 Flash Vision Exp",
+    "deepseek-v4-pro": "DeepSeek V4 Pro",
+    "deepseek-v4.1-flash": "DeepSeek V4.1 Flash",
+    "deepseek-v4.1-flash-eco": "DeepSeek V4.1 Flash Eco",
+    "deepseek-v4.1-flash-fast": "DeepSeek V4.1 Flash Fast",
+    "gemini-3.1-pro": "Gemini 3.1 Pro",
+    "gemini-3.6-flash": "Gemini 3.6 Flash",
+    "gemini-3.7-flash": "Gemini 3.7 Flash",
+    "gemini-3.8-flash": "Gemini 3.8 Flash",
+    "gemini-4-argon": "Gemini 4 Argon",
+    "gemini-4-carbon": "Gemini 4 Carbon",
+    "gemini-4-hydrogen": "Gemini 4 Hydrogen",
+    "gemini-4-neon": "Gemini 4 Neon",
+    "glm-5": "GLM 5",
+    "glm-5.1": "GLM 5.1",
+    "glm-5.2": "GLM 5.2",
+    "glm-5.2-fast": "GLM 5.2 Fast",
+    "glm-5.3": "GLM 5.3",
+    "glm-5.3-flash": "GLM 5.3 Flash",
+    "glm-5.3-flashx": "GLM 5.3 FlashX",
+    "glm-5.4": "GLM 5.4",
+    "gpt-5.5": "GPT 5.5",
+    "gpt-5.6-luna": "GPT 5.6 Luna",
+    "gpt-5.6-sol": "GPT 5.6 Sol",
+    "gpt-5.6-terra": "GPT 5.6 Terra",
+    "gpt-6-astra": "GPT-6 Astra",
+    "gpt-6-luna": "GPT-6 Luna",
+    "gpt-6-sol": "GPT-6 Sol",
+    "gpt-6.1-sol": "GPT-6.1 Sol",
+    "gpt-6.1-terra": "GPT-6.1 Terra",
+    "gpt-6.2-astra": "GPT-6.2 Astra",
+    "gpt-6.2-sol": "GPT-6.2 Sol",
+    "gpt-6.3-astra": "GPT-6.3 Astra",
+    "grok-4.5": "Grok 4.5",
+    "grok-4.6": "Grok 4.6",
+    "grok-4.7": "Grok 4.7",
+    "hy3": "Hy3",
+    "hy4": "Hy4",
+    "hy4-flash": "Hy4 Flash",
+    "hy4-preview": "Hy4 Preview",
+    "inkling": "Inkling",
+    "inkling-small": "Inkling Small",
+    "jev": "Jev",
+    "kimi-k2.5": "Kimi K2.5",
+    "kimi-k2.6": "Kimi K2.6",
+    "kimi-k2.7-code": "Kimi K2.7 Code",
+    "kimi-k2.7-code-highspeed": "Kimi K2.7 Code HighSpeed",
+    "kimi-k3": "Kimi K3",
+    "kimi-k3.1-pro": "Kimi K3.1 Pro",
+    "kimi-k3.1-pro-highspeed": "Kimi K3.1 Pro HighSpeed",
+    "longcat-2.0": "LongCat 2.0",
+    "longcat-2.5": "LongCat 2.5",
+    "mimo-v2.5": "MiMo V2.5",
+    "mimo-v2.5-pro": "MiMo V2.5 Pro",
+    "mimo-v2.6-flash": "MiMo V2.6 Flash",
+    "mimo-v2.6-pro": "MiMo V2.6 Pro",
+    "mimo-v2.6-pro-ultraspeed": "MiMo V2.6 Pro UltraSpeed",
+    "minimax-m2.5": "MiniMax M2.5",
+    "minimax-m2.7": "MiniMax M2.7",
+    "minimax-m3": "MiniMax M3",
+    "minimax-m3.1-flash": "MiniMax M3.1 Flash",
+    "minimax-m3.1-flash-preview": "MiniMax M3.1 Flash Preview",
+    "minimax-m4": "MiniMax M4",
+    "mistral-large-4": "Mistral Large 4",
+    "mistral-medium-3.5": "Mistral Medium 3.5",
+    "muse-spark-1.2": "Muse Spark 1.2",
+    "muse-spark-1.2-contributor": "Muse Spark 1.2 Contributor",
+    "muse-spark-1.3": "Muse Spark 1.3",
+    "muse-spark-1.3-contributor": "Muse Spark 1.3 Contributor",
+    "muse-wonder": "Muse Wonder",
+    "nemotron-3-ultra": "Nemotron 3 Ultra",
+    "omen-alpha": "Omen Alpha",
+    "qwen3.6-max-preview": "Qwen3.6 Max Preview",
+    "qwen3.6-plus": "Qwen3.6 Plus",
+    "qwen3.7-flash": "Qwen3.7 Flash",
+    "qwen3.7-max": "Qwen3.7 Max",
+    "qwen3.7-plus": "Qwen3.7 Plus",
+    "qwen3.8-27b": "Qwen3.8 27B",
+    "qwen3.8-27b-dflash-5090": "Qwen3.8 27B (5090 DFlash)",
+    "qwen3.8-27b-hyperqwen-3090": "Qwen3.8 27B (3090 HyperQwen)",
+    "qwen3.8-27b-rtx-pro-6000": "Qwen3.8 27B (RTX Pro 6000)",
+    "qwen3.8-flash": "Qwen3.8 Flash",
+    "qwen3.8-max": "Qwen3.8 Max",
+    "qwen3.8-max-0902": "Qwen3.8 Max 0902",
+    "qwen3.8-omni-flash": "Qwen3.8 Omni Flash",
+    "qwen4-max": "Qwen4 Max",
+    "step-3.5-flash": "Step 3.5 Flash",
+    "step-3.7-flash": "Step 3.7 Flash",
+    "step-5": "Step 5",
+    "step-5-preview": "Step 5 Preview",
+    "swe-2": "SWE-2"
+  },
+  "note": "Model registry extracted from build_adopted.py/compute.py/benchmark_configs.py; consumed by internal/compute.",
+  "openCodeGoModels": [
+    [
+      "grok-4.7",
+      15,
+      0.5,
+      2,
+      6
+    ],
+    [
+      "gpt-5.6-luna",
+      15,
+      0.02,
+      0.2,
+      1.2
+    ],
+    [
+      "claude-haiku-5.5",
+      15,
+      0.01,
+      0.1,
+      0.5
+    ],
+    [
+      "gpt-6-luna",
+      15,
+      0.01,
+      0.1,
+      0.5
+    ],
+    [
+      "glm-5.3-flash",
+      60,
+      0.03,
+      0.15,
+      0.5
+    ],
+    [
+      "glm-5.3",
+      200,
+      0.26,
+      1.4,
+      4.4
+    ],
+    [
+      "glm-5.4",
+      15,
+      0.26,
+      1.4,
+      4.4
+    ],
+    [
+      "kimi-k3",
+      15,
+      0.3,
+      3,
+      15
+    ],
+    [
+      "kimi-k3.1-pro",
+      60,
+      0.2,
+      2,
+      10
+    ],
+    [
+      "longcat-2.5",
+      60,
+      0.006,
+      0.3,
+      1.2
+    ],
+    [
+      "mimo-v2.6-flash",
+      60,
+      0.0028,
+      0.14,
+      0.28
+    ],
+    [
+      "mimo-v2.6-pro",
+      15,
+      0.003625,
+      0.435,
+      0.87
+    ],
+    [
+      "minimax-m3",
+      60,
+      0.06,
+      0.3,
+      1.2
+    ],
+    [
+      "minimax-m3.1-flash",
+      20,
+      0.015,
+      0.15,
+      0.6
+    ],
+    [
+      "minimax-m4",
+      15,
+      0.05,
+      0.8,
+      3.1
+    ],
+    [
+      "muse-spark-1.3-contributor",
+      60,
+      0.002,
+      0.1,
+      0.2
+    ],
+    [
+      "muse-spark-1.2-contributor",
+      60,
+      0.002,
+      0.1,
+      0.2
+    ],
+    [
+      "qwen3.8-max",
+      15,
+      0.25,
+      2,
+      6
+    ],
+    [
+      "qwen3.8-flash",
+      30,
+      0.016,
+      0.15,
+      0.47
+    ],
+    [
+      "qwen3.7-plus",
+      60,
+      0.04,
+      0.4,
+      1.6
+    ],
+    [
+      "deepseek-v4.1-flash",
+      100,
+      0.003,
+      0.15,
+      0.6
+    ],
+    [
+      "deepseek-v4-pro",
+      15,
+      0.022,
+      0.66,
+      1.98
+    ],
+    [
+      "hy4",
+      60,
+      0.042,
+      0.834,
+      2.501
+    ],
+    [
+      "hy4-flash",
+      100,
+      0.003,
+      0.07,
+      0.281
+    ],
+    [
+      "hy4-preview",
+      30,
+      0.042,
+      0.834,
+      2.501
+    ],
+    [
+      "hy3",
+      60,
+      0.035,
+      0.14,
+      0.58
+    ],
+    [
+      "qwen4-max",
+      15,
+      0.075,
+      1.5,
+      4.5
+    ],
+    [
+      "step-5",
+      15,
+      0.1,
+      1,
+      2.7
+    ],
+    [
+      "gemini-4-argon",
+      15,
+      0.2,
+      4,
+      20
+    ]
+  ],
+  "openDesignModels": {
+    "Claude Fable 5.1": "claude-fable-5.1",
+    "DeepSeek V4 Flash": "deepseek-v4-flash",
+    "DeepSeek V4 Pro": "deepseek-v4-pro",
+    "DeepSeek V4.1 Flash": "deepseek-v4.1-flash",
+    "GLM-5.3 Flash": "glm-5.3-flash",
+    "GPT-5.6 Sol": "gpt-5.6-sol",
+    "GPT-6 Astra": "gpt-6-astra",
+    "Gemini 3.8 Flash": "gemini-3.8-flash",
+    "Grok 4.6": "grok-4.6",
+    "Hunyuan H4 Preview": "hy4-preview",
+    "Kimi K3": "kimi-k3",
+    "Muse Spark 1.3": "muse-spark-1.3",
+    "Qwen 3.8-Max": "qwen3.8-max"
+  },
+  "schemaVersion": 1,
+  "servedModelAliases": {
+    "deepseek-v4.1-flash-eco": "deepseek-v4.1-flash",
+    "muse-spark-1.2-contributor": "muse-spark-1.2",
+    "muse-spark-1.3-contributor": "muse-spark-1.3"
+  },
+  "timeFallbacks": {
+    "deepseek-v4-flash-0420": 12.55,
+    "deepseek-v4-flash-0420-high": 12.55,
+    "deepseek-v4-flash-0420-non-reasoning": 8,
+    "gemini-3-8-flash-low": 12,
+    "gemini-3-8-flash-medium": 18,
+    "gpt-6-luna-medium": 12.6,
+    "gpt-6-sol-medium": 18.2,
+    "longcat-2-0": 55.29
+  },
+  "vendorPrefixes": [
+    [
+      "gpt",
+      "OpenAI"
+    ],
+    [
+      "claude",
+      "Anthropic"
+    ],
+    [
+      "grok",
+      "SpaceXAI"
+    ],
+    [
+      "kimi",
+      "Kimi"
+    ],
+    [
+      "glm",
+      "Zhipu"
+    ],
+    [
+      "minimax",
+      "MiniMax"
+    ],
+    [
+      "qwen",
+      "Alibaba"
+    ],
+    [
+      "deepseek",
+      "DeepSeek"
+    ],
+    [
+      "gemini",
+      "Google"
+    ],
+    [
+      "mimo",
+      "Xiaomi"
+    ],
+    [
+      "hy",
+      "Tencent"
+    ],
+    [
+      "composer",
+      "Cursor"
+    ],
+    [
+      "longcat",
+      "Meituan"
+    ],
+    [
+      "muse",
+      "Muse"
+    ],
+    [
+      "omen",
+      "OpenCode"
+    ],
+    [
+      "step",
+      "StepFun"
+    ],
+    [
+      "swe",
+      "Cognition"
+    ],
+    [
+      "mistral",
+      "Mistral"
+    ]
+  ]
+}

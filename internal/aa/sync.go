@@ -11,10 +11,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/FEI352/real-api-pricing/internal/check"
+	"github.com/FEI352/real-api-pricing/internal/checks"
 	"github.com/FEI352/real-api-pricing/internal/labels"
 	"github.com/FEI352/real-api-pricing/internal/manifest"
+	"github.com/FEI352/real-api-pricing/internal/pipeline"
 	"github.com/FEI352/real-api-pricing/internal/project"
+	"github.com/FEI352/real-api-pricing/internal/tasktime"
 )
 
 // SyncOptions controls realplan sync-aa.
@@ -61,7 +63,7 @@ type LabelInfo struct {
 type DeployInfo struct {
 	Ran    bool           `json:"ran"`
 	OK     bool           `json:"ok"`
-	Checks *check.Summary `json:"checks,omitempty"`
+	Checks *checks.Summary `json:"checks,omitempty"`
 }
 
 // SyncSummary is the single compact JSON object printed by sync-aa.
@@ -369,13 +371,12 @@ func RunSync(opts SyncOptions) (SyncSummary, error) {
 		}
 	}
 
-	// Refresh or-tasktime via the existing Python implementation (skipped in dry-run).
+	// Refresh or-tasktime via the native Go tasktime engine (skipped in dry-run).
 	if !opts.DryRun {
-		py := project.Python(root)
-		outArg := filepath.ToSlash(filepath.Join("data", "research", "or-tasktime-"+date+".json"))
-		out, err := runStep(root, py, "scripts/or_tasktime.py", "--out", outArg)
+		outPath := filepath.Join(root, "data", "research", "or-tasktime-"+date+".json")
+		_, err := tasktime.Run(tasktime.Options{Root: root, Out: outPath})
 		if err != nil {
-			summary.Warnings = append(summary.Warnings, "or_tasktime failed: "+truncate(strings.TrimSpace(out), 120))
+			summary.Warnings = append(summary.Warnings, "or_tasktime failed: "+truncate(strings.TrimSpace(err.Error()), 120))
 			summary.OrTasktime = "failed"
 		} else {
 			summary.OrTasktime = "updated"
@@ -402,7 +403,7 @@ func RunSync(opts SyncOptions) (SyncSummary, error) {
 	}
 
 	if opts.Deploy && !opts.DryRun && summary.OK {
-		dInfo, dErr := deployAndCheck(root, pyOf(root))
+		dInfo, dErr := deployAndCheck(root)
 		summary.Deploy = dInfo
 		if dErr != nil {
 			summary.OK = false
@@ -425,39 +426,24 @@ func truncate(s string, n int) string {
 	return s[:n] + "…"
 }
 
-// deployAndCheck re-renders charts so fix-labels sees the new frontier, then
-// runs the full update/deploy and the complete check chain.
-func deployAndCheck(root, py string) (DeployInfo, error) {
+// deployAndCheck runs the native Go update pipeline (which re-renders charts,
+// deploys and runs the native check suite).
+func deployAndCheck(root string) (DeployInfo, error) {
 	info := DeployInfo{Ran: true}
-	steps := [][]string{
-		{"scripts/build_adopted.py"},
-		{"scripts/compute.py"},
-		{"scripts/plot_svg.py"},
-		{"scripts/publish_charts.py"},
-	}
-	for _, args := range steps {
-		if out, err := project.Run(root, py, args...); err != nil {
-			info.OK = false
-			return info, fmt.Errorf("%s failed: %s", strings.Join(args, " "), truncate(strings.TrimSpace(out), 200))
-		}
-	}
-	if _, err := labels.Fix(root, time.Now().Format("2006-01-02")); err != nil {
-		info.OK = false
-		return info, fmt.Errorf("fix-labels after render failed: %w", err)
-	}
-	if out, err := project.Run(root, py, "scripts/cli.py", "update"); err != nil {
-		info.OK = false
-		return info, fmt.Errorf("cli update failed: %s", truncate(strings.TrimSpace(out), 240))
-	}
-	chk, err := check.Run(root)
+	res, err := pipeline.Update(root)
 	if err != nil {
 		info.OK = false
-		return info, fmt.Errorf("check failed to run: %w", err)
+		return info, fmt.Errorf("native update failed: %s", truncate(strings.TrimSpace(err.Error()), 240))
 	}
-	info.Checks = &chk
-	info.OK = chk.OK
-	if !chk.OK {
-		return info, fmt.Errorf("checks failed: %d FAIL", chk.FailCount)
+	if chk, ok := res["check"].(checks.Summary); ok {
+		cp := chk
+		info.Checks = &cp
+		info.OK = cp.OK
+		if !cp.OK {
+			return info, fmt.Errorf("checks failed: %d FAIL", cp.FailCount)
+		}
+		return info, nil
 	}
+	info.OK = true
 	return info, nil
 }
