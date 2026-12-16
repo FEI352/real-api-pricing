@@ -30,6 +30,7 @@ var Fields = []string{
 	"price_usd", "served_model", "monthly_tokens", "monthly_yi", "real_usd_per_mtok",
 	"unmetered", "promo_until", "confidence", "chart_tier", "source", "decision_note",
 	"plan_gen", "workload", "data_date", "data_date_kind", "data_date_from",
+	"quota_window", "quota_window_en",
 }
 
 // Row mirrors one adopted subscription/served-model row. Numeric fields are kept
@@ -57,6 +58,8 @@ type Row struct {
 	DataDate      string `json:"data_date"`
 	DataDateKind  string `json:"data_date_kind"`
 	DataDateFrom  string `json:"data_date_from"`
+	QuotaWindow   string `json:"quota_window"`
+	QuotaWindowEn string `json:"quota_window_en"`
 }
 
 // Doc is data/subscriptions.json.
@@ -80,6 +83,7 @@ func (r Row) Values() []string {
 		r.PriceUSD, r.ServedModel, r.MonthlyTokens, r.MonthlyYi, r.RealUSDPerMTok,
 		r.Unmetered, r.PromoUntil, r.Confidence, r.ChartTier, r.Source, r.DecisionNote,
 		r.PlanGen, r.Workload, r.DataDate, r.DataDateKind, r.DataDateFrom,
+		r.QuotaWindow, r.QuotaWindowEn,
 	}
 }
 

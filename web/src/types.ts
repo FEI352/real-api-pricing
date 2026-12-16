@@ -47,6 +47,9 @@ export interface Point {
   source: string;
   note: string;
   decision_note: string;
+  /** Verified quota-window summary, e.g. "5h $20 · 7d $30 · 1m $120". */
+  quota_window?: string | null;
+  quota_window_en?: string | null;
   /** English translations of the Chinese source/note fields (data/i18n). */
   source_en?: string;
   note_en?: string;

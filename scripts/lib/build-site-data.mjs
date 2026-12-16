@@ -125,6 +125,8 @@ export async function buildSiteData({ repo, parseCsv }) {
         currency: a.currency,
         monthly_tokens: a.monthly_tokens === "" ? null : Number(a.monthly_tokens),
         decision_note: a.decision_note,
+        quota_window: p.quota_window ?? null,
+        quota_window_en: p.quota_window_en ?? null,
         source_en: enOf(p.source),
         decision_note_en: enOf(a.decision_note),
         note_en: enOf(p.note),

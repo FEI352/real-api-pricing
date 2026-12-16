@@ -39,6 +39,7 @@ import {
   pareto,
   price,
   priceExact,
+  quotaWindowLine,
   restore,
   rowsFor,
   rowX,
@@ -1375,4 +1376,37 @@ test("local-hardware points stay off the cost-per-task axis and keep their task 
   assert.equal(isLocalHardware(p), true);
   assert.equal(rowX(r, { ...defaultState(), xMode: "cost" }, data), null);
   assert.equal(isLocalHardware({ ...p, plan_id: "opencode_go" }), false);
+});
+
+test("Quota window summary is populated for verified plans and falls back to Chinese", () => {
+  const od = data.points.find(
+    (p) => p.id === "opendesign_go::deepseek-v4.1-flash-eco",
+  );
+  assert.ok(od);
+  assert.equal(quotaWindowLine(od!, "zh"), "5h $18 · 7d $55 · 1m $220");
+  assert.equal(quotaWindowLine(od!, "en"), "5h $18 · 7d $55 · 1m $220");
+  const ok = data.points.find(
+    (p) => p.id === "openkodo_go::deepseek-v4.1-flash-1214",
+  );
+  assert.equal(ok?.quota_window, "5h $20 · 7d $30 · 1m $120");
+  const oc = data.points.find(
+    (p) => p.id === "opencode_go::deepseek-v4.1-flash-1214",
+  );
+  assert.ok(oc?.quota_window?.includes("20%"));
+  assert.ok(oc?.quota_window_en?.includes("20% of monthly"));
+  const goat = data.points.find(
+    (p) => p.id === "command_code_goat::deepseek-v4.1-flash-1214",
+  );
+  assert.equal(goat?.quota_window, "5h $20 · 7d $50 · 1m $100");
+  const mv = data.points.find(
+    (p) => p.id === "mistral_vibe_pro::mistral-large-4",
+  );
+  assert.equal(
+    quotaWindowLine(mv!, "en"),
+    "No 5h/7d cap · 1m $300 + $25.5 API",
+  );
+  assert.equal(
+    quotaWindowLine({ quota_window: "仅中文" } as Point, "en"),
+    "仅中文",
+  );
 });

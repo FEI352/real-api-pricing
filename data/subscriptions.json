@@ -22,7 +22,9 @@
     "workload",
     "data_date",
     "data_date_kind",
-    "data_date_from"
+    "data_date_from",
+    "quota_window",
+    "quota_window_en"
   ],
   "note": "Canonical adopted rows (one per plan_id::served_model), extracted from scripts/build_adopted.py decisions. data/adopted.csv is generated from this file by `realplan build-adopted`.",
   "rows": [
@@ -2554,7 +2556,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增0.265亿：模型月Usage $15 ÷ 统一标准负载加权价；≤200K 标价；\u003e200K 价翻倍，保留在 research variants；mimo-v26-grok47-catalogs-round1-2026-09-22.json。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
+      "decision_note": "新增0.265亿：模型月Usage $15 ÷ 统一标准负载加权价；≤200K 标价；\u003e200K 价翻倍，保留在 research variants；mimo-v26-grok47-catalogs-round1-2026-09-22.json。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加；官方 docs/console/go（2026-12-16 复核）：5 小时限额 = 月额度 20%（首次使用起 5 小时窗口），周限额 = 月额度 50%（周一 00:00 UTC 重置），月额度按计费月重置；同套餐各模型共享额度不可相加",
       "monthly_tokens": "26500000",
       "monthly_yi": "0.265",
       "plan_gen": "",
@@ -2568,7 +2570,9 @@
       "served_model": "grok-4.7",
       "source": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h 月额 20% · 7d 月额 50% · 1m 计费月重置",
+      "quota_window_en": "5h 20% of monthly · 7d 50% of monthly · 1m resets each billing month"
     },
     {
       "billing": "subscription",
@@ -2578,7 +2582,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "旧5.25亿（请求估算）→4.934亿：模型月Usage $15 ÷ 统一标准负载加权价；≤272K 标价；\u003e272K 档保留在 research variants。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
+      "decision_note": "旧5.25亿（请求估算）→4.934亿：模型月Usage $15 ÷ 统一标准负载加权价；≤272K 标价；\u003e272K 档保留在 research variants。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加；官方 docs/console/go（2026-12-16 复核）：5 小时限额 = 月额度 20%（首次使用起 5 小时窗口），周限额 = 月额度 50%（周一 00:00 UTC 重置），月额度按计费月重置；同套餐各模型共享额度不可相加",
       "monthly_tokens": "493400000",
       "monthly_yi": "4.934",
       "plan_gen": "",
@@ -2592,7 +2596,9 @@
       "served_model": "gpt-5.6-luna",
       "source": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h 月额 20% · 7d 月额 50% · 1m 计费月重置",
+      "quota_window_en": "5h 20% of monthly · 7d 50% of monthly · 1m resets each billing month"
     },
     {
       "billing": "subscription",
@@ -2602,7 +2608,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增10.204亿：模型月Usage $15 ÷ 统一标准负载加权价；new official row; \u003c=100K list price; \u003e100K band kept in research variants; goat-opencode-catalogs-round4-2026-10-20.json。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
+      "decision_note": "新增10.204亿：模型月Usage $15 ÷ 统一标准负载加权价；new official row; \u003c=100K list price; \u003e100K band kept in research variants; goat-opencode-catalogs-round4-2026-10-20.json。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加；官方 docs/console/go（2026-12-16 复核）：5 小时限额 = 月额度 20%（首次使用起 5 小时窗口），周限额 = 月额度 50%（周一 00:00 UTC 重置），月额度按计费月重置；同套餐各模型共享额度不可相加",
       "monthly_tokens": "1020400000",
       "monthly_yi": "10.204",
       "plan_gen": "",
@@ -2616,7 +2622,9 @@
       "served_model": "claude-haiku-5.5",
       "source": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h 月额 20% · 7d 月额 50% · 1m 计费月重置",
+      "quota_window_en": "5h 20% of monthly · 7d 50% of monthly · 1m resets each billing month"
     },
     {
       "billing": "subscription",
@@ -2626,7 +2634,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增10.204亿：模型月Usage $15 ÷ 统一标准负载加权价；new official row; \u003c=272K list price; \u003e272K band kept in research variants; goat-opencode-catalogs-round3-2026-09-30.json。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
+      "decision_note": "新增10.204亿：模型月Usage $15 ÷ 统一标准负载加权价；new official row; \u003c=272K list price; \u003e272K band kept in research variants; goat-opencode-catalogs-round3-2026-09-30.json。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加；官方 docs/console/go（2026-12-16 复核）：5 小时限额 = 月额度 20%（首次使用起 5 小时窗口），周限额 = 月额度 50%（周一 00:00 UTC 重置），月额度按计费月重置；同套餐各模型共享额度不可相加",
       "monthly_tokens": "1020400000",
       "monthly_yi": "10.204",
       "plan_gen": "",
@@ -2640,7 +2648,9 @@
       "served_model": "gpt-6-luna",
       "source": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h 月额 20% · 7d 月额 50% · 1m 计费月重置",
+      "quota_window_en": "5h 20% of monthly · 7d 50% of monthly · 1m resets each billing month"
     },
     {
       "billing": "subscription",
@@ -2650,7 +2660,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "旧4.44亿（请求估算）→16.973亿：模型月Usage $60 ÷ 统一标准负载加权价；official Usage $15-\u003e$60 (reverified 2026-09-30); goat-opencode-catalogs-round3-2026-09-30.json。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
+      "decision_note": "旧4.44亿（请求估算）→16.973亿：模型月Usage $60 ÷ 统一标准负载加权价；official Usage $15-\u003e$60 (reverified 2026-09-30); goat-opencode-catalogs-round3-2026-09-30.json。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加；官方 docs/console/go（2026-12-16 复核）：5 小时限额 = 月额度 20%（首次使用起 5 小时窗口），周限额 = 月额度 50%（周一 00:00 UTC 重置），月额度按计费月重置；同套餐各模型共享额度不可相加",
       "monthly_tokens": "1697300000",
       "monthly_yi": "16.973",
       "plan_gen": "",
@@ -2664,7 +2674,9 @@
       "served_model": "glm-5.3-flash",
       "source": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h 月额 20% · 7d 月额 50% · 1m 计费月重置",
+      "quota_window_en": "5h 20% of monthly · 7d 50% of monthly · 1m resets each billing month"
     },
     {
       "billing": "subscription",
@@ -2674,7 +2686,7 @@
       "data_date": "2026-11-23",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "促销期16.171亿（$500，至11-22）→6.468亿（$200常设）：模型月Usage $200 ÷ 统一标准负载加权价 $0.3092（2026-12-03 models API 与落地页确认 Go $200 / Plus $400 / Teams $205）；三段价不变 cached/input/output=$0.26/$1.40/$4.40；官网 Go 预估 2,640 请求/5h（5h=20%/$40、周=50%/$100）。官方请求数仅作交叉检查，不作为额度主值；同套餐各模型共享额度池，不可相加",
+      "decision_note": "促销期16.171亿（$500，至11-22）→6.468亿（$200常设）：模型月Usage $200 ÷ 统一标准负载加权价 $0.3092（2026-12-03 models API 与落地页确认 Go $200 / Plus $400 / Teams $205）；三段价不变 cached/input/output=$0.26/$1.40/$4.40；官网 Go 预估 2,640 请求/5h（5h=20%/$40、周=50%/$100）。官方请求数仅作交叉检查，不作为额度主值；同套餐各模型共享额度池，不可相加；官方 docs/console/go（2026-12-16 复核）：5 小时限额 = 月额度 20%（首次使用起 5 小时窗口），周限额 = 月额度 50%（周一 00:00 UTC 重置），月额度按计费月重置；同套餐各模型共享额度不可相加",
       "monthly_tokens": "646800000",
       "monthly_yi": "6.468",
       "plan_gen": "",
@@ -2688,7 +2700,9 @@
       "served_model": "glm-5.3",
       "source": "https://opencode.ai/console/go 与 https://opencode.ai/inference/go/v1/models 官方每模型 Usage 与三段价（2026-12-03 实测确认常态 $200）；opencode-go-glm53-boost-round1-2026-11-19.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h 月额 20% · 7d 月额 50% · 1m 计费月重置",
+      "quota_window_en": "5h 20% of monthly · 7d 50% of monthly · 1m resets each billing month"
     },
     {
       "billing": "subscription",
@@ -2698,7 +2712,7 @@
       "data_date": "2026-12-04",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增0.485亿：模型月Usage $15 ÷ 统一标准负载加权价；2026-12-04 上线 OpenCode Go 付费目录；Go 月限额 $15（Plus $60 / Teams $20），三段价 $0.26/$1.40/$4.40。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
+      "decision_note": "新增0.485亿：模型月Usage $15 ÷ 统一标准负载加权价；2026-12-04 上线 OpenCode Go 付费目录；Go 月限额 $15（Plus $60 / Teams $20），三段价 $0.26/$1.40/$4.40。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加；官方 docs/console/go（2026-12-16 复核）：5 小时限额 = 月额度 20%（首次使用起 5 小时窗口），周限额 = 月额度 50%（周一 00:00 UTC 重置），月额度按计费月重置；同套餐各模型共享额度不可相加",
       "monthly_tokens": "48500000",
       "monthly_yi": "0.485",
       "plan_gen": "",
@@ -2712,7 +2726,9 @@
       "served_model": "glm-5.4",
       "source": "https://opencode.ai/inference/go/v1/models ; https://opencode.ai/console/go ; https://opencode.ai/docs/go/",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h 月额 20% · 7d 月额 50% · 1m 计费月重置",
+      "quota_window_en": "5h 20% of monthly · 7d 50% of monthly · 1m resets each billing month"
     },
     {
       "billing": "subscription",
@@ -2722,7 +2738,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "旧0.381亿（请求估算）→0.34亿：模型月Usage $15 ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
+      "decision_note": "旧0.381亿（请求估算）→0.34亿：模型月Usage $15 ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加；官方 docs/console/go（2026-12-16 复核）：5 小时限额 = 月额度 20%（首次使用起 5 小时窗口），周限额 = 月额度 50%（周一 00:00 UTC 重置），月额度按计费月重置；同套餐各模型共享额度不可相加",
       "monthly_tokens": "34000000",
       "monthly_yi": "0.34",
       "plan_gen": "",
@@ -2736,7 +2752,9 @@
       "served_model": "kimi-k3",
       "source": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h 月额 20% · 7d 月额 50% · 1m 计费月重置",
+      "quota_window_en": "5h 20% of monthly · 7d 50% of monthly · 1m resets each billing month"
     },
     {
       "billing": "subscription",
@@ -2746,7 +2764,7 @@
       "data_date": "2026-12-02",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "旧0.51亿（$15）→2.041亿：模型月Usage $60 ÷ 统一标准负载加权价 $0.294/MTok（2026-11-25 models API 月限额 $15→$60，2026-12-02 落地页同步追平至 Go $60 / Plus $120 / Teams $65）；标准负载不含缓存写入，渠道标价缓存写入 $2/MTok，实际可用量可能略低；同套餐各模型额度不可相加。",
+      "decision_note": "旧0.51亿（$15）→2.041亿：模型月Usage $60 ÷ 统一标准负载加权价 $0.294/MTok（2026-11-25 models API 月限额 $15→$60，2026-12-02 落地页同步追平至 Go $60 / Plus $120 / Teams $65）；标准负载不含缓存写入，渠道标价缓存写入 $2/MTok，实际可用量可能略低；同套餐各模型额度不可相加。；官方 docs/console/go（2026-12-16 复核）：5 小时限额 = 月额度 20%（首次使用起 5 小时窗口），周限额 = 月额度 50%（周一 00:00 UTC 重置），月额度按计费月重置；同套餐各模型共享额度不可相加",
       "monthly_tokens": "204100000",
       "monthly_yi": "2.041",
       "plan_gen": "",
@@ -2760,7 +2778,9 @@
       "served_model": "kimi-k3.1-pro",
       "source": "https://opencode.ai/console/go ; https://opencode.ai/inference/go/v1/models ; https://opencode.ai/docs/console/go",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h 月额 20% · 7d 月额 50% · 1m 计费月重置",
+      "quota_window_en": "5h 20% of monthly · 7d 50% of monthly · 1m resets each billing month"
     },
     {
       "billing": "subscription",
@@ -2770,7 +2790,7 @@
       "data_date": "2026-11-23",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增31.056亿：模型月Usage $60 ÷ 统一标准负载加权价；2026-11-23 新增付费行（替代下架的 longcat-2.0）；Go 月限额 $60（Plus $240 / Teams $65），三段价 $0.006/$0.30/$1.20。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
+      "decision_note": "新增31.056亿：模型月Usage $60 ÷ 统一标准负载加权价；2026-11-23 新增付费行（替代下架的 longcat-2.0）；Go 月限额 $60（Plus $240 / Teams $65），三段价 $0.006/$0.30/$1.20。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加；官方 docs/console/go（2026-12-16 复核）：5 小时限额 = 月额度 20%（首次使用起 5 小时窗口），周限额 = 月额度 50%（周一 00:00 UTC 重置），月额度按计费月重置；同套餐各模型共享额度不可相加",
       "monthly_tokens": "3105600000",
       "monthly_yi": "31.056",
       "plan_gen": "",
@@ -2784,7 +2804,9 @@
       "served_model": "longcat-2.5",
       "source": "https://opencode.ai/inference/go/v1/models ; https://opencode.ai/console/go ; https://opencode.ai/docs/go/",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h 月额 20% · 7d 月额 50% · 1m 计费月重置",
+      "quota_window_en": "5h 20% of monthly · 7d 50% of monthly · 1m resets each billing month"
     },
     {
       "billing": "subscription",
@@ -2794,7 +2816,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增78.782亿：模型月Usage $60 ÷ 统一标准负载加权价；官网单档；Usage $60。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
+      "decision_note": "新增78.782亿：模型月Usage $60 ÷ 统一标准负载加权价；官网单档；Usage $60。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加；官方 docs/console/go（2026-12-16 复核）：5 小时限额 = 月额度 20%（首次使用起 5 小时窗口），周限额 = 月额度 50%（周一 00:00 UTC 重置），月额度按计费月重置；同套餐各模型共享额度不可相加",
       "monthly_tokens": "7878200000",
       "monthly_yi": "78.782",
       "plan_gen": "",
@@ -2808,7 +2830,9 @@
       "served_model": "mimo-v2.6-flash",
       "source": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h 月额 20% · 7d 月额 50% · 1m 计费月重置",
+      "quota_window_en": "5h 20% of monthly · 7d 50% of monthly · 1m resets each billing month"
     },
     {
       "billing": "subscription",
@@ -2818,7 +2842,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增8.004亿：模型月Usage $15 ÷ 统一标准负载加权价；官网单档；Usage $15。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
+      "decision_note": "新增8.004亿：模型月Usage $15 ÷ 统一标准负载加权价；官网单档；Usage $15。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加；官方 docs/console/go（2026-12-16 复核）：5 小时限额 = 月额度 20%（首次使用起 5 小时窗口），周限额 = 月额度 50%（周一 00:00 UTC 重置），月额度按计费月重置；同套餐各模型共享额度不可相加",
       "monthly_tokens": "800400000",
       "monthly_yi": "8.004",
       "plan_gen": "",
@@ -2832,7 +2856,9 @@
       "served_model": "mimo-v2.6-pro",
       "source": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h 月额 20% · 7d 月额 50% · 1m 计费月重置",
+      "quota_window_en": "5h 20% of monthly · 7d 50% of monthly · 1m resets each billing month"
     },
     {
       "billing": "subscription",
@@ -2842,7 +2868,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "旧9.072亿（请求估算）→8.368亿：模型月Usage $60 ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
+      "decision_note": "旧9.072亿（请求估算）→8.368亿：模型月Usage $60 ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加；官方 docs/console/go（2026-12-16 复核）：5 小时限额 = 月额度 20%（首次使用起 5 小时窗口），周限额 = 月额度 50%（周一 00:00 UTC 重置），月额度按计费月重置；同套餐各模型共享额度不可相加",
       "monthly_tokens": "836800000",
       "monthly_yi": "8.368",
       "plan_gen": "",
@@ -2856,7 +2882,9 @@
       "served_model": "minimax-m3",
       "source": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h 月额 20% · 7d 月额 50% · 1m 计费月重置",
+      "quota_window_en": "5h 20% of monthly · 7d 50% of monthly · 1m resets each billing month"
     },
     {
       "billing": "subscription",
@@ -2866,7 +2894,7 @@
       "data_date": "2026-10-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "939 million monthly tokens: $20 per-model limit divided by the standard-workload price $0.0213/MTok, rounded to 9.390 hundred million tokens. This paid model is kept distinct from the previously adopted preview model. Per-model allowances cannot be added. Evidence: opencode-go-minimax-m31-flash-round1-2026-10-23.json",
+      "decision_note": "939 million monthly tokens: $20 per-model limit divided by the standard-workload price $0.0213/MTok, rounded to 9.390 hundred million tokens. This paid model is kept distinct from the previously adopted preview model. Per-model allowances cannot be added. Evidence: opencode-go-minimax-m31-flash-round1-2026-10-23.json; official docs/console/go (re-checked 2026-12-16): 5-hour limit = 20% of monthly allowance (5-hour window from first use), weekly limit = 50% of monthly allowance (resets Monday 00:00 UTC), monthly allowance resets each billing month; model allowances within the plan are shared and not additive",
       "monthly_tokens": "939000000",
       "monthly_yi": "9.39",
       "plan_gen": "",
@@ -2880,7 +2908,9 @@
       "served_model": "minimax-m3.1-flash",
       "source": "https://opencode.ai/v2/docs/console/go/",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h 月额 20% · 7d 月额 50% · 1m 计费月重置",
+      "quota_window_en": "5h 20% of monthly · 7d 50% of monthly · 1m resets each billing month"
     },
     {
       "billing": "subscription",
@@ -2890,7 +2920,7 @@
       "data_date": "2026-12-04",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增1.786亿：模型月Usage $15 ÷ 统一标准负载加权价；2026-12-04 上线 OpenCode Go 付费目录；Go 月限额 $15（Plus $60 / Teams $20），三段价 $0.05/$0.80/$3.10。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
+      "decision_note": "新增1.786亿：模型月Usage $15 ÷ 统一标准负载加权价；2026-12-04 上线 OpenCode Go 付费目录；Go 月限额 $15（Plus $60 / Teams $20），三段价 $0.05/$0.80/$3.10。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加；官方 docs/console/go（2026-12-16 复核）：5 小时限额 = 月额度 20%（首次使用起 5 小时窗口），周限额 = 月额度 50%（周一 00:00 UTC 重置），月额度按计费月重置；同套餐各模型共享额度不可相加",
       "monthly_tokens": "178600000",
       "monthly_yi": "1.786",
       "plan_gen": "",
@@ -2904,7 +2934,9 @@
       "served_model": "minimax-m4",
       "source": "https://opencode.ai/inference/go/v1/models ; https://opencode.ai/console/go ; https://opencode.ai/docs/go/",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h 月额 20% · 7d 月额 50% · 1m 计费月重置",
+      "quota_window_en": "5h 20% of monthly · 7d 50% of monthly · 1m resets each billing month"
     },
     {
       "billing": "subscription",
@@ -2914,7 +2946,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增110.294亿：模型月Usage $60 ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
+      "decision_note": "新增110.294亿：模型月Usage $60 ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加；官方 docs/console/go（2026-12-16 复核）：5 小时限额 = 月额度 20%（首次使用起 5 小时窗口），周限额 = 月额度 50%（周一 00:00 UTC 重置），月额度按计费月重置；同套餐各模型共享额度不可相加",
       "monthly_tokens": "11029400000",
       "monthly_yi": "110.294",
       "plan_gen": "",
@@ -2928,7 +2960,9 @@
       "served_model": "muse-spark-1.3-contributor",
       "source": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h 月额 20% · 7d 月额 50% · 1m 计费月重置",
+      "quota_window_en": "5h 20% of monthly · 7d 50% of monthly · 1m resets each billing month"
     },
     {
       "billing": "subscription",
@@ -2938,7 +2972,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增110.294亿：模型月Usage $60 ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
+      "decision_note": "新增110.294亿：模型月Usage $60 ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加；官方 docs/console/go（2026-12-16 复核）：5 小时限额 = 月额度 20%（首次使用起 5 小时窗口），周限额 = 月额度 50%（周一 00:00 UTC 重置），月额度按计费月重置；同套餐各模型共享额度不可相加",
       "monthly_tokens": "11029400000",
       "monthly_yi": "110.294",
       "plan_gen": "",
@@ -2952,7 +2986,9 @@
       "served_model": "muse-spark-1.2-contributor",
       "source": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h 月额 20% · 7d 月额 50% · 1m 计费月重置",
+      "quota_window_en": "5h 20% of monthly · 7d 50% of monthly · 1m resets each billing month"
     },
     {
       "billing": "subscription",
@@ -2962,7 +2998,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增0.465亿：模型月Usage $15 ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
+      "decision_note": "新增0.465亿：模型月Usage $15 ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加；官方 docs/console/go（2026-12-16 复核）：5 小时限额 = 月额度 20%（首次使用起 5 小时窗口），周限额 = 月额度 50%（周一 00:00 UTC 重置），月额度按计费月重置；同套餐各模型共享额度不可相加",
       "monthly_tokens": "46500000",
       "monthly_yi": "0.465",
       "plan_gen": "",
@@ -2976,7 +3012,9 @@
       "served_model": "qwen3.8-max",
       "source": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h 月额 20% · 7d 月额 50% · 1m 计费月重置",
+      "quota_window_en": "5h 20% of monthly · 7d 50% of monthly · 1m resets each billing month"
     },
     {
       "billing": "subscription",
@@ -2986,7 +3024,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增13.876亿：模型月Usage $30 ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
+      "decision_note": "新增13.876亿：模型月Usage $30 ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加；官方 docs/console/go（2026-12-16 复核）：5 小时限额 = 月额度 20%（首次使用起 5 小时窗口），周限额 = 月额度 50%（周一 00:00 UTC 重置），月额度按计费月重置；同套餐各模型共享额度不可相加",
       "monthly_tokens": "1387600000",
       "monthly_yi": "13.876",
       "plan_gen": "",
@@ -3000,7 +3038,9 @@
       "served_model": "qwen3.8-flash",
       "source": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h 月额 20% · 7d 月额 50% · 1m 计费月重置",
+      "quota_window_en": "5h 20% of monthly · 7d 50% of monthly · 1m resets each billing month"
     },
     {
       "billing": "subscription",
@@ -3010,7 +3050,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "旧12.461亿（请求估算）→10.563亿：模型月Usage $60 ÷ 统一标准负载加权价；≤256K 标价；\u003e256K 档保留在 research variants。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
+      "decision_note": "旧12.461亿（请求估算）→10.563亿：模型月Usage $60 ÷ 统一标准负载加权价；≤256K 标价；\u003e256K 档保留在 research variants。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加；官方 docs/console/go（2026-12-16 复核）：5 小时限额 = 月额度 20%（首次使用起 5 小时窗口），周限额 = 月额度 50%（周一 00:00 UTC 重置），月额度按计费月重置；同套餐各模型共享额度不可相加",
       "monthly_tokens": "1056300000",
       "monthly_yi": "10.563",
       "plan_gen": "",
@@ -3024,7 +3064,9 @@
       "served_model": "qwen3.7-plus",
       "source": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h 月额 20% · 7d 月额 50% · 1m 计费月重置",
+      "quota_window_en": "5h 20% of monthly · 7d 50% of monthly · 1m resets each billing month"
     },
     {
       "billing": "subscription",
@@ -3034,7 +3076,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "62.112→103.52亿：模型月Usage $100 ÷ 统一标准负载加权价（2026-10-20 官网 Monthly limit $60→$80 后，2026-11-06 用户控制台实测、2026-12-13 models API monthly_usage 复核为 $100；$10 订阅换 $100 额度＝10×；共享月池$60已从文档移除，每模型月额度单独计）；官网闲时 cached/input/output=$0.003/$0.15/$0.60，高峰2×。估算请求216,670/月。官网 Model ID 为 deepseek-v4.1-flash。官方请求数仅作交叉检查，不作为额度主值；同套餐各模型额度不可相加；维护者控制台大样本实测（2026-12-15）：122 token/秒、首字 4.5 秒、2,219 次计时（2,598 个请求、5.92 亿 tokens、$6.84、命中率 97.62%、占比 54%）；站点 TPS/任务用时按该实测覆盖 OpenRouter 别名值；详见 data/research/opencode-opendesign-speed-measured-2026-12-15.json；截图 data/research/maintainer-speed-opencode-opendesign-2026-12-15.png",
+      "decision_note": "62.112→103.52亿：模型月Usage $100 ÷ 统一标准负载加权价（2026-10-20 官网 Monthly limit $60→$80 后，2026-11-06 用户控制台实测、2026-12-13 models API monthly_usage 复核为 $100；$10 订阅换 $100 额度＝10×；共享月池$60已从文档移除，每模型月额度单独计）；官网闲时 cached/input/output=$0.003/$0.15/$0.60，高峰2×。估算请求216,670/月。官网 Model ID 为 deepseek-v4.1-flash。官方请求数仅作交叉检查，不作为额度主值；同套餐各模型额度不可相加；维护者控制台大样本实测（2026-12-15）：122 token/秒、首字 4.5 秒、2,219 次计时（2,598 个请求、5.92 亿 tokens、$6.84、命中率 97.62%、占比 54%）；站点 TPS/任务用时按该实测覆盖 OpenRouter 别名值；详见 data/research/opencode-opendesign-speed-measured-2026-12-15.json；截图 data/research/maintainer-speed-opencode-opendesign-2026-12-15.png；官方 docs/console/go（2026-12-16 复核）：5 小时限额 = 月额度 20%（首次使用起 5 小时窗口），周限额 = 月额度 50%（周一 00:00 UTC 重置），月额度按计费月重置；同套餐各模型共享额度不可相加",
       "monthly_tokens": "10352000000",
       "monthly_yi": "103.52",
       "plan_gen": "",
@@ -3048,7 +3090,9 @@
       "served_model": "deepseek-v4.1-flash-1214",
       "source": "https://opencode.ai/docs/go/ 官方每模型 Usage 与三段价格；opencode-go-deepseek-round7-2026-09-30.json；维护者控制台大样本实测截图（2026-12-15）：OpenCode Go 122 token/秒、首字 4.5 秒、2,219 次计时（2,598 个请求、5.92 亿 tokens、$6.84、命中率 97.62%、占比 54%）；截图 data/research/maintainer-speed-opencode-opendesign-2026-12-15.png；详见 data/research/opencode-opendesign-speed-measured-2026-12-15.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h 月额 20% · 7d 月额 50% · 1m 计费月重置",
+      "quota_window_en": "5h 20% of monthly · 7d 50% of monthly · 1m resets each billing month"
     },
     {
       "billing": "subscription",
@@ -3058,7 +3102,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "旧4.318亿（请求估算）→3.142亿：模型月Usage $15 ÷ 统一标准负载加权价；Off-Peak；Peak 额度为其一半，保留在 research variants；OpenCode 价表未改。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
+      "decision_note": "旧4.318亿（请求估算）→3.142亿：模型月Usage $15 ÷ 统一标准负载加权价；Off-Peak；Peak 额度为其一半，保留在 research variants；OpenCode 价表未改。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加；官方 docs/console/go（2026-12-16 复核）：5 小时限额 = 月额度 20%（首次使用起 5 小时窗口），周限额 = 月额度 50%（周一 00:00 UTC 重置），月额度按计费月重置；同套餐各模型共享额度不可相加",
       "monthly_tokens": "314200000",
       "monthly_yi": "3.142",
       "plan_gen": "",
@@ -3072,7 +3116,9 @@
       "served_model": "deepseek-v4-pro",
       "source": "https://opencode.ai/docs/go/ 官方每模型 Usage 与三段价格；opencode-go-deepseek-round7-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h 月额 20% · 7d 月额 50% · 1m 计费月重置",
+      "quota_window_en": "5h 20% of monthly · 7d 50% of monthly · 1m resets each billing month"
     },
     {
       "billing": "subscription",
@@ -3082,7 +3128,7 @@
       "data_date": "2026-11-19",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增8.098亿：模型月Usage $60 ÷ 统一标准负载加权价；官网单档（2026-11-19 models API monthly_usage $60）。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
+      "decision_note": "新增8.098亿：模型月Usage $60 ÷ 统一标准负载加权价；官网单档（2026-11-19 models API monthly_usage $60）。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加；官方 docs/console/go（2026-12-16 复核）：5 小时限额 = 月额度 20%（首次使用起 5 小时窗口），周限额 = 月额度 50%（周一 00:00 UTC 重置），月额度按计费月重置；同套餐各模型共享额度不可相加",
       "monthly_tokens": "809800000",
       "monthly_yi": "8.098",
       "plan_gen": "",
@@ -3096,7 +3142,9 @@
       "served_model": "hy4",
       "source": "https://opencode.ai/inference/go/v1/models ; https://opencode.ai/console/go ; https://opencode.ai/docs/go/",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h 月额 20% · 7d 月额 50% · 1m 计费月重置",
+      "quota_window_en": "5h 20% of monthly · 7d 50% of monthly · 1m resets each billing month"
     },
     {
       "billing": "subscription",
@@ -3106,7 +3154,7 @@
       "data_date": "2026-12-01",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增164.88亿：模型月Usage $100 ÷ 统一标准负载加权价；2026-12-01 由限时免费转为正式付费行；Go 月限额 $100（Plus $200 / Teams $105），三段价 $0.003/$0.07/$0.281。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
+      "decision_note": "新增164.88亿：模型月Usage $100 ÷ 统一标准负载加权价；2026-12-01 由限时免费转为正式付费行；Go 月限额 $100（Plus $200 / Teams $105），三段价 $0.003/$0.07/$0.281。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加；官方 docs/console/go（2026-12-16 复核）：5 小时限额 = 月额度 20%（首次使用起 5 小时窗口），周限额 = 月额度 50%（周一 00:00 UTC 重置），月额度按计费月重置；同套餐各模型共享额度不可相加",
       "monthly_tokens": "16488000000",
       "monthly_yi": "164.88",
       "plan_gen": "",
@@ -3120,7 +3168,9 @@
       "served_model": "hy4-flash",
       "source": "https://opencode.ai/inference/go/v1/models ; https://opencode.ai/console/go ; https://opencode.ai/docs/go/",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h 月额 20% · 7d 月额 50% · 1m 计费月重置",
+      "quota_window_en": "5h 20% of monthly · 7d 50% of monthly · 1m resets each billing month"
     },
     {
       "billing": "subscription",
@@ -3130,7 +3180,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "旧4.917亿（请求估算）→4.049亿：模型月Usage $30 ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
+      "decision_note": "旧4.917亿（请求估算）→4.049亿：模型月Usage $30 ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加；官方 docs/console/go（2026-12-16 复核）：5 小时限额 = 月额度 20%（首次使用起 5 小时窗口），周限额 = 月额度 50%（周一 00:00 UTC 重置），月额度按计费月重置；同套餐各模型共享额度不可相加",
       "monthly_tokens": "404900000",
       "monthly_yi": "4.049",
       "plan_gen": "",
@@ -3144,7 +3194,9 @@
       "served_model": "hy4-preview",
       "source": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h 月额 20% · 7d 月额 50% · 1m 计费月重置",
+      "quota_window_en": "5h 20% of monthly · 7d 50% of monthly · 1m resets each billing month"
     },
     {
       "billing": "subscription",
@@ -3154,7 +3206,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增14.87亿：模型月Usage $60 ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
+      "decision_note": "新增14.87亿：模型月Usage $60 ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加；官方 docs/console/go（2026-12-16 复核）：5 小时限额 = 月额度 20%（首次使用起 5 小时窗口），周限额 = 月额度 50%（周一 00:00 UTC 重置），月额度按计费月重置；同套餐各模型共享额度不可相加",
       "monthly_tokens": "1487000000",
       "monthly_yi": "14.87",
       "plan_gen": "",
@@ -3168,7 +3220,9 @@
       "served_model": "hy3",
       "source": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h 月额 20% · 7d 月额 50% · 1m 计费月重置",
+      "quota_window_en": "5h 20% of monthly · 7d 50% of monthly · 1m resets each billing month"
     },
     {
       "billing": "subscription",
@@ -3178,7 +3232,7 @@
       "data_date": "2026-11-19",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增1.13亿：模型月Usage $15 ÷ 统一标准负载加权价；官网单档（2026-11-19 models API monthly_usage $15）。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
+      "decision_note": "新增1.13亿：模型月Usage $15 ÷ 统一标准负载加权价；官网单档（2026-11-19 models API monthly_usage $15）。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加；官方 docs/console/go（2026-12-16 复核）：5 小时限额 = 月额度 20%（首次使用起 5 小时窗口），周限额 = 月额度 50%（周一 00:00 UTC 重置），月额度按计费月重置；同套餐各模型共享额度不可相加",
       "monthly_tokens": "113000000",
       "monthly_yi": "1.13",
       "plan_gen": "",
@@ -3192,7 +3246,9 @@
       "served_model": "qwen4-max",
       "source": "https://opencode.ai/inference/go/v1/models ; https://opencode.ai/console/go ; https://opencode.ai/docs/go/",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h 月额 20% · 7d 月额 50% · 1m 计费月重置",
+      "quota_window_en": "5h 20% of monthly · 7d 50% of monthly · 1m resets each billing month"
     },
     {
       "billing": "subscription",
@@ -3202,7 +3258,7 @@
       "data_date": "2026-12-01",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增1.107亿：模型月Usage $15 ÷ 统一标准负载加权价；2026-12-01 Step 5 正式版上线 OpenCode Go（替代 step-5-preview）；Go 月限额 $15（Plus $60 / Teams $20），三段价 $0.10/$1.00/$2.70。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
+      "decision_note": "新增1.107亿：模型月Usage $15 ÷ 统一标准负载加权价；2026-12-01 Step 5 正式版上线 OpenCode Go（替代 step-5-preview）；Go 月限额 $15（Plus $60 / Teams $20），三段价 $0.10/$1.00/$2.70。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加；官方 docs/console/go（2026-12-16 复核）：5 小时限额 = 月额度 20%（首次使用起 5 小时窗口），周限额 = 月额度 50%（周一 00:00 UTC 重置），月额度按计费月重置；同套餐各模型共享额度不可相加",
       "monthly_tokens": "110700000",
       "monthly_yi": "1.107",
       "plan_gen": "",
@@ -3216,7 +3272,9 @@
       "served_model": "step-5",
       "source": "https://opencode.ai/inference/go/v1/models ; https://opencode.ai/console/go ; https://opencode.ai/docs/go/",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h 月额 20% · 7d 月额 50% · 1m 计费月重置",
+      "quota_window_en": "5h 20% of monthly · 7d 50% of monthly · 1m resets each billing month"
     },
     {
       "billing": "subscription",
@@ -3226,7 +3284,7 @@
       "data_date": "2026-12-03",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增0.381亿：模型月Usage $15 ÷ 统一标准负载加权价；2026-12-01 恢复常设目录价 $0.20/$4.00/$20.00；2026-12-03 models API 与落地页确认 Go 月限额 $15（Plus $60 / Teams $20）。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
+      "decision_note": "新增0.381亿：模型月Usage $15 ÷ 统一标准负载加权价；2026-12-01 恢复常设目录价 $0.20/$4.00/$20.00；2026-12-03 models API 与落地页确认 Go 月限额 $15（Plus $60 / Teams $20）。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加；官方 docs/console/go（2026-12-16 复核）：5 小时限额 = 月额度 20%（首次使用起 5 小时窗口），周限额 = 月额度 50%（周一 00:00 UTC 重置），月额度按计费月重置；同套餐各模型共享额度不可相加",
       "monthly_tokens": "38100000",
       "monthly_yi": "0.381",
       "plan_gen": "",
@@ -3240,7 +3298,9 @@
       "served_model": "gemini-4-argon",
       "source": "https://opencode.ai/inference/go/v1/models ; https://opencode.ai/console/go ; https://opencode.ai/docs/go/",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h 月额 20% · 7d 月额 50% · 1m 计费月重置",
+      "quota_window_en": "5h 20% of monthly · 7d 50% of monthly · 1m resets each billing month"
     },
     {
       "billing": "subscription",
@@ -3264,7 +3324,9 @@
       "served_model": "deepseek-v4.1-flash-1214",
       "source": "https://open-design.ai/pricing/ 与 https://open-design.ai/model-credits/ 官方 Design Plan 与 Model credits 规则；100K stars 活动宣布 DeepSeek V4.1 Flash 额度翻倍至每月最高 $120；X 社区一手速测（2026-12-15，@tam5s5 与 @uU2md84FxJSPeq3）：$120 档已切换至 1214 版，实测约 250-300 tok/s；@tam5s5：「120刀的1214目前接近280-300tps，220刀的基本100-120」；@uU2md84FxJSPeq3：「120刀的有250+，220刀的100左右，还有现在，220的不是1214版本的。」；截图 data/research/x-opendesign-speed-2026-12-15.png；详见 data/research/opendesign-speed-x-2026-12-15.json；维护者控制台大样本实测截图（2026-12-15，用户确认该 Open Design 行对应本 Official API $120 档）：225 token/秒、首字 2.9 秒、1,708 次计时（2,194 个请求、4.32 亿 tokens、$4.09、命中率 97.79%、占比 39%），较 X 社区 250-300 tok/s 估测更保守、以大样本实测为准；截图 data/research/maintainer-speed-opencode-opendesign-2026-12-15.png；详见 data/research/opencode-opendesign-speed-measured-2026-12-15.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $10 · 7d $30 · 1m $120",
+      "quota_window_en": "5h $10 · 7d $30 · 1m $120"
     },
     {
       "billing": "subscription",
@@ -3274,7 +3336,7 @@
       "data_date": "2026-11-06",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增227.743亿：月费常态 $10（首月 $8 为促销，不采用）；月额度 $220 为官方明示的 DeepSeek V4.1 Flash Eco 专项额度；按官网闲时三段价 cached/input/output=$0.003/$0.15/$0.60 与项目统一标准负载折算（混合价 $0.00966/MTok）；**自建推理通道**，与同一套餐下的「Official API」是两条并行通道，不是新旧替代关系，两者不可直接比较；Eco 与 V4.1 Flash 同权重同价，差别在推理速度（官方定位非紧急任务），额度更高不等于单位算力更便宜；维护者控制台大样本实测的 225 token/秒行对应 Official API $120 档，不适用于 Eco；Eco 无控制台实测行，TPS 按 X 社区 100-120 tok/s 区间中值 110 tok/s 估算（首字按同档 4.5 秒代理），标注为社区估算；详见 data/research/opencode-opendesign-speed-measured-2026-12-15.json",
+      "decision_note": "新增227.743亿：月费常态 $10（首月 $8 为促销，不采用）；月额度 $220 为官方明示的 DeepSeek V4.1 Flash Eco 专项额度；按官网闲时三段价 cached/input/output=$0.003/$0.15/$0.60 与项目统一标准负载折算（混合价 $0.00966/MTok）；**自建推理通道**，与同一套餐下的「Official API」是两条并行通道，不是新旧替代关系，两者不可直接比较；Eco 与 V4.1 Flash 同权重同价，差别在推理速度（官方定位非紧急任务），额度更高不等于单位算力更便宜；维护者控制台大样本实测的 225 token/秒行对应 Official API $120 档，不适用于 Eco；Eco 无控制台实测行，TPS 按 X 社区 100-120 tok/s 区间中值 110 tok/s 估算（首字按同档 4.5 秒代理），标注为社区估算；详见 data/research/opencode-opendesign-speed-measured-2026-12-15.json；官方 model-credits 页（2026-12-16 复核）：Go 套餐 Coding Plan 基础额度 5 小时 $5 / 7 天 $15 / 月 $60，Eco 乘数 0.27× 折算硬顶 5 小时 $18 / 7 天 $55 / 月上限 $220；同套餐各模型额度不可相加",
       "monthly_tokens": "22774300000",
       "monthly_yi": "227.743",
       "plan_gen": "",
@@ -3288,7 +3350,9 @@
       "served_model": "deepseek-v4.1-flash-eco",
       "source": "OpenDesign 官方 X @OpenDesignDevs 2026-11-06 发布贴（DeepSeek V4.1 Flash Eco on OpenDesign Go：$220 monthly usage credits，首月 $8 之后 $10/mo，明示 27.5× 首月杠杆，定位非紧急任务）；标价与 V4.1 Flash 同档，见 list-prices-deepseek-v41-eco-round1-2026-11-06.json；X 社区一手速测（2026-12-15，@tam5s5 与 @uU2md84FxJSPeq3）：$220 档当前不是 1214 版本，实测约 100-120 tok/s（$120 档已切换至 1214 版，约 250-300 tok/s）；@tam5s5：「120刀的1214目前接近280-300tps，220刀的基本100-120」；@uU2md84FxJSPeq3：「120刀的有250+，220刀的100左右，还有现在，220的不是1214版本的。」；截图 data/research/x-opendesign-speed-2026-12-15.png；详见 data/research/opendesign-speed-x-2026-12-15.json；维护者控制台大样本实测截图（2026-12-15）中的「Open Design」行（225 token/秒、首字 2.9 秒、1,708 次计时）经用户确认对应 Official API $120 档，不适用于本 Self-hosted Eco $220 档；Eco 无控制台实测行，与 OpenCode Go 同档（约 100-122 tok/s），站点 TPS 覆盖按 X 社区区间 100-120 tok/s 中值 110 tok/s 估算（首字按同档 4.5 秒代理，标注为社区估算，待实测校准）；截图 data/research/maintainer-speed-opencode-opendesign-2026-12-15.png；详见 data/research/opencode-opendesign-speed-measured-2026-12-15.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $18 · 7d $55 · 1m $220",
+      "quota_window_en": "5h $18 · 7d $55 · 1m $220"
     },
     {
       "billing": "subscription",
@@ -3312,7 +3376,9 @@
       "served_model": "deepseek-v4.1-flash-1214",
       "source": "https://openkodo.dev/pricing , https://openkodo.dev/models , https://openkodo.dev/docs/billing , https://openkodo.dev/api/public/plans , https://openkodo.dev/api/public/models official Lite ($4.99/mo, $60 pool) \u0026 Go ($9.9/mo, $120 pool) \u0026 Pro ($19.9/mo, $250 pool) per-model caps and three-part rates; openkodo-catalog-round2-2026-12-15.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $10 · 7d $15 · 1m $60",
+      "quota_window_en": "5h $10 · 7d $15 · 1m $60"
     },
     {
       "billing": "subscription",
@@ -3336,7 +3402,9 @@
       "served_model": "glm-5.3-flash",
       "source": "https://openkodo.dev/pricing , https://openkodo.dev/models , https://openkodo.dev/docs/billing , https://openkodo.dev/api/public/plans , https://openkodo.dev/api/public/models official Lite ($4.99/mo, $60 pool) \u0026 Go ($9.9/mo, $120 pool) \u0026 Pro ($19.9/mo, $250 pool) per-model caps and three-part rates; openkodo-catalog-round2-2026-12-15.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $10 · 7d $15 · 1m $60",
+      "quota_window_en": "5h $10 · 7d $15 · 1m $60"
     },
     {
       "billing": "subscription",
@@ -3360,7 +3428,9 @@
       "served_model": "glm-5.3",
       "source": "https://openkodo.dev/pricing , https://openkodo.dev/models , https://openkodo.dev/docs/billing , https://openkodo.dev/api/public/plans , https://openkodo.dev/api/public/models official Lite ($4.99/mo, $60 pool) \u0026 Go ($9.9/mo, $120 pool) \u0026 Pro ($19.9/mo, $250 pool) per-model caps and three-part rates; openkodo-catalog-round2-2026-12-15.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $10 · 7d $15 · 1m $60",
+      "quota_window_en": "5h $10 · 7d $15 · 1m $60"
     },
     {
       "billing": "subscription",
@@ -3384,7 +3454,9 @@
       "served_model": "deepseek-v4-pro",
       "source": "https://openkodo.dev/pricing , https://openkodo.dev/models , https://openkodo.dev/docs/billing , https://openkodo.dev/api/public/plans , https://openkodo.dev/api/public/models official Lite ($4.99/mo, $60 pool) \u0026 Go ($9.9/mo, $120 pool) \u0026 Pro ($19.9/mo, $250 pool) per-model caps and three-part rates; openkodo-catalog-round2-2026-12-15.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $10 · 7d $15 · 1m $60",
+      "quota_window_en": "5h $10 · 7d $15 · 1m $60"
     },
     {
       "billing": "subscription",
@@ -3408,7 +3480,9 @@
       "served_model": "hy4",
       "source": "https://openkodo.dev/pricing , https://openkodo.dev/models , https://openkodo.dev/docs/billing , https://openkodo.dev/api/public/plans , https://openkodo.dev/api/public/models official Lite ($4.99/mo, $60 pool) \u0026 Go ($9.9/mo, $120 pool) \u0026 Pro ($19.9/mo, $250 pool) per-model caps and three-part rates; openkodo-catalog-round2-2026-12-15.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $10 · 7d $15 · 1m $60",
+      "quota_window_en": "5h $10 · 7d $15 · 1m $60"
     },
     {
       "billing": "subscription",
@@ -3432,7 +3506,9 @@
       "served_model": "hy4-flash",
       "source": "https://openkodo.dev/pricing , https://openkodo.dev/models , https://openkodo.dev/docs/billing , https://openkodo.dev/api/public/plans , https://openkodo.dev/api/public/models official Lite ($4.99/mo, $60 pool) \u0026 Go ($9.9/mo, $120 pool) \u0026 Pro ($19.9/mo, $250 pool) per-model caps and three-part rates; openkodo-catalog-round2-2026-12-15.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $10 · 7d $15 · 1m $60",
+      "quota_window_en": "5h $10 · 7d $15 · 1m $60"
     },
     {
       "billing": "subscription",
@@ -3456,7 +3532,9 @@
       "served_model": "deepseek-v4.1-flash-1214",
       "source": "https://openkodo.dev/pricing , https://openkodo.dev/models , https://openkodo.dev/docs/billing , https://openkodo.dev/api/public/plans , https://openkodo.dev/api/public/models official Lite ($4.99/mo, $60 pool) \u0026 Go ($9.9/mo, $120 pool) \u0026 Pro ($19.9/mo, $250 pool) per-model caps and three-part rates; openkodo-catalog-round2-2026-12-15.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $30 · 1m $120",
+      "quota_window_en": "5h $20 · 7d $30 · 1m $120"
     },
     {
       "billing": "subscription",
@@ -3480,7 +3558,9 @@
       "served_model": "glm-5.3-flash",
       "source": "https://openkodo.dev/pricing , https://openkodo.dev/models , https://openkodo.dev/docs/billing , https://openkodo.dev/api/public/plans , https://openkodo.dev/api/public/models official Lite ($4.99/mo, $60 pool) \u0026 Go ($9.9/mo, $120 pool) \u0026 Pro ($19.9/mo, $250 pool) per-model caps and three-part rates; openkodo-catalog-round2-2026-12-15.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $30 · 1m $120",
+      "quota_window_en": "5h $20 · 7d $30 · 1m $120"
     },
     {
       "billing": "subscription",
@@ -3504,7 +3584,9 @@
       "served_model": "glm-5.3",
       "source": "https://openkodo.dev/pricing , https://openkodo.dev/models , https://openkodo.dev/docs/billing , https://openkodo.dev/api/public/plans , https://openkodo.dev/api/public/models official Lite ($4.99/mo, $60 pool) \u0026 Go ($9.9/mo, $120 pool) \u0026 Pro ($19.9/mo, $250 pool) per-model caps and three-part rates; openkodo-catalog-round2-2026-12-15.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $30 · 1m $120",
+      "quota_window_en": "5h $20 · 7d $30 · 1m $120"
     },
     {
       "billing": "subscription",
@@ -3528,7 +3610,9 @@
       "served_model": "minimax-m4",
       "source": "https://openkodo.dev/pricing , https://openkodo.dev/models , https://openkodo.dev/docs/billing , https://openkodo.dev/api/public/plans , https://openkodo.dev/api/public/models official Lite ($4.99/mo, $60 pool) \u0026 Go ($9.9/mo, $120 pool) \u0026 Pro ($19.9/mo, $250 pool) per-model caps and three-part rates; openkodo-catalog-round2-2026-12-15.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $30 · 1m $120",
+      "quota_window_en": "5h $20 · 7d $30 · 1m $120"
     },
     {
       "billing": "subscription",
@@ -3552,7 +3636,9 @@
       "served_model": "claude-haiku-5.5",
       "source": "https://openkodo.dev/pricing , https://openkodo.dev/models , https://openkodo.dev/docs/billing , https://openkodo.dev/api/public/plans , https://openkodo.dev/api/public/models official Lite ($4.99/mo, $60 pool) \u0026 Go ($9.9/mo, $120 pool) \u0026 Pro ($19.9/mo, $250 pool) per-model caps and three-part rates; openkodo-catalog-round2-2026-12-15.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $30 · 1m $120",
+      "quota_window_en": "5h $20 · 7d $30 · 1m $120"
     },
     {
       "billing": "subscription",
@@ -3576,7 +3662,9 @@
       "served_model": "gpt-6-luna",
       "source": "https://openkodo.dev/pricing , https://openkodo.dev/models , https://openkodo.dev/docs/billing , https://openkodo.dev/api/public/plans , https://openkodo.dev/api/public/models official Lite ($4.99/mo, $60 pool) \u0026 Go ($9.9/mo, $120 pool) \u0026 Pro ($19.9/mo, $250 pool) per-model caps and three-part rates; openkodo-catalog-round2-2026-12-15.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $30 · 1m $120",
+      "quota_window_en": "5h $20 · 7d $30 · 1m $120"
     },
     {
       "billing": "subscription",
@@ -3600,7 +3688,9 @@
       "served_model": "deepseek-v4.1-flash-eco",
       "source": "https://openkodo.dev/pricing , https://openkodo.dev/models , https://openkodo.dev/docs/billing , https://openkodo.dev/api/public/plans , https://openkodo.dev/api/public/models official Lite ($4.99/mo, $60 pool) \u0026 Go ($9.9/mo, $120 pool) \u0026 Pro ($19.9/mo, $250 pool) per-model caps and three-part rates; openkodo-catalog-round2-2026-12-15.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $30 · 1m $120",
+      "quota_window_en": "5h $20 · 7d $30 · 1m $120"
     },
     {
       "billing": "subscription",
@@ -3624,7 +3714,9 @@
       "served_model": "deepseek-v4-pro",
       "source": "https://openkodo.dev/pricing , https://openkodo.dev/models , https://openkodo.dev/docs/billing , https://openkodo.dev/api/public/plans , https://openkodo.dev/api/public/models official Lite ($4.99/mo, $60 pool) \u0026 Go ($9.9/mo, $120 pool) \u0026 Pro ($19.9/mo, $250 pool) per-model caps and three-part rates; openkodo-catalog-round2-2026-12-15.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $30 · 1m $120",
+      "quota_window_en": "5h $20 · 7d $30 · 1m $120"
     },
     {
       "billing": "subscription",
@@ -3648,7 +3740,9 @@
       "served_model": "hy4",
       "source": "https://openkodo.dev/pricing , https://openkodo.dev/models , https://openkodo.dev/docs/billing , https://openkodo.dev/api/public/plans , https://openkodo.dev/api/public/models official Lite ($4.99/mo, $60 pool) \u0026 Go ($9.9/mo, $120 pool) \u0026 Pro ($19.9/mo, $250 pool) per-model caps and three-part rates; openkodo-catalog-round2-2026-12-15.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $30 · 1m $120",
+      "quota_window_en": "5h $20 · 7d $30 · 1m $120"
     },
     {
       "billing": "subscription",
@@ -3672,7 +3766,9 @@
       "served_model": "hy4-flash",
       "source": "https://openkodo.dev/pricing , https://openkodo.dev/models , https://openkodo.dev/docs/billing , https://openkodo.dev/api/public/plans , https://openkodo.dev/api/public/models official Lite ($4.99/mo, $60 pool) \u0026 Go ($9.9/mo, $120 pool) \u0026 Pro ($19.9/mo, $250 pool) per-model caps and three-part rates; openkodo-catalog-round2-2026-12-15.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $30 · 1m $120",
+      "quota_window_en": "5h $20 · 7d $30 · 1m $120"
     },
     {
       "billing": "subscription",
@@ -3696,7 +3792,9 @@
       "served_model": "deepseek-v4.1-flash-1214",
       "source": "https://openkodo.dev/pricing , https://openkodo.dev/models , https://openkodo.dev/docs/billing , https://openkodo.dev/api/public/plans , https://openkodo.dev/api/public/models official Lite ($4.99/mo, $60 pool) \u0026 Go ($9.9/mo, $120 pool) \u0026 Pro ($19.9/mo, $250 pool) per-model caps and three-part rates; openkodo-catalog-round2-2026-12-15.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $40 · 7d $60 · 1m $250",
+      "quota_window_en": "5h $40 · 7d $60 · 1m $250"
     },
     {
       "billing": "subscription",
@@ -3720,7 +3818,9 @@
       "served_model": "glm-5.3-flash",
       "source": "https://openkodo.dev/pricing , https://openkodo.dev/models , https://openkodo.dev/docs/billing , https://openkodo.dev/api/public/plans , https://openkodo.dev/api/public/models official Lite ($4.99/mo, $60 pool) \u0026 Go ($9.9/mo, $120 pool) \u0026 Pro ($19.9/mo, $250 pool) per-model caps and three-part rates; openkodo-catalog-round2-2026-12-15.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $40 · 7d $60 · 1m $250",
+      "quota_window_en": "5h $40 · 7d $60 · 1m $250"
     },
     {
       "billing": "subscription",
@@ -3744,7 +3844,9 @@
       "served_model": "glm-5.3",
       "source": "https://openkodo.dev/pricing , https://openkodo.dev/models , https://openkodo.dev/docs/billing , https://openkodo.dev/api/public/plans , https://openkodo.dev/api/public/models official Lite ($4.99/mo, $60 pool) \u0026 Go ($9.9/mo, $120 pool) \u0026 Pro ($19.9/mo, $250 pool) per-model caps and three-part rates; openkodo-catalog-round2-2026-12-15.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $40 · 7d $60 · 1m $250",
+      "quota_window_en": "5h $40 · 7d $60 · 1m $250"
     },
     {
       "billing": "subscription",
@@ -3768,7 +3870,9 @@
       "served_model": "minimax-m4",
       "source": "https://openkodo.dev/pricing , https://openkodo.dev/models , https://openkodo.dev/docs/billing , https://openkodo.dev/api/public/plans , https://openkodo.dev/api/public/models official Lite ($4.99/mo, $60 pool) \u0026 Go ($9.9/mo, $120 pool) \u0026 Pro ($19.9/mo, $250 pool) per-model caps and three-part rates; openkodo-catalog-round2-2026-12-15.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $40 · 7d $60 · 1m $250",
+      "quota_window_en": "5h $40 · 7d $60 · 1m $250"
     },
     {
       "billing": "subscription",
@@ -3792,7 +3896,9 @@
       "served_model": "gpt-6-luna",
       "source": "https://openkodo.dev/pricing , https://openkodo.dev/models , https://openkodo.dev/docs/billing , https://openkodo.dev/api/public/plans , https://openkodo.dev/api/public/models official Lite ($4.99/mo, $60 pool) \u0026 Go ($9.9/mo, $120 pool) \u0026 Pro ($19.9/mo, $250 pool) per-model caps and three-part rates; openkodo-catalog-round2-2026-12-15.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $40 · 7d $60 · 1m $250",
+      "quota_window_en": "5h $40 · 7d $60 · 1m $250"
     },
     {
       "billing": "subscription",
@@ -3816,7 +3922,9 @@
       "served_model": "gpt-6.1-terra",
       "source": "https://openkodo.dev/pricing , https://openkodo.dev/models , https://openkodo.dev/docs/billing , https://openkodo.dev/api/public/plans , https://openkodo.dev/api/public/models official Lite ($4.99/mo, $60 pool) \u0026 Go ($9.9/mo, $120 pool) \u0026 Pro ($19.9/mo, $250 pool) per-model caps and three-part rates; openkodo-catalog-round2-2026-12-15.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $40 · 7d $60 · 1m $250",
+      "quota_window_en": "5h $40 · 7d $60 · 1m $250"
     },
     {
       "billing": "subscription",
@@ -3840,7 +3948,9 @@
       "served_model": "gpt-6.2-sol",
       "source": "https://openkodo.dev/pricing , https://openkodo.dev/models , https://openkodo.dev/docs/billing , https://openkodo.dev/api/public/plans , https://openkodo.dev/api/public/models official Lite ($4.99/mo, $60 pool) \u0026 Go ($9.9/mo, $120 pool) \u0026 Pro ($19.9/mo, $250 pool) per-model caps and three-part rates; openkodo-catalog-round2-2026-12-15.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $40 · 7d $60 · 1m $250",
+      "quota_window_en": "5h $40 · 7d $60 · 1m $250"
     },
     {
       "billing": "subscription",
@@ -3864,7 +3974,9 @@
       "served_model": "gpt-6.2-astra",
       "source": "https://openkodo.dev/pricing , https://openkodo.dev/models , https://openkodo.dev/docs/billing , https://openkodo.dev/api/public/plans , https://openkodo.dev/api/public/models official Lite ($4.99/mo, $60 pool) \u0026 Go ($9.9/mo, $120 pool) \u0026 Pro ($19.9/mo, $250 pool) per-model caps and three-part rates; openkodo-catalog-round2-2026-12-15.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $40 · 7d $60 · 1m $250",
+      "quota_window_en": "5h $40 · 7d $60 · 1m $250"
     },
     {
       "billing": "subscription",
@@ -3888,7 +4000,9 @@
       "served_model": "gpt-6.3-astra",
       "source": "https://openkodo.dev/pricing , https://openkodo.dev/models , https://openkodo.dev/docs/billing , https://openkodo.dev/api/public/plans , https://openkodo.dev/api/public/models official Lite ($4.99/mo, $60 pool) \u0026 Go ($9.9/mo, $120 pool) \u0026 Pro ($19.9/mo, $250 pool) per-model caps and three-part rates; openkodo-catalog-round2-2026-12-15.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $40 · 7d $60 · 1m $250",
+      "quota_window_en": "5h $40 · 7d $60 · 1m $250"
     },
     {
       "billing": "subscription",
@@ -3912,7 +4026,9 @@
       "served_model": "claude-haiku-5.5",
       "source": "https://openkodo.dev/pricing , https://openkodo.dev/models , https://openkodo.dev/docs/billing , https://openkodo.dev/api/public/plans , https://openkodo.dev/api/public/models official Lite ($4.99/mo, $60 pool) \u0026 Go ($9.9/mo, $120 pool) \u0026 Pro ($19.9/mo, $250 pool) per-model caps and three-part rates; openkodo-catalog-round2-2026-12-15.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $40 · 7d $60 · 1m $250",
+      "quota_window_en": "5h $40 · 7d $60 · 1m $250"
     },
     {
       "billing": "subscription",
@@ -3936,7 +4052,9 @@
       "served_model": "claude-sonnet-5.5",
       "source": "https://openkodo.dev/pricing , https://openkodo.dev/models , https://openkodo.dev/docs/billing , https://openkodo.dev/api/public/plans , https://openkodo.dev/api/public/models official Lite ($4.99/mo, $60 pool) \u0026 Go ($9.9/mo, $120 pool) \u0026 Pro ($19.9/mo, $250 pool) per-model caps and three-part rates; openkodo-catalog-round2-2026-12-15.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $40 · 7d $60 · 1m $250",
+      "quota_window_en": "5h $40 · 7d $60 · 1m $250"
     },
     {
       "billing": "subscription",
@@ -3960,7 +4078,9 @@
       "served_model": "claude-opus-5.5",
       "source": "https://openkodo.dev/pricing , https://openkodo.dev/models , https://openkodo.dev/docs/billing , https://openkodo.dev/api/public/plans , https://openkodo.dev/api/public/models official Lite ($4.99/mo, $60 pool) \u0026 Go ($9.9/mo, $120 pool) \u0026 Pro ($19.9/mo, $250 pool) per-model caps and three-part rates; openkodo-catalog-round2-2026-12-15.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $40 · 7d $60 · 1m $250",
+      "quota_window_en": "5h $40 · 7d $60 · 1m $250"
     },
     {
       "billing": "subscription",
@@ -3984,7 +4104,9 @@
       "served_model": "deepseek-v4.1-flash-eco",
       "source": "https://openkodo.dev/pricing , https://openkodo.dev/models , https://openkodo.dev/docs/billing , https://openkodo.dev/api/public/plans , https://openkodo.dev/api/public/models official Lite ($4.99/mo, $60 pool) \u0026 Go ($9.9/mo, $120 pool) \u0026 Pro ($19.9/mo, $250 pool) per-model caps and three-part rates; openkodo-catalog-round2-2026-12-15.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $40 · 7d $60 · 1m $250",
+      "quota_window_en": "5h $40 · 7d $60 · 1m $250"
     },
     {
       "billing": "subscription",
@@ -4008,7 +4130,9 @@
       "served_model": "deepseek-v4-pro",
       "source": "https://openkodo.dev/pricing , https://openkodo.dev/models , https://openkodo.dev/docs/billing , https://openkodo.dev/api/public/plans , https://openkodo.dev/api/public/models official Lite ($4.99/mo, $60 pool) \u0026 Go ($9.9/mo, $120 pool) \u0026 Pro ($19.9/mo, $250 pool) per-model caps and three-part rates; openkodo-catalog-round2-2026-12-15.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $40 · 7d $60 · 1m $250",
+      "quota_window_en": "5h $40 · 7d $60 · 1m $250"
     },
     {
       "billing": "subscription",
@@ -4032,7 +4156,9 @@
       "served_model": "hy4",
       "source": "https://openkodo.dev/pricing , https://openkodo.dev/models , https://openkodo.dev/docs/billing , https://openkodo.dev/api/public/plans , https://openkodo.dev/api/public/models official Lite ($4.99/mo, $60 pool) \u0026 Go ($9.9/mo, $120 pool) \u0026 Pro ($19.9/mo, $250 pool) per-model caps and three-part rates; openkodo-catalog-round2-2026-12-15.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $40 · 7d $60 · 1m $250",
+      "quota_window_en": "5h $40 · 7d $60 · 1m $250"
     },
     {
       "billing": "subscription",
@@ -4056,7 +4182,9 @@
       "served_model": "hy4-flash",
       "source": "https://openkodo.dev/pricing , https://openkodo.dev/models , https://openkodo.dev/docs/billing , https://openkodo.dev/api/public/plans , https://openkodo.dev/api/public/models official Lite ($4.99/mo, $60 pool) \u0026 Go ($9.9/mo, $120 pool) \u0026 Pro ($19.9/mo, $250 pool) per-model caps and three-part rates; openkodo-catalog-round2-2026-12-15.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $40 · 7d $60 · 1m $250",
+      "quota_window_en": "5h $40 · 7d $60 · 1m $250"
     },
     {
       "billing": "subscription",
@@ -4066,7 +4194,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增0.263亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；credits $70→$20（2026-10-20）。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增0.263亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；credits $70→$20（2026-10-20）。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "26300000",
       "monthly_yi": "0.263",
       "plan_gen": "",
@@ -4080,7 +4208,9 @@
       "served_model": "gpt-5.6-sol",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -4090,7 +4220,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增2.264亿：min(共享月池$70, 模型allowance $70) ÷ 统一标准负载加权价；官网三段价。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增2.264亿：min(共享月池$70, 模型allowance $70) ÷ 统一标准负载加权价；官网三段价。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "226400000",
       "monthly_yi": "2.264",
       "plan_gen": "",
@@ -4104,7 +4234,9 @@
       "served_model": "glm-5.2",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -4114,7 +4246,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增17.348亿：min(共享月池$70, 模型allowance $70) ÷ 统一标准负载加权价；官网三段价。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增17.348亿：min(共享月池$70, 模型allowance $70) ÷ 统一标准负载加权价；官网三段价。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "1734800000",
       "monthly_yi": "17.348",
       "plan_gen": "",
@@ -4128,7 +4260,9 @@
       "served_model": "hy3",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -4138,7 +4272,7 @@
       "data_date": "2026-12-16",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增2.351亿：min(共享月池$70, 模型allowance $15) ÷ 统一标准负载加权价；官网三段价；2026-12-16 官网 Every model 表 credits $70→$15（无 DEAL，常态额度调整）。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增2.351亿：min(共享月池$70, 模型allowance $15) ÷ 统一标准负载加权价；官网三段价；2026-12-16 官网 Every model 表 credits $70→$15（无 DEAL，常态额度调整）。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "235100000",
       "monthly_yi": "2.351",
       "plan_gen": "",
@@ -4152,7 +4286,9 @@
       "served_model": "qwen3.8-27b",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -4162,7 +4298,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "103.52亿：min(共享月池$100, 模型allowance $100) = $100 ÷ 统一标准负载加权价；官网闲时 cached/input/output=$0.003/$0.15/$0.60，高峰2×；2026-12-16 官网模型页确认 DeepSeek V4.1 Flash (latest) 即 1214（2026-12-14 发布，Intelligence 40.6）；忽略 processing fee；同套餐各模型额度不可相加",
+      "decision_note": "103.52亿：min(共享月池$100, 模型allowance $100) = $100 ÷ 统一标准负载加权价；官网闲时 cached/input/output=$0.003/$0.15/$0.60，高峰2×；2026-12-16 官网模型页确认 DeepSeek V4.1 Flash (latest) 即 1214（2026-12-14 发布，Intelligence 40.6）；忽略 processing fee；同套餐各模型额度不可相加；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "10352000000",
       "monthly_yi": "103.52",
       "plan_gen": "",
@@ -4176,7 +4312,9 @@
       "served_model": "deepseek-v4.1-flash-1214",
       "source": "https://commandcode.ai/docs/plans/goat 官方每模型 allowance 与三段价；https://commandcode.ai/pricing；$10→$70 credits；command-code-goat-deepseek-round2-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -4186,7 +4324,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增2.631亿：min(共享月池$70, 模型allowance $60) ÷ 统一标准负载加权价；官网三段价。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增2.631亿：min(共享月池$70, 模型allowance $60) ÷ 统一标准负载加权价；官网三段价。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "263100000",
       "monthly_yi": "2.631",
       "plan_gen": "",
@@ -4200,7 +4338,9 @@
       "served_model": "kimi-k2.7-code",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -4210,7 +4350,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "restored: official 'V4 Flash (latest)' allowance $60 (reverified 2026-09-30; removed 09-10 as confirmed offline); min(shared monthly pool $70, model allowance $60) / standard-workload blended price; off-peak cached/input/output=$0.003/$0.15/$0.60, peak 2x; official estimate 154,000 requests/mo. Processing fee ignored; per-model allowances within the plan do not add",
+      "decision_note": "restored: official 'V4 Flash (latest)' allowance $60 (reverified 2026-09-30; removed 09-10 as confirmed offline); min(shared monthly pool $70, model allowance $60) / standard-workload blended price; off-peak cached/input/output=$0.003/$0.15/$0.60, peak 2x; official estimate 154,000 requests/mo. Processing fee ignored; per-model allowances within the plan do not add; official GOAT docs (re-checked 2026-12-16): 5-hour limit up to $20, weekly limit up to $50, monthly limit up to $100, with per-model monthly credits taking min(shared pool, model allowance); model allowances within the plan are not additive",
       "monthly_tokens": "6211200000",
       "monthly_yi": "62.112",
       "plan_gen": "",
@@ -4224,7 +4364,9 @@
       "served_model": "deepseek-v4-flash",
       "source": "https://commandcode.ai/docs/plans/goat 官方每模型 allowance 与三段价；https://commandcode.ai/pricing；$10→$70 credits；command-code-goat-deepseek-round2-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -4234,7 +4376,7 @@
       "data_date": "2026-12-16",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增20.071亿：min(共享月池$70, 模型allowance $45) ÷ 统一标准负载加权价；官网三段价；2026-12-16 官网 Every model 表 credits $60→$45（无 DEAL，常态额度调整）；2026-09-30 建档时 off-peak $0.016/$0.16/$0.58, 57,500 requests/mo。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增20.071亿：min(共享月池$70, 模型allowance $45) ÷ 统一标准负载加权价；官网三段价；2026-12-16 官网 Every model 表 credits $60→$45（无 DEAL，常态额度调整）；2026-09-30 建档时 off-peak $0.016/$0.16/$0.58, 57,500 requests/mo。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "2007100000",
       "monthly_yi": "20.071",
       "plan_gen": "",
@@ -4248,7 +4390,9 @@
       "served_model": "deepseek-v4.1-flash-fast",
       "source": "https://commandcode.ai/docs/plans/goat 官方每模型 allowance 与三段价；https://commandcode.ai/pricing；$10→$70 credits；command-code-goat-deepseek-round2-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -4258,7 +4402,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增6.555亿：min(共享月池$70, 模型allowance $47) ÷ 统一标准负载加权价；官网页成交/折扣三段价（-50%类）。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增6.555亿：min(共享月池$70, 模型allowance $47) ÷ 统一标准负载加权价；官网页成交/折扣三段价（-50%类）。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "655500000",
       "monthly_yi": "6.555",
       "plan_gen": "",
@@ -4272,7 +4416,9 @@
       "served_model": "minimax-m3",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -4282,7 +4428,7 @@
       "data_date": "2026-12-03",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增28.289亿：min(共享月池$70, 模型allowance $100) ÷ 统一标准负载加权价；官网三段价；Every model 表常设 credits $100（高于共享池 $80 时直接取 $100）。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增28.289亿：min(共享月池$70, 模型allowance $100) ÷ 统一标准负载加权价；官网三段价；Every model 表常设 credits $100（高于共享池 $80 时直接取 $100）。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "2828900000",
       "monthly_yi": "28.289",
       "plan_gen": "",
@@ -4296,7 +4442,9 @@
       "served_model": "glm-5.3-flash",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -4306,7 +4454,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增1.814亿：min(共享月池$70, 模型allowance $40) ÷ 统一标准负载加权价；官网三段价。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增1.814亿：min(共享月池$70, 模型allowance $40) ÷ 统一标准负载加权价；官网三段价。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "181400000",
       "monthly_yi": "1.814",
       "plan_gen": "",
@@ -4320,7 +4468,9 @@
       "served_model": "gemini-3.8-flash",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -4330,7 +4480,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增0.564亿：min(共享月池$70, 模型allowance $33) ÷ 统一标准负载加权价；官网三段价。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增0.564亿：min(共享月池$70, 模型allowance $33) ÷ 统一标准负载加权价；官网三段价。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "56400000",
       "monthly_yi": "0.564",
       "plan_gen": "",
@@ -4344,7 +4494,9 @@
       "served_model": "qwen3.7-max",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -4354,7 +4506,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增3.452亿：min(共享月池$70, 模型allowance $33) ÷ 统一标准负载加权价；官网三段价（本渠道 cache read=$0.08）。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增3.452亿：min(共享月池$70, 模型allowance $33) ÷ 统一标准负载加权价；官网三段价（本渠道 cache read=$0.08）。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "345200000",
       "monthly_yi": "3.452",
       "plan_gen": "",
@@ -4368,7 +4520,9 @@
       "served_model": "qwen3.7-plus",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -4378,7 +4532,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增2.651亿：min(共享月池$70, 模型allowance $33) ÷ 统一标准负载加权价；官网三段价（本渠道 cache read=$0.10）。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增2.651亿：min(共享月池$70, 模型allowance $33) ÷ 统一标准负载加权价；官网三段价（本渠道 cache read=$0.10）。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "265100000",
       "monthly_yi": "2.651",
       "plan_gen": "",
@@ -4392,7 +4546,9 @@
       "served_model": "qwen3.6-plus",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -4402,7 +4558,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增39.391亿：min(共享月池$70, 模型allowance $30) ÷ 统一标准负载加权价；官网页成交/折扣三段价。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增39.391亿：min(共享月池$70, 模型allowance $30) ÷ 统一标准负载加权价；官网页成交/折扣三段价。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "3939100000",
       "monthly_yi": "39.391",
       "plan_gen": "",
@@ -4416,7 +4572,9 @@
       "served_model": "mimo-v2.5",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -4426,7 +4584,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增4.189亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；Off-Peak；Peak≈2×（01–04 \u0026 06–10 UTC weekdays），与OpenCode口径一致。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增4.189亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；Off-Peak；Peak≈2×（01–04 \u0026 06–10 UTC weekdays），与OpenCode口径一致。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "418900000",
       "monthly_yi": "4.189",
       "plan_gen": "",
@@ -4440,7 +4598,9 @@
       "served_model": "deepseek-v4-pro",
       "source": "https://commandcode.ai/docs/plans/goat 官方每模型 allowance 与三段价；https://commandcode.ai/pricing；$10→$70 credits；command-code-goat-deepseek-round2-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -4450,7 +4610,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增6.579亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增6.579亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "657900000",
       "monthly_yi": "6.579",
       "plan_gen": "",
@@ -4464,7 +4624,9 @@
       "served_model": "gpt-5.6-luna",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -4474,7 +4636,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增0.62亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增0.62亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "62000000",
       "monthly_yi": "0.62",
       "plan_gen": "",
@@ -4488,7 +4650,9 @@
       "served_model": "qwen3.8-max",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -4498,7 +4662,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增10.685亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网页成交/折扣三段价。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增10.685亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网页成交/折扣三段价。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "1068500000",
       "monthly_yi": "10.685",
       "plan_gen": "",
@@ -4512,7 +4676,9 @@
       "served_model": "mimo-v2.5-pro",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -4522,7 +4688,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增0.354亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price; $20 (moved to the New models table on 2026-09-30)。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增0.354亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price; $20 (moved to the New models table on 2026-09-30)。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "35400000",
       "monthly_yi": "0.354",
       "plan_gen": "",
@@ -4536,7 +4702,9 @@
       "served_model": "grok-4.7",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -4546,7 +4714,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增13.605亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price; New models table $20 (cache write $0.125); goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增13.605亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price; New models table $20 (cache write $0.125); goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "1360500000",
       "monthly_yi": "13.605",
       "plan_gen": "",
@@ -4560,7 +4728,9 @@
       "served_model": "gpt-6-luna",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -4570,7 +4740,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增9.251亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price; New models table $20; goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增9.251亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price; New models table $20; goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "925100000",
       "monthly_yi": "9.251",
       "plan_gen": "",
@@ -4584,7 +4754,9 @@
       "served_model": "qwen3.8-omni-flash",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -4594,7 +4766,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增0.62亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；New models 默认$20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增0.62亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；New models 默认$20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "62000000",
       "monthly_yi": "0.62",
       "plan_gen": "",
@@ -4608,7 +4780,9 @@
       "served_model": "qwen3.8-max-0902",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -4618,7 +4792,7 @@
       "data_date": "2026-11-18",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增2.699亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price; $20 credits; goat-hy4-round1-2026-11-18.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增2.699亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price; $20 credits; goat-hy4-round1-2026-11-18.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "269900000",
       "monthly_yi": "2.699",
       "plan_gen": "",
@@ -4632,7 +4806,9 @@
       "served_model": "hy4",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -4642,7 +4818,7 @@
       "data_date": "2026-12-03",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增24.732亿：min(共享月池$70, 模型allowance $15) ÷ 统一标准负载加权价；官网三段价 $0.003/$0.07/$0.281；2026-12-03 官网表列 $15 credits。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增24.732亿：min(共享月池$70, 模型allowance $15) ÷ 统一标准负载加权价；官网三段价 $0.003/$0.07/$0.281；2026-12-03 官网表列 $15 credits。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "2473200000",
       "monthly_yi": "24.732",
       "plan_gen": "",
@@ -4656,7 +4832,9 @@
       "served_model": "hy4-flash",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -4666,7 +4844,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增2.699亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；New models 默认$20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增2.699亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；New models 默认$20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "269900000",
       "monthly_yi": "2.699",
       "plan_gen": "",
@@ -4680,7 +4858,9 @@
       "served_model": "hy4-preview",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -4690,7 +4870,7 @@
       "data_date": "2026-12-03",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增1.13亿：min(共享月池$70, 模型allowance $15) ÷ 统一标准负载加权价；official three-part price; 2026-12-03 官网表列 $15 credits（原 $20；cache write $1.875 不进标准负载）。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增1.13亿：min(共享月池$70, 模型allowance $15) ÷ 统一标准负载加权价；official three-part price; 2026-12-03 官网表列 $15 credits（原 $20；cache write $1.875 不进标准负载）。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "113000000",
       "monthly_yi": "1.13",
       "plan_gen": "",
@@ -4704,7 +4884,9 @@
       "served_model": "qwen4-max",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -4714,7 +4896,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增9.145亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价（本渠道 input=$0.16）；New models 默认$20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增9.145亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价（本渠道 input=$0.16）；New models 默认$20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "914500000",
       "monthly_yi": "9.145",
       "plan_gen": "",
@@ -4728,7 +4910,9 @@
       "served_model": "qwen3.8-flash",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -4738,7 +4922,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增2.266亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price; New models table $20; goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增2.266亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price; New models table $20; goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "226600000",
       "monthly_yi": "2.266",
       "plan_gen": "",
@@ -4752,7 +4936,9 @@
       "served_model": "glm-5.3-flashx",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -4762,7 +4948,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "restored: official 'V4 Flash Vision (exp)' allowance $20 (reverified 2026-09-30; removed 09-10 as confirmed offline); min(shared monthly pool $70, model allowance $20) / standard-workload blended price; off-peak cached/input/output=$0.003/$0.15/$0.60, peak 2x. Processing fee ignored; per-model allowances within the plan do not add",
+      "decision_note": "restored: official 'V4 Flash Vision (exp)' allowance $20 (reverified 2026-09-30; removed 09-10 as confirmed offline); min(shared monthly pool $70, model allowance $20) / standard-workload blended price; off-peak cached/input/output=$0.003/$0.15/$0.60, peak 2x. Processing fee ignored; per-model allowances within the plan do not add; official GOAT docs (re-checked 2026-12-16): 5-hour limit up to $20, weekly limit up to $50, monthly limit up to $100, with per-model monthly credits taking min(shared pool, model allowance); model allowances within the plan are not additive",
       "monthly_tokens": "2070400000",
       "monthly_yi": "20.704",
       "plan_gen": "",
@@ -4776,7 +4962,9 @@
       "served_model": "deepseek-v4-flash-vision-exp",
       "source": "https://commandcode.ai/docs/plans/goat 官方每模型 allowance 与三段价；https://commandcode.ai/pricing；$10→$70 credits；command-code-goat-deepseek-round2-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -4786,7 +4974,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增2.574亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；New models 默认$20；与Flash额度分开。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增2.574亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；New models 默认$20；与Flash额度分开。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "257400000",
       "monthly_yi": "2.574",
       "plan_gen": "",
@@ -4800,7 +4988,9 @@
       "served_model": "deepseek-v4-flash-fast",
       "source": "https://commandcode.ai/docs/plans/goat 官方每模型 allowance 与三段价；https://commandcode.ai/pricing；$10→$70 credits；command-code-goat-deepseek-round2-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -4810,7 +5000,7 @@
       "data_date": "2026-12-03",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增2.264亿：min(共享月池$70, 模型allowance $70) ÷ 统一标准负载加权价；官网三段价；移入 Every model 表常设 $70 credits（原 $20）。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增2.264亿：min(共享月池$70, 模型allowance $70) ÷ 统一标准负载加权价；官网三段价；移入 Every model 表常设 $70 credits（原 $20）。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "226400000",
       "monthly_yi": "2.264",
       "plan_gen": "",
@@ -4824,7 +5014,9 @@
       "served_model": "glm-5.3",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -4834,7 +5026,7 @@
       "data_date": "2026-12-03",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增0.485亿：min(共享月池$70, 模型allowance $15) ÷ 统一标准负载加权价；官网三段价 $0.26/$1.40/$4.40；2026-12-03 官网表列 $15 credits。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增0.485亿：min(共享月池$70, 模型allowance $15) ÷ 统一标准负载加权价；官网三段价 $0.26/$1.40/$4.40；2026-12-03 官网表列 $15 credits。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "48500000",
       "monthly_yi": "0.485",
       "plan_gen": "",
@@ -4848,7 +5040,9 @@
       "served_model": "glm-5.4",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -4858,7 +5052,7 @@
       "data_date": "2026-12-03",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增0.68亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价 $0.20/$2.00/$10.00；$20 credits。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增0.68亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价 $0.20/$2.00/$10.00；$20 credits。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "68000000",
       "monthly_yi": "0.68",
       "plan_gen": "",
@@ -4872,7 +5066,9 @@
       "served_model": "kimi-k3.1-pro",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -4882,7 +5078,7 @@
       "data_date": "2026-12-03",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增9.39亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价 $0.015/$0.15/$0.60；$20 credits。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增9.39亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价 $0.015/$0.15/$0.60；$20 credits。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "939000000",
       "monthly_yi": "9.39",
       "plan_gen": "",
@@ -4896,7 +5092,9 @@
       "served_model": "minimax-m3.1-flash",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -4906,7 +5104,7 @@
       "data_date": "2026-12-04",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增2.381亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价 $0.05/$0.80/$3.10；2026-12-04 官网表列 $20 credits。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增2.381亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价 $0.05/$0.80/$3.10；2026-12-04 官网表列 $20 credits。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "238100000",
       "monthly_yi": "2.381",
       "plan_gen": "",
@@ -4920,7 +5118,9 @@
       "served_model": "minimax-m4",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -4930,7 +5130,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增1.01亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网标准档三段价；New models 默认$20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增1.01亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网标准档三段价；New models 默认$20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "101000000",
       "monthly_yi": "1.01",
       "plan_gen": "",
@@ -4944,7 +5144,9 @@
       "served_model": "muse-spark-1.3",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -4954,7 +5156,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增36.765亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网 contributor 三段价；New models 默认$20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增36.765亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网 contributor 三段价；New models 默认$20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "3676500000",
       "monthly_yi": "36.765",
       "plan_gen": "",
@@ -4968,7 +5170,9 @@
       "served_model": "muse-spark-1.3-contributor",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -4978,7 +5182,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增1.01亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网标准档三段价；New models 默认$20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增1.01亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网标准档三段价；New models 默认$20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "101000000",
       "monthly_yi": "1.01",
       "plan_gen": "",
@@ -4992,7 +5196,9 @@
       "served_model": "muse-spark-1.2",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -5002,7 +5208,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增36.765亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网 contributor 三段价；New models 默认$20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增36.765亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网 contributor 三段价；New models 默认$20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "3676500000",
       "monthly_yi": "36.765",
       "plan_gen": "",
@@ -5016,7 +5222,9 @@
       "served_model": "muse-spark-1.2-contributor",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -5026,7 +5234,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增0.454亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price; New models table $20 (temporary $60 promo through 10/7, not adopted per temp-promo policy)。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增0.454亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price; New models table $20 (temporary $60 promo through 10/7, not adopted per temp-promo policy)。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "45400000",
       "monthly_yi": "0.454",
       "plan_gen": "",
@@ -5040,7 +5248,9 @@
       "served_model": "kimi-k3",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -5050,7 +5260,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增0.439亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；速度变体独立$20，不继承K2.7 Code的$60。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增0.439亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；速度变体独立$20，不继承K2.7 Code的$60。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "43900000",
       "monthly_yi": "0.439",
       "plan_gen": "",
@@ -5064,7 +5274,9 @@
       "served_model": "kimi-k2.7-code-highspeed",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -5074,7 +5286,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增0.354亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；New models 默认$20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增0.354亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；New models 默认$20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "35400000",
       "monthly_yi": "0.354",
       "plan_gen": "",
@@ -5088,7 +5300,9 @@
       "served_model": "grok-4.5",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -5098,7 +5312,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增0.354亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；New models 默认$20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增0.354亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；New models 默认$20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "35400000",
       "monthly_yi": "0.354",
       "plan_gen": "",
@@ -5112,7 +5326,9 @@
       "served_model": "grok-4.6",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -5122,7 +5338,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增10.685亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；New models 默认$20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增10.685亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；New models 默认$20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "1068500000",
       "monthly_yi": "10.685",
       "plan_gen": "",
@@ -5136,7 +5352,9 @@
       "served_model": "mimo-v2.6-pro",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -5146,7 +5364,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增26.261亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price; moved to New models table at $20 (no longer in the Every model $30 table); goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增26.261亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price; moved to New models table at $20 (no longer in the Every model $30 table); goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "2626100000",
       "monthly_yi": "26.261",
       "plan_gen": "",
@@ -5160,7 +5378,9 @@
       "served_model": "mimo-v2.6-flash",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -5170,7 +5390,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增0.534亿：min(共享月池$70, 模型allowance $10) ÷ 统一标准负载加权价；官网三段价；官方明示按Pro价10×故仅配$10 credits。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增0.534亿：min(共享月池$70, 模型allowance $10) ÷ 统一标准负载加权价；官网三段价；官方明示按Pro价10×故仅配$10 credits。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "53400000",
       "monthly_yi": "0.534",
       "plan_gen": "",
@@ -5184,7 +5404,9 @@
       "served_model": "mimo-v2.6-pro-ultraspeed",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -5194,7 +5416,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增1.814亿：min(共享月池$70, 模型allowance $40) ÷ 统一标准负载加权价；官网三段价；New models 表写$40。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增1.814亿：min(共享月池$70, 模型allowance $40) ÷ 统一标准负载加权价；官网三段价；New models 表写$40。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "181400000",
       "monthly_yi": "1.814",
       "plan_gen": "",
@@ -5208,7 +5430,9 @@
       "served_model": "gemini-3.7-flash",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -5218,7 +5442,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增0.327亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；速度变体独立$20，不继承GLM-5.2的$70。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增0.327亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；速度变体独立$20，不继承GLM-5.2的$70。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "32700000",
       "monthly_yi": "0.327",
       "plan_gen": "",
@@ -5232,7 +5456,9 @@
       "served_model": "glm-5.2-fast",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -5242,7 +5468,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增0.952亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；New models 默认$20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增0.952亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；New models 默认$20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "95200000",
       "monthly_yi": "0.952",
       "plan_gen": "",
@@ -5256,7 +5482,9 @@
       "served_model": "inkling",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -5266,7 +5494,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增1.732亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；New models 默认$20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增1.732亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；New models 默认$20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "173200000",
       "monthly_yi": "1.732",
       "plan_gen": "",
@@ -5280,7 +5508,9 @@
       "served_model": "inkling-small",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -5290,7 +5520,7 @@
       "data_date": "2026-12-01",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增1.476亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；2026-12-01 正式版替代 step-5-preview，缓存读 $0.05→$0.10（输入 $1 / 输出 $2.70 与月额 $20 不变）。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增1.476亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；2026-12-01 正式版替代 step-5-preview，缓存读 $0.05→$0.10（输入 $1 / 输出 $2.70 与月额 $20 不变）。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "147600000",
       "monthly_yi": "1.476",
       "plan_gen": "",
@@ -5304,7 +5534,9 @@
       "served_model": "step-5",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -5314,7 +5546,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增4.036亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；New models 默认$20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增4.036亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；New models 默认$20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "403600000",
       "monthly_yi": "4.036",
       "plan_gen": "",
@@ -5328,7 +5560,9 @@
       "served_model": "step-3.7-flash",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -5338,7 +5572,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增8.639亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price, input $0.10-\u003e$0.09 (reverified 2026-09-30); New models default $20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增8.639亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price, input $0.10-\u003e$0.09 (reverified 2026-09-30); New models default $20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "863900000",
       "monthly_yi": "8.639",
       "plan_gen": "",
@@ -5352,7 +5586,9 @@
       "served_model": "step-3.5-flash",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -5362,7 +5598,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增1.395亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；New models 默认$20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增1.395亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；New models 默认$20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "139500000",
       "monthly_yi": "1.395",
       "plan_gen": "",
@@ -5376,7 +5612,9 @@
       "served_model": "nemotron-3-ultra",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -5386,7 +5624,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增25.88亿：min(共享月池$70, 模型allowance $50) ÷ 统一标准负载加权价；official three-part price; Every model table $50; goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增25.88亿：min(共享月池$70, 模型allowance $50) ÷ 统一标准负载加权价；official three-part price; Every model table $50; goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "2588000000",
       "monthly_yi": "25.88",
       "plan_gen": "",
@@ -5400,7 +5638,9 @@
       "served_model": "longcat-2.0",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -5410,7 +5650,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增0.508亿：min(共享月池$70, 模型allowance $10) ÷ 统一标准负载加权价；official three-part price; standalone table $10 (launched 2026-09-28); cache write $2.50 excluded from standard workload; cached read $0.20-\u003e$0.10 (channel now follows the 2026-10-08 vendor cut, reverified 2026-10-20); goat-opencode-catalogs-round4-2026-10-20.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增0.508亿：min(共享月池$70, 模型allowance $10) ÷ 统一标准负载加权价；official three-part price; standalone table $10 (launched 2026-09-28); cache write $2.50 excluded from standard workload; cached read $0.20-\u003e$0.10 (channel now follows the 2026-10-08 vendor cut, reverified 2026-10-20); goat-opencode-catalogs-round4-2026-10-20.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "50800000",
       "monthly_yi": "0.508",
       "plan_gen": "",
@@ -5424,7 +5664,9 @@
       "served_model": "claude-sonnet-5.5",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -5434,7 +5676,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增13.605亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；new official row; premium table $20 (cache write $0.125 excluded from standard workload); goat-opencode-catalogs-round4-2026-10-20.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增13.605亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；new official row; premium table $20 (cache write $0.125 excluded from standard workload); goat-opencode-catalogs-round4-2026-10-20.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "1360500000",
       "monthly_yi": "13.605",
       "plan_gen": "",
@@ -5448,7 +5690,9 @@
       "served_model": "claude-haiku-5.5",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -5458,7 +5702,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增1.005亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price; Older models all $20; goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增1.005亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price; Older models all $20; goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "100500000",
       "monthly_yi": "1.005",
       "plan_gen": "",
@@ -5472,7 +5716,9 @@
       "served_model": "kimi-k2.6",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -5482,7 +5728,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增1.575亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price; Older models all $20; goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增1.575亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price; Older models all $20; goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "157500000",
       "monthly_yi": "1.575",
       "plan_gen": "",
@@ -5496,7 +5742,9 @@
       "served_model": "kimi-k2.5",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -5506,7 +5754,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增0.647亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price; Older models all $20; goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增0.647亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price; Older models all $20; goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "64700000",
       "monthly_yi": "0.647",
       "plan_gen": "",
@@ -5520,7 +5768,9 @@
       "served_model": "glm-5.1",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -5530,7 +5780,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增0.851亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price; Older models all $20; goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增0.851亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price; Older models all $20; goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "85100000",
       "monthly_yi": "0.851",
       "plan_gen": "",
@@ -5544,7 +5794,9 @@
       "served_model": "glm-5",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -5554,7 +5806,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增27.701亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price (\u003c=32K band; \u003c=256K/\u003e256K bands kept in research); Older models all $20; goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增27.701亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price (\u003c=32K band; \u003c=256K/\u003e256K bands kept in research); Older models all $20; goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "2770100000",
       "monthly_yi": "27.701",
       "plan_gen": "",
@@ -5568,7 +5820,9 @@
       "served_model": "qwen3.7-flash",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -5578,7 +5832,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增0.618亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price; Older models all $20; goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增0.618亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price; Older models all $20; goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "61800000",
       "monthly_yi": "0.618",
       "plan_gen": "",
@@ -5592,7 +5846,9 @@
       "served_model": "qwen3.6-max-preview",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -5602,7 +5858,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增2.789亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price; Older models all $20; goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增2.789亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price; Older models all $20; goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "278900000",
       "monthly_yi": "2.789",
       "plan_gen": "",
@@ -5616,7 +5872,9 @@
       "served_model": "minimax-m2.7",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -5626,7 +5884,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "",
       "data_date_kind": "official",
-      "decision_note": "新增4.695亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price; Older models all $20; goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "decision_note": "新增4.695亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price; Older models all $20; goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "monthly_tokens": "469500000",
       "monthly_yi": "4.695",
       "plan_gen": "",
@@ -5640,7 +5898,9 @@
       "served_model": "minimax-m2.5",
       "source": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10-\u003e$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
       "unmetered": "",
-      "workload": "standard"
+      "workload": "standard",
+      "quota_window": "5h $20 · 7d $50 · 1m $100",
+      "quota_window_en": "5h $20 · 7d $50 · 1m $100"
     },
     {
       "billing": "subscription",
@@ -8026,7 +8286,7 @@
       "data_date": "2026-11-04",
       "data_date_from": "Mistral Large 4 API · mistral-large-4",
       "data_date_kind": "derived",
-      "decision_note": "17.21 亿 = 165 美元额度（coding 150 + Studio API 15）÷ 混合价 0.0959 美元/MTok。学生价 6 美元/月，年付折合 4.79 美元/月。real = 6 ÷ 1.721B MTok = 0.003486 美元/MTok，约为按量价的 3.6%，约 27.5 倍用量杠杆。此为美元预算换算而非实测 token 数 → low。",
+      "decision_note": "17.21 亿 = 165 美元额度（coding 150 + Studio API 15）÷ 混合价 0.0959 美元/MTok。学生价 6 美元/月，年付折合 4.79 美元/月。real = 6 ÷ 1.721B MTok = 0.003486 美元/MTok，约为按量价的 3.6%，约 27.5 倍用量杠杆。此为美元预算换算而非实测 token 数 → low。；官方 pricing 与订阅文档（2026-12-16 复核）：无 5h / 7d 配额窗口，仅月度额度池（Vibe $150 + API $15）与 fair usage 及 RPM/TPM 速率限制",
       "monthly_tokens": "1721000000",
       "monthly_yi": "17.21",
       "plan_gen": "",
@@ -8040,7 +8300,9 @@
       "served_model": "mistral-large-4",
       "source": "订阅价格与额度：Mistral 官方定价页 https://mistral.ai/pricing（Pro 14.99 美元/月含 25.5 美元/月 API credits；学生教育版为 15 美元/月 API credits，最长 12 个月，仅限未用过 Vibe/Le Chat 的在校生）；Vibe coding 额度池拆分（coding 150 + Studio API 15）来自维护者提供的 X @sahenjpn 2026-11-05 https://x.com/sahenjpn/status/2118299279538426174 与 X @Somme4096 https://x.com/Somme4096/status/2118294746385014796。模型价沿用 list-prices-mistral-large-4-round1-2026-11-04.json。",
       "unmetered": "",
-      "workload": "measured"
+      "workload": "measured",
+      "quota_window": "无 5h/7d 限制 · 月池 $150 + $15 API",
+      "quota_window_en": "No 5h/7d cap · 1m $150 + $15 API"
     },
     {
       "billing": "subscription",
@@ -8050,7 +8312,7 @@
       "data_date": "2026-11-04",
       "data_date_from": "",
       "data_date_kind": "sample",
-      "decision_note": "33.94 亿 = 325.5 美元额度（coding 300 + Studio API 25.5）÷ 混合价 0.0959 美元/MTok。real = 14.99 ÷ 3.394B MTok = 0.004416 美元/MTok，约为按量价的 4.6%，约 21.7 倍用量杠杆。原行按 315 美元建，是把 API credits 误读成 15。此为美元预算换算而非实测 token 数 → low。",
+      "decision_note": "33.94 亿 = 325.5 美元额度（coding 300 + Studio API 25.5）÷ 混合价 0.0959 美元/MTok。real = 14.99 ÷ 3.394B MTok = 0.004416 美元/MTok，约为按量价的 4.6%，约 21.7 倍用量杠杆。原行按 315 美元建，是把 API credits 误读成 15。此为美元预算换算而非实测 token 数 → low。；官方 pricing 与订阅文档（2026-12-16 复核）：无 5h / 7d 配额窗口，仅月度额度池（Vibe $300 + API $25.5）与 fair usage 及 RPM/TPM 速率限制",
       "monthly_tokens": "3394000000",
       "monthly_yi": "33.94",
       "plan_gen": "",
@@ -8064,7 +8326,9 @@
       "served_model": "mistral-large-4",
       "source": "额度拆分：coding 300 + Studio API 25.5，依据维护者对官方定价页 https://mistral.ai/pricing 的核对（Pro 14.99 美元/月）。模型价见 list-prices-mistral-large-4-round1-2026-11-04.json，并与 https://artificialanalysis.ai/models/mistral-large-4 交叉核对（input 0.70 / output 2.10 / 缓存命中 0.07）。Mistral 不公布 Vibe 的 token 池，故以美元预算表达。",
       "unmetered": "",
-      "workload": "measured"
+      "workload": "measured",
+      "quota_window": "无 5h/7d 限制 · 月池 $300 + $25.5 API",
+      "quota_window_en": "No 5h/7d cap · 1m $300 + $25.5 API"
     },
     {
       "billing": "subscription",
@@ -8074,7 +8338,7 @@
       "data_date": "2026-11-03",
       "data_date_from": "",
       "data_date_kind": "sample",
-      "decision_note": "16.88 亿 = 325.5 美元额度 ÷ Mistral 侧 GLM 5.3 混合价 0.1928 美元/MTok（官方 API：input 1.4 / cached 0.14 / output 4.4，套 97 / 2.5 / 0.5 标准负载）。real = 14.99 ÷ 1.688B MTok = 0.008880 美元/MTok，约为按量价的 4.6%，约 21.7 倍杠杆。2026-11-06 更正：原行用 Z.ai 自家标价 0.3092 反推 33.7 倍，但 Vibe 内的 GLM 5.3 按 Mistral 费率计费，约为 Z.ai 的 4.5 倍，故改用美元池口径。",
+      "decision_note": "16.88 亿 = 325.5 美元额度 ÷ Mistral 侧 GLM 5.3 混合价 0.1928 美元/MTok（官方 API：input 1.4 / cached 0.14 / output 4.4，套 97 / 2.5 / 0.5 标准负载）。real = 14.99 ÷ 1.688B MTok = 0.008880 美元/MTok，约为按量价的 4.6%，约 21.7 倍杠杆。2026-11-06 更正：原行用 Z.ai 自家标价 0.3092 反推 33.7 倍，但 Vibe 内的 GLM 5.3 按 Mistral 费率计费，约为 Z.ai 的 4.5 倍，故改用美元池口径。；官方 pricing 与订阅文档（2026-12-16 复核）：无 5h / 7d 配额窗口，仅月度额度池（Vibe $300 + API $25.5）与 fair usage 及 RPM/TPM 速率限制",
       "monthly_tokens": "1688000000",
       "monthly_yi": "16.88",
       "plan_gen": "",
@@ -8088,7 +8352,9 @@
       "served_model": "glm-5.3",
       "source": "模型价：Mistral 官方 API 定价 https://docs.mistral.ai/inference/pricing（Z.ai GLM 5.3 input 1.4 / cached 0.14 / output 4.4 美元/MTok，2026-11-06 核）。额度：coding 300 + Studio API 25.5，见 https://mistral.ai/pricing。Mistral 不公布 Vibe 的 token 池，故以美元预算表达。",
       "unmetered": "",
-      "workload": "measured"
+      "workload": "measured",
+      "quota_window": "无 5h/7d 限制 · 月池 $300 + $25.5 API",
+      "quota_window_en": "No 5h/7d cap · 1m $300 + $25.5 API"
     },
     {
       "billing": "subscription",
@@ -8098,7 +8364,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "Command Code GOAT · deepseek-v4.1-flash-1214",
       "data_date_kind": "derived",
-      "decision_note": "85.40 亿 = 165 ÷ 0.01932；real = 0.000703 美元/MTok，约 27.5 倍杠杆。",
+      "decision_note": "85.40 亿 = 165 ÷ 0.01932；real = 0.000703 美元/MTok，约 27.5 倍杠杆。；官方 pricing 与订阅文档（2026-12-16 复核）：无 5h / 7d 配额窗口，仅月度额度池（Vibe $150 + API $15）与 fair usage 及 RPM/TPM 速率限制",
       "monthly_tokens": "8540000000",
       "monthly_yi": "85.4",
       "plan_gen": "",
@@ -8112,7 +8378,9 @@
       "served_model": "deepseek-v4.1-flash-1017",
       "source": "模型价 https://docs.mistral.ai/inference/pricing；模型页 https://docs.mistral.ai/models/deepseek-v4-flash-1017；额度 https://x.com/sahenjpn/status/2118299279538426174；套餐价 https://mistral.ai/pricing；核对日 2026-11-06。",
       "unmetered": "",
-      "workload": "measured"
+      "workload": "measured",
+      "quota_window": "无 5h/7d 限制 · 月池 $150 + $15 API",
+      "quota_window_en": "No 5h/7d cap · 1m $150 + $15 API"
     },
     {
       "billing": "subscription",
@@ -8122,7 +8390,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "Command Code GOAT · deepseek-v4.1-flash-1214",
       "data_date_kind": "derived",
-      "decision_note": "168.48 亿 = 325.5 ÷ 0.01932；real = 0.000890 美元/MTok，约 21.7 倍杠杆。",
+      "decision_note": "168.48 亿 = 325.5 ÷ 0.01932；real = 0.000890 美元/MTok，约 21.7 倍杠杆。；官方 pricing 与订阅文档（2026-12-16 复核）：无 5h / 7d 配额窗口，仅月度额度池（Vibe $300 + API $25.5）与 fair usage 及 RPM/TPM 速率限制",
       "monthly_tokens": "16848000000",
       "monthly_yi": "168.48",
       "plan_gen": "",
@@ -8136,7 +8404,9 @@
       "served_model": "deepseek-v4.1-flash-1017",
       "source": "模型价 https://docs.mistral.ai/inference/pricing；模型页 https://docs.mistral.ai/models/deepseek-v4-flash-1017；额度 https://mistral.ai/pricing；核对日 2026-11-06。",
       "unmetered": "",
-      "workload": "measured"
+      "workload": "measured",
+      "quota_window": "无 5h/7d 限制 · 月池 $300 + $25.5 API",
+      "quota_window_en": "No 5h/7d cap · 1m $300 + $25.5 API"
     },
     {
       "billing": "subscription",
@@ -8146,7 +8416,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "Command Code GOAT · deepseek-v4.1-flash-1214",
       "data_date_kind": "derived",
-      "decision_note": "85.40 亿 = 165 ÷ 0.01932；real = 0.000561 美元/MTok，约 34.4 倍杠杆。",
+      "decision_note": "85.40 亿 = 165 ÷ 0.01932；real = 0.000561 美元/MTok，约 34.4 倍杠杆。；官方 pricing 与订阅文档（2026-12-16 复核）：无 5h / 7d 配额窗口，仅月度额度池（Vibe $150 + API $15）与 fair usage 及 RPM/TPM 速率限制",
       "monthly_tokens": "8540000000",
       "monthly_yi": "85.4",
       "plan_gen": "",
@@ -8160,7 +8430,9 @@
       "served_model": "deepseek-v4.1-flash-1017",
       "source": "价格来自 admin.mistral.ai 升级页 2026-11-06 截图（含年付折扣）；模型价 https://docs.mistral.ai/inference/pricing；模型页 https://docs.mistral.ai/models/deepseek-v4-flash-1017；额度 https://x.com/sahenjpn/status/2118299279538426174。",
       "unmetered": "",
-      "workload": "measured"
+      "workload": "measured",
+      "quota_window": "无 5h/7d 限制 · 月池 $150 + $15 API",
+      "quota_window_en": "No 5h/7d cap · 1m $150 + $15 API"
     },
     {
       "billing": "subscription",
@@ -8170,7 +8442,7 @@
       "data_date": "2026-09-30",
       "data_date_from": "Command Code GOAT · deepseek-v4.1-flash-1214",
       "data_date_kind": "derived",
-      "decision_note": "168.48 亿 = 325.5 ÷ 0.01932；real = 0.000712 美元/MTok，约 27.1 倍杠杆。",
+      "decision_note": "168.48 亿 = 325.5 ÷ 0.01932；real = 0.000712 美元/MTok，约 27.1 倍杠杆。；官方 pricing 与订阅文档（2026-12-16 复核）：无 5h / 7d 配额窗口，仅月度额度池（Vibe $300 + API $25.5）与 fair usage 及 RPM/TPM 速率限制",
       "monthly_tokens": "16848000000",
       "monthly_yi": "168.48",
       "plan_gen": "",
@@ -8184,7 +8456,9 @@
       "served_model": "deepseek-v4.1-flash-1017",
       "source": "价格来自 admin.mistral.ai 升级页 2026-11-06 截图（含年付折扣）；模型价 https://docs.mistral.ai/inference/pricing；模型页 https://docs.mistral.ai/models/deepseek-v4-flash-1017；额度 https://mistral.ai/pricing。",
       "unmetered": "",
-      "workload": "measured"
+      "workload": "measured",
+      "quota_window": "无 5h/7d 限制 · 月池 $300 + $25.5 API",
+      "quota_window_en": "No 5h/7d cap · 1m $300 + $25.5 API"
     },
     {
       "billing": "subscription",

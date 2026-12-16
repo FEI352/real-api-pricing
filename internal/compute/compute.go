@@ -350,6 +350,9 @@ func Run(root string) (Result, error) {
 		if r["data_date_kind"] != "" { dataKind = r["data_date_kind"] }
 		var dataFrom any
 		if r["data_date_from"] != "" { dataFrom = r["data_date_from"] }
+		var quotaWindow, quotaWindowEn any
+		if r["quota_window"] != "" { quotaWindow = r["quota_window"] }
+		if r["quota_window_en"] != "" { quotaWindowEn = r["quota_window_en"] }
 
 		pointID := r["plan_id"] + "::" + model
 		p := OMap{
@@ -379,6 +382,8 @@ func Run(root string) (Result, error) {
 			{"data_date", dataDate},
 			{"data_date_kind", dataKind},
 			{"data_date_from", dataFrom},
+			{"quota_window", quotaWindow},
+			{"quota_window_en", quotaWindowEn},
 		}
 
 		override := speedOverrides[pointID]

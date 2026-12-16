@@ -64,6 +64,7 @@ import {
   pareto,
   price,
   priceExact,
+  quotaWindowLine,
   restore,
   rowsFor,
   safeUrl,
@@ -1917,6 +1918,12 @@ function Details({
             <i className="vendor-dot" style={{ background: color(p) }} />
             {displayPlan(p.plan, lang)} · {accessLine(p)}
           </p>
+          {quotaWindowLine(p, lang) !== "" && (
+            <p className="detail-quota">
+              <small>{t("Quota window", "配额窗口")}</small>{" "}
+              <strong>{quotaWindowLine(p, lang)}</strong>
+            </p>
+          )}
           {dataDateLine(p, lang) !== "" && (
             <p className="detail-date">
               <small>{t("Data date", "数据日期")}</small> {dataDateLine(p, lang)}

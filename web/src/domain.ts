@@ -1079,6 +1079,12 @@ export function dataDateLine(p: Point, lang: Lang): string {
   return kind ? `${date} · ${kind}` : date;
 }
 
+/** Quota-window summary for the detail panel, falling back to the Chinese string when no EN text exists. */
+export function quotaWindowLine(p: Point, lang: Lang): string {
+  const zh = lang === "zh";
+  return (zh ? p.quota_window : (p.quota_window_en ?? p.quota_window)) ?? "";
+}
+
 /** Official metered API list prices, shown next to the workload basis. */
 export function listPriceLine(p: Point, lang: string): string {
   const lp = p.list_price;

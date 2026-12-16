@@ -28,8 +28,8 @@ func TestRun(t *testing.T) {
 func TestGoldenParity(t *testing.T) {
 	root, _ := filepath.Abs(filepath.Join("..", ".."))
 	cases := map[string]string{
-		"data/adopted.csv":                  "2c9e5879561658846c5185468ebf78ab1197a073b0de24e26bad4f84472af921",
-		"derived/points.json":               "768465129b892bb43c2e763b670d966a3fd7fcb677df21c03234bfca53da80ae",
+		"data/adopted.csv":                  "6b29ef06d420208c8b505bde9384bf175a59e3fd6a740230dcb5355c60d35b11",
+		"derived/points.json":               "624f3547e490838739ab9a534fea5289d624da97bb3f831f330a9d5782d7172c",
 		"derived/benchmark-points.json":     "7037d040a9bb166592fe5f6a5f2c947c7cfb59817551f0c8546fac59bc57d7bc",
 	}
 	for rel, want := range cases {

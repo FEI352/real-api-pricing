@@ -2281,6 +2281,26 @@ tbody tr.sentinel-row {
   color: var(--muted);
   font-size: 13.5px;
 }
+.detail-quota {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-m);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 13.5px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.detail-quota small {
+  margin-right: 6px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.detail-quota strong {
+  font-weight: 600;
+}
 .detail-date small {
   margin-right: 6px;
 }
