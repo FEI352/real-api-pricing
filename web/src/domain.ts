@@ -126,10 +126,9 @@ export function visiblePoints(data: SiteData, s: State): Point[] {
       matches(s.confidence, p.confidence) &&
       (!s.hideOld || !isOlderGeneration(p)) &&
       (s.showHidden || !isHiddenByDefault(p)) &&
-      (s.view !== "allowance" && s.view !== "pareto" ||
-        (s.view === "allowance"
-          ? p.billing !== "metered" && p.monthly_yi !== null && matchesFeeBand(p.price_usd, s.feeBand)
-          : p.billing === "metered" || matchesFeeBand(p.price_usd, s.feeBand))),
+      (s.view !== "allowance" ||
+        (p.billing !== "metered" && p.monthly_yi !== null)) &&
+      matchesFeeFilter(p, s),
   );
 }
 /**
@@ -178,25 +177,33 @@ export function customRangeActive(s: State): boolean {
     s.feeMin.trim() || s.feeMax.trim(),
   );
 }
-/** Custom X (real price) / Y (score) / fee window. In non-pareto views the
- * score floor (yMin) and the monthly-fee range (feeMin/feeMax) apply too; X/Y
- * max bounds stay pareto-only chart zoom helpers. */
+/** True when a preset fee band or custom monthly-fee range is active. */
+export function feeFilterActive(s: State): boolean {
+  return s.feeBand !== "all" || Boolean(s.feeMin.trim() || s.feeMax.trim());
+}
+/** Monthly-fee filter shared by every view: subscription plans must fall in
+ * the active custom range (feeMin/feeMax) or preset band. Metered pay-as-you-go
+ * APIs carry no monthly fee, so they are excluded whenever a fee filter is on. */
+export function matchesFeeFilter(p: Point, s: State): boolean {
+  const custom = Boolean(s.feeMin.trim() || s.feeMax.trim());
+  if (!custom && s.feeBand === "all") return true;
+  if (p.billing === "metered" || p.price_usd === null) return false;
+  if (custom) {
+    const lo = rangeBound(s.feeMin, -Infinity),
+      hi = rangeBound(s.feeMax, Infinity);
+    return p.price_usd >= lo && p.price_usd <= hi;
+  }
+  return matchesFeeBand(p.price_usd, s.feeBand);
+}
+/** Custom X (real price) / Y (score) window. The score floor (yMin) applies in
+ * non-pareto views too; X/Y max bounds stay pareto-only chart zoom helpers.
+ * Monthly fee filtering lives in visiblePoints/matchesFeeFilter so it applies
+ * consistently across charts, rankings and the full table. */
 function rangeRows(rows: Row[], s: State): Row[] {
-  const feeActive = Boolean(s.feeMin.trim() || s.feeMax.trim());
-  const flo = rangeBound(s.feeMin, -Infinity),
-    fhi = rangeBound(s.feeMax, Infinity);
-  const feeOk = (r: Row) =>
-    !feeActive ||
-    r.point.billing === "metered" ||
-    (r.point.price_usd !== null &&
-      r.point.price_usd >= flo &&
-      r.point.price_usd <= fhi);
   if (s.view !== "pareto") {
-    if (!s.yMin.trim() && !feeActive) return rows;
+    if (!s.yMin.trim()) return rows;
     const ylo = rangeBound(s.yMin, -Infinity);
-    return rows.filter(
-      (r) => (r.score === null || r.score >= ylo) && feeOk(r),
-    );
+    return rows.filter((r) => r.score === null || r.score >= ylo);
   }
   if (!customRangeActive(s)) return rows;
   const xlo = rangeBound(s.xMin, -Infinity),
@@ -207,8 +214,7 @@ function rangeRows(rows: Row[], s: State): Row[] {
     (r) =>
       r.point.real_usd_per_mtok >= xlo &&
       r.point.real_usd_per_mtok <= xhi &&
-      (r.score === null || (r.score >= ylo && r.score <= yhi)) &&
-      feeOk(r),
+      (r.score === null || (r.score >= ylo && r.score <= yhi)),
   );
 }
 /** Configuration lookup per SiteData (mapping rows may elide fields shared with the config). */
@@ -886,6 +892,7 @@ export function restore(
       feeMin: clean(parts[4]),
       feeMax: clean(parts[5]),
     });
+    if (state.feeMin.trim() || state.feeMax.trim()) state.feeBand = "all";
   }
   const query = params.get("q");
   if (query !== null) state.query = query;

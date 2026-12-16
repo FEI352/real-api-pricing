@@ -423,7 +423,7 @@ function Explorer({
   const pts = useMemo(
     () => visiblePoints(data, state),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [data, view, selected, vendors, channels, plans, billing, confidence, feeBand, hideOld, showHidden],
+    [data, view, selected, vendors, channels, plans, billing, confidence, feeBand, hideOld, showHidden, state.feeMin, state.feeMax],
   );
   const axis = useMemo(() => barAxis(data, view), [data, view]);
   const gs = useMemo(() => groups(rows, state), [rows, state.xMode]);
@@ -442,7 +442,7 @@ function Explorer({
       counts.set(p.channel, (counts.get(p.channel) ?? 0) + 1);
     return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data, view, selected, vendors, plans, billing, confidence, feeBand]);
+  }, [data, view, selected, vendors, plans, billing, confidence, feeBand, state.feeMin, state.feeMax]);
   const opts = useMemo(() => options(data), [data]);
   // Retired models stay in the dataset but are not selected by default.
   // Claude Haiku 5.5: only >100k subscription tiers are selected by default (exclude <=100k, 50/50, and API).
@@ -945,11 +945,14 @@ function Explorer({
                   />
                   {t("Show older generations", "显示旧代套餐")}
                 </label>
-                {(state.view === "allowance" || state.view === "pareto") && (
+                {(state.view === "allowance" || state.view === "pareto" || state.view === "price" || state.view === "table") && (
                   <div className="fee-bands" role="group" aria-label={t("Monthly subscription fee", "订阅月费分档")}>
                     <span className="fee-label">{t("Monthly fee", "月费")}</span>
                     <div className="segmented">
-                      <button aria-pressed={state.feeBand === "all"} onClick={() => patch({ feeBand: "all" })}>
+                      <button
+                        aria-pressed={state.feeBand === "all" && !state.feeMin.trim() && !state.feeMax.trim()}
+                        onClick={() => patch({ feeBand: "all", feeMin: "", feeMax: "" })}
+                      >
                         {t("All", "全部")}
                       </button>
                       {feeBands.map((b) => (
@@ -957,11 +960,44 @@ function Explorer({
                           key={b.id}
                           aria-pressed={state.feeBand === b.id}
                           title={zh ? b.labelZh : b.labelEn}
-                          onClick={() => patch({ feeBand: b.id })}
+                          onClick={() => patch({ feeBand: b.id, feeMin: "", feeMax: "" })}
                         >
                           {b.label}
                         </button>
                       ))}
+                    </div>
+                    <div
+                      className="fee-custom"
+                      role="group"
+                      aria-label={t("Custom monthly fee range", "自定义月费范围")}
+                    >
+                      <span className="fee-currency" aria-hidden="true">$</span>
+                      <input
+                        inputMode="decimal"
+                        value={state.feeMin}
+                        placeholder={t("min", "最小")}
+                        aria-label={t("Minimum monthly fee in USD", "最低月费（美元）")}
+                        onChange={(e) => patch({ feeMin: e.target.value, feeBand: "all" })}
+                      />
+                      <span className="fee-dash" aria-hidden="true">–</span>
+                      <input
+                        inputMode="decimal"
+                        value={state.feeMax}
+                        placeholder={t("max", "最大")}
+                        aria-label={t("Maximum monthly fee in USD", "最高月费（美元）")}
+                        onChange={(e) => patch({ feeMax: e.target.value, feeBand: "all" })}
+                      />
+                      {(state.feeMin.trim() !== "" || state.feeMax.trim() !== "") && (
+                        <button
+                          type="button"
+                          className="fee-clear"
+                          aria-label={t("Clear custom monthly fee range", "清除自定义月费范围")}
+                          title={t("Clear custom monthly fee range", "清除自定义月费范围")}
+                          onClick={() => patch({ feeMin: "", feeMax: "" })}
+                        >
+                          ×
+                        </button>
+                      )}
                     </div>
                     <span
                       className="fee-note"
@@ -1665,13 +1701,13 @@ function Explorer({
                         inputMode="decimal"
                         value={state.feeMin}
                         placeholder={t("min", "最小")}
-                        onChange={(e) => patch({ feeMin: e.target.value })}
+                        onChange={(e) => patch({ feeMin: e.target.value, feeBand: "all" })}
                       />
                       <input
                         inputMode="decimal"
                         value={state.feeMax}
                         placeholder={t("max", "最大")}
-                        onChange={(e) => patch({ feeMax: e.target.value })}
+                        onChange={(e) => patch({ feeMax: e.target.value, feeBand: "all" })}
                       />
                     </label>
                   </div>

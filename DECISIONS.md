@@ -3,6 +3,13 @@
 本地 `AGENTS.md`（不入库）只放 Agent 工作流程；口径与规则见 [`CONVENTIONS.md`](CONVENTIONS.md)；本文件记录每条采用值的取舍（旧值 → 新值 → 依据 → 未采来源）。
 最权威的表述仍在 `scripts/build_adopted.py` 的 `decision_note` 和 `data/research/` 证据文件里；本文件是按时间的索引摘要。改数只能改 `build_adopted.py`，改完在这里同步记一笔。
 
+## 2026-12-15 · OpenKodo Lite 上线与 Go/Pro 目录改版
+
+- **新增 OpenKodo Lite（$4.99/月）**：共享月池 $60、5 小时上限 $10、7 天上限 $15、5 并发 / 5 API Key / 60 RPM；收录 6 个模型行（`deepseek-v4.1-flash` 1017 与 1214 同价同额合并单行 62.112 亿、`glm-5.3-flash` 12.73 亿、`glm-5.3` 1.132 亿、`deepseek-v4-pro` 1.047 亿、`hy4` 0.675 亿、`hy4-flash` 8.244 亿），均按 `min(共享月池, 单模型月上限) ÷ 标准负载混合价` 折算。
+- **OpenKodo Go 调价**：月付 $9.9 不变，月池 $100→$120，5h $25→$20，7d $50→$30；模型目录改为 10 行（新增 `minimax-m4`、`claude-haiku-5.5`、`gpt-6-luna`，`deepseek-v4.1-flash-eco` 基准价由 $0.0024/$0.12/$0.48 上调至 $0.006/$0.30/$1.20 且与 Flash 同享闲时半价，`deepseek-v4.1-flash` 纳入闲时 $0.003/$0.15/$0.60 高峰 2×）。
+- **OpenKodo Pro 调价**：月付 $19.9 / 月池 $250 不变，5h $50→$40，7d $100→$60；目录改为 16 行（新增 `minimax-m4`、`gpt-6-luna`、`gpt-6.3-astra`、`claude-haiku-5.5`、`claude-sonnet-5.5`、`claude-opus-5.5`、`hy4-flash`，保留 `gpt-6.2-sol`/`gpt-6.1-terra`/`gpt-6.2-astra`/`gpt-6.3-astra` 等），`claude-fable-5.2` 不在 Pro 权限内不收录。
+- **目录清洗**：自 2026-12-01 快照后下架的 MiniMax M2.7/M3/M3.1-Flash、Kimi、Qwen、旧 Claude 4.x/5.x、旧 GPT 5.6/6-sol/6.1-sol/6-astra 及 `glm-5.3-flashx` 旧行全部移除，共 54 旧行 → 32 新行（总行数 506→484）。证据：`data/research/openkodo-catalog-round2-2026-12-15.json`（含 live API 原始载荷）。
+
 ## 2026-11-19 · 新增 Gemini 4 Neon（API 目录价 + Google AI 6 档订阅 + AA 4 思考档）
 
 - **官方标价与 API 基线**：2026-11-18 发布（`https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/`），官方目录价输入 $3.00 / 输出 $15.00 / 隐式缓存读 $0.15（`https://ai.google.dev/gemini-api/docs/pricing`，无首发促销，1M 上下文），三段恰好均为 Gemini 4 Hydrogen（$1.50/$7.50/$0.075）的 2×；标准负载混合价 **$0.2955/MTok**（低缓存负载 $0.6375/MTok）。新增按量行 `google_gemini4_neon_api`（`2026-11-18 official`）。

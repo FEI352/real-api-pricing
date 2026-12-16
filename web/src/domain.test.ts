@@ -167,9 +167,17 @@ test("Monthly fee bands have exact non-overlapping boundaries and preserve all e
   );
   const filtered = { ...s, feeBand: "100-300" };
   assert.equal(restore(serialize(filtered), data).state.feeBand, "100-300");
-  assert.equal(
-    visiblePoints(data, { ...filtered, view: "price" }).length,
-    visiblePoints(data, { ...s, view: "price" }).length,
+  const priceAll = visiblePoints(data, { ...s, view: "price" });
+  const priceFiltered = visiblePoints(data, { ...filtered, view: "price" });
+  assert.ok(priceFiltered.length > 0 && priceFiltered.length < priceAll.length);
+  assert.ok(
+    priceFiltered.every(
+      (p) =>
+        p.billing === "subscription" &&
+        p.price_usd !== null &&
+        p.price_usd > 100 &&
+        p.price_usd <= 300,
+    ),
   );
 });
 const adopted = parse(
@@ -1159,16 +1167,18 @@ test("yMin score floor also applies in price view", () => {
   for (const r of gated) assert.ok(r.score === null || r.score >= 40, `row score ${r.score} < 40`);
 });
 
-test("feeMin/feeMax filters price, allowance and table views", () => {
-  for (const view of ["price", "allowance", "table"] as const) {
+test("feeMin/feeMax filters capability, price, allowance and table views and excludes metered APIs", () => {
+  for (const view of ["pareto", "price", "allowance", "table"] as const) {
     const base = rowsFor(data, { ...defaultState(), view });
     const gated = rowsFor(data, { ...defaultState(), view, feeMin: "5", feeMax: "30" });
     assert.ok(gated.length > 0, `${view} has fee-gated rows`);
     assert.ok(gated.length < base.length, `${view} fee filter narrows ${gated.length} < ${base.length}`);
     for (const r of gated) {
       assert.ok(
-        r.point.billing === "metered" ||
-          (r.point.price_usd !== null && r.point.price_usd >= 5 && r.point.price_usd <= 30),
+        r.point.billing === "subscription" &&
+          r.point.price_usd !== null &&
+          r.point.price_usd >= 5 &&
+          r.point.price_usd <= 30,
         `${view} row ${r.point.id} price ${r.point.price_usd}`,
       );
     }
@@ -1176,12 +1186,25 @@ test("feeMin/feeMax filters price, allowance and table views", () => {
     for (const r of combined) {
       assert.ok(r.score === null || r.score >= 40, `${view} combined score ${r.score}`);
       assert.ok(
-        r.point.billing === "metered" ||
-          (r.point.price_usd !== null && r.point.price_usd >= 5 && r.point.price_usd <= 30),
+        r.point.billing === "subscription" &&
+          r.point.price_usd !== null &&
+          r.point.price_usd >= 5 &&
+          r.point.price_usd <= 30,
         `${view} combined price ${r.point.price_usd}`,
       );
     }
   }
+  const low = rowsFor(data, { ...defaultState(), view: "allowance", feeMin: "0", feeMax: "20" });
+  assert.ok(low.length > 0);
+  assert.ok(
+    low.every(
+      (r) =>
+        r.point.billing === "subscription" &&
+        r.point.price_usd !== null &&
+        r.point.price_usd >= 0 &&
+        r.point.price_usd <= 20,
+    ),
+  );
 });
 
 test("Data date line renders the sample/official/derived kinds and stays empty without a date", () => {
