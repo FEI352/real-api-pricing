@@ -627,6 +627,22 @@ export default function Chart3D({
           onSelect={onSelect}
         />
       )}
+      {(state.xMode === "cost" || state.xMode === "terrain3d") && (
+        <div
+          className="chart-source-note"
+          style={{
+            padding: "8px 14px 12px",
+            fontSize: 11.5,
+            lineHeight: 1.55,
+            color: "var(--muted, #64748b)",
+            borderTop: "1px solid var(--border, rgba(148,163,184,0.14))",
+          }}
+        >
+          {zh
+            ? "数据来源：订阅每任务成本由本站实际可用量折算的真实单价与 Artificial Analysis 每任务基准成本换算（AA 每任务成本 × 本站真实单价 ÷ 基准标价），并非 AA 原生 API 成本。"
+            : "Source: Subscription cost per task combines this site’s actual subscription allowance (real price) with Artificial Analysis’s benchmark cost per task (AA cost per task × site real price ÷ list price), not raw AA API pricing."}
+        </div>
+      )}
     </div>
   );
 }

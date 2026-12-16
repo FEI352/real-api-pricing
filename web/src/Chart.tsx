@@ -688,8 +688,8 @@ export default function Chart({
       : "Task completion time · seconds (log scale)"
     : cost
       ? zh
-        ? "每任务成本 · 美元（对数）"
-        : "Cost per task · USD (log scale)"
+        ? "每任务成本 · 美元（对数 · 本站实测单价 × AA 每任务成本折算）"
+        : "Cost per task · USD (log scale · site real price × AA cost per task)"
       : zh
         ? "真实单价 · 美元 / 百万 token（对数）"
         : "Real price · USD per million tokens (log scale)";

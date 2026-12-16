@@ -861,6 +861,14 @@ function Explorer({
                     <span>
                       {t("Snapshot", "快照")} {boardInfo.snapshot}
                     </span>
+                    {state.xMode === "cost" && (
+                      <span>
+                        {t(
+                          "Cost/task = site real price × AA cost per task",
+                          "每任务成本 = 本站真实单价 × AA 每任务成本折算",
+                        )}
+                      </span>
+                    )}
                     <a href={boardInfo.url} target="_blank" rel="noreferrer">
                       {t("Source", "来源")}
                       <ArrowUpRight size={12} />
@@ -1255,6 +1263,17 @@ function Explorer({
                     {t("on the frontier", "前沿坐标")}
                   </span>
                 </div>
+              )}
+              {state.view === "pareto" && state.xMode === "cost" && (
+                <aside className="method-note cost-source-note">
+                  <Info size={16} />
+                  <p>
+                    {t(
+                      "Source: Subscription cost per task combines this site’s actual subscription allowance (real price) with Artificial Analysis’s benchmark cost per task (AA cost per task × site real price ÷ list price), not raw AA API pricing.",
+                      "数据来源：订阅每任务成本由本站实际可用量折算的真实单价与 Artificial Analysis 每任务基准成本换算（AA 每任务成本 × 本站真实单价 ÷ 基准标价），并非 AA 原生 API 成本。",
+                    )}
+                  </p>
+                </aside>
               )}
               {state.view === "table" && pts.length > 0 && (
                 <div className="table-view">
