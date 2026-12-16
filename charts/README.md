@@ -4,7 +4,7 @@ All Pareto charts use the full dataset. Static charts summarize the highest arch
 
 [All-configuration interactive view / 全配置交互图（中文）](zh/pareto/帕累托交互图.html) · Download the HTML to open locally; Plotly requires network access. / 下载HTML后本地打开，Plotly需要联网。
 
-Token mixes and conversion rules: [CONVENTIONS.md](../CONVENTIONS.md). / 负载与换算口径见 [CONVENTIONS.md](../CONVENTIONS.md)。
+Token mixes and conversion rules: [CONVENTIONS.md](../CONVENTIONS.md). / 负载与换算规则见 [CONVENTIONS.md](../CONVENTIONS.md)。
 
 ## Pareto charts / 帕累托图
 

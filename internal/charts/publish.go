@@ -140,7 +140,6 @@ func PublishCharts(root string) (int, error) {
 		}
 		return en
 	}
-	rel := func(root, p string) string { r, _ := filepath.Rel(root, p); return filepath.ToSlash(r) }
 	lines := []string{"# Charts / 图表目录", "",
 		"All Pareto charts use the full dataset. Static charts summarize the highest archived configuration reference. / 帕累托图均使用全量套餐；静态图为最高存档配置参考汇总。", "",
 		"[All-configuration interactive view / 全配置交互图（中文）](zh/pareto/帕累托交互图.html) · Download the HTML to open locally; Plotly requires network access. / 下载HTML后本地打开，Plotly需要联网。", "",
@@ -149,10 +148,11 @@ func PublishCharts(root string) (int, error) {
 	chartRow := func(label, enName, category string) {
 		enSVG := filepath.Join(root, "charts", "en", category, enName+".svg")
 		zhSVG := zhPair(enSVG)
+		chartRel := func(p string) string { r, _ := filepath.Rel(filepath.Join(root, "charts"), p); return filepath.ToSlash(r) }
 		links := []string{
-			"[SVG](" + rel(root, enSVG) + ")", "[SVG](" + rel(root, zhSVG) + ")",
-			"[PNG](" + rel(root, strings.TrimSuffix(enSVG, ".svg")+".png") + ")",
-			"[PNG](" + rel(root, strings.TrimSuffix(zhSVG, ".svg")+".png") + ")",
+			"[SVG](" + chartRel(enSVG) + ")", "[SVG](" + chartRel(zhSVG) + ")",
+			"[PNG](" + chartRel(strings.TrimSuffix(enSVG, ".svg")+".png") + ")",
+			"[PNG](" + chartRel(strings.TrimSuffix(zhSVG, ".svg")+".png") + ")",
 		}
 		lines = append(lines, "| "+label+" | "+strings.Join(links, " | ")+" |")
 	}
@@ -186,7 +186,8 @@ func PublishCharts(root string) (int, error) {
 		en := filepath.Join(root, "charts", "en", t.category, t.enName+".txt")
 		if _, err := os.Stat(en); err != nil { continue }
 		zh := zhPair(en)
-		lines = append(lines, "| "+t.label+" | [TXT]("+rel(root, zh)+") | [TXT]("+rel(root, en)+") |")
+		chartRel := func(p string) string { r, _ := filepath.Rel(filepath.Join(root, "charts"), p); return filepath.ToSlash(r) }
+		lines = append(lines, "| "+t.label+" | [TXT]("+chartRel(zh)+") | [TXT]("+chartRel(en)+") |")
 	}
 	if err := os.WriteFile(filepath.Join(root, "charts", "README.md"), []byte(strings.Join(lines, "\n")+"\n"), 0o644); err != nil { return 0, err }
 	pub, _ := json.MarshalIndent(exported, "", "  ")

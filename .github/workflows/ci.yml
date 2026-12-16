@@ -1,9 +1,8 @@
 name: CI
 
-# Every PR and every push to main re-runs the data pipeline and fails when the
-# committed outputs no longer match it. Raster charts and matplotlib SVGs depend
-# on the fonts of the machine that renders them (Microsoft YaHei on Windows), so
-# they are rebuilt here only to feed the checks, never compared byte for byte.
+# Every PR and every push to main re-runs the Go data pipeline and fails when
+# committed outputs no longer match it. The full engine is Go 1.24 + Node 22
+# (sharp for PNG previews); no Python runtime is required.
 
 on:
   pull_request:
@@ -35,77 +34,32 @@ jobs:
     name: Data pipeline & committed outputs
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    env:
-      PYTHONIOENCODING: utf-8
-      MPLBACKEND: Agg
-      CHART_FONT_FALLBACK: "1"
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-go@v5
         with:
-          python-version: "3.12"
-          cache: pip
+          go-version: "1.24"
+          cache: false
       - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: package-lock.json
-      - name: Install dependencies
-        run: |
-          python -m pip install -r requirements.txt
-          npm ci
-
+      - name: Install Node dependencies
+        run: npm ci
+      - name: Build Go engine
+        run: CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o bin/realplan ./cmd/realplan
       - name: Rebuild adopted data and derived points
         run: |
-          python scripts/build_adopted.py > /dev/null
-          python scripts/compute.py > /dev/null
-
-      - name: Snapshot date advanced with adopted data
-        if: github.event_name == 'pull_request'
-        run: |
-          git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
-          python scripts/checks/verify_snapshot_date.py --base FETCH_HEAD
-
-      - name: README statistics are current
-        run: python scripts/readme_stats.py --check
-
-      - name: Data checks
-        run: |
-          python scripts/checks/verify_i18n.py
-          python scripts/checks/verify_benchmark_configs.py
-          python scripts/checks/verify_aa_snapshot.py
-          python scripts/checks/verify_deepswe.py
-          # scripts/checks/run_all.py derives its check list from BUILD.md, which already
-          # lists these five guards; this workflow calls each check directly, so they are
-          # spelled out here. If this step switches to run_all.py, drop them to avoid
-          # running each guard twice. (run_all.py warns on any drift between BUILD.md and
-          # its FALLBACK_CHECKS, so keep the three lists in sync.)
-          python scripts/checks/verify_aa_payload_fields.py
-          python scripts/checks/verify_haiku55_tiers.py
-          python scripts/checks/verify_list_blended.py
-          python scripts/checks/verify_scenario_points.py
-          python scripts/checks/verify_price_basis.py
-          python scripts/checks/verify_palette.py
-          python scripts/checks/verify_docs_refs.py
-
+          ./bin/realplan build-adopted
+          ./bin/realplan compute
       - name: Rebuild charts, tables and interactive HTML
         run: |
-          mkdir -p _build
-          python scripts/plot_svg.py > /dev/null
-          node scripts/render_svg.cjs > /dev/null
-          python scripts/build_html.py > /dev/null
-          python scripts/plot_quotas.py > _build/plot_quotas.ci.log 2>&1 || { tail -n 60 _build/plot_quotas.ci.log; exit 1; }
-          python scripts/publish_charts.py
-
-      - name: Chart checks
-        run: |
-          node scripts/checks/verify_configuration_html.cjs
-          python scripts/checks/verify_fee_bands.py
-          python scripts/checks/verify_chart_labels.py
-          python scripts/checks/verify_svg.py
-          python scripts/checks/verify_four_boards.py > /dev/null
-          python scripts/checks/verify_publication.py
-
+          ./bin/realplan plot
+          node scripts/render_svg.cjs
+          ./bin/realplan publish
+      - name: Native check chain (22 guards)
+        run: ./bin/realplan check
       - name: Committed outputs match the pipeline
         run: |
           # The repository stores LF; normalise the working tree the same way before comparing.

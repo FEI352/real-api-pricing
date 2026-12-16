@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
+	"strconv"
 	"strings"
 )
 
@@ -75,6 +76,7 @@ func toF(v any) float64 {
 	case float64: return x
 	case int: return float64(x)
 	case json.Number: f, _ := x.Float64(); return f
+	case string: f, _ := strconv.ParseFloat(strings.TrimSpace(x), 64); return f
 	}
 	return 0
 }

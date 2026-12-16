@@ -178,31 +178,37 @@ export function customRangeActive(s: State): boolean {
     s.feeMin.trim() || s.feeMax.trim(),
   );
 }
-/** Custom X (real price) / Y (score) / fee window; only the capability chart uses it. */
+/** Custom X (real price) / Y (score) / fee window. In non-pareto views the
+ * score floor (yMin) and the monthly-fee range (feeMin/feeMax) apply too; X/Y
+ * max bounds stay pareto-only chart zoom helpers. */
 function rangeRows(rows: Row[], s: State): Row[] {
-  // Score floor (yMin) applies in EVERY view incl. allowance/table: it is the
-  // "minimum AA score" gate, not a chart-zoom helper. Other bounds stay pareto-only.
-  if (s.view !== "pareto" && !s.yMin.trim()) return rows;
+  const feeActive = Boolean(s.feeMin.trim() || s.feeMax.trim());
+  const flo = rangeBound(s.feeMin, -Infinity),
+    fhi = rangeBound(s.feeMax, Infinity);
+  const feeOk = (r: Row) =>
+    !feeActive ||
+    r.point.billing === "metered" ||
+    (r.point.price_usd !== null &&
+      r.point.price_usd >= flo &&
+      r.point.price_usd <= fhi);
   if (s.view !== "pareto") {
+    if (!s.yMin.trim() && !feeActive) return rows;
     const ylo = rangeBound(s.yMin, -Infinity);
-    return rows.filter((r) => r.score === null || r.score >= ylo);
+    return rows.filter(
+      (r) => (r.score === null || r.score >= ylo) && feeOk(r),
+    );
   }
   if (!customRangeActive(s)) return rows;
   const xlo = rangeBound(s.xMin, -Infinity),
     xhi = rangeBound(s.xMax, Infinity),
     ylo = rangeBound(s.yMin, -Infinity),
-    yhi = rangeBound(s.yMax, Infinity),
-    flo = rangeBound(s.feeMin, -Infinity),
-    fhi = rangeBound(s.feeMax, Infinity);
+    yhi = rangeBound(s.yMax, Infinity);
   return rows.filter(
     (r) =>
       r.point.real_usd_per_mtok >= xlo &&
       r.point.real_usd_per_mtok <= xhi &&
       (r.score === null || (r.score >= ylo && r.score <= yhi)) &&
-      (r.point.billing === "metered" ||
-        (r.point.price_usd !== null &&
-          r.point.price_usd >= flo &&
-          r.point.price_usd <= fhi)),
+      feeOk(r),
   );
 }
 /** Configuration lookup per SiteData (mapping rows may elide fields shared with the config). */
@@ -1185,6 +1191,9 @@ export function displayPlan(plan: string, lang: string): string {
     "（Haiku >100k 档）": " (>100k tier)",
     "（Haiku 50/50 混合档）": " (50/50 mixed tier)",
     "（标准价）": " (Standard)",
+    "（年付）": " (Annual)",
+    低谷: "Off-peak",
+    高峰: "Peak",
     " (土耳其)": " (Turkey)",
     " (印度)": " (India)",
     土耳其: "Turkey",

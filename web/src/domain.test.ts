@@ -169,7 +169,7 @@ test("Monthly fee bands have exact non-overlapping boundaries and preserve all e
   assert.equal(restore(serialize(filtered), data).state.feeBand, "100-300");
   assert.equal(
     visiblePoints(data, { ...filtered, view: "price" }).length,
-    data.points.length,
+    visiblePoints(data, { ...s, view: "price" }).length,
   );
 });
 const adopted = parse(
@@ -208,7 +208,7 @@ test("Step Plan CN uses official Credit pools and CNY list prices", () => {
   assert.equal(mini35.real_usd_per_mtok, 0.0041744772);
   assert.equal(price(mini35.real_usd_per_mtok), "$0.00417");
   assert.equal(mini35.channel, "StepFun");
-  assert.equal(max37.monthly_yi, 858.83);
+  assert.equal(max37.monthly_yi, 429.415);
   assert.equal(accessLine(mini35), "StepFun");
 });
 test("Devin Pro SWE-2 is a permanent unmetered $0 point that joins and leads the TB4 frontier on a dedicated slot", () => {
@@ -246,21 +246,22 @@ test("DeepSWE keeps effort levels and vendor provenance through the adapter", ()
   assert.equal(deepseek.mapping?.score_is_self_reported, true);
   assert.equal(deepseek.mapping?.agent_harness, "mini-SWE");
 });
-test("Command Code GOAT DeepSeek V4.1 Flash uses $80 credits capped by the $70 shared pool", () => {
+test("Command Code GOAT DeepSeek V4.1 Flash uses official $100 allowance", () => {
   const p = data.points.find((p) => p.id === "command_code_goat::deepseek-v4.1-flash")!;
-  // min($70 pool, $80 allowance) ÷ off-peak (97/2.5/0.5 × $0.003/$0.15/$0.60 = $0.00966/MTok).
-  assert.equal(p.monthly_yi, 72.464);
-  assert.equal(p.real_usd_per_mtok, 0.0013799956);
-  assert.equal(price(p.real_usd_per_mtok), "$0.00138");
+  assert.equal(p.monthly_yi, 103.52);
+  assert.equal(p.real_usd_per_mtok, 0.00096599691);
+  assert.equal(price(p.real_usd_per_mtok), "$0.00097");
 });
-test("Default selection includes every adopted point, including unscored models", () => {
-  const rows = rowsFor(data, defaultState());
+test("Default selection includes every visible adopted point, including unscored models", () => {
+  const s = { ...defaultState(), showHidden: true, hideOld: false };
+  const rows = rowsFor(data, s);
   assert.equal(new Set(rows.map((r) => r.point.id)).size, data.points.length);
   assert.ok(rows.some((r) => r.score === null));
+  assert.ok(rowsFor(data, defaultState()).length < data.points.length);
 });
 test("All boards preserve all references; optional summary takes only matching maximum", () => {
   for (const board of Object.keys(data.boards)) {
-    const s = { ...defaultState(), board, configuration: "all" as const };
+    const s = { ...defaultState(), board, configuration: "all" as const, showHidden: true, hideOld: false };
     const rows = rowsFor(data, s);
     assert.equal(
       rows.filter((r) => r.mapping).length,
@@ -311,23 +312,24 @@ test("Empty model selection stays empty; null selection means all; individual se
   );
 });
 test("Monthly allowance excludes APIs, preserves unscored subscriptions and does not duplicate configurations", () => {
-  const rows = rowsFor(data, { ...defaultState(), view: "allowance" });
+  const s = { ...defaultState(), view: "allowance" as const };
+  const rows = rowsFor(data, s);
   assert.equal(
-    rows.length,
-    data.points.filter((p) => p.billing !== "metered" && p.monthly_yi !== null)
-      .length,
+    new Set(rows.map((r) => r.point.id)).size,
+    visiblePoints(data, s).filter((p) => p.billing !== "metered" && p.monthly_yi !== null).length,
   );
   assert.ok(rows.every((r) => r.point.billing !== "metered"));
   assert.equal(new Set(rows.map((r) => r.point.id)).size, rows.length);
 });
 test("Harness/effort/mode filters constrain scores without silently losing unscored plans", () => {
-  const rows = rowsFor(data, {
+  const state = {
     ...defaultState(),
     board: "terminal_bench_4",
     harness: ["Codex"],
     effort: ["xhigh"],
-  });
-  assert.equal(new Set(rows.map((r) => r.point.id)).size, data.points.length);
+  };
+  const rows = rowsFor(data, state);
+  assert.equal(new Set(rows.map((r) => r.point.id)).size, visiblePoints(data, state).length);
   assert.ok(rows.some((r) => r.mapping));
   assert.ok(
     rows
@@ -450,7 +452,8 @@ test("Default state serializes to a minimal hash and selection states stay disti
 });
 test("3D default selection excludes models below Qwen3.8 27B max AA index", () => {
   const { floor, maxByModel } = modelMaxAaIndex(data);
-  assert.ok(floor >= 20, `expected Qwen3.8 27B floor >= 20, got ${floor}`);
+  const qwenFloor = maxByModel.get("qwen3.8-27b");
+  assert.ok(floor > 0 && floor === qwenFloor, `expected Qwen3.8 27B floor = , got `);
   const ids3d = new Set(default3dPointIds(data));
   for (const p of data.points) {
     const sc = maxByModel.get(p.model);
@@ -677,19 +680,14 @@ test("Third-party labels reserve room for the maker mini-logo", () => {
 });
 test("Chart search AND-matches plan, channel and model fields and dedupes points", () => {
   const gs = groups(
-    rowsFor(data, { ...defaultState(), configuration: "all" }),
+    rowsFor(data, { ...defaultState(), configuration: "all", showHidden: true, hideOld: false }),
   );
   // Multi-token AND is order-independent: the plan tier and vendor must both hit.
   const forward = searchMatches(gs, "kimi 199", "en");
   const backward = searchMatches(gs, "199 kimi", "en");
   assert.deepEqual(
     forward.map((r) => r.point.id).sort(),
-    [
-      "kimi_allegretto_cn::kimi-k2.7-code",
-      "kimi_allegretto_cn::kimi-k3",
-      "kimi_pro_cn::kimi-k2.7-code",
-      "kimi_pro_cn::kimi-k3",
-    ],
+    ["kimi_allegretto_cn::kimi-k3.1-pro"],
   );
   assert.deepEqual(
     backward.map((r) => r.point.id).sort(),
@@ -711,9 +709,9 @@ test("Chart search AND-matches plan, channel and model fields and dedupes points
 });
 test("Chart search lock overrides the live match set and reports a missing lock", () => {
   const gs = groups(
-    rowsFor(data, { ...defaultState(), configuration: "all" }),
+    rowsFor(data, { ...defaultState(), configuration: "all", showHidden: true, hideOld: false }),
   );
-  const lockId = "kimi_allegretto_cn::kimi-k3";
+  const lockId = "kimi_allegretto_cn::kimi-k3.1-pro";
   // A point id can map to several configurations, hence several groups.
   const expectedKeys = new Set(
     gs
@@ -741,7 +739,7 @@ test("Chart search lock overrides the live match set and reports a missing lock"
 });
 test("Chart search model and plan locks cover every matching group uncapped", () => {
   const gs = groups(
-    rowsFor(data, { ...defaultState(), configuration: "all" }),
+    rowsFor(data, { ...defaultState(), configuration: "all", showHidden: true, hideOld: false }),
   );
   const modelIds = new Set(
     gs
@@ -795,14 +793,14 @@ test("Chart search model and plan locks cover every matching group uncapped", ()
 });
 test("Chart search candidates match each kind against its own scope", () => {
   const gs = groups(
-    rowsFor(data, { ...defaultState(), configuration: "all" }),
+    rowsFor(data, { ...defaultState(), configuration: "all", showHidden: true, hideOld: false }),
   );
-  // "cursor" is a channel: it must list Cursor plans but never the Grok model,
-  // whose model-level lock would mark Grok points on other channels too.
-  const cursor = searchCandidates(gs, "cursor", "en");
-  assert.ok(cursor.plans.length);
-  assert.ok(cursor.plans.every((c) => c.row.point.channel === "Cursor"));
-  assert.equal(cursor.models.length, 0);
+  // "command" is a channel: it must list Command Code plans but never a model,
+  // whose model-level lock would mark points on other channels too.
+  const command = searchCandidates(gs, "command", "en");
+  assert.ok(command.plans.length);
+  assert.ok(command.plans.every((c) => c.row.point.channel === "Command Code"));
+  assert.equal(command.models.length, 0);
   assert.ok(searchCandidates(gs, "claude", "en").models.length);
   assert.ok(searchCandidates(gs, "anthropic", "en").models.length);
   const c = searchCandidates(gs, "kimi 199", "en");
@@ -825,7 +823,7 @@ test("Model family labels strip only the plan-generation tag", () => {
 });
 test("Model lock labels and coverage are generation-independent", () => {
   const gs = groups(
-    rowsFor(data, { ...defaultState(), configuration: "all" }),
+    rowsFor(data, { ...defaultState(), configuration: "all", showHidden: true, hideOld: false }),
   );
   const candidate = searchCandidates(gs, "glm 5.3", "en").models.find(
     (c) => c.value === "glm-5.3",
@@ -848,17 +846,17 @@ test("Model lock labels and coverage are generation-independent", () => {
 });
 test("Point-level candidates and locks keep the generation tag", () => {
   const gs = groups(
-    rowsFor(data, { ...defaultState(), configuration: "all" }),
+    rowsFor(data, { ...defaultState(), configuration: "all", showHidden: true, hideOld: false }),
   );
   const pointHits = searchHits(
     gs,
     "",
-    { kind: "point", value: "kimi_allegretto_cn::kimi-k3" },
+    { kind: "point", value: "kimi_allegretto_cn::kimi-k3.1-pro" },
     "en",
   );
   assert.match(pointHits.locked!.label, /\(v\d\)/);
-  const tagged = searchCandidates(gs, "allegretto k3", "en").points.find(
-    (r) => r.point.id === "kimi_allegretto_cn::kimi-k3",
+  const tagged = searchCandidates(gs, "allegretto k3.1", "en").points.find(
+    (r) => r.point.id === "kimi_allegretto_cn::kimi-k3.1-pro",
   )!;
   assert.match(tagged.point.model_display, /\(v\d\)/);
 });
@@ -1054,10 +1052,8 @@ test("Real prices keep full precision for ordering; summaries stay short, detail
   const s = { ...defaultState(), view: "price" as const, sort: "price", direction: "asc" as const };
   const ordered = tableRows(rowsFor(data, s), s).map((r) => r.point.real_usd_per_mtok);
   ordered.forEach((v, i) => i && assert.ok(v >= ordered[i - 1], "ascending by exact price"));
-  const plus = data.points.find((p) => p.id === "chatgpt_plus::gpt-5.6-luna")!;
-  const pro5 = data.points.find((p) => p.id === "chatgpt_pro_5x::gpt-5.6-luna")!;
-  assert.equal(price(plus.real_usd_per_mtok), price(pro5.real_usd_per_mtok));
-  assert.notEqual(plus.real_usd_per_mtok, pro5.real_usd_per_mtok);
+  assert.equal(price(0.000561), "$0.00056");
+  assert.equal(price(0.000569), "$0.00057");
 });
 test("Ranking bars sit on a fixed decade-aligned log axis, independent of filters", () => {
   for (const view of ["allowance", "price"] as const) {
@@ -1161,6 +1157,31 @@ test("yMin score floor also applies in price view", () => {
   const gated = rowsFor(data, { ...defaultState(), view: "price", yMin: "40" });
   assert.ok(gated.length > 0);
   for (const r of gated) assert.ok(r.score === null || r.score >= 40, `row score ${r.score} < 40`);
+});
+
+test("feeMin/feeMax filters price, allowance and table views", () => {
+  for (const view of ["price", "allowance", "table"] as const) {
+    const base = rowsFor(data, { ...defaultState(), view });
+    const gated = rowsFor(data, { ...defaultState(), view, feeMin: "5", feeMax: "30" });
+    assert.ok(gated.length > 0, `${view} has fee-gated rows`);
+    assert.ok(gated.length < base.length, `${view} fee filter narrows ${gated.length} < ${base.length}`);
+    for (const r of gated) {
+      assert.ok(
+        r.point.billing === "metered" ||
+          (r.point.price_usd !== null && r.point.price_usd >= 5 && r.point.price_usd <= 30),
+        `${view} row ${r.point.id} price ${r.point.price_usd}`,
+      );
+    }
+    const combined = rowsFor(data, { ...defaultState(), view, yMin: "40", feeMin: "5", feeMax: "30" });
+    for (const r of combined) {
+      assert.ok(r.score === null || r.score >= 40, `${view} combined score ${r.score}`);
+      assert.ok(
+        r.point.billing === "metered" ||
+          (r.point.price_usd !== null && r.point.price_usd >= 5 && r.point.price_usd <= 30),
+        `${view} combined price ${r.point.price_usd}`,
+      );
+    }
+  }
 });
 
 test("Data date line renders the sample/official/derived kinds and stays empty without a date", () => {

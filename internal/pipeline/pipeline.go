@@ -83,6 +83,7 @@ func SyncDistToDeploy(distDir, deployDir string) error {
 	}
 	if err := copyTree(distDir, staging); err != nil { return err }
 	if err := trimToDist(staging, distDir); err != nil { return err }
+	if err := os.Chmod(staging, 0o755); err != nil { return err }
 	backup := deployDir + ".prev"
 	_ = os.RemoveAll(backup)
 	if _, err := os.Stat(deployDir); err == nil {

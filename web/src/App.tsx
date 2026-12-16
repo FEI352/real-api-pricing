@@ -478,6 +478,9 @@ function Explorer({
   const activeFilters = filterKeys.flatMap((k) =>
     state[k].map((v) => ({ k, v })),
   );
+  const rangeFilterCount =
+    (state.feeMin.trim() ? 1 : 0) + (state.feeMax.trim() ? 1 : 0);
+  const filterBadgeCount = activeFilters.length + rangeFilterCount;
   const changeSelection = (ids: string[], checked: boolean) => {
     const next = new Set(selectedIds);
     for (const id of ids) checked ? next.add(id) : next.delete(id);
@@ -889,12 +892,12 @@ function Explorer({
                   <CaretDown size={13} />
                 </button>
                 <button
-                  className={activeFilters.length ? "filter-button has-filters" : "filter-button"}
+                  className={filterBadgeCount ? "filter-button has-filters" : "filter-button"}
                   onClick={() => setPanel("filters")}
                 >
                   <FunnelSimple size={16} />
                   {t("Filters", "筛选")}
-                  {activeFilters.length > 0 && <span className="count">{activeFilters.length}</span>}
+                  {filterBadgeCount > 0 && <span className="count">{filterBadgeCount}</span>}
                 </button>
                 {scored && (
                   <label
@@ -1598,12 +1601,12 @@ function Explorer({
                   </fieldset>
                 ))}
               </div>
-              {(state.view === "pareto" || state.view === "allowance" || state.view === "price") && (
+              {(state.view === "pareto" || state.view === "allowance" || state.view === "price" || state.view === "table") && (
                 <fieldset className="range-filter">
                   <legend>
                     {state.view === "pareto"
                       ? t("Custom X / Y range", "自定义 X / Y 范围")
-                      : t("Min score on current board", "当前榜单最低分")}{" "}
+                      : t("Score & monthly fee", "分数与月付价格范围")}{" "}
                     {(customRangeActive(state) || state.yMin.trim()) && (
                       <button
                         onClick={() =>
@@ -1656,7 +1659,6 @@ function Explorer({
                         />
                       )}
                     </label>
-                    {state.view === "pareto" && (
                     <label>
                       <span>{t("Monthly fee · USD/month", "月费 · 美元/月")}</span>
                       <input
@@ -1672,7 +1674,6 @@ function Explorer({
                         onChange={(e) => patch({ feeMax: e.target.value })}
                       />
                     </label>
-                    )}
                   </div>
                 </fieldset>
               )}

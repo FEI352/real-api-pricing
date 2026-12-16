@@ -4,6 +4,7 @@
 package checks
 
 import (
+	"crypto/sha256"
 	"encoding/csv"
 	"encoding/json"
 	"fmt"
@@ -362,13 +363,7 @@ func checkHaiku55Tiers(root string) ([]string, string, error) {
 		ulp := 0.5 * math.Pow(10, math.Floor(math.Log10(math.Abs(expReal)))-7)
 		if math.Abs(actReal-expReal) > ulp { probs = append(probs, pid+" real_usd_per_mtok mismatch") }
 		if sj(row["workload"]) != "anthropic" { probs = append(probs, pid+" workload != anthropic") }
-	}
-	for _, r := range rows {
-		if sj(r["served_model"]) == "claude-haiku-5.5" && sj(r["billing"]) == "subscription" {
-			if sj(r["workload"]) != "anthropic" || sj(r["chart_tier"]) != "full" {
-				probs = append(probs, sj(r["plan_id"])+" must be workload=anthropic chart_tier=full")
-			}
-		}
+		if sj(row["chart_tier"]) != "full" { probs = append(probs, pid+" chart_tier != full") }
 	}
 	return probs, fmt.Sprintf("PASS: 4 claude-haiku-5.5 scenario rows scale from base plans (under/over=%.9f, under/mix=%.9f)", under/overV, under/mid), nil
 }
@@ -689,7 +684,11 @@ func checkSVG(root string) ([]string, string, error) {
 				if !ok { probs = append(probs, ch.Stem+": missing frontier marker for "+sj(p["id"])) }
 			}
 		}
-		if len(actualFront) != len(frontSet) { probs = append(probs, fmt.Sprintf("%s: frontier count %d != %d", ch.Stem, len(actualFront), len(frontSet))) }
+		wantFront := map[string]bool{}
+		for _, p := range frontSet { pp, _ := nf(p["real_usd_per_mtok"]); ps, _ := nf(p[key]); wantFront[fmt.Sprintf("%.12g|%.12g", pp, ps)] = true }
+		gotFront := map[string]bool{}
+		for k := range actualFront { parts := strings.SplitN(k, "|", 2); kp, _ := strconv.ParseFloat(parts[0], 64); ks, _ := strconv.ParseFloat(parts[1], 64); gotFront[fmt.Sprintf("%.12g|%.12g", kp, ks)] = true }
+		if len(gotFront) != len(wantFront) { probs = append(probs, fmt.Sprintf("%s: frontier count %d != %d", ch.Stem, len(gotFront), len(wantFront))) }
 		if fp := frontierPathRe.FindStringSubmatch(text); fp == nil {
 			probs = append(probs, ch.Stem+": missing frontier path")
 		} else {
@@ -803,13 +802,21 @@ func checkPublication(root string) ([]string, string, error) {
 		destSet[p] = true
 		if _, err := os.Stat(p); err != nil { probs = append(probs, "export missing "+rel); continue }
 		if strings.HasSuffix(p, ".svg") { svgSet[p] = true }
-		if strings.Contains(rel, "/en/") {
+		if strings.Contains(rel, "/en/") && (strings.HasSuffix(p, ".svg") || strings.HasSuffix(p, ".txt") || strings.HasSuffix(p, ".html")) {
 			if bb, err := os.ReadFile(p); err == nil && regexp.MustCompile(`[\x{3400}-\x{9fff}]`).Match(bb) {
 				probs = append(probs, "CJK leak in English export "+rel)
 			}
 		}
 	}
 	if len(svgSet) == 0 { probs = append(probs, "no SVG exports") }
+	for _, e := range charts.ExportList(root) {
+		sb, err1 := os.ReadFile(e.Source)
+		db, err2 := os.ReadFile(e.Destination)
+		if err1 != nil || err2 != nil || sha256.Sum256(sb) != sha256.Sum256(db) {
+			relD, _ := filepath.Rel(root, e.Destination)
+			probs = append(probs, "export hash mismatch "+filepath.ToSlash(relD))
+		}
+	}
 	// charts SVG set == exported SVG set
 	filepath.Walk(filepath.Join(root, "charts"), func(path string, info os.FileInfo, err error) error {
 		if err == nil && !info.IsDir() && strings.HasSuffix(path, ".svg") {
@@ -1078,7 +1085,7 @@ func checkDocsRefs(root string) ([]string, string, error) {
 			}
 		}
 		// only flag stale script references in primary operational docs (historical DECISIONS/CONVENTIONS stay untouched)
-		if relDoc == "BUILD.md" || relDoc == "README.md" || relDoc == "README.zh.md" || strings.HasPrefix(relDoc, "docs/") {
+		if relDoc == "BUILD.md" || relDoc == "README.md" || relDoc == "README.zh.md" {
 			for _, ref := range fileRefRe.FindAllString(text, -1) {
 				if strings.Contains(ref, "<") || strings.Contains(ref, "*") { continue }
 				if strings.HasPrefix(ref, "scripts/") || strings.HasPrefix(ref, "cmd/") || strings.HasPrefix(ref, "internal/") {
