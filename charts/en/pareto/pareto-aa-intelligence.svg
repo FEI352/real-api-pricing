@@ -64,7 +64,7 @@
 <text x="66.000" y="469.000" font-size="12" fill="#697169" text-anchor="middle" font-weight="400" transform="rotate(-90 66 469.0)">Intelligence Index</text>
 <text x="720.000" y="775.000" font-size="13" fill="#5D655E" text-anchor="middle" font-weight="400" >Real price · USD per million tokens</text>
 <text x="1338.000" y="775.000" font-size="12" fill="#737B74" text-anchor="end" font-weight="400" >Cheaper →</text>
-<path id="frontier" d="M120.000,248.509 L650.738,248.509 L753.282,253.615 L837.130,270.831 L839.582,287.662 L879.229,318.181 L1000.171,322.745 L1125.300,415.953 L1284.910,444.463 L1338.000,444.463" fill="none" stroke="#303630" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="frontier" d="M120.000,248.509 L650.738,248.509 L753.282,253.615 L837.130,270.831 L839.582,287.662 L879.229,318.181 L1000.171,322.745 L1102.987,415.127 L1125.300,415.953 L1284.910,444.463 L1338.000,444.463" fill="none" stroke="#303630" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.12578616" data-score="56.8539" data-x="435.022" data-y="303.426" transform="translate(435.022 303.426)"><title>GPT-6 Astra · Plus · $0.12579/MTok · 56.8539 · highGPT-6 Astra (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#16A34A" opacity=".68"/>
 </g>
@@ -298,6 +298,10 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.00090666763" data-score="36.6172" data-x="1102.987" data-y="443.892" transform="translate(1102.987 443.892)"><title>Muse Spark 1.3 Contributor · OpenCode Go · $0.00091/MTok · 36.6172 · mediumMuse Spark 1.3 (max) · Served-model alias: muse-spark-1.3-contributor is the same model as muse-spark-1.3 (user decision 2026-09-30); reference inherited. Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#0F766E" opacity=".68"/>
 </g>
+<g class="point" data-billing="subscription" data-frontier="true" data-price="0.00090666763" data-score="40.7613" data-x="1102.987" data-y="415.127" transform="translate(1102.987 415.127)"><title>Muse Ember 1.1 · OpenCode Go · $0.00091/MTok · 40.7613 · mediumMuse Ember 1.1 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-11" y="-11" width="22" height="22" rx="6" fill="#FFF" stroke="#0F766E" stroke-width="1.35"/>
+<circle r="4" fill="#0F766E"/>
+</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0072066878" data-score="28.474" data-x="822.264" data-y="500.416" transform="translate(822.264 500.416)"><title>Qwen3.8 Flash · OpenCode Go · $0.00721/MTok · 28.474 · mediumQwen3.8-Flash-Next · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#0F766E" opacity=".68"/>
 </g>
@@ -468,6 +472,9 @@
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#DBA6FA" opacity=".68" stroke="#9571AA" stroke-width=".9"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0027199782" data-score="36.6172" data-x="954.215" data-y="443.892" transform="translate(954.215 443.892)"><title>Muse Spark 1.3 Contributor · Command Code GOAT · $0.00272/MTok · 36.6172 · mediumMuse Spark 1.3 (max) · Served-model alias: muse-spark-1.3-contributor is the same model as muse-spark-1.3 (user decision 2026-09-30); reference inherited. Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#DBA6FA" opacity=".68" stroke="#9571AA" stroke-width=".9"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0027199782" data-score="40.7613" data-x="954.215" data-y="415.127" transform="translate(954.215 415.127)"><title>Muse Ember 1.1 · Command Code GOAT · $0.00272/MTok · 40.7613 · mediumMuse Ember 1.1 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#DBA6FA" opacity=".68" stroke="#9571AA" stroke-width=".9"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0093589144" data-score="29.9403" data-x="786.876" data-y="490.238" transform="translate(786.876 490.238)"><title>MiMo V2.6 Pro · Command Code GOAT · $0.00936/MTok · 29.9403 · mediumMiMo-V2.6-Pro · Exact served-model reference; quota-measurement effort is unverified.</title>
@@ -967,6 +974,9 @@
 <g class="point" data-billing="metered" data-frontier="false" data-price="0.197" data-score="57.2576" data-x="374.270" data-y="300.624" transform="translate(374.270 300.624)"><title>GPT-6.2 Sol · GPT-6.2 Sol API · $0.197/MTok · 57.2576 · highGPT-6.2 Sol (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#16A34A" stroke-width="1.5" opacity=".68"/>
 </g>
+<g class="point" data-billing="metered" data-frontier="false" data-price="0.00544" data-score="40.7613" data-x="860.348" data-y="415.127" transform="translate(860.348 415.127)"><title>Muse Ember 1.1 · Meta Model API · $0.00544/MTok · 40.7613 · highMuse Ember 1.1 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#8A94A6" stroke-width="1.5" opacity=".68"/>
+</g>
 <g class="front-label" data-model="claude-fable-5.2">
 <path data-board="aa_intelligence_index" data-x="650.738" data-y="248.509" d="M644.880,234.701Q644.880,215.509 636.738,215.509" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
 <text x="630.738" y="196.509" font-size="16" fill="#343C34" text-anchor="end" font-weight="400" class="label-name">Claude Fable 5.2 · max</text>
@@ -1002,6 +1012,12 @@
 <text x="980.171" y="330.745" font-size="16" fill="#343C34" text-anchor="end" font-weight="400" class="label-name">Gemini 4 Hydrogen · xhigh</text>
 <text x="980.171" y="350.745" font-size="11.5" fill="#8B9487" text-anchor="end" font-weight="400" >Google AI Pro (Student)</text>
 <text x="980.171" y="370.745" font-size="14" fill="#566150" text-anchor="end" font-weight="400" class="number">$0.00194</text>
+</g>
+<g class="front-label" data-model="muse-ember-1.1">
+<path data-board="aa_intelligence_index" data-x="1102.987" data-y="415.127" d="M1091.995,404.921Q1091.995,402.127 1088.987,402.127" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
+<text x="1082.987" y="383.127" font-size="16" fill="#343C34" text-anchor="end" font-weight="400" class="label-name">Muse Ember 1.1 · max</text>
+<text x="1082.987" y="403.127" font-size="11.5" fill="#8B9487" text-anchor="end" font-weight="400" >OpenCode Go</text>
+<text x="1082.987" y="423.127" font-size="14" fill="#566150" text-anchor="end" font-weight="400" class="number">$0.00091</text>
 </g>
 <g class="front-label" data-model="deepseek-v4.1-flash-1214">
 <path data-board="aa_intelligence_index" data-x="1125.300" data-y="415.953" d="M1137.047,425.281Q1137.047,442.953 1159.300,442.953" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
@@ -1056,7 +1072,7 @@
 <path d="M584 849 l5 5 -5 5 -5 -5Z" fill="none" stroke="#8B958D" stroke-width="1.2"/>
 <text x="598.360" y="858.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Metered API</text>
 <text x="56.000" y="898.000" font-size="12" fill="#727B72" text-anchor="start" font-weight="400" >Default month = 4 weeks; Kimi pool = 5×, Droid = 2× weekly · Dollar/credit: 97% cache / 2.5% input / 0.5% output · Direct totals unchanged</text>
-<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >278 subscription positions / 20 API positions / 8 frontier positions</text>
+<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >280 subscription positions / 21 API positions / 9 frontier positions</text>
 <text x="56.000" y="922.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >Claude Max: permanent allowance estimate from Sep 14; Pro: historical Opus 4.8 measurement. Y uses the top archived variant per model.</text>
 <text x="56.000" y="943.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >Subscriptions and metered APIs share one frontier; line segments are visual guides, not purchasable plans.</text>
 <text x="1384.000" y="943.000" font-size="11" fill="#929A90" text-anchor="end" font-weight="400" >artificialanalysis.ai/leaderboards/models</text>

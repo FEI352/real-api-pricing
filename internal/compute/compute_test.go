@@ -14,10 +14,10 @@ func TestRun(t *testing.T) {
 	if err != nil { t.Fatal(err) }
 	res, err := Run(root)
 	if err != nil { t.Fatal(err) }
-	if res.Points != 484 || res.Configurations != 575 || res.Mappings != 3939 {
+	if res.Points != 487 || res.Configurations != 578 || res.Mappings != 3948 {
 		t.Fatalf("unexpected counts: %+v", res)
 	}
-	if res.Consistent != 114 || res.Suspect != 0 || res.NoCuratedBaseline != 18 || res.CrossModelSuspect != 5 {
+	if res.Consistent != 115 || res.Suspect != 0 || res.NoCuratedBaseline != 18 || res.CrossModelSuspect != 5 {
 		t.Fatalf("unexpected divergence counts: %+v", res)
 	}
 }
@@ -28,9 +28,9 @@ func TestRun(t *testing.T) {
 func TestGoldenParity(t *testing.T) {
 	root, _ := filepath.Abs(filepath.Join("..", ".."))
 	cases := map[string]string{
-		"data/adopted.csv":                  "6b29ef06d420208c8b505bde9384bf175a59e3fd6a740230dcb5355c60d35b11",
-		"derived/points.json":               "624f3547e490838739ab9a534fea5289d624da97bb3f831f330a9d5782d7172c",
-		"derived/benchmark-points.json":     "7037d040a9bb166592fe5f6a5f2c947c7cfb59817551f0c8546fac59bc57d7bc",
+		"data/adopted.csv":                  "dae4d4022d8b2a84e5868e753d6b4e9b98f6f0b1066ab98e679adb2d90b3c85e",
+		"derived/points.json":               "6e26018d4adb6bbc0f11ac6c1c7ba2ac1f10bdf404fc56bbf5f73fcb91626ad0",
+		"derived/benchmark-points.json":     "ec68ca4aa451a2e932b1a32b88a277b71ba195515616870bf010828166b2385f",
 	}
 	for rel, want := range cases {
 		b, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(rel)))
@@ -50,7 +50,7 @@ func TestSemanticParityInvariants(t *testing.T) {
 	var pts struct{ Points []map[string]any `json:"points"` }
 	b, _ := os.ReadFile(filepath.Join(root, "derived", "points.json"))
 	if err := jsonUnmarshal(b, &pts); err != nil { t.Fatal(err) }
-	if len(pts.Points) != 484 { t.Fatalf("points=%d", len(pts.Points)) }
+	if len(pts.Points) != 487 { t.Fatalf("points=%d", len(pts.Points)) }
 }
 
 func jsonUnmarshal(b []byte, v any) error { return json.Unmarshal(b, v) }

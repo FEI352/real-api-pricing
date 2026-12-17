@@ -1,0 +1,21 @@
+{
+  "collectedAt": "2026-12-17",
+  "sourceType": "official Meta Model API pricing docs",
+  "source": "https://dev.meta.ai/docs/pricing-rate-limits",
+  "checkedAt": "2026-12-17",
+  "scope": "Meta Muse Ember 1.1 (muse-ember-1.1) Standard mode metered list price: input $0.07 / cached input $0.002 / output $0.35 per 1M tokens; 1M context window with no long-context surcharge (unlike Muse Ember 1.0); blended at project standard workload 97/2.5/0.5 = $0.00544/MTok.",
+  "models": [
+    {
+      "model": "muse-ember-1.1",
+      "vendor": "Muse",
+      "input": 0.07,
+      "cachedInput": 0.002,
+      "output": 0.35,
+      "currency": "USD",
+      "source": "https://dev.meta.ai/docs/pricing-rate-limits",
+      "checkedAt": "2026-12-17",
+      "confidence": "high",
+      "note": "Meta Model API docs (2026-12-17): Muse Ember 1.1 (muse-ember-1.1) Cached input $0.002 / Input $0.07 / Output $0.35 per 1M tokens; same rate at any context length (no long-context surcharge), 1,048,576-token context. AA page also quotes In $0.07 / Out $0.35 / Cache discount 97% and cost per task $0.0773."
+    }
+  ]
+}

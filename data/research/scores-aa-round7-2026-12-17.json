@@ -1,14 +1,16 @@
 {
  "collectedAt": "2026-12-17",
  "revises": "data/research/scores-aa-round7-2026-12-16.json",
- "revisionNote": "全量刷新 2026-12-17 AA models 榜与 coding-agents 页，替换 scores-aa-round7-2026-12-16.json 的 aa_intelligence_index / aa_terminal_bench_4 / aa_coding_agent_index 三个榜。新增模型映射 1 条。",
+ "revisionNote": "全量刷新 2026-12-17 AA models 榜与 coding-agents 页，替换 scores-aa-round7-2026-12-16.json 的 aa_intelligence_index / aa_terminal_bench_4 / aa_coding_agent_index 三个榜。新增模型映射 2 条。",
  "extraction": {
   "agentsPayloadSha256": "70d890f811b6a8d67f4a8ebe00b1c6a28db19b448f294e7046051028e707ca85",
   "counts": {
    "recoveredDeprecated": 37
   },
   "mappingAdditions": {
-   "codingHost": {},
+   "codingHost": {
+    "f9ae65b1cb63ed0a2f249b75a6f9d0fc": "muse-ember-1.1"
+   },
    "inheritedFiles": [
     {
      "file": "scores-aa-round7-2026-12-16.json",
@@ -17,7 +19,8 @@
     }
    ],
    "intelligenceSlug": {
-    "deepseek-v4-1-flash-1214": "deepseek-v4.1-flash-1214"
+    "deepseek-v4-1-flash-1214": "deepseek-v4.1-flash-1214",
+    "muse-ember-1-1-max": "muse-ember-1.1"
    }
   },
   "mappingRule": "沿用 prior 快照的 slug 与 hostModelSlug 映射，并合并 config/aa-slug-map.json；新增项见 mappingAdditions，仅精确同名匹配，不做近似。",
@@ -1159,6 +1162,33 @@
     "shortName": "Claude Fable 5.2 (xhigh)",
     "slug": "claude-fable-5-2-xhigh",
     "terminalBench40": 0.616161616161616,
+    "terminalBenchVersion": "4.1"
+   },
+   "source": "https://artificialanalysis.ai/leaderboards/models",
+   "checkedAt": "2026-12-17"
+  },
+  {
+   "model": "muse-ember-1.1",
+   "boardId": "aa_intelligence_index",
+   "variantLabel": "Muse Ember 1.1 (max)",
+   "score": 40.7613,
+   "secondary": {
+    "cacheHitPrice": 0.002,
+    "configurationRank": 46,
+    "costPerTaskUsd": 0.0773,
+    "deprecated": false,
+    "effort": "max",
+    "hle": null,
+    "intelligenceIndexIsEstimated": null,
+    "isReasoning": true,
+    "modelCreatorName": "Meta",
+    "price1mInputTokens": 0.07,
+    "price1mOutputTokens": 0.35,
+    "scicode": null,
+    "scoreRoundedDisplay": 41,
+    "shortName": "Muse Ember 1.1 (max)",
+    "slug": "muse-ember-1-1-max",
+    "terminalBench40": 0.54040404040404,
     "terminalBenchVersion": "4.1"
    },
    "source": "https://artificialanalysis.ai/leaderboards/models",
@@ -3235,6 +3265,24 @@
    "note": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（models 榜载荷 scores.terminalbench-4-1 优先、缺失回退 terminalBench40/4.0，fraction×100）；与 tbench.ai 官方榜分开计分。"
   },
   {
+   "model": "muse-ember-1.1",
+   "boardId": "aa_terminal_bench_4",
+   "variantLabel": "Artificial Analysis - Muse Ember 1.1 (max)",
+   "score": 54.0404,
+   "secondary": {
+    "agentHarness": "Artificial Analysis",
+    "configurationRank": 46,
+    "reasoningEffort": "max",
+    "shortName": "Muse Ember 1.1 (max)",
+    "slug": "muse-ember-1-1-max",
+    "terminalBench40Fraction": 0.54040404040404,
+    "terminalBenchVersion": "4.1"
+   },
+   "source": "https://artificialanalysis.ai/leaderboards/models",
+   "checkedAt": "2026-12-17",
+   "note": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（models 榜载荷 scores.terminalbench-4-1 优先、缺失回退 terminalBench40/4.0，fraction×100）；与 tbench.ai 官方榜分开计分。"
+  },
+  {
    "model": "gemini-4-neon",
    "boardId": "aa_terminal_bench_4",
    "variantLabel": "Artificial Analysis - Gemini 4 Neon (xhigh)",
@@ -5041,6 +5089,62 @@
       "min": {
        "dateReleased": null,
        "version": "1.5.8"
+      }
+     }
+    }
+   },
+   "source": "https://artificialanalysis.ai/agents/coding-agents",
+   "checkedAt": "2026-12-17"
+  },
+  {
+   "model": "muse-ember-1.1",
+   "boardId": "aa_coding_agent_index",
+   "variantLabel": "Muse Code - Muse Ember 1.1 (Max)",
+   "score": 45.9441,
+   "secondary": {
+    "agentHarness": "Muse Code",
+    "agentWallTimeSec": 1219.77244939991,
+    "cacheHitRate": 0.967855107405135,
+    "configurationRank": null,
+    "deepSWE": null,
+    "displayModel": "Muse Ember 1.1 (Max)",
+    "hostConfigId": "f9ae65b1cb63ed0a2f249b75a6f9d0fc",
+    "hostModelSlug": "f9ae65b1cb63ed0a2f249b75a6f9d0fc",
+    "isUnavailable": false,
+    "meanCostUsdPerTask": 0.07741274074281282,
+    "meanSteps": 172.86657852303,
+    "meanTotalTokens": 12882225.2602504,
+    "provider": "meta",
+    "variantOf": null,
+    "versions": {
+     "frontiercode-v2.0": {
+      "max": {
+       "dateReleased": null,
+       "version": "1.4.25-R9361.1"
+      },
+      "min": {
+       "dateReleased": null,
+       "version": "1.4.25-R9361.1"
+      }
+     },
+     "swe-atlas-qna": {
+      "max": {
+       "dateReleased": null,
+       "version": "1.4.25-R9361.1"
+      },
+      "min": {
+       "dateReleased": null,
+       "version": "1.4.25-R9361.1"
+      }
+     },
+     "terminal-bench-v4": {
+      "max": {
+       "dateReleased": null,
+       "version": "1.4.25-R9361.1"
+      },
+      "min": {
+       "dateReleased": null,
+       "version": "1.4.25-R9361.1"
       }
      }
     }
@@ -9324,10 +9428,6 @@
    ],
    [
     "e9150db5061429910b5341e4f8bdc7a1",
-    "Muse Code"
-   ],
-   [
-    "f9ae65b1cb63ed0a2f249b75a6f9d0fc",
     "Muse Code"
    ]
   ]

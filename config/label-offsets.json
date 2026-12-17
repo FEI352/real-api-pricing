@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "generatedBy": "realplan fix-labels",
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-17",
   "offsets": {
     "aa_coding_agent_index::claude-haiku-5.5": {
       "dx": -20,
@@ -78,6 +78,11 @@
       "dy": -57,
       "anchor": "end"
     },
+    "aa_intelligence_index::muse-ember-1.1": {
+      "dx": -20,
+      "dy": -32,
+      "anchor": "end"
+    },
     "aa_terminal_bench_4::claude-haiku-5.5": {
       "dx": -8,
       "dy": 40,
@@ -116,6 +121,11 @@
     "aa_terminal_bench_4::kimi-k3.1-pro": {
       "dx": -20,
       "dy": -110,
+      "anchor": "end"
+    },
+    "aa_terminal_bench_4::muse-ember-1.1": {
+      "dx": -16,
+      "dy": -100,
       "anchor": "end"
     },
     "arena_agent_mode::claude-fable-5.2": {

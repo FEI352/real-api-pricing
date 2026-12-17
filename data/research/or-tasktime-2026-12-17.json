@@ -4510,6 +4510,42 @@
    "tokens_per_task": 84481.7,
    "tokens_source": "aa-page"
   },
+  "muse-ember-1.1": {
+   "aa_slug": "muse-ember-1-1-max",
+   "answer_tokens": 29079.9,
+   "collected_at": "2026-12-17",
+   "generation_s": 307.44,
+   "latency_used_s": 1.34,
+   "or_endpoints": [
+    {
+     "p50_latency_ms": 1337,
+     "p50_tps": 312,
+     "p75_tps": 165,
+     "p90_tps": 88,
+     "provider": "Google Vertex",
+     "requests": 39564,
+     "slug": "Google Vertex"
+    },
+    {
+     "p50_latency_ms": 1821.5,
+     "p50_tps": 299,
+     "p75_tps": 199,
+     "p90_tps": 101,
+     "provider": "Meta",
+     "requests": 243609,
+     "slug": "Meta"
+    }
+   ],
+   "or_id": "meta/muse-ember-1.1",
+   "or_provider": "Google Vertex",
+   "or_url": "https://openrouter.ai/meta/muse-ember-1.1",
+   "p50_latency_ms": 1337,
+   "p50_throughput_tps": 312,
+   "reasoning_tokens": 66840.4,
+   "task_time_s": 308.77,
+   "tokens_per_task": 95920.3,
+   "tokens_source": "aa-page"
+  },
   "muse-spark-1.3": {
    "aa_slug": "muse-spark-1-3",
    "answer_tokens": 36596.8,
@@ -4901,26 +4937,35 @@
    "aa_slug": "qwen3-8-flash-next",
    "answer_tokens": 50490.6,
    "collected_at": "2026-12-17",
-   "generation_s": 9244.46,
-   "latency_used_s": 3.8,
+   "generation_s": 2083.26,
+   "latency_used_s": 0.84,
    "or_endpoints": [
     {
-     "p50_latency_ms": 3799,
-     "p50_tps": 16,
-     "p75_tps": 11,
-     "p90_tps": 7,
-     "provider": "Featherless",
-     "requests": 768,
-     "slug": "Featherless"
+     "p50_latency_ms": 837,
+     "p50_tps": 71,
+     "p75_tps": 61,
+     "p90_tps": 49,
+     "provider": "Alibaba Cloud Int.",
+     "requests": 52378,
+     "slug": "Alibaba Cloud Int."
+    },
+    {
+     "p50_latency_ms": 1434,
+     "p50_tps": 38,
+     "p75_tps": 31,
+     "p90_tps": 24,
+     "provider": "Alibaba Cloud Int.",
+     "requests": 44676,
+     "slug": "Alibaba Cloud Int."
     }
    ],
-   "or_id": "qwen/qwen3.8-flash-next",
-   "or_provider": "Featherless",
-   "or_url": "https://openrouter.ai/qwen/qwen3.8-flash-next",
-   "p50_latency_ms": 3799,
-   "p50_throughput_tps": 16,
+   "or_id": "qwen/qwen3.8-flash",
+   "or_provider": "Alibaba Cloud Int.",
+   "or_url": "https://openrouter.ai/qwen/qwen3.8-flash",
+   "p50_latency_ms": 837,
+   "p50_throughput_tps": 71,
    "reasoning_tokens": 97420.8,
-   "task_time_s": 9248.26,
+   "task_time_s": 2084.1,
    "tokens_per_task": 147911.4,
    "tokens_source": "aa-page"
   },
@@ -17247,6 +17292,42 @@
    "tokens_per_task": 39527.6,
    "tokens_source": "aa-page"
   },
+  "muse-ember-1.1::muse-ember-1-1-max": {
+   "aa_slug": "muse-ember-1-1-max",
+   "answer_tokens": 29079.9,
+   "collected_at": "2026-12-17",
+   "generation_s": 307.44,
+   "latency_used_s": 1.34,
+   "or_endpoints": [
+    {
+     "p50_latency_ms": 1337,
+     "p50_tps": 312,
+     "p75_tps": 165,
+     "p90_tps": 88,
+     "provider": "Google Vertex",
+     "requests": 39564,
+     "slug": "Google Vertex"
+    },
+    {
+     "p50_latency_ms": 1821.5,
+     "p50_tps": 299,
+     "p75_tps": 199,
+     "p90_tps": 101,
+     "provider": "Meta",
+     "requests": 243609,
+     "slug": "Meta"
+    }
+   ],
+   "or_id": "meta/muse-ember-1.1",
+   "or_provider": "Google Vertex",
+   "or_url": "https://openrouter.ai/meta/muse-ember-1.1",
+   "p50_latency_ms": 1337,
+   "p50_throughput_tps": 312,
+   "reasoning_tokens": 66840.4,
+   "task_time_s": 308.77,
+   "tokens_per_task": 95920.3,
+   "tokens_source": "aa-page"
+  },
   "muse-ember::muse-ember": {
    "aa_slug": "muse-ember",
    "answer_tokens": 32314.4,
@@ -17980,26 +18061,35 @@
    "aa_slug": "qwen3-8-flash-next",
    "answer_tokens": 50490.6,
    "collected_at": "2026-12-17",
-   "generation_s": 9244.46,
-   "latency_used_s": 3.8,
+   "generation_s": 2083.26,
+   "latency_used_s": 0.84,
    "or_endpoints": [
     {
-     "p50_latency_ms": 3799,
-     "p50_tps": 16,
-     "p75_tps": 11,
-     "p90_tps": 7,
-     "provider": "Featherless",
-     "requests": 768,
-     "slug": "Featherless"
+     "p50_latency_ms": 837,
+     "p50_tps": 71,
+     "p75_tps": 61,
+     "p90_tps": 49,
+     "provider": "Alibaba Cloud Int.",
+     "requests": 52378,
+     "slug": "Alibaba Cloud Int."
+    },
+    {
+     "p50_latency_ms": 1434,
+     "p50_tps": 38,
+     "p75_tps": 31,
+     "p90_tps": 24,
+     "provider": "Alibaba Cloud Int.",
+     "requests": 44676,
+     "slug": "Alibaba Cloud Int."
     }
    ],
-   "or_id": "qwen/qwen3.8-flash-next",
-   "or_provider": "Featherless",
-   "or_url": "https://openrouter.ai/qwen/qwen3.8-flash-next",
-   "p50_latency_ms": 3799,
-   "p50_throughput_tps": 16,
+   "or_id": "qwen/qwen3.8-flash",
+   "or_provider": "Alibaba Cloud Int.",
+   "or_url": "https://openrouter.ai/qwen/qwen3.8-flash",
+   "p50_latency_ms": 837,
+   "p50_throughput_tps": 71,
    "reasoning_tokens": 97420.8,
-   "task_time_s": 9248.26,
+   "task_time_s": 2084.1,
    "tokens_per_task": 147911.4,
    "tokens_source": "aa-page"
   },

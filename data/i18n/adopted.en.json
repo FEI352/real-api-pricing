@@ -639,6 +639,14 @@
       "en": "Added 11.0294B: model monthly Usage $60 ÷ project standard-workload weighted price; single official tier. The official request counts serve only as a cross-check and are no longer the primary allowance figure; allowances of different models in the same plan are not additive; official docs/console/go (re-checked 2026-12-16): 5-hour limit = 20% of monthly allowance (5-hour window from first use), weekly limit = 50% of monthly allowance (resets Monday 00:00 UTC), monthly allowance resets each billing month; model allowances within the plan are shared and not additive"
     },
     {
+      "zh": "https://opencode.ai/docs/go/ ；https://opencode.ai/inference/go/v1/models 官方每模型 Usage（go monthly_usage $60）与三段价；list-prices-muse-ember-1-1-round1-2026-12-17.json",
+      "en": "https://opencode.ai/docs/go/ and https://opencode.ai/inference/go/v1/models official per-model Usage (go monthly_usage $60) and three-part pricing; list-prices-muse-ember-1-1-round1-2026-12-17.json"
+    },
+    {
+      "zh": "新增110.294亿：模型月 Usage $60 ÷ 统一标准负载加权价 $0.00544/MTok（$0.07/$0.35/cached $0.002）；$10 订阅换 $60 额度＝6×；同套餐各模型共享额度不可相加；官方 docs/console/go（2026-12-17 复核）：5 小时限额 = 月额度 20%、周限额 = 月额度 50%、月额度按计费月重置",
+      "en": "Added 11.0294B: model monthly Usage $60 ÷ project standard-workload weighted price $0.00544/MTok ($0.07/$0.35/cached $0.002); $10 subscription buys $60 allowance = 6x; allowances of different models in the same plan are shared and not additive; official docs/console/go (re-checked 2026-12-17): 5-hour limit = 20% of monthly allowance, weekly limit = 50% of monthly allowance, monthly allowance resets each billing month"
+    },
+    {
       "zh": "新增0.465亿：模型月Usage $15 ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加；官方 docs/console/go（2026-12-16 复核）：5 小时限额 = 月额度 20%（首次使用起 5 小时窗口），周限额 = 月额度 50%（周一 00:00 UTC 重置），月额度按计费月重置；同套餐各模型共享额度不可相加",
       "en": "Added 46.5M: model monthly Usage $15 ÷ project standard-workload weighted price; single official tier. The official request counts serve only as a cross-check and are no longer the primary allowance figure; allowances of different models in the same plan are not additive; official docs/console/go (re-checked 2026-12-16): 5-hour limit = 20% of monthly allowance (5-hour window from first use), weekly limit = 50% of monthly allowance (resets Monday 00:00 UTC), monthly allowance resets each billing month; model allowances within the plan are shared and not additive"
     },
@@ -985,6 +993,14 @@
     {
       "zh": "新增36.765亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网 contributor 三段价；New models 默认$20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
       "en": "Added 3.6765B: min(shared monthly pool $70, model allowance $20) ÷ project standard-workload weighted price; official contributor three-part pricing; New models default $20. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list; official GOAT docs (re-checked 2026-12-16): 5-hour limit up to $20, weekly limit up to $50, monthly limit up to $100, with per-model monthly credits taking min(shared pool, model allowance); model allowances within the plan are not additive"
+    },
+    {
+      "zh": "https://commandcode.ai/docs/plans/goat 官方每模型 allowance 与三段价；https://commandcode.ai/pricing；list-prices-muse-ember-1-1-round1-2026-12-17.json",
+      "en": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; list-prices-muse-ember-1-1-round1-2026-12-17.json"
+    },
+    {
+      "zh": "新增36.765亿：min(共享月池 $100, 模型月 allowance $20) ÷ 统一标准负载加权价 $0.00544/MTok（$0.07/$0.35/cached $0.002）；$10 订阅换 $20 模型额度；忽略 processing fee；同套餐各模型共享额度不可相加；官方 GOAT 文档（2026-12-17 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100",
+      "en": "Added 3.6765B: min(shared monthly pool $100, model monthly allowance $20) ÷ project standard-workload weighted price $0.00544/MTok ($0.07/$0.35/cached $0.002); $10 subscription buys $20 model allowance; processing fee ignored; allowances of different models in the same plan are shared and not additive; official GOAT docs (re-checked 2026-12-17): 5-hour limit up to $20, weekly limit up to $50, monthly limit up to $100"
     },
     {
       "zh": "新增0.454亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price; New models table $20 (temporary $60 promo through 10/7, not adopted per temp-promo policy)。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表；官方 GOAT 文档（2026-12-16 复核）：5 小时限额最高 $20、周限额最高 $50、月限额最高 $100，另按模型月度额度取 min(共享池, 模型额度)；同套餐各模型额度不可相加",
@@ -2317,6 +2333,14 @@
     {
       "zh": "标价 cached 0.02/in 0.2/out 1.2 × 项目统一标准负载 97.0%/2.50%/0.50%",
       "en": "List price cached 0.02/in 0.2/out 1.2 × project standard workload 97.0%/2.50%/0.50%"
+    },
+    {
+      "zh": "https://dev.meta.ai/docs/pricing-rate-limits 官方按量标准价（1M 上下文、无长上下文加价）；https://artificialanalysis.ai/models/muse-ember-1-1 ；list-prices-muse-ember-1-1-round1-2026-12-17.json",
+      "en": "https://dev.meta.ai/docs/pricing-rate-limits official metered standard pricing (1M context, no long-context surcharge); https://artificialanalysis.ai/models/muse-ember-1-1; list-prices-muse-ember-1-1-round1-2026-12-17.json"
+    },
+    {
+      "zh": "标价 cached 0.002/in 0.07/out 0.35 × 项目统一标准负载 97.0%/2.50%/0.50%；1M 上下文无长上下文加价；AA costPerTask $0.0773；无 5h/7d 限额",
+      "en": "List price cached 0.002/in 0.07/out 0.35 x project unified standard workload 97.0%/2.50%/0.50%; 1M context with no long-context surcharge; AA costPerTask $0.0773; no 5h/7d cap"
     },
     {
       "zh": "官方模型卡（MIT）第 3 节 Evaluation Results 表 DeepSWE v1.1 行：Pro 71.9 / Flash 67.9 / V2.5 Pro 19.0。同一模型的 DeepSWE 数字有三个互相矛盾的口径，按只记录不择一的规矩全部登记：①模型卡 71.9（本档采用，与 DeepSeek V4.1 Flash 自报同为模型卡口径）；②官方发布页 mimo.mi.com/docs/en-US/news/latest/v2-6 记 RL 曲线 58.4→72.6；③第三方 orcarouter 读小米 Live 面板终点 72.57（面板图注 mini-swe-agent, avg@3）。差异来自 checkpoint 选取、取整与 avg@k，②③未采用。官方榜无 MiMo 行。",

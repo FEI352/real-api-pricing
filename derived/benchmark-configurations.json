@@ -10737,6 +10737,92 @@
     }
   },
   {
+    "configuration_id": "aa_intelligence_index:670f41fb630b1ec3",
+    "board": "aa_intelligence_index",
+    "model": "muse-ember-1.1",
+    "variant": "Muse Ember 1.1 (max)",
+    "score_is_estimated": null,
+    "score_is_self_reported": false,
+    "agent_harness": null,
+    "reasoning_effort": "max",
+    "service_mode": null,
+    "score": 40.7613,
+    "score_low": null,
+    "score_high": null,
+    "mean_cost_usd_per_task": 0.0773,
+    "median_cost_usd_per_task": null,
+    "benchmark_list_price": 0.00544,
+    "response_time_seconds": 308.77,
+    "output_speed_tps": 312.0,
+    "speed_source": "openrouter",
+    "speed_detail": {
+      "source": "openrouter",
+      "match_kind": "slug",
+      "collected_at": "2026-12-17",
+      "or_id": "meta/muse-ember-1.1",
+      "or_url": "https://openrouter.ai/meta/muse-ember-1.1",
+      "or_provider": "Google Vertex",
+      "p50_tps": 312.0,
+      "p50_latency_ms": 1337,
+      "tokens_per_task": 95920.3,
+      "tokens_source": "aa-page",
+      "reasoning_tokens": 66840.4,
+      "answer_tokens": 29079.9,
+      "generation_s": 307.44,
+      "task_time_s": 308.77,
+      "endpoints": [
+        {
+          "p50_latency_ms": 1337,
+          "p50_tps": 312,
+          "p75_tps": 165,
+          "p90_tps": 88,
+          "provider": "Google Vertex",
+          "requests": 39564,
+          "slug": "Google Vertex"
+        },
+        {
+          "p50_latency_ms": 1821.5,
+          "p50_tps": 299,
+          "p75_tps": 199,
+          "p90_tps": 101,
+          "provider": "Meta",
+          "requests": 243609,
+          "slug": "Meta"
+        }
+      ]
+    },
+    "source": "https://artificialanalysis.ai/leaderboards/models",
+    "checked_at": "2026-12-17",
+    "archive": "scores-aa-round7-2026-12-17.json",
+    "raw_record": {
+      "boardId": "aa_intelligence_index",
+      "checkedAt": "2026-12-17",
+      "model": "muse-ember-1.1",
+      "score": 40.7613,
+      "secondary": {
+        "cacheHitPrice": 0.002,
+        "configurationRank": 46,
+        "costPerTaskUsd": 0.0773,
+        "deprecated": false,
+        "effort": "max",
+        "hle": null,
+        "intelligenceIndexIsEstimated": null,
+        "isReasoning": true,
+        "modelCreatorName": "Meta",
+        "price1mInputTokens": 0.07,
+        "price1mOutputTokens": 0.35,
+        "scicode": null,
+        "scoreRoundedDisplay": 41,
+        "shortName": "Muse Ember 1.1 (max)",
+        "slug": "muse-ember-1-1-max",
+        "terminalBench40": 0.54040404040404,
+        "terminalBenchVersion": "4.1"
+      },
+      "source": "https://artificialanalysis.ai/leaderboards/models",
+      "variantLabel": "Muse Ember 1.1 (max)"
+    }
+  },
+  {
     "configuration_id": "aa_intelligence_index:e74b87feac127514",
     "board": "aa_intelligence_index",
     "model": "gemini-4-neon",
@@ -12251,33 +12337,42 @@
     "mean_cost_usd_per_task": 0.5716,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": 0.02162,
-    "response_time_seconds": 9248.26,
-    "output_speed_tps": 16.0,
+    "response_time_seconds": 2084.1,
+    "output_speed_tps": 71.0,
     "speed_source": "openrouter",
     "speed_detail": {
       "source": "openrouter",
       "match_kind": "slug",
       "collected_at": "2026-12-17",
-      "or_id": "qwen/qwen3.8-flash-next",
-      "or_url": "https://openrouter.ai/qwen/qwen3.8-flash-next",
-      "or_provider": "Featherless",
-      "p50_tps": 16.0,
-      "p50_latency_ms": 3799,
+      "or_id": "qwen/qwen3.8-flash",
+      "or_url": "https://openrouter.ai/qwen/qwen3.8-flash",
+      "or_provider": "Alibaba Cloud Int.",
+      "p50_tps": 71.0,
+      "p50_latency_ms": 837,
       "tokens_per_task": 147911.4,
       "tokens_source": "aa-page",
       "reasoning_tokens": 97420.8,
       "answer_tokens": 50490.6,
-      "generation_s": 9244.46,
-      "task_time_s": 9248.26,
+      "generation_s": 2083.26,
+      "task_time_s": 2084.1,
       "endpoints": [
         {
-          "p50_latency_ms": 3799,
-          "p50_tps": 16,
-          "p75_tps": 11,
-          "p90_tps": 7,
-          "provider": "Featherless",
-          "requests": 768,
-          "slug": "Featherless"
+          "p50_latency_ms": 837,
+          "p50_tps": 71,
+          "p75_tps": 61,
+          "p90_tps": 49,
+          "provider": "Alibaba Cloud Int.",
+          "requests": 52378,
+          "slug": "Alibaba Cloud Int."
+        },
+        {
+          "p50_latency_ms": 1434,
+          "p50_tps": 38,
+          "p75_tps": 31,
+          "p90_tps": 24,
+          "provider": "Alibaba Cloud Int.",
+          "requests": 44676,
+          "slug": "Alibaba Cloud Int."
         }
       ]
     },
@@ -22427,6 +22522,83 @@
     }
   },
   {
+    "configuration_id": "aa_terminal_bench_4:603b2820f7a87803",
+    "board": "aa_terminal_bench_4",
+    "model": "muse-ember-1.1",
+    "variant": "Artificial Analysis - Muse Ember 1.1 (max)",
+    "score_is_estimated": null,
+    "score_is_self_reported": false,
+    "agent_harness": "Artificial Analysis",
+    "reasoning_effort": "max",
+    "service_mode": null,
+    "score": 54.0404,
+    "score_low": null,
+    "score_high": null,
+    "mean_cost_usd_per_task": null,
+    "median_cost_usd_per_task": null,
+    "benchmark_list_price": null,
+    "response_time_seconds": 308.77,
+    "output_speed_tps": 312.0,
+    "speed_source": "openrouter",
+    "speed_detail": {
+      "source": "openrouter",
+      "match_kind": "slug",
+      "collected_at": "2026-12-17",
+      "or_id": "meta/muse-ember-1.1",
+      "or_url": "https://openrouter.ai/meta/muse-ember-1.1",
+      "or_provider": "Google Vertex",
+      "p50_tps": 312.0,
+      "p50_latency_ms": 1337,
+      "tokens_per_task": 95920.3,
+      "tokens_source": "aa-page",
+      "reasoning_tokens": 66840.4,
+      "answer_tokens": 29079.9,
+      "generation_s": 307.44,
+      "task_time_s": 308.77,
+      "endpoints": [
+        {
+          "p50_latency_ms": 1337,
+          "p50_tps": 312,
+          "p75_tps": 165,
+          "p90_tps": 88,
+          "provider": "Google Vertex",
+          "requests": 39564,
+          "slug": "Google Vertex"
+        },
+        {
+          "p50_latency_ms": 1821.5,
+          "p50_tps": 299,
+          "p75_tps": 199,
+          "p90_tps": 101,
+          "provider": "Meta",
+          "requests": 243609,
+          "slug": "Meta"
+        }
+      ]
+    },
+    "source": "https://artificialanalysis.ai/leaderboards/models",
+    "checked_at": "2026-12-17",
+    "archive": "scores-aa-round7-2026-12-17.json",
+    "raw_record": {
+      "boardId": "aa_terminal_bench_4",
+      "checkedAt": "2026-12-17",
+      "model": "muse-ember-1.1",
+      "note": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（models 榜载荷 scores.terminalbench-4-1 优先、缺失回退 terminalBench40/4.0，fraction×100）；与 tbench.ai 官方榜分开计分。",
+      "score": 54.0404,
+      "secondary": {
+        "agentHarness": "Artificial Analysis",
+        "configurationRank": 46,
+        "reasoningEffort": "max",
+        "shortName": "Muse Ember 1.1 (max)",
+        "slug": "muse-ember-1-1-max",
+        "terminalBench40Fraction": 0.54040404040404,
+        "terminalBenchVersion": "4.1"
+      },
+      "source": "https://artificialanalysis.ai/leaderboards/models",
+      "variantLabel": "Artificial Analysis - Muse Ember 1.1 (max)"
+    }
+  },
+  {
     "configuration_id": "aa_terminal_bench_4:6bfd45d6c5481986",
     "board": "aa_terminal_bench_4",
     "model": "gemini-4-neon",
@@ -23898,33 +24070,42 @@
     "mean_cost_usd_per_task": null,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": null,
-    "response_time_seconds": 9248.26,
-    "output_speed_tps": 16.0,
+    "response_time_seconds": 2084.1,
+    "output_speed_tps": 71.0,
     "speed_source": "openrouter",
     "speed_detail": {
       "source": "openrouter",
       "match_kind": "slug",
       "collected_at": "2026-12-17",
-      "or_id": "qwen/qwen3.8-flash-next",
-      "or_url": "https://openrouter.ai/qwen/qwen3.8-flash-next",
-      "or_provider": "Featherless",
-      "p50_tps": 16.0,
-      "p50_latency_ms": 3799,
+      "or_id": "qwen/qwen3.8-flash",
+      "or_url": "https://openrouter.ai/qwen/qwen3.8-flash",
+      "or_provider": "Alibaba Cloud Int.",
+      "p50_tps": 71.0,
+      "p50_latency_ms": 837,
       "tokens_per_task": 147911.4,
       "tokens_source": "aa-page",
       "reasoning_tokens": 97420.8,
       "answer_tokens": 50490.6,
-      "generation_s": 9244.46,
-      "task_time_s": 9248.26,
+      "generation_s": 2083.26,
+      "task_time_s": 2084.1,
       "endpoints": [
         {
-          "p50_latency_ms": 3799,
-          "p50_tps": 16,
-          "p75_tps": 11,
-          "p90_tps": 7,
-          "provider": "Featherless",
-          "requests": 768,
-          "slug": "Featherless"
+          "p50_latency_ms": 837,
+          "p50_tps": 71,
+          "p75_tps": 61,
+          "p90_tps": 49,
+          "provider": "Alibaba Cloud Int.",
+          "requests": 52378,
+          "slug": "Alibaba Cloud Int."
+        },
+        {
+          "p50_latency_ms": 1434,
+          "p50_tps": 38,
+          "p75_tps": 31,
+          "p90_tps": 24,
+          "provider": "Alibaba Cloud Int.",
+          "requests": 44676,
+          "slug": "Alibaba Cloud Int."
         }
       ]
     },
@@ -31134,6 +31315,121 @@
       },
       "source": "https://artificialanalysis.ai/agents/coding-agents",
       "variantLabel": "Antigravity CLI - Gemini 4 Hydrogen (Xhigh)"
+    }
+  },
+  {
+    "configuration_id": "aa_coding_agent_index:49566b3603900318",
+    "board": "aa_coding_agent_index",
+    "model": "muse-ember-1.1",
+    "variant": "Muse Code - Muse Ember 1.1 (Max)",
+    "score_is_estimated": null,
+    "score_is_self_reported": false,
+    "agent_harness": "Muse Code",
+    "reasoning_effort": "max",
+    "service_mode": null,
+    "score": 45.9441,
+    "score_low": null,
+    "score_high": null,
+    "mean_cost_usd_per_task": 0.07741274074281282,
+    "median_cost_usd_per_task": null,
+    "benchmark_list_price": null,
+    "response_time_seconds": 308.77,
+    "output_speed_tps": 312.0,
+    "speed_source": "openrouter",
+    "speed_detail": {
+      "source": "openrouter",
+      "match_kind": "model",
+      "collected_at": "2026-12-17",
+      "or_id": "meta/muse-ember-1.1",
+      "or_url": "https://openrouter.ai/meta/muse-ember-1.1",
+      "or_provider": "Google Vertex",
+      "p50_tps": 312.0,
+      "p50_latency_ms": 1337,
+      "tokens_per_task": 95920.3,
+      "tokens_source": "aa-page",
+      "reasoning_tokens": 66840.4,
+      "answer_tokens": 29079.9,
+      "generation_s": 307.44,
+      "task_time_s": 308.77,
+      "endpoints": [
+        {
+          "p50_latency_ms": 1337,
+          "p50_tps": 312,
+          "p75_tps": 165,
+          "p90_tps": 88,
+          "provider": "Google Vertex",
+          "requests": 39564,
+          "slug": "Google Vertex"
+        },
+        {
+          "p50_latency_ms": 1821.5,
+          "p50_tps": 299,
+          "p75_tps": 199,
+          "p90_tps": 101,
+          "provider": "Meta",
+          "requests": 243609,
+          "slug": "Meta"
+        }
+      ]
+    },
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
+    "checked_at": "2026-12-17",
+    "archive": "scores-aa-round7-2026-12-17.json",
+    "raw_record": {
+      "boardId": "aa_coding_agent_index",
+      "checkedAt": "2026-12-17",
+      "model": "muse-ember-1.1",
+      "score": 45.9441,
+      "secondary": {
+        "agentHarness": "Muse Code",
+        "agentWallTimeSec": 1219.77244939991,
+        "cacheHitRate": 0.967855107405135,
+        "configurationRank": null,
+        "deepSWE": null,
+        "displayModel": "Muse Ember 1.1 (Max)",
+        "hostConfigId": "f9ae65b1cb63ed0a2f249b75a6f9d0fc",
+        "hostModelSlug": "f9ae65b1cb63ed0a2f249b75a6f9d0fc",
+        "isUnavailable": false,
+        "meanCostUsdPerTask": 0.07741274074281282,
+        "meanSteps": 172.86657852303,
+        "meanTotalTokens": 12882225.2602504,
+        "provider": "meta",
+        "variantOf": null,
+        "versions": {
+          "frontiercode-v2.0": {
+            "max": {
+              "dateReleased": null,
+              "version": "1.4.25-R9361.1"
+            },
+            "min": {
+              "dateReleased": null,
+              "version": "1.4.25-R9361.1"
+            }
+          },
+          "swe-atlas-qna": {
+            "max": {
+              "dateReleased": null,
+              "version": "1.4.25-R9361.1"
+            },
+            "min": {
+              "dateReleased": null,
+              "version": "1.4.25-R9361.1"
+            }
+          },
+          "terminal-bench-v4": {
+            "max": {
+              "dateReleased": null,
+              "version": "1.4.25-R9361.1"
+            },
+            "min": {
+              "dateReleased": null,
+              "version": "1.4.25-R9361.1"
+            }
+          }
+        }
+      },
+      "source": "https://artificialanalysis.ai/agents/coding-agents",
+      "variantLabel": "Muse Code - Muse Ember 1.1 (Max)"
     }
   },
   {
@@ -66011,33 +66307,42 @@
     "mean_cost_usd_per_task": null,
     "median_cost_usd_per_task": 0.23,
     "benchmark_list_price": null,
-    "response_time_seconds": 9248.26,
-    "output_speed_tps": 16.0,
+    "response_time_seconds": 2084.1,
+    "output_speed_tps": 71.0,
     "speed_source": "openrouter",
     "speed_detail": {
       "source": "openrouter",
       "match_kind": "model",
       "collected_at": "2026-12-17",
-      "or_id": "qwen/qwen3.8-flash-next",
-      "or_url": "https://openrouter.ai/qwen/qwen3.8-flash-next",
-      "or_provider": "Featherless",
-      "p50_tps": 16.0,
-      "p50_latency_ms": 3799,
+      "or_id": "qwen/qwen3.8-flash",
+      "or_url": "https://openrouter.ai/qwen/qwen3.8-flash",
+      "or_provider": "Alibaba Cloud Int.",
+      "p50_tps": 71.0,
+      "p50_latency_ms": 837,
       "tokens_per_task": 147911.4,
       "tokens_source": "aa-page",
       "reasoning_tokens": 97420.8,
       "answer_tokens": 50490.6,
-      "generation_s": 9244.46,
-      "task_time_s": 9248.26,
+      "generation_s": 2083.26,
+      "task_time_s": 2084.1,
       "endpoints": [
         {
-          "p50_latency_ms": 3799,
-          "p50_tps": 16,
-          "p75_tps": 11,
-          "p90_tps": 7,
-          "provider": "Featherless",
-          "requests": 768,
-          "slug": "Featherless"
+          "p50_latency_ms": 837,
+          "p50_tps": 71,
+          "p75_tps": 61,
+          "p90_tps": 49,
+          "provider": "Alibaba Cloud Int.",
+          "requests": 52378,
+          "slug": "Alibaba Cloud Int."
+        },
+        {
+          "p50_latency_ms": 1434,
+          "p50_tps": 38,
+          "p75_tps": 31,
+          "p90_tps": 24,
+          "provider": "Alibaba Cloud Int.",
+          "requests": 44676,
+          "slug": "Alibaba Cloud Int."
         }
       ]
     },
