@@ -1,0 +1,23 @@
+[package]
+name = "realplan-rs"
+version = "0.1.0"
+edition = "2021"
+description = "Rust helper CLI for real-api-pricing (real-plan.fja.su): guards, add-score, chart capture, audits and ad-hoc tools"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+regex = "1"
+chrono = { version = "0.4", features = ["clock"] }
+sha2 = "0.10"
+walkdir = "2"
+csv = "1"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls"] }
+tempfile = "3"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true

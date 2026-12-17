@@ -1,12 +1,13 @@
-# real-api-pricing — Go 1.24 engine + Node 22 website
+# real-api-pricing — Go 1.24 engine + Rust helpers + Node 22 website
 
 SHELL := /bin/bash
 ROOT := $(CURDIR)
 GO ?= go
 BIN := $(ROOT)/bin/realplan
+RS_BIN := $(ROOT)/bin/realplan-rs
 ARGS ?=
 
-.PHONY: build-go test-go build-adopted compute plot check sync-aa web deploy update
+.PHONY: build-go test-go build-rs test-rs build-adopted compute plot check sync-aa web deploy update
 
 build-go:
 	mkdir -p bin
@@ -14,6 +15,13 @@ build-go:
 
 test-go:
 	$(GO) test ./...
+
+build-rs:
+	cargo build --release --manifest-path rust/Cargo.toml
+	cp rust/target/release/realplan-rs $(RS_BIN)
+
+test-rs:
+	cargo test --manifest-path rust/Cargo.toml
 
 build-adopted: build-go
 	$(BIN) build-adopted

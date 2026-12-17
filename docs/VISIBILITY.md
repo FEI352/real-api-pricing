@@ -1,19 +1,19 @@
 # 模型 × 榜 可见性矩阵 / Model-by-board visibility
 
-> 由 `python scripts/visibility_matrix.py --write-docs` 生成，请勿手改。
-> 生成时间：2026-12-17 09:28 UTC+08:00；数据：`web/public/data/site.json`（generatedAt=2026-12-17）。
+> 由 `realplan-rs visibility-matrix --write-docs` 生成，请勿手改。
+> 生成时间：2026-12-18 02:16 +08:00；数据：`web/public/data/site.json`（generatedAt=2026-12-17）。
 > 口径：mappings 与 configurations 的 join 与 `web/src/loadData.ts` 的 `unpackData()` 完全一致；可见性判据与 `web/src/domain.ts` 一致。
 
 ## 1. 榜覆盖统计
 
 | 榜 | 名称 | 快照 | 配置数 | 映射数 | 有分模型 | 最高分 |
 | --- | --- | --- | ---: | ---: | ---: | --- |
-| `aa_intelligence_index` | Artificial Analysis Intelligence Index v5.0.2 | 2026-12-17 | 122 | 812 | 46 | 64.7656 · `claude-fable-5.2` |
+| `aa_intelligence_index` | Artificial Analysis Intelligence Index v5.0.2 | 2026-12-17 | 125 | 817 | 49 | 64.7656 · `claude-fable-5.2` |
 | `terminal_bench_4` | Terminal-Bench 4.0 | 2026-10-06 | 38 | 274 | 25 | 64.85 · `claude-opus-5.5` |
-| `aa_terminal_bench_4` | Terminal-Bench 4.1 (AA) | 2026-12-17 | 119 | 812 | 43 | 68.1818 · `kimi-k3.1-pro` |
+| `aa_terminal_bench_4` | Terminal-Bench 4.1 (AA) | 2026-12-17 | 122 | 817 | 46 | 68.1818 · `kimi-k3.1-pro` |
 | `arena_code` | Code Arena \| WebDev Overall | 2026-10-19 | 65 | 404 | 54 | 1807 · `claude-opus-5.5` |
 | `arena_agent_mode` | Agent Arena · Overall (Ranking / Pareto) | 2026-11-12 | 54 | 350 | 46 | 30.48 · `claude-fable-5.2` |
-| `aa_coding_agent_index` | Artificial Analysis Coding Agent Index v2.1 | 2026-12-17 | 70 | 702 | 26 | 58.6396 · `gemini-4-neon` |
+| `aa_coding_agent_index` | Artificial Analysis Coding Agent Index v2.1 | 2026-12-17 | 73 | 707 | 29 | 58.6396 · `gemini-4-neon` |
 | `open_design_arena` | OpenDesign Arena · Quality ranking | 2026-10-01 | 16 | 111 | 16 | 90.1 · `gpt-6.1-sol` |
 | `deepswe_1_1` | DeepSWE v1.1 | 2026-09-03 | 71 | 474 | 28 | 77 · `deepseek-v4.1-flash-1017` |
 
@@ -96,8 +96,11 @@
 | `minimax-m3.1-flash` | — | — | — | — | — | — | — | — | 0 |
 | `minimax-m3.1-flash-preview` | ✓ | — | ✓ | — | ✓ | — | — | — | 3 |
 | `minimax-m4` | ✓ | — | ✓ | — | — | — | — | — | 2 |
+| `mistral-5-flash` | ✓ | — | ✓ | — | — | ✓ | — | — | 3 |
+| `mistral-5-nano` | ✓ | — | ✓ | — | — | ✓ | — | — | 3 |
 | `mistral-large-4` | ✓ | — | ✓ | — | ✓ | ✓ | — | — | 4 |
 | `mistral-medium-3.5` | ✓ | — | ✓ | ✓ | ✓ | — | — | — | 4 |
+| `muse-ember-1.1` | ✓ | — | ✓ | — | — | ✓ | — | — | 3 |
 | `muse-spark-1.2` | — | — | — | ✓ | ✓ | — | — | ✓ | 3 |
 | `muse-spark-1.2-contributor` | — | — | — | — | — | — | — | — | 0 |
 | `muse-spark-1.3` | ✓ | ✓ | — | ✓ | ✓ | ✓ | ✓ | — | 6 |
@@ -143,15 +146,15 @@
 ## 5. 自查命令
 
 ```sh
-.venv/bin/python scripts/visibility_matrix.py --model claude-haiku-5.5
-.venv/bin/python scripts/visibility_matrix.py            # 全量矩阵
-.venv/bin/python scripts/visibility_matrix.py --write-docs  # 重新生成本文件
+/usr/local/bin/realplan-rs visibility-matrix --model claude-haiku-5.5
+/usr/local/bin/realplan-rs visibility-matrix            # 全量矩阵
+/usr/local/bin/realplan-rs visibility-matrix --write-docs  # 重新生成本文件
 ```
 
 不用脚本时，可直接查 join 后的配置：
 
 ```sh
-python3 -c "import json;d=json.load(open('web/public/data/site.json'));c={x['configuration_id']:x for x in d['configurations']};print(sorted({c[m['configuration_id']]['board'] for m in d['mappings'] if c[m['configuration_id']]['model']=='claude-haiku-5.5' and c[m['configuration_id']]['score'] is not None}))"
+node -e "const d=require('./web/public/data/site.json');const c=Object.fromEntries(d.configurations.map(x=>[x.configuration_id,x]));console.log([...new Set(d.mappings.filter(m=>c[m.configuration_id].model==='claude-haiku-5.5'&&c[m.configuration_id].score!=null).map(m=>c[m.configuration_id].board))].sort())"
 ```
 
-（当前快照：99 个模型 / 8 个榜 / 3939 条映射；其中 15 个模型在所有榜均无分。）
+（当前快照：102 个模型 / 8 个榜 / 3954 条映射；其中 15 个模型在所有榜均无分。）

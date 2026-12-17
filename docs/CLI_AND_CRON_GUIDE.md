@@ -7,7 +7,7 @@
 ## 1. 架构与工具链
 
 ### 1.1 CLI 命令行工具
-CLI 工具位于 `scripts/cli.py`，并已软链接至系统路径 `/usr/local/bin/real-api-pricing-cli`，支持全局执行。
+CLI 工具位于 `realplan-rs cli`，并已软链接至系统路径 `/usr/local/bin/real-api-pricing-cli`，支持全局执行。
 
 ```bash
 # 查看所有支持的命令
@@ -18,7 +18,7 @@ real-api-pricing-cli --help
 
 | 命令 | 说明 | 对应执行流程 |
 | :--- | :--- | :--- |
-| `real-api-pricing-cli update` | 全量更新与部署 | 1. 运行 `scripts/build_adopted.py`<br/>2. 运行 `scripts/compute.py`<br/>3. 执行 `npm run data && npm run build`<br/>4. 将产物部署至 `/var/www/real-plan/` |
+| `real-api-pricing-cli update` | 全量更新与部署 | 1. 运行 `realplan build-adopted`<br/>2. 运行 `realplan compute`<br/>3. 执行 `npm run data && npm run build`<br/>4. 将产物部署至 `/var/www/real-plan/` |
 | `real-api-pricing-cli chart` | 图表自动截图与图床分发 | 1. 启动无头 Chromium 渲染 `https://real-plan.fja.su/#lang=zh&config=all&xmode=cost`<br/>2. 生成高分辨率 PNG 截图至 `/tmp/real-plan-cost-per-task.png`<br/>3. 通过 `hermes-share` 同步至图床并生成直链 `https://ching.icu/downloads/cost-per-task-latest.png` |
 | `real-api-pricing-cli report` | 终端生成最新前沿报表 | 解析 `site.json`，计算并打印：<br/>- Cost per Task 帕累托前沿<br/>- 真实单价前沿 |
 | `real-api-pricing-cli send-email` | 发送简报邮件 | 将格式化好的 HTML+Markdown 双通道邮件通过 Hermes 邮件安全通道发送至指定邮箱（默认 `<recipient>`） |
@@ -74,7 +74,7 @@ $$\text{Cost per Task}_{\text{sub}} = \text{Cost per Task}_{\text{AA}} \times \f
 **流契约（2026-10-08 定稿）**
 
 > **`stdout` = 纯 JSON（`diff`）/ 报表文本（`report`）；进度与告警一律走 `stderr`。**
-> 即 `real-api-pricing-cli diff | python3 -c "import json,sys; json.load(sys.stdin)"` 必须始终可解析。
+> 即 `real-api-pricing-cli diff | jq . > /dev/null` 必须始终可解析。
 > 反例（已修 P1）：`[refresh] site.json 落后于数据源，重建中…` 曾打到 stdout，导致常规流程
 > （阶段 2 跑完 compute 让 site.json 过期 → 阶段 3 跑 diff）必然破坏 JSON 管道。
 > `diff --json-only` 为显式声明：在默认已纯 JSON 的基础上，进一步压制 `stderr` 的进度提示

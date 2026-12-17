@@ -10,9 +10,9 @@
 · 并发上限：**同时最多 4 个 Worker**（本环境实测：第 6 个成员创建会失败）。分批派发；spawn 失败或达上限 → 按「失败与降级」的串行规则补做，不要硬等。
 · 并行原语：有等价原语（spawn_teammate / subagent / invoke_subagent 任一）就并行，没有就串行；**不绑定任何具体工具名**。
 · 写作用域：
-  · Lead（你）：`scripts/compute.py`（独占）、`data/research/frontier-state.json`、`data/research/daily-log-*.md`、`/tmp/*`。负责门禁、汇总、发信。
-  · Worker-AA：`data/research/scores-aa-round*.json`、`scripts/aa_fetch_parse.py`、`scripts/aa_build_snapshot.py`。负责产出新 AA 快照（工具已在 `scripts/` 下纳管；`_build/` 旧副本已废弃，别用）。
-  · Worker-Pricing：`data/research/list-prices-*.json`、`scripts/build_adopted.py`、`data/research/probe-*.json`。负责标价档、采用值派生、上游评估、自搜候选。
+  · Lead（你）：`realplan compute`（独占）、`data/research/frontier-state.json`、`data/research/daily-log-*.md`、`/tmp/*`。负责门禁、汇总、发信。
+  · Worker-AA：`data/research/scores-aa-round*.json`、`realplan-rs aa-fetch-parse`、`realplan-rs aa-build-snapshot`。负责产出新 AA 快照（工具为 `/usr/local/bin/realplan-rs aa-fetch-parse` / `aa-build-snapshot`；`_build/` 旧副本已删除）。
+  · Worker-Pricing：`data/research/list-prices-*.json`、`data/subscriptions.json`、`data/research/probe-*.json`。负责标价档、采用值派生、上游评估、自搜候选。
   · Worker-Search：只写 `data/research/probe-*.json`（与 Worker-Pricing 各写各的文件名，互不覆盖）。
   · Worker-Verify：`data/i18n/`、`charts/`、`README*.md`、`web/`、`/var/www/real-plan/`。负责 i18n、构建、校验、部署。
   · Worker-Frontier：只写 `/tmp/frontier-diff.json`。负责前沿计算与比对。
@@ -20,7 +20,7 @@
   · `derived/`（points.json / benchmark-configurations.json / benchmark-points.json）：**Lead 在门禁 1 跑 compute 生成**（唯一生成者）；Worker-Verify 只读，需要重跑时请 Lead 执行。
   · `web/public/data/`（site.json 等）：**Worker-Verify 通过构建 / `real-api-pricing-cli update` 生成**（唯一生成者）；Lead 的 `diff` 只读。
   · `charts/` 与 `data/i18n/`：Worker-Verify。
-  · `data/adopted.csv`：由 `scripts/build_adopted.py` 生成（Worker-Pricing 改生成器，Lead 跑）——任何情况下不许手改。
+  · `data/adopted.csv`：由 `data/subscriptions.json` 生成（Worker-Pricing 改生成器，Lead 跑）——任何情况下不许手改。
 
 ■ 阶段 0-前 · 周一上游周同步与人工校对（仅每周一执行，Lead 独占）
 先检查星期：`date +%u`；仅当结果为 `1`（周一）时执行：
@@ -41,18 +41,18 @@
 
 ■ 阶段 1 · 派发（≤4 并发；建议一批 3 个）
 · Worker-AA：照 runbook §1 抓取并构建新快照。必须报告：新文件名、scores 条数、**带 `medianEndToEndResponseTimeSeconds` 的行数（<300 行必须重做）**、新增/消失模型清单（用命令，不要凭感觉）：
-  `$R/.venv/bin/python scripts/check_gate1.py --diff-models <上一版快照文件名>`
-· Worker-Pricing：照 runbook §2 建标价档、派生采用值、评估上游提交、跑自搜。必须报告：list-prices 文件名、`build_adopted.py` 改动清单（精确到「哪一行加什么」）、需要 Lead 在 compute.py 加的行（SCORE_FILES 插入位置 + LIST_PRICE_FILES + DISPLAY）、上游提交结论、候选清单。
+  `/usr/local/bin/realplan-rs check-gate1 --diff-models <上一版快照文件名>`
+· Worker-Pricing：照 runbook §2 建标价档、派生采用值、评估上游提交、跑自搜。必须报告：list-prices 文件名、采用值定义 改动清单（精确到「哪一行加什么」）、需要 Lead 登记到 `data/research/manifest.json` 的条目（新快照紧随被替换版本之后；新标价档追加）、上游提交结论、候选清单。
 · Worker-Search：用 web_search 查新模型发布 / 新套餐 / 降价 / 榜单版本变化（AA、OpenRouter、Anthropic/OpenAI/Google 官方页、Reddit/L 站一手帖），产出候选清单到 `data/research/probe-<日期>.json`；只收集证据，不改任何采用值。
 
 ■ 阶段 2 · 门禁 1（Lead，机械判定）
-1) 应用 compute.py 的三处编辑（SCORE_FILES 必须插在被替换的那一版之后，不是列表末尾！）。
+1) 确认 `data/research/manifest.json` 的注册顺序（新快照必须紧跟被替换的那一版之后，不能误插到末尾而误杀 supplement）。
 2) **先落基线**（此刻 derived/ 还是上一版；compute 一跑就被覆盖）：
-   `$R/.venv/bin/python scripts/check_gate1.py --save-baseline /tmp/gate1-baseline.json`
+   `/usr/local/bin/realplan-rs check-gate1 --save-baseline /tmp/gate1-baseline.json`
    基线 schema：`{"schemaVersion":1,"generatedAt":"<ISO>","points":<int>,"models":[...],"subscriptionListBlended":{"rows":<int>,"nonnull":<int>}}`
-3) 跑管线：`$R/.venv/bin/python scripts/build_adopted.py && $R/.venv/bin/python scripts/compute.py`
+3) 跑管线：`/usr/local/bin/realplan build-adopted && /usr/local/bin/realplan compute`
 4) **跑门禁**（三条硬断言，失败会打印实际值 vs 期望值并 exit 1）：
-   `$R/.venv/bin/python scripts/check_gate1.py --baseline /tmp/gate1-baseline.json --new-models <本轮新增映射到的项目模型 id，逗号分隔> --json /tmp/gate1-result.json`
+   `/usr/local/bin/realplan-rs check-gate1 --baseline /tmp/gate1-baseline.json --new-models <本轮新增映射到的项目模型 id，逗号分隔> --json /tmp/gate1-result.json`
    · 「新模型」定义写死：= 本轮 `--slug-map` / `--host-map` 新增映射到的**项目模型 id**（如 `claude-haiku-5.5`，不是官方 API id `claude-haiku-5-5`）；不给 `--new-models` 时脚本用基线做模型集自动差分。
    · 三条断言：① 点数 ≥ 上一版；② 新模型出现在 `derived/points.json`；③ 新模型订阅点（`billing=subscription` 且非 unmetered）的 `list_blended_usd_per_mtok` 非空——缺了会走 `3.51759` 常数回退 → 多个 effort 档压到同一 x、**假前沿**（2026-10-08 的 GPT-6 Luna 即此因）。
    · 若某新模型确实没有公开三段价（如 ChatGPT 独占款）：加 `--allow-no-price <model>` 豁免，并在本轮报告里写明理由；不许为了让门禁变绿放宽别的条件。
@@ -73,12 +73,12 @@
 ■ 失败与降级
 · 任一 Worker 失败或 spawn 失败 → **Lead 自己补做该环节**（按 runbook 对应小节抄命令执行）；不要让整轮空转。同一环节连续两轮失败，才在邮件里标注「需人工介入」。
 · 并发超限（>4）→ 串行补做：先做完 Lead 依赖的产物（AA 快照 → 标价档/采用值），再做 Verify，最后 Frontier。
-· 严禁：手改 `data/adopted.csv`（生成器会覆盖）；把新快照插到 `SCORE_FILES` 末尾（会误杀 supplement）；裁剪 `rawRecords` 字段；用系统 python3 跑管线；只构建不部署；把 `diff` 的「无法判定」当「无变动」。
+· 严禁：手改 `data/adopted.csv`（生成器会覆盖）；把新快照插到 `SCORE_FILES` 末尾（会误杀 supplement）；裁剪 `rawRecords` 字段；绕过 Go/Rust 二进制手写临时脚本；只构建不部署；把 `diff` 的「无法判定」当「无变动」。
 
 ■ 完成定义（DoD，逐条给可粘贴判据）
 1) 线上已是本轮值：`curl -s https://real-plan.fja.su/data/site.json` 的 `len(points)` == 本地 `derived/points.json` 点数，且 `conventions.updatedAt` == `data/conventions.json` 的 `updatedAt`（两个数都要打印）。
 2) 门禁 1 产物：`/tmp/gate1-result.json` 里 `"passed": true`（三条断言全过；豁免项在报告里写明理由）。
-3) 校验链：`$R/.venv/bin/python scripts/checks/run_all.py` 退出码 0（唯一允许的 KNOWN-NOISE 是 `verify_label_overlap`）。
+3) 校验链：`/usr/local/bin/realplan check` 退出码 0（唯一允许的 KNOWN-NOISE 是 `verify_label_overlap`）。
 4) `data/research/frontier-state.json` 已更新（`date` = 本轮日期），`data/research/daily-log-<YYYY-MM>.md` 追加了本轮记录（含证据路径）。
 5) 有变动 → 邮件已发出**且可自证**：`send-email` 的 stdout 必须出现「✅ 邮件已成功送达 <收件人>」；无变动 → daily-log 明确写「今日无前沿变动」。
 

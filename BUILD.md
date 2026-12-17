@@ -77,21 +77,28 @@ coordinates/frontiers, front-label geometry, four-board coverage, publication
 hashes, hidden defaults, deploy asset parity, channel palette (CIEDE2000),
 channel/vendor consistency and documentation references.
 
-CI (`.github/workflows/ci.yml`) runs on Ubuntu with **Go 1.24 + Node 22** only:
+CI (`.github/workflows/ci.yml`) runs on Ubuntu with **Go 1.24 + Node 22 + Rust**:
 
 - rebuilds `adopted.csv`/derived data and fails if committed `data/`, `derived/`
   or text-comparable `charts/` outputs differ (PNGs are rendered only to feed
   guards; deterministic Pareto SVGs are compared);
 - runs `./bin/realplan check` (all 22 guards);
+- runs `cargo test` / `cargo build --release` on the `rust/` helper crate;
 - runs the website tests/build and the CLI tests/package check.
 
-Optional non-pipeline helper scripts remain under `scripts/` for ad-hoc
-maintenance (`cli.py` legacy email/cron helpers, `add_score.py`,
-`capture_chart_rpc.py`, `chart_fingerprint.py`, `source_health.py`,
-`upstream_check.py`, `upstream_weekly_review.py`, `visibility_matrix.py`,
-`readme_stats.py`, and the two external-audit compatibility shims
-`checks/verify_hidden_defaults.py` / `checks/verify_deploy_assets.py` used by
-the host `real_plan_audit` plugin). They are not invoked by CI or the Go engine.
+Optional non-pipeline helpers remain available through the Rust crate under
+`rust/` (binary `/usr/local/bin/realplan-rs`, static-pie musl build via
+`cargo build --release --target x86_64-unknown-linux-musl`): `add-score`,
+`capture-chart`, `verify-hidden-defaults`, `verify-deploy-assets`,
+`visibility-matrix`, `chart-fingerprint`, `check-gate1`, `import-deepswe`,
+`readme-stats`, `source-health`, `upstream-check`, `upstream-weekly-review`,
+`aa-fetch-parse`, `aa-build-snapshot`, `assemble-logos`, `viz-extract`,
+`viz-render`, `viz-variants`, `viz-hd`, and the legacy `cli` compatibility
+wrapper. The host `real_plan_audit` plugin calls `realplan-rs
+verify-hidden-defaults` / `verify-deploy-assets`; `real_plan_add_score` and
+`real_plan_capture_chart` call `realplan-rs add-score` / `capture-chart`.
+There are no `.py` files left in the repository; Rust helpers are not invoked
+by the Go engine itself.
 
 ## Go engine layout
 
@@ -108,6 +115,8 @@ the host `real_plan_audit` plugin). They are not invoked by CI or the Go engine.
 - `internal/report` — `realplan report` / `realplan diff` (frontier-state JSON).
 - `internal/aa`, `internal/labels`, `internal/manifest`, `internal/query` —
   AA sync/recovery, label collision solver, manifest registry and compact query.
+- `rust/` — `realplan-rs` helper CLI (guards, add-score, capture-chart,
+  audits, external compatibility commands).
 
 ## Layout
 

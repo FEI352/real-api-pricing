@@ -41,7 +41,7 @@ The raw downloads retain the original computed fields. The smaller website datas
 
 ## Fee bands
 
-Monthly-allowance fee bands share `../config/allowance-fee-bands.json` with Python chart generation. They use adopted USD monthly fees: [0,30], (30,100], (100,300]. "All" retains every allowance, including any future >$300 plan. The `feeBand` hash field is backward compatible and applies only to the allowance view; ranking, detail table, image export and CSV follow it. Regenerate static bands with `python scripts/plot_quotas.py --fee-bands-only`, publish via `python scripts/publish_charts.py --fee-bands-only`, and run `python scripts/checks/verify_fee_bands.py` for independent partition validation.
+Monthly-allowance fee bands share `../config/allowance-fee-bands.json` with the Go chart generation (`internal/charts`). They use adopted USD monthly fees: [0,30], (30,100], (100,300]. "All" retains every allowance, including any future >$300 plan. The `feeBand` hash field is backward compatible and applies only to the allowance view; ranking, detail table, image export and CSV follow it. Regenerate static bands with `realplan plot` (or `realplan update`), publish via `realplan publish`, and run `realplan check` for independent partition validation.
 
 ## Presentation aliases
 
@@ -64,7 +64,7 @@ The scatterplot is a purpose-built SVG scene, not a charting library.
 - **Legend.** Channel entries show point counts; hovering one isolates that channel in the chart and rankings, clicking toggles the channel filter. On desktop the legend is clamped to one line with a "+N" toggle for the rest; on mobile it scrolls horizontally.
 - **Navigation controls** (pan, box zoom, zoom, reset, point search) render through a portal into the shared toolbar, so they do not take a row of their own or cover the plot.
 
-Channel colours come from `../config/channel-colors.json`, shared with the Python charts (its `channels` array is also the single id-prefix → channel map); `python scripts/checks/verify_palette.py` enforces a minimum CIEDE2000 distance between channels present in the data. Dark mode swaps near-black provider marks for light ink — or a bundled `<slug>-dark.svg` official dark variant where one exists (Kimi, Devin) — so they stay visible.
+Channel colours come from `../config/channel-colors.json`, shared with the Go charts (its `channels` array is also the single id-prefix → channel map); `realplan check` (palette guard) enforces a minimum CIEDE2000 distance between channels present in the data. Dark mode swaps near-black provider marks for light ink — or a bundled `<slug>-dark.svg` official dark variant where one exists (Kimi, Devin) — so they stay visible.
 
 Long tables and rankings render in chunks as they scroll (CSV/PNG exports still include every row), and the dataset request starts from `index.html` in parallel with the JavaScript bundle.
 
@@ -75,7 +75,7 @@ See `design-qa.md`. `npm test` covers source fidelity, every board's configurati
 From the repository root, the independent data check remains applicable:
 
 ```sh
-python scripts/checks/verify_benchmark_configs.py
+realplan check
 ```
 
 ## Vercel deployment
