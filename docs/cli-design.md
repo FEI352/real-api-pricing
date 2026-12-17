@@ -1,6 +1,6 @@
 # Real API Pricing 数据查询 CLI 设计
 
-状态：0.1.0 已实现，npm 包名为 `real-api-pricing`，命令名为 `rap`，输出 schemaVersion 为 1。TypeScript CLI 使用 Commander 处理命令和参数；维护者发布 npm 包后可用 `npm install -g real-api-pricing` 安装，目前可从仓库构建或安装本地 tarball。
+状态：0.2.0 已实现，npm 包名为 `real-api-pricing`，命令名为 `rap`，输出 schemaVersion 为 1。TypeScript CLI 使用 Commander 处理命令和参数；维护者发布 npm 包后可用 `npm install -g real-api-pricing` 安装，目前可从仓库构建或安装本地 tarball。
 
 本文件定义命令和输出契约；逐条命令的参数、调用及输出见 [命令参考](cli-command-reference.md)，安装与构建步骤见 [CLI README](../cli/README.md)。默认查询会联网检查更新，实际日期和来源以每次查询的元信息为准。
 

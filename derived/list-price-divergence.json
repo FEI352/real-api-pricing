@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-17",
+ "generatedAt": "2026-12-18",
  "rule": {
   "min": 0.5,
   "max": 2.0,
   "description": "informational（2026-10-08 修正）：前端每任务成本 = cost × real ÷ list，cost ÷ list 是 AA 任务的 token 数，list 必须是 AA 价（benchmark_list_price），换分母即篡改 token 数。比值在 [min, max] 内标 consistent；超界标 data_quality_suspect（提示**项目档价可能错**，人工核实，不改数据）；无项目档价标 no_curated_baseline（保留 AA 价）。"
  },
  "counts": {
-  "consistent": 115,
+  "consistent": 117,
   "data_quality_suspect": 0,
   "no_curated_baseline": 18,
   "cross_model_suspect": 5
@@ -76,7 +76,7 @@
  ],
  "configurations": [
   {
-   "configuration_id": "aa_intelligence_index:9baf189c558484f3",
+   "configuration_id": "aa_intelligence_index:3c545b1af5e48f51",
    "board": "aa_intelligence_index",
    "model": "minimax-m4",
    "variant": "MiniMax-M4 (max)",
@@ -87,7 +87,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:113e383606190b19",
+   "configuration_id": "aa_intelligence_index:714c8c014725a4b7",
    "board": "aa_intelligence_index",
    "model": "claude-sonnet-5.5",
    "variant": "Claude Sonnet 5.5 (medium)",
@@ -98,7 +98,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:527db1b5f7640301",
+   "configuration_id": "aa_intelligence_index:edca6992ae0dc3a2",
    "board": "aa_intelligence_index",
    "model": "gemini-4-neon",
    "variant": "Gemini 4 Neon (low)",
@@ -109,7 +109,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:452f8d04bec3ccbf",
+   "configuration_id": "aa_intelligence_index:cacd784fcf3298d2",
    "board": "aa_intelligence_index",
    "model": "claude-fable-5.2",
    "variant": "Claude Fable 5.2 (medium)",
@@ -120,7 +120,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:157148e808d44451",
+   "configuration_id": "aa_intelligence_index:3b8c2ad5af687f59",
    "board": "aa_intelligence_index",
    "model": "gpt-6.3-astra",
    "variant": "GPT-6.3 Astra (low)",
@@ -131,7 +131,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:48b71d112d0bdfe3",
+   "configuration_id": "aa_intelligence_index:f77a298eb55ab35f",
    "board": "aa_intelligence_index",
    "model": "gpt-6.1-terra",
    "variant": "GPT-6.1 Terra (non-reasoning)",
@@ -142,7 +142,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:5e3c655846708949",
+   "configuration_id": "aa_intelligence_index:224e864eceeb788d",
    "board": "aa_intelligence_index",
    "model": "gemini-4-carbon",
    "variant": "Gemini 4 Carbon (medium)",
@@ -153,7 +153,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:4246868a1aba2b28",
+   "configuration_id": "aa_intelligence_index:6a770196468d70b6",
    "board": "aa_intelligence_index",
    "model": "inkling",
    "variant": "Inkling (xhigh)",
@@ -164,7 +164,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:0729b2bad69514a5",
+   "configuration_id": "aa_intelligence_index:45a61629eb75832f",
    "board": "aa_intelligence_index",
    "model": "mimo-v2.6-flash",
    "variant": "MiMo-V2.6-Flash",
@@ -175,7 +175,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:9cb64f91d2dfdfb3",
+   "configuration_id": "aa_intelligence_index:a7ff878d10b16c73",
    "board": "aa_intelligence_index",
    "model": "step-5",
    "variant": "Step 5",
@@ -186,7 +186,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:cb7c2d5a9e33605e",
+   "configuration_id": "aa_intelligence_index:0f31ed7d3aecb44c",
    "board": "aa_intelligence_index",
    "model": "glm-5.3-flash",
    "variant": "GLM-5.3-Flash (max)",
@@ -197,7 +197,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:a2a8d14df0039ce9",
+   "configuration_id": "aa_intelligence_index:f2f5f646fbeef8e2",
    "board": "aa_intelligence_index",
    "model": "gpt-6-luna",
    "variant": "GPT-6 Luna (xhigh)",
@@ -208,7 +208,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:7fea3a7e4f6f8138",
+   "configuration_id": "aa_intelligence_index:a6e3ae873cbff239",
    "board": "aa_intelligence_index",
    "model": "gpt-6.3-astra",
    "variant": "GPT-6.3 Astra (max)",
@@ -219,7 +219,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:22d6b6bc1184bbf2",
+   "configuration_id": "aa_intelligence_index:a25966b95df77b0a",
    "board": "aa_intelligence_index",
    "model": "claude-haiku-5.5",
    "variant": "Claude Haiku 5.5 (high)",
@@ -230,7 +230,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:c536f25ed6670187",
+   "configuration_id": "aa_intelligence_index:5ec216f8d92ddef3",
    "board": "aa_intelligence_index",
    "model": "grok-4.7",
    "variant": "Grok 4.7 (low)",
@@ -241,7 +241,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:0d30a6996dee1409",
+   "configuration_id": "aa_intelligence_index:d10f34117b2799d3",
    "board": "aa_intelligence_index",
    "model": "mimo-v2.6-pro",
    "variant": "MiMo-V2.6-Pro",
@@ -252,7 +252,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:a06f221d0200aa51",
+   "configuration_id": "aa_intelligence_index:7b6e88156b9c2cbf",
    "board": "aa_intelligence_index",
    "model": "gpt-6.3-astra",
    "variant": "GPT-6.3 Astra (xhigh)",
@@ -263,7 +263,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:5b99b92f835c707a",
+   "configuration_id": "aa_intelligence_index:8a0f3017e34c968f",
    "board": "aa_intelligence_index",
    "model": "claude-sonnet-5.5",
    "variant": "Claude Sonnet 5.5 (high)",
@@ -274,7 +274,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:b8859d165b3b7aa3",
+   "configuration_id": "aa_intelligence_index:e87cb051361e4a8f",
    "board": "aa_intelligence_index",
    "model": "grok-4.7",
    "variant": "Grok 4.7 (high)",
@@ -285,7 +285,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:e859ddab510b05f0",
+   "configuration_id": "aa_intelligence_index:1c592c17bae3b9cf",
    "board": "aa_intelligence_index",
    "model": "mistral-large-4",
    "variant": "Mistral Large 4 (medium)",
@@ -296,7 +296,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:34513e85eeea0cef",
+   "configuration_id": "aa_intelligence_index:251cda4056852530",
    "board": "aa_intelligence_index",
    "model": "gpt-6.2-sol",
    "variant": "GPT-6.2 Sol (xhigh)",
@@ -307,7 +307,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:daad21322472349c",
+   "configuration_id": "aa_intelligence_index:8ed6bda1e40dd5d0",
    "board": "aa_intelligence_index",
    "model": "glm-5.4",
    "variant": "GLM-5.4 (low)",
@@ -318,7 +318,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:65901da1d717b952",
+   "configuration_id": "aa_intelligence_index:8d2e37596c508768",
    "board": "aa_intelligence_index",
    "model": "gemini-4-neon",
    "variant": "Gemini 4 Neon (medium)",
@@ -329,7 +329,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:fc91bd26c24849c8",
+   "configuration_id": "aa_intelligence_index:b254f891c6aa8aa5",
    "board": "aa_intelligence_index",
    "model": "claude-opus-5.5",
    "variant": "Claude Opus 5.5 (max)",
@@ -340,7 +340,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:b7f4a9999befbcd2",
+   "configuration_id": "aa_intelligence_index:612895616a9f9c2c",
    "board": "aa_intelligence_index",
    "model": "gpt-6-luna",
    "variant": "GPT-6 Luna (medium)",
@@ -351,7 +351,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:83863009d5083b22",
+   "configuration_id": "aa_intelligence_index:a4515ff746daecb8",
    "board": "aa_intelligence_index",
    "model": "muse-wonder",
    "variant": "Muse Wonder (high)",
@@ -362,7 +362,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:360650337a69b680",
+   "configuration_id": "aa_intelligence_index:37ca7582d43f810d",
    "board": "aa_intelligence_index",
    "model": "minimax-m4",
    "variant": "MiniMax-M4 (medium)",
@@ -373,7 +373,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:beadfbccab9947b8",
+   "configuration_id": "aa_intelligence_index:0b4d7546c8047c0a",
    "board": "aa_intelligence_index",
    "model": "gpt-6.3-astra",
    "variant": "GPT-6.3 Astra (persistent)",
@@ -384,7 +384,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:d470cfebd25cb943",
+   "configuration_id": "aa_intelligence_index:8d1aa6b7f79c5563",
    "board": "aa_intelligence_index",
    "model": "claude-haiku-5.5",
    "variant": "Claude Haiku 5.5 (xhigh)",
@@ -395,7 +395,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:9089d1c878e25da1",
+   "configuration_id": "aa_intelligence_index:e2878d9f6c728015",
    "board": "aa_intelligence_index",
    "model": "claude-haiku-5.5",
    "variant": "Claude Haiku 5.5 (low)",
@@ -406,7 +406,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:7e4d21fa31d05ffe",
+   "configuration_id": "aa_intelligence_index:40ec61d89cfdfba6",
    "board": "aa_intelligence_index",
    "model": "claude-opus-5.5",
    "variant": "Claude Opus 5.5 (low)",
@@ -417,7 +417,18 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:bb8799a5fd11a88d",
+   "configuration_id": "aa_intelligence_index:18f075757381d80b",
+   "board": "aa_intelligence_index",
+   "model": "mistral-5-flash",
+   "variant": "Mistral 5 Flash (max)",
+   "benchmark_list_price": 0.0325,
+   "curated_list_blended": 0.0325,
+   "ratio": 1.0,
+   "status": "consistent",
+   "affected_point_board_cells": 0
+  },
+  {
+   "configuration_id": "aa_intelligence_index:f7da24a10b2f07d9",
    "board": "aa_intelligence_index",
    "model": "gemini-4-argon",
    "variant": "Gemini 4 Argon (medium)",
@@ -428,7 +439,18 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:296a7a1a708afb37",
+   "configuration_id": "aa_intelligence_index:ef9ca4bf2b2ff6cd",
+   "board": "aa_intelligence_index",
+   "model": "mistral-5-nano",
+   "variant": "Mistral 5 Nano (max)",
+   "benchmark_list_price": 0.01625,
+   "curated_list_blended": 0.01625,
+   "ratio": 1.0,
+   "status": "consistent",
+   "affected_point_board_cells": 0
+  },
+  {
+   "configuration_id": "aa_intelligence_index:62be4f1ba93b9087",
    "board": "aa_intelligence_index",
    "model": "claude-fable-5.2",
    "variant": "Claude Fable 5.2 (max)",
@@ -439,7 +461,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:a79a84a34cd15afe",
+   "configuration_id": "aa_intelligence_index:fa29d06542283b6d",
    "board": "aa_intelligence_index",
    "model": "grok-4.7",
    "variant": "Grok 4.7 (xhigh)",
@@ -450,7 +472,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:8a439f8c2092e231",
+   "configuration_id": "aa_intelligence_index:acb6efe70a4fcc1a",
    "board": "aa_intelligence_index",
    "model": "nemotron-3-ultra",
    "variant": "Nemotron 3 Ultra",
@@ -461,7 +483,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:f51a3d0fa556e124",
+   "configuration_id": "aa_intelligence_index:3d39589700cfa85b",
    "board": "aa_intelligence_index",
    "model": "gpt-6-luna",
    "variant": "GPT-6 Luna (non-reasoning)",
@@ -472,7 +494,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:6eac3e13bb692ec3",
+   "configuration_id": "aa_intelligence_index:84d014da50d64ea9",
    "board": "aa_intelligence_index",
    "model": "kimi-k3.1-pro",
    "variant": "Kimi K3.1 Pro",
@@ -483,7 +505,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:b818babc3e9fe992",
+   "configuration_id": "aa_intelligence_index:8569c72d95284c00",
    "board": "aa_intelligence_index",
    "model": "minimax-m4",
    "variant": "MiniMax-M4 (xhigh)",
@@ -494,7 +516,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:831971a64bc05ed2",
+   "configuration_id": "aa_intelligence_index:2c9f905584c20007",
    "board": "aa_intelligence_index",
    "model": "gpt-6-luna",
    "variant": "GPT-6 Luna (max)",
@@ -505,7 +527,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:9164b57688910e2a",
+   "configuration_id": "aa_intelligence_index:54a3a39115b48e5c",
    "board": "aa_intelligence_index",
    "model": "gpt-6.3-astra",
    "variant": "GPT-6.3 Astra (high)",
@@ -516,7 +538,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:c6fc8127487e8bab",
+   "configuration_id": "aa_intelligence_index:3170de2dd14a6387",
    "board": "aa_intelligence_index",
    "model": "claude-fable-5.2",
    "variant": "Claude Fable 5.2 (xhigh)",
@@ -527,7 +549,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:670f41fb630b1ec3",
+   "configuration_id": "aa_intelligence_index:55f9f21618d9bca4",
    "board": "aa_intelligence_index",
    "model": "muse-ember-1.1",
    "variant": "Muse Ember 1.1 (max)",
@@ -538,7 +560,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:e74b87feac127514",
+   "configuration_id": "aa_intelligence_index:153d8360b77f4ab5",
    "board": "aa_intelligence_index",
    "model": "gemini-4-neon",
    "variant": "Gemini 4 Neon (xhigh)",
@@ -549,7 +571,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:73e19433b574ab85",
+   "configuration_id": "aa_intelligence_index:8959337d0e302634",
    "board": "aa_intelligence_index",
    "model": "claude-haiku-5.5",
    "variant": "Claude Haiku 5.5 (max)",
@@ -560,7 +582,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:97b816b7d6dec263",
+   "configuration_id": "aa_intelligence_index:caee1be3869e59e5",
    "board": "aa_intelligence_index",
    "model": "gpt-6-luna",
    "variant": "GPT-6 Luna (high)",
@@ -571,7 +593,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:deac83b1d77c1d41",
+   "configuration_id": "aa_intelligence_index:e64347972802f082",
    "board": "aa_intelligence_index",
    "model": "deepseek-v4.1-flash-1214",
    "variant": "DeepSeek V4.1 Flash 1214 (max)",
@@ -582,7 +604,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:ed544dff0809148e",
+   "configuration_id": "aa_intelligence_index:bc7d5c743e30068f",
    "board": "aa_intelligence_index",
    "model": "gpt-6.2-sol",
    "variant": "GPT-6.2 Sol (medium)",
@@ -593,7 +615,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:e2f72861a4e73447",
+   "configuration_id": "aa_intelligence_index:76a84c800cc3ada1",
    "board": "aa_intelligence_index",
    "model": "deepseek-v4-pro",
    "variant": "DeepSeek V4 Pro 0813 (max)",
@@ -604,7 +626,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:11dc8a06790aaaf8",
+   "configuration_id": "aa_intelligence_index:89da5f04a1e4697e",
    "board": "aa_intelligence_index",
    "model": "gemini-4-hydrogen",
    "variant": "Gemini 4 Hydrogen (low)",
@@ -615,7 +637,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:12359a3326c51ba0",
+   "configuration_id": "aa_intelligence_index:5fc7d0b59eadaa91",
    "board": "aa_intelligence_index",
    "model": "gpt-6.3-astra",
    "variant": "GPT-6.3 Astra (medium)",
@@ -626,7 +648,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:ef63418306b9e35d",
+   "configuration_id": "aa_intelligence_index:26faef3ccb58e7c0",
    "board": "aa_intelligence_index",
    "model": "gemini-4-carbon",
    "variant": "Gemini 4 Carbon (high)",
@@ -637,7 +659,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:578382115be3199a",
+   "configuration_id": "aa_intelligence_index:2a0c8d11814bfd9f",
    "board": "aa_intelligence_index",
    "model": "claude-sonnet-5.5",
    "variant": "Claude Sonnet 5.5 (xhigh)",
@@ -648,7 +670,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:e36877463151d2cd",
+   "configuration_id": "aa_intelligence_index:bc2c5491e39cd224",
    "board": "aa_intelligence_index",
    "model": "qwen3.8-flash",
    "variant": "Qwen3.8-Flash-Next",
@@ -659,7 +681,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:fb327f216ae368d7",
+   "configuration_id": "aa_intelligence_index:90f07f428578812e",
    "board": "aa_intelligence_index",
    "model": "gemini-4-neon",
    "variant": "Gemini 4 Neon (high)",
@@ -670,7 +692,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:d00e141de6cd2f62",
+   "configuration_id": "aa_intelligence_index:8b18d5e2658c5115",
    "board": "aa_intelligence_index",
    "model": "gpt-6.2-sol",
    "variant": "GPT-6.2 Sol (max)",
@@ -681,7 +703,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:5576734a9f321499",
+   "configuration_id": "aa_intelligence_index:c3c74db99346fcd8",
    "board": "aa_intelligence_index",
    "model": "hy4-flash",
    "variant": "Tencent Hy4 Flash",
@@ -692,7 +714,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:379804ee470e84e9",
+   "configuration_id": "aa_intelligence_index:e754dee9c8e34a2f",
    "board": "aa_intelligence_index",
    "model": "gpt-6.2-sol",
    "variant": "GPT-6.2 Sol (low)",
@@ -703,7 +725,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:344b1a5dedfeea0a",
+   "configuration_id": "aa_intelligence_index:f273b445699707e3",
    "board": "aa_intelligence_index",
    "model": "claude-haiku-5.5",
    "variant": "Claude Haiku 5.5 (medium)",
@@ -714,7 +736,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:c9207889a45090d9",
+   "configuration_id": "aa_intelligence_index:ea5f65ca749aff8c",
    "board": "aa_intelligence_index",
    "model": "gpt-6.1-terra",
    "variant": "GPT-6.1 Terra (max)",
@@ -725,7 +747,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:d455c7e818202899",
+   "configuration_id": "aa_intelligence_index:91a37b4d7b7d20d1",
    "board": "aa_intelligence_index",
    "model": "claude-sonnet-5.5",
    "variant": "Claude Sonnet 5.5 (max)",
@@ -736,7 +758,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:23b1202db7091489",
+   "configuration_id": "aa_intelligence_index:716c47fb5c47c0bf",
    "board": "aa_intelligence_index",
    "model": "gemini-4-carbon",
    "variant": "Gemini 4 Carbon (low)",
@@ -747,7 +769,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:4d03a67ee05bee58",
+   "configuration_id": "aa_intelligence_index:6bc71d05645b5284",
    "board": "aa_intelligence_index",
    "model": "minimax-m4",
    "variant": "MiniMax-M4 (high)",
@@ -758,7 +780,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:1cdd5734def841cd",
+   "configuration_id": "aa_intelligence_index:1476efa60ff00b66",
    "board": "aa_intelligence_index",
    "model": "inkling",
    "variant": "Inkling (high)",
@@ -769,7 +791,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:18f3354aaa4b3597",
+   "configuration_id": "aa_intelligence_index:2df621ec9e5f662d",
    "board": "aa_intelligence_index",
    "model": "claude-sonnet-5.5",
    "variant": "Claude Sonnet 5.5 (low)",
@@ -780,7 +802,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:f7d4401f071d516d",
+   "configuration_id": "aa_intelligence_index:88c6c088c550c76d",
    "board": "aa_intelligence_index",
    "model": "gpt-6-luna",
    "variant": "GPT-6 Luna (low)",
@@ -791,7 +813,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:52373f334fef8578",
+   "configuration_id": "aa_intelligence_index:423173e34186c326",
    "board": "aa_intelligence_index",
    "model": "gpt-6.1-terra",
    "variant": "GPT-6.1 Terra (medium)",
@@ -802,7 +824,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:7a9212a9b2ddc42d",
+   "configuration_id": "aa_intelligence_index:03c36f63a87bd8e9",
    "board": "aa_intelligence_index",
    "model": "gpt-6.1-terra",
    "variant": "GPT-6.1 Terra (low)",
@@ -813,7 +835,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:5701447cfaa71259",
+   "configuration_id": "aa_intelligence_index:ae61097af393eae5",
    "board": "aa_intelligence_index",
    "model": "gpt-6.2-sol",
    "variant": "GPT-6.2 Sol (high)",
@@ -824,7 +846,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:c71e6ede741ce954",
+   "configuration_id": "aa_intelligence_index:0cb360b70996952b",
    "board": "aa_intelligence_index",
    "model": "claude-fable-5.2",
    "variant": "Claude Fable 5.2 (low)",
@@ -835,7 +857,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:323bc7a33f87e5ef",
+   "configuration_id": "aa_intelligence_index:b7ce300f68cf0e22",
    "board": "aa_intelligence_index",
    "model": "hy4",
    "variant": "Tencent Hy4",
@@ -846,7 +868,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:c209f8c08f945a9b",
+   "configuration_id": "aa_intelligence_index:93d47529a9b08227",
    "board": "aa_intelligence_index",
    "model": "gemini-4-argon",
    "variant": "Gemini 4 Argon (high)",
@@ -857,7 +879,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:9680c18342d534a5",
+   "configuration_id": "aa_intelligence_index:3e008f6af13c38a0",
    "board": "aa_intelligence_index",
    "model": "minimax-m3.1-flash-preview",
    "variant": "MiniMax-M3.1-Flash",
@@ -868,7 +890,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:b9596d38ed8eea3d",
+   "configuration_id": "aa_intelligence_index:b921bdb70ba228cd",
    "board": "aa_intelligence_index",
    "model": "deepseek-v4-pro",
    "variant": "DeepSeek V4 Pro 0813 (non-reasoning)",
@@ -879,7 +901,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:0cb72254c2f43491",
+   "configuration_id": "aa_intelligence_index:59bd082de321991b",
    "board": "aa_intelligence_index",
    "model": "gemini-4-hydrogen",
    "variant": "Gemini 4 Hydrogen (xhigh)",
@@ -890,7 +912,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:9fb6f4f99c3e07eb",
+   "configuration_id": "aa_intelligence_index:2d9b98bf711df02b",
    "board": "aa_intelligence_index",
    "model": "gemini-4-hydrogen",
    "variant": "Gemini 4 Hydrogen (high)",
@@ -901,7 +923,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:4c666ec027316695",
+   "configuration_id": "aa_intelligence_index:4add735020fc25dc",
    "board": "aa_intelligence_index",
    "model": "mistral-medium-3.5",
    "variant": "Mistral Medium 3.5",
@@ -912,7 +934,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:446351fa59d24e8a",
+   "configuration_id": "aa_intelligence_index:61c9bef6a6a735f1",
    "board": "aa_intelligence_index",
    "model": "claude-opus-5.5",
    "variant": "Claude Opus 5.5 (xhigh)",
@@ -923,7 +945,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:1d1593de283cca99",
+   "configuration_id": "aa_intelligence_index:5dc549e88255a023",
    "board": "aa_intelligence_index",
    "model": "gpt-6.1-terra",
    "variant": "GPT-6.1 Terra (xhigh)",
@@ -934,7 +956,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:569ba7ba429dcc27",
+   "configuration_id": "aa_intelligence_index:f7c43c7a56011829",
    "board": "aa_intelligence_index",
    "model": "deepseek-v4-pro",
    "variant": "DeepSeek V4 Pro 0813 (high)",
@@ -945,7 +967,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:3fe6eed855924284",
+   "configuration_id": "aa_intelligence_index:bb3692eb149c29e1",
    "board": "aa_intelligence_index",
    "model": "gpt-6.1-terra",
    "variant": "GPT-6.1 Terra (high)",
@@ -956,7 +978,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:df1a5133c7cb5308",
+   "configuration_id": "aa_intelligence_index:91f78e1b016cbd4e",
    "board": "aa_intelligence_index",
    "model": "mistral-large-4",
    "variant": "Mistral Large 4 (high)",
@@ -967,7 +989,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:51be074d6c2ed9c1",
+   "configuration_id": "aa_intelligence_index:edc250b5b7b7ce47",
    "board": "aa_intelligence_index",
    "model": "claude-opus-5.5",
    "variant": "Claude Opus 5.5 (medium)",
@@ -978,7 +1000,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:de358605e6077e8a",
+   "configuration_id": "aa_intelligence_index:f28fc25077b96cd1",
    "board": "aa_intelligence_index",
    "model": "gemini-4-hydrogen",
    "variant": "Gemini 4 Hydrogen (medium)",
@@ -989,7 +1011,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:8fcff18c0d087661",
+   "configuration_id": "aa_intelligence_index:f5a24054f06fb4c4",
    "board": "aa_intelligence_index",
    "model": "minimax-m4",
    "variant": "MiniMax-M4 (low)",
@@ -1000,7 +1022,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:38f87976733c437a",
+   "configuration_id": "aa_intelligence_index:1232987d82285b0f",
    "board": "aa_intelligence_index",
    "model": "glm-5.4",
    "variant": "GLM-5.4 (high)",
@@ -1011,7 +1033,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:f0a58ec72e8f6bf7",
+   "configuration_id": "aa_intelligence_index:a67b7fe67d461357",
    "board": "aa_intelligence_index",
    "model": "claude-opus-5.5",
    "variant": "Claude Opus 5.5 (high)",
@@ -1022,7 +1044,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:5515274f6b3768d2",
+   "configuration_id": "aa_intelligence_index:b821a01d2033325f",
    "board": "aa_intelligence_index",
    "model": "glm-5.4",
    "variant": "GLM-5.4 (max)",
@@ -1033,7 +1055,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:57411b639f96259a",
+   "configuration_id": "aa_intelligence_index:efc40c8ce8045702",
    "board": "aa_intelligence_index",
    "model": "claude-fable-5.2",
    "variant": "Claude Fable 5.2 (high)",
@@ -1044,7 +1066,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:d823b47816e83d83",
+   "configuration_id": "aa_intelligence_index:40b8c393c6ee4173",
    "board": "aa_intelligence_index",
    "model": "qwen4-max",
    "variant": "Qwen4 Max",
@@ -1055,7 +1077,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:c2b586bb9b91043c",
+   "configuration_id": "aa_intelligence_index:fe83db9b8c553003",
    "board": "aa_intelligence_index",
    "model": "muse-wonder",
    "variant": "Muse Wonder (max)",
@@ -1066,7 +1088,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:863e2d82af711c4f",
+   "configuration_id": "aa_intelligence_index:1720614c21ee3adb",
    "board": "aa_intelligence_index",
    "model": "claude-fable-5.1",
    "variant": "Claude Fable 5.1 (max)",
@@ -1077,7 +1099,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:b3daf9a35db6c1a7",
+   "configuration_id": "aa_intelligence_index:65d1706f81e2e59d",
    "board": "aa_intelligence_index",
    "model": "claude-fable-5.1-high",
    "variant": "Claude Fable 5.1 (high)",
@@ -1088,7 +1110,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:95ddeb7b92d36f80",
+   "configuration_id": "aa_intelligence_index:7bd8b4ab6f3d0c3a",
    "board": "aa_intelligence_index",
    "model": "claude-fable-5.1-low",
    "variant": "Claude Fable 5.1 (low)",
@@ -1099,7 +1121,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:77b62dfa0eb4a98c",
+   "configuration_id": "aa_intelligence_index:fef93cf08e4e73bb",
    "board": "aa_intelligence_index",
    "model": "claude-fable-5.1-medium",
    "variant": "Claude Fable 5.1 (medium)",
@@ -1110,7 +1132,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:d139ca6ead4cef99",
+   "configuration_id": "aa_intelligence_index:0aa14f03d1711465",
    "board": "aa_intelligence_index",
    "model": "claude-fable-5.1-xhigh",
    "variant": "Claude Fable 5.1 (xhigh)",
@@ -1121,7 +1143,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:8bd3a8ef473dd177",
+   "configuration_id": "aa_intelligence_index:b8d8b7e0c0047701",
    "board": "aa_intelligence_index",
    "model": "deepseek-v4.1-flash-1017",
    "variant": "DeepSeek V4.1 Flash 1017 (max)",
@@ -1132,7 +1154,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:5d20a8e404aee1ea",
+   "configuration_id": "aa_intelligence_index:dfd6ed7201de11d3",
    "board": "aa_intelligence_index",
    "model": "deepseek-v4.1-flash-1017",
    "variant": "DeepSeek V4.1 Flash 1017 (high)",
@@ -1143,7 +1165,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:de22493523607ca4",
+   "configuration_id": "aa_intelligence_index:6eacdd934377a1f5",
    "board": "aa_intelligence_index",
    "model": "deepseek-v4.1-flash-1017",
    "variant": "DeepSeek V4.1 Flash 1017 (non-reasoning)",
@@ -1154,7 +1176,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:f5c0d2cac911698d",
+   "configuration_id": "aa_intelligence_index:4398287f6afead04",
    "board": "aa_intelligence_index",
    "model": "gemini-3.8-flash-low",
    "variant": "Gemini 3.8 Flash (low)",
@@ -1165,7 +1187,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:ce5ab7d10b5747d2",
+   "configuration_id": "aa_intelligence_index:ab3370090ae50643",
    "board": "aa_intelligence_index",
    "model": "gemini-3.8-flash-medium",
    "variant": "Gemini 3.8 Flash (medium)",
@@ -1176,7 +1198,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:8a699388bd31675d",
+   "configuration_id": "aa_intelligence_index:54ebb46a5b33af38",
    "board": "aa_intelligence_index",
    "model": "glm-5.3",
    "variant": "GLM-5.3 (max)",
@@ -1187,7 +1209,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:effe2e30ca802baf",
+   "configuration_id": "aa_intelligence_index:9598a1761cae9dab",
    "board": "aa_intelligence_index",
    "model": "glm-5.3-flash",
    "variant": "GLM-5.3-Flash",
@@ -1198,7 +1220,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:422e0d06594803b6",
+   "configuration_id": "aa_intelligence_index:006f62b393952034",
    "board": "aa_intelligence_index",
    "model": "glm-5.3",
    "variant": "GLM-5.3 (low)",
@@ -1209,7 +1231,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:8587da534516bc7e",
+   "configuration_id": "aa_intelligence_index:e4ff30598e8b7823",
    "board": "aa_intelligence_index",
    "model": "gpt-5.6-terra",
    "variant": "GPT-5.6 Terra (max)",
@@ -1220,7 +1242,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:b0683693b37c02fb",
+   "configuration_id": "aa_intelligence_index:a3972a106b6fd175",
    "board": "aa_intelligence_index",
    "model": "gpt-6.1-sol",
    "variant": "GPT-6.1 Sol (max)",
@@ -1231,7 +1253,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:a8c3ad4a873a5ddd",
+   "configuration_id": "aa_intelligence_index:85f3229af12b270e",
    "board": "aa_intelligence_index",
    "model": "gpt-6.1-sol",
    "variant": "GPT-6.1 Sol (high)",
@@ -1242,7 +1264,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:9c902d95175e9efe",
+   "configuration_id": "aa_intelligence_index:fd9f5d8a0444a278",
    "board": "aa_intelligence_index",
    "model": "gpt-6.1-sol",
    "variant": "GPT-6.1 Sol (low)",
@@ -1253,7 +1275,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:89d274c780b00f74",
+   "configuration_id": "aa_intelligence_index:e323c5b1bc94526d",
    "board": "aa_intelligence_index",
    "model": "gpt-6.1-sol",
    "variant": "GPT-6.1 Sol (medium)",
@@ -1264,7 +1286,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:de287a0bfb459b00",
+   "configuration_id": "aa_intelligence_index:1972b6d6c94904a3",
    "board": "aa_intelligence_index",
    "model": "gpt-6.1-sol",
    "variant": "GPT-6.1 Sol (xhigh)",
@@ -1275,7 +1297,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:2121010de4f43ac3",
+   "configuration_id": "aa_intelligence_index:421836e465b3864f",
    "board": "aa_intelligence_index",
    "model": "gpt-6.2-astra",
    "variant": "GPT-6.2 Astra (high)",
@@ -1286,7 +1308,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:1241e52ce8852322",
+   "configuration_id": "aa_intelligence_index:b623b965174d9643",
    "board": "aa_intelligence_index",
    "model": "gpt-6.2-astra",
    "variant": "GPT-6.2 Astra (low)",
@@ -1297,7 +1319,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:0f0023d86ee8915a",
+   "configuration_id": "aa_intelligence_index:fcf4e5d6405acea6",
    "board": "aa_intelligence_index",
    "model": "gpt-6.2-astra",
    "variant": "GPT-6.2 Astra (medium)",
@@ -1308,7 +1330,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:1e4189fdfcdd02b1",
+   "configuration_id": "aa_intelligence_index:5dcdd373b26e1210",
    "board": "aa_intelligence_index",
    "model": "gpt-6.2-astra",
    "variant": "GPT-6.2 Astra (xhigh)",
@@ -1319,7 +1341,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:3846961ef3a1ab00",
+   "configuration_id": "aa_intelligence_index:6c9b452f7e67dd03",
    "board": "aa_intelligence_index",
    "model": "gpt-6-astra",
    "variant": "GPT-6 Astra (max)",
@@ -1330,7 +1352,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:e29248ebfaf4f3cd",
+   "configuration_id": "aa_intelligence_index:7f1696f9b44310fd",
    "board": "aa_intelligence_index",
    "model": "gpt-6-astra",
    "variant": "GPT-6 Astra (high)",
@@ -1341,7 +1363,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:0c70ef6b3b5f197d",
+   "configuration_id": "aa_intelligence_index:416a6e7c6a27c238",
    "board": "aa_intelligence_index",
    "model": "gpt-6-astra",
    "variant": "GPT-6 Astra (low)",
@@ -1352,7 +1374,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:e3a5a0a0ad65cc80",
+   "configuration_id": "aa_intelligence_index:968521bf141bad28",
    "board": "aa_intelligence_index",
    "model": "gpt-6-astra",
    "variant": "GPT-6 Astra (medium)",
@@ -1363,7 +1385,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:4d11c694e88cdb60",
+   "configuration_id": "aa_intelligence_index:2ead4f1f635e3e01",
    "board": "aa_intelligence_index",
    "model": "gpt-6-astra",
    "variant": "GPT-6 Astra (xhigh)",
@@ -1374,7 +1396,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:3a12f346734a321f",
+   "configuration_id": "aa_intelligence_index:644a03f840a270b5",
    "board": "aa_intelligence_index",
    "model": "inkling-small",
    "variant": "Inkling Small",
@@ -1385,7 +1407,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:4e68c7a1c61b5625",
+   "configuration_id": "aa_intelligence_index:9b8a6ad52611fa30",
    "board": "aa_intelligence_index",
    "model": "kimi-k3-low",
    "variant": "Kimi K3 (low)",
@@ -1396,7 +1418,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:b7e5dce349d5834a",
+   "configuration_id": "aa_intelligence_index:b4c6de2ab0eb43a9",
    "board": "aa_intelligence_index",
    "model": "ling-3.1-flash",
    "variant": "Ling 3 1 Flash",
@@ -1407,7 +1429,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:2e69e4d4bbf8c82f",
+   "configuration_id": "aa_intelligence_index:02a022e4520f43a8",
    "board": "aa_intelligence_index",
    "model": "minimax-m3",
    "variant": "MiniMax-M3",
@@ -1418,7 +1440,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:f0cb46d350dd5af8",
+   "configuration_id": "aa_intelligence_index:d9f6ac0fcdc06df9",
    "board": "aa_intelligence_index",
    "model": "muse-ember",
    "variant": "Muse Ember (max)",
@@ -1429,7 +1451,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:601b77b7fd11c610",
+   "configuration_id": "aa_intelligence_index:a8431afc533bf0c7",
    "board": "aa_intelligence_index",
    "model": "muse-ember-xhigh",
    "variant": "Muse Ember (xhigh)",
@@ -1440,7 +1462,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:2b4230302d07b18f",
+   "configuration_id": "aa_intelligence_index:e15cbd95f21ee851",
    "board": "aa_intelligence_index",
    "model": "muse-spark-1.3",
    "variant": "Muse Spark 1.3 (max)",
@@ -1451,7 +1473,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:71f0e371d0d9dde8",
+   "configuration_id": "aa_intelligence_index:185359713de4d8e2",
    "board": "aa_intelligence_index",
    "model": "qwen3.8-27b",
    "variant": "Qwen3.8 27B (low)",
@@ -1462,7 +1484,7 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "aa_intelligence_index:21cadbde17cc5205",
+   "configuration_id": "aa_intelligence_index:9537fb8c271ae895",
    "board": "aa_intelligence_index",
    "model": "qwen3.8-27b",
    "variant": "Qwen3.8 27B (medium)",

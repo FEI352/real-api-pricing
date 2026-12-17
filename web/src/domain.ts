@@ -1125,6 +1125,8 @@ export const metricLabel = (metric: string, lang: string) =>
 const MAPPING_NOTE_ZH: Record<string, string> = {
   "Exact served-model reference; quota-measurement effort is unverified.":
     "精确对应所服务的模型；额度实测的推理强度未经验证。",
+  "Exact served-model reference; quota-measurement effort is unverified. Vendor self-reported score, not an official leaderboard run.":
+    "精确对应所服务的模型；额度实测的推理强度未经验证。厂商自报成绩，非官方榜单数据。",
   "Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.":
     "仅精确对应所服务的模型；产品框架和额度实测的推理强度未经验证。并非该订阅或 API 渠道的评测结果。",
   "Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel. Vendor self-reported score, not an official leaderboard run.":

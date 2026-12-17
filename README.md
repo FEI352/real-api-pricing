@@ -37,7 +37,7 @@ node cli/dist/main.js allowance --company Anthropic --fee-band 0-30
 JSON/CSV exports, filtering, evidence and comparisons are available. See the
 [CLI README](cli/README.md) for installation and the
 [command reference](docs/cli-command-reference.md) for output examples.
-Version 0.1.0 is available from this checkout. After the maintainer publishes
+Version 0.2.0 is available from this checkout. After the maintainer publishes
 the npm package, install it with `npm install -g real-api-pricing`.
 
 For coding agents, the [Real Model Price skill](.agents/skills/real-model-price/SKILL.md)

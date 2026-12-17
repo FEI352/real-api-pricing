@@ -45,12 +45,15 @@
       "boardId": "aa_intelligence_index",
       "model": "mistral-5-nano",
       "variantLabel": "Mistral 5 Nano Preview (Max)",
-      "score": 35.7,
+      "score": 36.0,
       "secondary": {
         "selfReported": true,
-        "reportedBy": "Mistral"
+        "reportedBy": "Mistral",
+        "officialChartScore": 35.6,
+        "hfCardScore": 35.7,
+        "scoreNote": "Mistral official chart labels Mistral 5 Nano 35.6; Hugging Face card lists 35.7; 36.0 used for Price × Capability per user direction pending official AA sync"
       },
-      "source": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "source": "https://mistral.ai/news/mistral-5 ; https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
       "checkedAt": "2026-12-18"
     },
     {
