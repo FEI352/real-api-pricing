@@ -14,7 +14,7 @@ func TestRun(t *testing.T) {
 	if err != nil { t.Fatal(err) }
 	res, err := Run(root)
 	if err != nil { t.Fatal(err) }
-	if res.Points != 493 || res.Configurations != 584 || res.Mappings != 3966 {
+	if res.Points != 493 || res.Configurations != 508 || res.Mappings != 3492 {
 		t.Fatalf("unexpected counts: %+v", res)
 	}
 	if res.Consistent != 117 || res.Suspect != 0 || res.NoCuratedBaseline != 18 || res.CrossModelSuspect != 5 {
@@ -29,8 +29,8 @@ func TestGoldenParity(t *testing.T) {
 	root, _ := filepath.Abs(filepath.Join("..", ".."))
 	cases := map[string]string{
 		"data/adopted.csv":                  "e8998a48f716d121ed8015377127229c07b36a23f023105fa280b40e06219c01",
-		"derived/points.json":               "eda98a9aff8a516cb92c87481bcf049c3d826e56030477e16bdbfe2b9641d5bd",
-		"derived/benchmark-points.json":     "87f4e988ed25a8944eed0ffec79e4bf80eaa388da00210e5d1076d4b8b758467",
+		"derived/points.json":               "758651a0e585495d6b4f272130e6f9eabd556fd114f61f0c69ec306c94f16bbd",
+		"derived/benchmark-points.json":     "3099c11aa30e31e19511af2d5c37f124a5f546cec8a83bd0e1a32510a851d4c7",
 	}
 	for rel, want := range cases {
 		b, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(rel)))

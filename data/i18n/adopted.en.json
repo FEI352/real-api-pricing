@@ -2379,22 +2379,6 @@
       "en": "Added 10.1538B: Vibe Student monthly pool $165 (coding $150 + Studio API $15) ÷ project standard-workload weighted price $0.01625/MTok (cached 0.0125/in 0.105/out 0.30); $6.0 subscription; Mistral 5 Nano available to all Vibe paid users; USD budget conversion, not measured token count -\u003e low"
     },
     {
-      "zh": "官方模型卡（MIT）第 3 节 Evaluation Results 表 DeepSWE v1.1 行：Pro 71.9 / Flash 67.9 / V2.5 Pro 19.0。同一模型的 DeepSWE 数字有三个互相矛盾的口径，按只记录不择一的规矩全部登记：①模型卡 71.9（本档采用，与 DeepSeek V4.1 Flash 自报同为模型卡口径）；②官方发布页 mimo.mi.com/docs/en-US/news/latest/v2-6 记 RL 曲线 58.4→72.6；③第三方 orcarouter 读小米 Live 面板终点 72.57（面板图注 mini-swe-agent, avg@3）。差异来自 checkpoint 选取、取整与 avg@k，②③未采用。官方榜无 MiMo 行。",
-      "en": "The official model card (MIT), section 3 Evaluation Results table, DeepSWE v1.1 row: Pro 71.9 / Flash 67.9 / V2.5 Pro 19.0. The same model has three mutually contradictory DeepSWE figures; per the record-all-choose-none rule all three are registered: ①the model card 71.9 (adopted for this tier — the same model-card basis as DeepSeek V4.1 Flash's self-report); ②the official release page mimo.mi.com/docs/en-US/news/latest/v2-6 records an RL curve 58.4→72.6; ③the third-party orcarouter read the Xiaomi Live panel endpoint 72.57 (panel captioned mini-swe-agent, avg@3). The differences come from checkpoint selection, rounding and avg@k; ② and ③ were not adopted. The official board has no MiMo row."
-    },
-    {
-      "zh": "官方模型卡同表 Flash 行 67.9。同型矛盾口径：官方发布页记 RL 曲线 48.8→65.7、第三方读面板终点 65.68，均未采用（理由见 Pro 条）。这是 mimo-v2.6-flash 在本项目七张榜上的第一个分数——此前它 11 个采用点因无分数不进任何能力图。官方榜无 MiMo 行。",
-      "en": "The official model card's table lists the Flash row at 67.9. Conflicting same-model figures: the official release page records an RL curve 48.8→65.7 and a third party read the panel endpoint 65.68 — neither adopted (reasons in the Pro entry). This is mimo-v2.6-flash's first score on any of the project's seven boards — its previous 11 adopted points had no score and never entered a capability chart. The official board has no MiMo row."
-    },
-    {
-      "zh": "同表 MiMo-V2.5 Pro 列 19.0。注意这是厂商在展示新版提升时给出的上一代基准值，方向性偏低的动机存在，读者应按厂商自报折价；与该模型已有的官方榜读数（AA 智力 25.9869、Code Arena 1475、Agent Arena -3.57）量级不矛盾。小米未给 mimo-v2.5（非 Pro）的 DeepSWE 数字，故不补。",
-      "en": "The same table lists MiMo-V2.5 Pro at 19.0. Note that this is a previous-generation baseline the vendor quoted while showcasing the new version's improvement — a downward-bias incentive exists, so readers should discount it as a vendor self-report; it is not inconsistent in magnitude with the model's existing official-board readings (AA intelligence 25.9869, Code Arena 1475, Agent Arena -3.57). Xiaomi gave no DeepSWE number for mimo-v2.5 (non-Pro), so none is filled in."
-    },
-    {
-      "zh": "xAI 发布页（2026-09-21）基准表 DeepSWE v1.1 行 71.0%*，星注 high effort。同表 Grok 4.6 High 65.2 与官方榜 mini-swe-agent - grok-4-6 (high) 65.188 差 0.012，据此判定同 harness 同口径。官方榜无 grok-4.7 行，该模型此前在 DeepSWE 榜缺位。同表 Terminal-Bench 4.0 自报 38.0% 不采用——该榜已有官方行 Grok Build - Grok 4.7 (xhigh) 37.6%，官方读数优先于厂商自报；同表 Grok 4.6 TB4 20.3 与官方榜 Grok Build - Grok 4.6 (high) 20.3 完全一致，进一步佐证两表同源。",
-      "en": "The xAI release page (2026-09-21) benchmark table's DeepSWE v1.1 row shows 71.0%*, footnoted as high effort. The same table's Grok 4.6 High 65.2 differs from the official board's mini-swe-agent - grok-4-6 (high) 65.188 by 0.012 — judged same harness, same basis. The official board has no grok-4.7 row; the model was previously absent from the DeepSWE board. The same table's self-reported Terminal-Bench 4.0 38.0% is not adopted — the board already has the official row Grok Build - Grok 4.7 (xhigh) 37.6%, and official readings take precedence over vendor self-reports; the same table's Grok 4.6 TB4 20.3 matches the official board's Grok Build - Grok 4.6 (high) 20.3 exactly, further corroborating that the two tables share a source."
-    },
-    {
       "zh": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（models 榜载荷 scores.terminalbench-4-1 优先、缺失回退 terminalBench40/4.0，fraction×100）；与 tbench.ai 官方榜分开计分。",
       "en": "AA harness Terminal-Bench 4.1 (models leaderboard payload scores.terminalbench-4-1 preferred, falling back to terminalBench40/4.0; fraction × 100); scored separately from the official tbench.ai leaderboard."
     },

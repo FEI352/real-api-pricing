@@ -3,6 +3,13 @@
 本地 `AGENTS.md`（不入库）只放 Agent 工作流程；口径与规则见 [`CONVENTIONS.md`](CONVENTIONS.md)；本文件记录每条采用值的取舍（旧值 → 新值 → 依据 → 未采来源）。
 最权威的表述仍在 `scripts/build_adopted.py` 的 `decision_note` 和 `data/research/` 证据文件里；本文件是按时间的索引摘要。改数只能改 `build_adopted.py`，改完在这里同步记一笔。
 
+## 2026-12-18 · 下线 DeepSWE v1.1 榜单，重建 7 榜产品面
+
+- **下线**：DeepSWE v1.1 已过时且基准饱和，从 `config/boards.json` 移除 `deepswe_1_1`；Go 引擎（`internal/compute` 的 `BoardOrder`、`internal/query`、`internal/labels`、`internal/charts`、`internal/checks`）与 Rust 辅助引擎（`visibility.rs`、移除 `import-deepswe` 子命令与模块）同步清理；前端移除榜单标签与 DeepSWE 适配测试。
+- **数据口径**：`data/research/manifest.json` 的 `scoreFiles` 摘除 6 个纯 DeepSWE 存档（原始 JSON 留在 `data/research/` 供审计，不再参与计算）；`derived/` 重算后不再含 DeepSWE 配置、映射或分数列；`config/label-offsets.json` 与 `charts/` 中 DeepSWE 产物一并移除。
+- **守卫**：`verify_deepswe.py` 守卫替换为 `verify_deepswe_removed.py`（防回归：boards/derived/manifest/charts/site 均不得再出现 `deepswe_1_1`），总检查数保持 22；SVG 清单 28 张（7 榜 × 2 tier × 2 语言）、发布导出 147 件。
+- **README**：`README.md` / `README.zh.md` 重写为当前 7 榜（AA Intelligence v5.0.2、AA Coding Agent v2.1、TB4 4.0 官方与 TB4 4.1 AA、Code Arena、Agent Arena、OpenDesign Arena）、配额窗口、Cost-per-Task、3D 曲面、CLI/Go/Rust 工具链与最新统计。
+
 ## 2026-12-16 · DeepSeek V4.1 Flash 1214 / 1017 拆分为独立模型
 
 - **拆分**：原单一模型 `deepseek-v4.1-flash` 拆为两个 first-class 模型——`deepseek-v4.1-flash-1214`（显示 `DeepSeek V4.1 Flash 1214`，AA 1214 配置 40.6424 / TB4 53.0303 / Coding 48.9892，$0.8575/任务，207,898.9 tok/任务）与 `deepseek-v4.1-flash-1017`（显示 `DeepSeek V4.1 Flash 1017`，AA 1017 配置 32.4042 / TB4 32.3232 / Coding 36.8337≈37，$0.6021/任务，138,961.7 tok/任务）；两者均非默认隐藏（`deepseek-v4-flash` 仍维持旧代处理）。`deepseek-v4.1-flash-eco` 显示名改 `DeepSeek V4.1 Flash 1017 Eco` 并 alias 到 1017，`deepseek-v4.1-flash-fast` 显示名改 `DeepSeek V4.1 Flash 1017 Fast` 并 alias 到 1017。

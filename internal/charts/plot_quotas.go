@@ -21,7 +21,7 @@ var boardCN = map[string]string{
 	"arena_code": "CodeArena榜", "arena_agent_mode": "AgentArena榜",
 	"aa_intelligence_index": "AA智力榜", "aa_coding_agent_index": "AA编程Agent榜",
 	"open_design_arena": "OpenDesign设计榜", "terminal_bench_4": "TB4终端榜",
-	"aa_terminal_bench_4": "TB4·AA榜", "deepswe_1_1": "DeepSWE榜",
+	"aa_terminal_bench_4": "TB4·AA榜",
 }
 
 type quotaText struct {
@@ -600,7 +600,7 @@ func PlotQuotas(root string) (int, error) {
 	}
 	selections := map[string]any{}
 	for _, boardID := range []string{"aa_intelligence_index", "terminal_bench_4", "aa_terminal_bench_4", "arena_code",
-		"arena_agent_mode", "aa_coding_agent_index", "open_design_arena", "deepswe_1_1"} {
+		"arena_agent_mode", "aa_coding_agent_index", "open_design_arena"} {
 		meta := doc.Boards[boardID]
 		if meta == nil { continue }
 		selected := frontierRows(allRows, points, boardID)

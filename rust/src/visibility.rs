@@ -18,7 +18,6 @@ fn short(board: &str) -> String {
         "arena_agent_mode" => "arena-agent".to_string(),
         "aa_coding_agent_index" => "aa-coding".to_string(),
         "open_design_arena" => "open-design".to_string(),
-        "deepswe_1_1" => "deepswe".to_string(),
         other => other.chars().take(11).collect(),
     }
 }

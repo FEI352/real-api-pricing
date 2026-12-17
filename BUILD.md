@@ -26,7 +26,7 @@ CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o bin/realplan ./cmd/realplan
    × list prices × task-time/speed data into `derived/points.json`,
    `derived/benchmark-configurations.json`, `derived/benchmark-points.json`
    (plus CSV variants and `derived/list-price-divergence.json`).
-3. `plot` — pure Go SVG generation for all 32 Pareto charts and every
+3. `plot` — pure Go SVG generation for all 28 Pareto charts and every
    quota/price overview + per-board frontier chart/table, writes
    `_build/SVG坐标核对.json` and `_build/render-manifest.json`, and builds the
    interactive Plotly HTML `_build/帕累托交互图.html`.
@@ -71,7 +71,7 @@ go test ./...
 
 The native check chain (implemented in `internal/checks`) covers the former
 Python guards: i18n, benchmark configurations, AA snapshot/payload fields,
-DeepSWE, Haiku 5.5 tiers, list blended prices, scenario points, price basis,
+DeepSWE retirement, Haiku 5.5 tiers, list blended prices, scenario points, price basis,
 interactive HTML (executed under Node), fee bands, chart label wrapping, SVG
 coordinates/frontiers, front-label geometry, four-board coverage, publication
 hashes, hidden defaults, deploy asset parity, channel palette (CIEDE2000),
@@ -90,7 +90,7 @@ Optional non-pipeline helpers remain available through the Rust crate under
 `rust/` (binary `/usr/local/bin/realplan-rs`, static-pie musl build via
 `cargo build --release --target x86_64-unknown-linux-musl`): `add-score`,
 `capture-chart`, `verify-hidden-defaults`, `verify-deploy-assets`,
-`visibility-matrix`, `chart-fingerprint`, `check-gate1`, `import-deepswe`,
+`visibility-matrix`, `chart-fingerprint`, `check-gate1`,
 `readme-stats`, `source-health`, `upstream-check`, `upstream-weekly-review`,
 `aa-fetch-parse`, `aa-build-snapshot`, `assemble-logos`, `viz-extract`,
 `viz-render`, `viz-variants`, `viz-hd`, and the legacy `cli` compatibility

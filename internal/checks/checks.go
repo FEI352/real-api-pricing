@@ -54,7 +54,7 @@ var checkChain = []checkEntry{
 	{"scripts/checks/verify_i18n.py", checkI18n},
 	{"scripts/checks/verify_benchmark_configs.py", checkBenchmarkConfigs},
 	{"scripts/checks/verify_aa_snapshot.py", checkAASnapshot},
-	{"scripts/checks/verify_deepswe.py", checkDeepSWE},
+	{"scripts/checks/verify_deepswe_removed.py", checkDeepSWERemoved},
 	{"scripts/checks/verify_aa_payload_fields.py", checkAAPayloadFields},
 	{"scripts/checks/verify_haiku55_tiers.py", checkHaiku55Tiers},
 	{"scripts/checks/verify_list_blended.py", checkListBlended},
@@ -177,7 +177,7 @@ func checkBenchmarkConfigs(root string) ([]string, string, error) {
 	for _, p := range points {
 		id := sj(p["id"])
 		pointIDs[id] = p
-		for _, board := range []string{"aa_intelligence_index", "terminal_bench_4", "aa_terminal_bench_4", "arena_code", "arena_agent_mode", "aa_coding_agent_index", "open_design_arena", "deepswe_1_1"} {
+		for _, board := range []string{"aa_intelligence_index", "terminal_bench_4", "aa_terminal_bench_4", "arena_code", "arena_agent_mode", "aa_coding_agent_index", "open_design_arena"} {
 			want := byPB[id+"::"+board]
 			cnt := int(nfOr(p[board+"__configuration_count"], 0))
 			if cnt != want { probs = append(probs, fmt.Sprintf("%s %s configuration_count %d != %d", id, board, cnt, want)) }
@@ -231,36 +231,70 @@ func checkAASnapshot(root string) ([]string, string, error) {
 	return probs, fmt.Sprintf("PASS: %d AA configuration records present in raw-backed snapshots", count), nil
 }
 
-// ---- 4 DeepSWE ----
-func checkDeepSWE(root string) ([]string, string, error) {
+// ---- 4 DeepSWE removal guard ----
+func checkDeepSWERemoved(root string) ([]string, string, error) {
 	var probs []string
-	var arch map[string]any
-	if err := jsonRead(filepath.Join(root, "data/research/scores-deepswe-1.1-2026-09-12.json"), &arch); err != nil { return nil, "", err }
-	if nfOr(arch["taskCount"], 0) != 113 { probs = append(probs, "taskCount != 113") }
-	scores := sl(arch["scores"])
-	if len(scores) != 70 { probs = append(probs, fmt.Sprintf("scores=%d want 70", len(scores))) }
-	configs := map[string]bool{}
-	for _, sv := range scores {
-		row := sm(sv); sec := sm(row["secondary"])
-		cfg := sj(sec["config"]); configs[cfg] = true
-		passed, _ := nf(sec["passed"]); attempted, _ := nf(sec["attempted"])
-		score, _ := nf(row["score"])
-		if attempted == 0 || math.Abs(score-100*passed/attempted) > 1e-9 { probs = append(probs, "score != 100*passed/attempted") }
-		if nfOr(sec["ciMinus"], -1) < 0 || nfOr(sec["ciPlus"], -1) < 0 { probs = append(probs, "negative CI") }
-		if sj(sec["agentHarness"]) != "mini-swe-agent" { probs = append(probs, "unexpected harness "+sj(sec["agentHarness"])) }
+	var boardsDoc struct {
+		Boards []struct {
+			ID string `json:"id"`
+		} `json:"boards"`
 	}
-	if len(configs) != 70 { probs = append(probs, "config uniqueness mismatch") }
-	var cfgs []map[string]any
-	if err := jsonRead(filepath.Join(root, "derived/benchmark-configurations.json"), &cfgs); err == nil {
-		n, self := 0, 0
-		for _, c := range cfgs {
-			if sj(c["board"]) == "deepswe_1_1" {
-				if sr, _ := c["score_is_self_reported"].(bool); sr { self++ } else { n++ }
+	if err := jsonRead(filepath.Join(root, "config/boards.json"), &boardsDoc); err != nil { return nil, "", err }
+	for _, b := range boardsDoc.Boards {
+		if b.ID == "deepswe_1_1" { probs = append(probs, "config/boards.json still declares deepswe_1_1") }
+	}
+	var ptsDoc struct {
+		Boards map[string]any   `json:"boards"`
+		Points []map[string]any `json:"points"`
+	}
+	if err := jsonRead(filepath.Join(root, "derived/points.json"), &ptsDoc); err != nil { return nil, "", err }
+	if _, ok := ptsDoc.Boards["deepswe_1_1"]; ok { probs = append(probs, "derived/points.json still exposes deepswe_1_1 board") }
+	for _, p := range ptsDoc.Points {
+		for k := range p {
+			if strings.HasPrefix(k, "deepswe_1_1__") {
+				probs = append(probs, "derived point still carries DeepSWE columns: "+sj(p["id"]))
+				break
 			}
 		}
-		if n != len(scores) || n+self != 76 { probs = append(probs, fmt.Sprintf("deepswe configs=%d self=%d", n, self)) }
 	}
-	return probs, "PASS: DeepSWE attempt rates, intervals, effort levels, costs and vendor provenance", nil
+	var cfgs []map[string]any
+	if err := jsonRead(filepath.Join(root, "derived/benchmark-configurations.json"), &cfgs); err != nil { return nil, "", err }
+	for _, c := range cfgs {
+		if sj(c["board"]) == "deepswe_1_1" {
+			probs = append(probs, "derived benchmark configurations still reference deepswe_1_1")
+			break
+		}
+	}
+	var links []map[string]any
+	if err := jsonRead(filepath.Join(root, "derived/benchmark-points.json"), &links); err != nil { return nil, "", err }
+	for _, l := range links {
+		if sj(l["board"]) == "deepswe_1_1" {
+			probs = append(probs, "derived benchmark mappings still reference deepswe_1_1")
+			break
+		}
+	}
+	var man struct{ ScoreFiles []string `json:"scoreFiles"` }
+	if err := jsonRead(filepath.Join(root, "data/research/manifest.json"), &man); err != nil { return nil, "", err }
+	for _, f := range man.ScoreFiles {
+		if strings.Contains(strings.ToLower(f), "deepswe") {
+			probs = append(probs, "manifest scoreFiles still activates "+f)
+		}
+	}
+	filepath.Walk(filepath.Join(root, "charts"), func(path string, info os.FileInfo, err error) error {
+		if err != nil || info.IsDir() { return nil }
+		if strings.Contains(strings.ToLower(info.Name()), "deepswe") {
+			probs = append(probs, "stray DeepSWE chart artifact "+strings.TrimPrefix(path, root+"/"))
+		}
+		return nil
+	})
+	sitePath := filepath.Join(root, "web/public/data/site.json")
+	if _, err := os.Stat(sitePath); err == nil {
+		var site struct{ Boards map[string]any `json:"boards"` }
+		if err := jsonRead(sitePath, &site); err == nil {
+			if _, ok := site.Boards["deepswe_1_1"]; ok { probs = append(probs, "site.json still exposes deepswe_1_1") }
+		}
+	}
+	return probs, "PASS: DeepSWE v1.1 retired from boards, derived data, manifest, charts and site snapshot", nil
 }
 
 // ---- 5 AA payload fields ----
@@ -410,7 +444,7 @@ func checkScenarioPoints(root string) ([]string, string, error) {
 	var probs []string
 	var doc struct{ Points []map[string]any `json:"points"`; Boards map[string]any `json:"boards"` }
 	if err := jsonRead(filepath.Join(root, "derived/points.json"), &doc); err != nil { return nil, "", err }
-	boards := []string{"aa_intelligence_index", "terminal_bench_4", "aa_terminal_bench_4", "arena_code", "arena_agent_mode", "aa_coding_agent_index", "open_design_arena", "deepswe_1_1"}
+	boards := []string{"aa_intelligence_index", "terminal_bench_4", "aa_terminal_bench_4", "arena_code", "arena_agent_mode", "aa_coding_agent_index", "open_design_arena"}
 	scenario := map[string]bool{"claude_pro_over100k": true, "claude_pro_mix5050": true, "claude_max_20x_over100k": true, "claude_max_20x_mix5050": true}
 	taskCost := func(p map[string]any, board string) (float64, bool) {
 		cost, okC := nf(p[board+"__mean_cost_usd_per_task"])
@@ -462,7 +496,7 @@ func checkScenarioPoints(root string) ([]string, string, error) {
 			if !dom { probs = append(probs, fmt.Sprintf("scenario point %s has no same-model cheaper dominator on %s", id, b)) }
 		}
 	}
-	return probs, fmt.Sprintf("PASS: %d scenario points stay off all 8 board cost frontiers and are dominated", len(scenPoints)), nil
+	return probs, fmt.Sprintf("PASS: %d scenario points stay off all %d board cost frontiers and are dominated", len(scenPoints), len(boards)), nil
 }
 
 // ---- 9 price basis ----
@@ -606,7 +640,7 @@ func checkSVG(root string) ([]string, string, error) {
 		if _, isDep := depDoc.Models[sj(p["model"])]; isDep { continue }
 		points = append(points, p)
 	}
-	if len(charts) != 32 { probs = append(probs, fmt.Sprintf("SVG manifest entries=%d want 32", len(charts))) }
+	if len(charts) != 28 { probs = append(probs, fmt.Sprintf("SVG manifest entries=%d want 28", len(charts))) }
 	for _, ch := range charts {
 		key := ch.Board + "__score"
 		if len(ch.Bounds) != 4 { probs = append(probs, ch.Stem+": bad bounds"); continue }
@@ -721,8 +755,8 @@ func checkFourBoards(root string) ([]string, string, error) {
 	if err := jsonRead(filepath.Join(root, "derived/points.json"), &pdoc); err != nil { return nil, "", err }
 	var manifest []svgManifest
 	if err := jsonRead(filepath.Join(root, "_build/SVG坐标核对.json"), &manifest); err != nil { return []string{"missing SVG manifest"}, "", nil }
-	if len(manifest) != 32 { probs = append(probs, fmt.Sprintf("manifest len=%d want 32", len(manifest))) }
-	boardIDs := []string{"aa_intelligence_index", "terminal_bench_4", "aa_terminal_bench_4", "arena_code", "arena_agent_mode", "aa_coding_agent_index", "open_design_arena", "deepswe_1_1"}
+	if len(manifest) != 28 { probs = append(probs, fmt.Sprintf("manifest len=%d want 28", len(manifest))) }
+	boardIDs := []string{"aa_intelligence_index", "terminal_bench_4", "aa_terminal_bench_4", "arena_code", "arena_agent_mode", "aa_coding_agent_index", "open_design_arena"}
 	for _, b := range boardIDs {
 		if pdoc.Boards[b] == nil { probs = append(probs, "missing board "+b) }
 	}
@@ -775,7 +809,7 @@ func checkFourBoards(root string) ([]string, string, error) {
 		for _, b := range boardIDs { if !strings.Contains(hs, `"`+b+`"`) { probs = append(probs, "interactive html missing "+b) } }
 		if !strings.Contains(hs, `<option value="all">全部配置`) { probs = append(probs, "interactive html missing all-config option") }
 	}
-	return probs, fmt.Sprintf("PASS: 8 boards, %d SVG/PNG pairs, English text, frontier selections and interactive HTML verified", len(manifest)), nil
+	return probs, fmt.Sprintf("PASS: %d boards, %d SVG/PNG pairs, English text, frontier selections and interactive HTML verified", len(boardIDs), len(manifest)), nil
 }
 
 // ---- 17 publication ----
@@ -793,7 +827,7 @@ func checkPublication(root string) ([]string, string, error) {
 	if err != nil { return []string{"missing _build/published-charts.json (run realplan publish)"}, "", nil }
 	var exported []string
 	_ = json.Unmarshal(b, &exported)
-	if len(exported) != 163 { probs = append(probs, fmt.Sprintf("exported files=%d want 163", len(exported))) }
+	if len(exported) != 147 { probs = append(probs, fmt.Sprintf("exported files=%d want 147", len(exported))) }
 	destSet := map[string]bool{}
 	svgSet := map[string]bool{}
 	for _, rel := range exported {
@@ -854,7 +888,7 @@ func checkPublication(root string) ([]string, string, error) {
 	for _, doc := range []string{"README.md", "README.zh.md"} {
 		bb, _ := os.ReadFile(filepath.Join(root, doc))
 		pics := regexp.MustCompile(`!\[[^\]]*\]\(([^)]+)\)`).FindAllStringSubmatch(string(bb), -1)
-		if len(pics) != 12 { probs = append(probs, fmt.Sprintf("%s images=%d want 12", doc, len(pics))) }
+		if len(pics) != 3 { probs = append(probs, fmt.Sprintf("%s images=%d want 3", doc, len(pics))) }
 	}
 	return probs, fmt.Sprintf("PASS: %d adopted rows, %d exported files, bilingual links and English outputs verified", len(rows), len(exported)), nil
 }

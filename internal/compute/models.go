@@ -51,7 +51,7 @@ type BoardsConfig struct {
 // BoardOrder is the canonical board ordering used by compute/charts.
 var BoardOrder = []string{
 	"aa_intelligence_index", "terminal_bench_4", "aa_terminal_bench_4", "arena_code",
-	"arena_agent_mode", "aa_coding_agent_index", "open_design_arena", "deepswe_1_1",
+	"arena_agent_mode", "aa_coding_agent_index", "open_design_arena",
 }
 
 var boardSet = func() map[string]bool {
@@ -139,7 +139,7 @@ func (m *Models) displayOf(model string) string {
 func (m *Models) aliasFor(served, board string) string {
 	switch board {
 	case "aa_intelligence_index", "terminal_bench_4", "aa_terminal_bench_4", "arena_code",
-		"arena_agent_mode", "aa_coding_agent_index", "open_design_arena", "deepswe_1_1":
+		"arena_agent_mode", "aa_coding_agent_index", "open_design_arena":
 		if a, ok := m.ServedModelAliases[served]; ok {
 			return a
 		}
@@ -150,7 +150,7 @@ func (m *Models) aliasFor(served, board string) string {
 func isAgentBoard(board string) bool {
 	switch board {
 	case "arena_code", "arena_agent_mode", "aa_coding_agent_index", "open_design_arena",
-		"terminal_bench_4", "aa_terminal_bench_4", "deepswe_1_1":
+		"terminal_bench_4", "aa_terminal_bench_4":
 		return true
 	}
 	return false

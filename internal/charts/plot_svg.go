@@ -29,7 +29,6 @@ var svgBoards = map[string][2]string{
 	"open_design_arena":      {"OpenDesign设计榜", "OpenDesign Arena"},
 	"terminal_bench_4":       {"TB4终端榜", "Terminal-Bench 4.0"},
 	"aa_terminal_bench_4":    {"TB4·AA榜", "TB4 (AA)"},
-	"deepswe_1_1":            {"DeepSWE榜", "DeepSWE v1.1"},
 }
 
 // order matches plot_svg.py COLORS palette order
@@ -317,7 +316,6 @@ func (c *svgCtx) labelPosition(model, board string, x, y float64, tier string) (
 		if board == "aa_intelligence_index" { return off(-30, 20, "end") }
 		if board == "arena_code" { return off(28, -47, "start") }
 	case "mimo-v2.6-flash":
-		if board == "deepswe_1_1" { return off(112, 159, "end") }
 		if board == "aa_intelligence_index" && tier == "full" { return off(10, 0, "start") }
 		if board == "aa_terminal_bench_4" && tier == "full" { return off(-168, -236, "end") }
 		if board == "open_design_arena" && tier == "full" { return off(-40, -40, "end") }
@@ -365,7 +363,6 @@ func (c *svgCtx) labelPosition(model, board string, x, y float64, tier string) (
 			if tier == "full" { return off(-20, 25, "end") }
 			return off(10, -50, "start")
 		}
-		if model == "deepseek-v4.1-flash-1017" && board == "deepswe_1_1" { return off(-24, -52, "end") }
 		if model == "deepseek-v4.1-flash-1017" && board == "terminal_bench_4" { return off(-141, 21, "end") }
 		if model == "deepseek-v4.1-flash-1017" && board == "arena_agent_mode" && tier == "full" { return off(0, -170, "middle") }
 		if model == "deepseek-v4.1-flash-1017" && board == "arena_code" && tier == "full" { return off(0, -160, "middle") }
@@ -766,7 +763,7 @@ func (c *svgCtx) draw(board string, meta map[string]any, points []map[string]any
 	if board == "open_design_arena" {
 		noteEn = "OpenDesign Harness reference; product/quota alignment unverified, not channel measurements."
 		noteZh = "OpenDesign Harness 配置参考；产品/额度实测配置未对齐，不代表各渠道的实测成绩。"
-	} else if board == "aa_coding_agent_index" || board == "terminal_bench_4" || board == "aa_terminal_bench_4" || board == "deepswe_1_1" {
+	} else if board == "aa_coding_agent_index" || board == "terminal_bench_4" || board == "aa_terminal_bench_4" {
 		noteEn = "Highest archived configuration reference; harness and effort shown. Product/quota alignment unverified, not channel measurements."
 		noteZh = "最高存档配置参考；标注harness与effort。产品/额度实测配置未对齐，不代表各渠道的实测成绩。"
 	}
@@ -818,7 +815,7 @@ func (c *svgCtx) draw(board string, meta map[string]any, points []map[string]any
 		Coordinates: coords, Frontier: frontOut}, nil
 }
 
-// PlotSVG generates all 32 Pareto SVGs and _build/SVG坐标核对.json.
+// PlotSVG generates all 28 Pareto SVGs and _build/SVG坐标核对.json.
 func PlotSVG(root string) (int, error) {
 	theme, err := LoadTheme(root)
 	if err != nil { return 0, err }
@@ -842,7 +839,7 @@ func PlotSVG(root string) (int, error) {
 	// board iteration order from points.json object (json decode into map loses order);
 	// use canonical BoardOrder list from compute order matching data["boards"] insertion.
 	boardOrder := []string{"aa_intelligence_index", "terminal_bench_4", "aa_terminal_bench_4", "arena_code",
-		"arena_agent_mode", "aa_coding_agent_index", "open_design_arena", "deepswe_1_1"}
+		"arena_agent_mode", "aa_coding_agent_index", "open_design_arena"}
 	var results []svgChartResult
 	for _, board := range boardOrder {
 		meta := doc.Boards[board]

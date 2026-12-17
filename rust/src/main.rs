@@ -4,7 +4,6 @@ mod capture;
 mod cli_compat;
 mod fingerprint;
 mod gate1;
-mod import_deepswe;
 mod readme_stats;
 mod source_health;
 mod upstream;
@@ -110,14 +109,6 @@ enum Commands {
         snapshot: Option<String>,
         #[arg(long = "json")]
         json_out: Option<String>,
-    },
-    /// Import saved official DeepSWE v1.1 leaderboard JSON
-    ImportDeepswe {
-        input: String,
-        #[arg(long)]
-        date: String,
-        #[arg(long)]
-        output: String,
     },
     /// Sync <!-- stat:NAME --> markers in README files
     ReadmeStats {
@@ -312,9 +303,6 @@ fn main() -> ExitCode {
             snapshot.as_deref(),
             json_out.as_deref(),
         ),
-        Commands::ImportDeepswe { input, date, output } => {
-            import_deepswe::cmd_import_deepswe(Path::new(&input), &date, Path::new(&output))
-        }
         Commands::ReadmeStats { check } => readme_stats::cmd_readme_stats(repo, check),
         Commands::SourceHealth {
             timeout,

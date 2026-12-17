@@ -13,7 +13,7 @@ func TestPlotSVGParityAndOverlap(t *testing.T) {
 	root, _ := filepath.Abs(filepath.Join("..", ".."))
 	n, err := PlotSVG(root)
 	if err != nil { t.Fatal(err) }
-	if n != 32 { t.Fatalf("charts = %d", n) }
+	if n != 28 { t.Fatalf("charts = %d", n) }
 	var results []svgChartResult
 	b, _ := os.ReadFile(filepath.Join(root, "_build", "SVG坐标核对.json"))
 	if err := json.Unmarshal(b, &results); err != nil { t.Fatal(err) }

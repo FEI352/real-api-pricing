@@ -2,130 +2,112 @@
 
 # Real API Pricing
 
-**[Live interactive site → https://real-plan.fja.su/](https://real-plan.fja.su/)** — English / 中文, no sign-up, open data and methodology.
+**[Live dashboard → https://real-plan.fja.su/](https://real-plan.fja.su/)** — English / 中文 · no sign-up · open data, open methodology.
 
-AI coding subscriptions sell a monthly fee, not a per-token price. This project works out what each plan actually costs per million tokens, then plots that price against public leaderboard scores to show which plans give the most capability for the money.
+AI coding plans sell a monthly subscription, not a per-token price. This project converts every plan into a real USD-per-million-token price — **monthly fee ÷ usable monthly tokens** — and plots it against seven independent leaderboards.
 
-**Real price = monthly fee ÷ tokens you can actually use in a month.**
+Snapshot <!-- stat:snapshot -->2026-12-18<!-- /stat --> · <!-- stat:points_total -->493<!-- /stat --> plan × model points · 7 leaderboards.
 
-The [interactive web UI](https://real-plan.fja.su/) (English / 中文) lets you pick models, filter channels, and compare prices and allowances.
+![Real price vs. AA Intelligence Index Pareto frontier](charts/en/pareto/pareto-aa-intelligence.svg)
 
-![Real price vs. AA Intelligence Index, Pareto frontier](charts/en/pareto/pareto-aa-intelligence.svg)
+## At a glance
 
-**How to read the charts**
+| Metric | Value |
+|---|---:|
+| Plan × model points | <!-- stat:points_total -->493<!-- /stat --> |
+| Subscriptions with a monthly allowance | <!-- stat:points_allowance -->458<!-- /stat --> |
+| Permanent unmetered (≈$0) | <!-- stat:points_unmetered -->1<!-- /stat --> |
+| Metered APIs at list price | <!-- stat:points_metered -->34<!-- /stat --> |
+| Archived benchmark configurations | <!-- stat:configs_total -->508<!-- /stat --> |
+| Explicit plan ↔ configuration mappings | <!-- stat:refs_total -->3492<!-- /stat --> |
+| Active leaderboards | 7 |
 
-- Each point is one plan × the model it serves. X is the real price in USD per million tokens on a log scale, cheaper to the right. Y is that leaderboard's score.
+- **Real price, not sticker price.** A price floor at saturated use; every token — input, output, cache reads and writes — counts.
+- **Measured when possible, converted when needed.** Dashboard back-calculations, controlled saturation runs, usage logs and official token tables come first; dollar pools use one documented comparison workload.
+- **Quota windows.** `5h / 7d / 1m` caps on shared pools are shown per point (e.g. OpenCode Go, Command Code GOAT, OpenKodo) and are never added to the monthly allowance.
+- **Cost per task.** The site's real price × Artificial Analysis's benchmark cost per task ÷ benchmark list price — what a task actually costs on that plan, not raw AA API pricing.
+- **Task time and 3D terrain.** p50 latency + output tokens ÷ p50 throughput, plus an interactive 3D model × plan × score surface in the dashboard.
+- **Every layer is traceable.** Confidence, data date, source, decision note and dated evidence are attached to every adopted row; hidden reference rows remain in the export.
+
+## How to read the charts
+
+- Each point is one plan × the model it serves. X is real USD per million tokens on a log scale, cheaper to the right. Y is the selected leaderboard's score.
 - Filled squares are subscriptions; hollow diamonds are metered APIs at list price. Both compete on the same frontier.
-- The black line is the Pareto frontier: for every point on it, no other point is both cheaper and higher-scoring.
-- Subscription prices assume you use the whole allowance. Use half of it and your real price doubles.
-
-Snapshot: <!-- stat:snapshot -->2026-12-16<!-- /stat --> · <!-- stat:points_total -->506<!-- /stat --> plan × model points · [all charts, SVG / PNG, both languages](charts/README.md)
+- The black line is the Pareto frontier of the current selection: no point is both cheaper and higher-scoring.
+- Prices assume the whole allowance is used. Use half of it and your real price doubles.
+- Static charts use each model's highest archived configuration. The interactive dashboard switches between all archived configurations, harnesses and reasoning efforts.
+- Harness, effort, service mode, score intervals and `[AA estimate]` / `[self-reported]` labels are preserved in the data and on hover.
 
 ## Query from the terminal
 
-The TypeScript CLI queries the website's current dataset and separates model,
-company, channel and plan. It automatically falls back to cached or bundled
-data when offline. Requires Node.js 22.12+. Build from this repository:
+### TypeScript CLI — `rap`
+
+Queries the live dataset and automatically falls back to a validated cache or bundled snapshot when offline. Requires Node.js 22.12+.
 
 ```sh
 npm --prefix cli ci
 npm --prefix cli run build
 node cli/dist/main.js price --company Anthropic
 node cli/dist/main.js allowance --company Anthropic --fee-band 0-30
+node cli/dist/main.js query --board aa_intelligence_index --frontier --format json
 ```
 
-JSON/CSV exports, filtering, evidence and comparisons are available. See the
-[CLI README](cli/README.md) for installation and the
-[command reference](docs/cli-command-reference.md) for output examples.
-Version 0.2.0 is available from this checkout. After the maintainer publishes
-the npm package, install it with `npm install -g real-api-pricing`.
+Models, companies, channels and plans are separate columns; JSON and CSV exports, evidence, configuration details and comparisons are available. See the [CLI README](cli/README.md) and the [command reference](docs/cli-command-reference.md). Coding agents can load the [Real Model Price skill](.agents/skills/real-model-price/SKILL.md).
 
-For coding agents, the [Real Model Price skill](.agents/skills/real-model-price/SKILL.md)
-guides price, allowance and plan comparisons with this CLI. In Codex, invoke
-`$real-model-price` from a session that loads the repository's skills.
+### Go engine and Rust helpers — `realplan` / `realplan-rs`
 
-## How the numbers are made
+```sh
+CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o bin/realplan ./cmd/realplan
+./bin/realplan query claude-opus-5.5
+./bin/realplan update   # compute → charts → web build → atomic deploy → 22 guards
+```
 
-- **Monthly allowance.** Tokens per month at saturated use. A month is four weeks unless the vendor defines its own monthly pool (Kimi's is 5× the weekly pool). Input, output and cache tokens all count.
-- **Measured when possible.** The best evidence is a direct measurement: tokens used against the change in the dashboard's quota percentage, local usage logs, controlled saturation runs, or an official absolute-token table. Samples that include a token breakdown are converted to dollar worth at public list prices and then to the channel's workload tier; samples without a breakdown and official token tables use raw totals as-is and are flagged "not workload-normalized" on the site.
-- **Converted when necessary.** Dollar or credit pools, and API list prices, are turned into tokens with one standard workload: 97% cache reads, 2.5% fresh input, 0.5% output. This is a comparison convention, not a claim about anyone's real usage. Anthropic models price the fresh-input share at the cache-write rate, and StepFun and Google use a low-cache variant. See [CONVENTIONS.md](CONVENTIONS.md).
-- **Off-peak pricing** (GLM, DeepSeek, MiMo) is shown as separate scenario points, not averaged.
-- **Confidence.** Every row is rated high, medium or low. High means a dashboard back-calculation, a controlled test or an official table. Medium means an official multiplier applied to a high-confidence anchor, or several consistent independent sources. Low means a single report or a cross-plan assumption. Derived values are never presented as measurements.
-- **One plan, several models.** Each model on a plan gets its own point. Those allowances are alternatives and do not add up.
-- **Scores** are copied from each leaderboard and never mixed across boards. Static charts use each model's highest archived configuration.
-- **Free without a meter.** A model a plan permanently doesn't meter is drawn at ≈$0 on a dedicated slot at the right edge. There is <!-- stat:points_unmetered -->1<!-- /stat --> such point at the moment: SWE-2 in Devin Desktop and CLI on Devin Pro, a permanent Teams/Pro/Max benefit confirmed by Cognition.
+`realplan` (Go) is the compute, chart, publish, check and deploy engine. `realplan-rs` (Rust) supplies guards and maintenance commands: `visibility-matrix`, `verify-hidden-defaults`, `verify-deploy-assets`, `chart-fingerprint`, `readme-stats`, `add-score`, `capture-chart` and more. The whole repository runs without Python — Go, Rust and Node only. Build steps are in [BUILD.md](BUILD.md).
 
-Every adopted value, its evidence and the reason for the choice: [DECISIONS.md](DECISIONS.md) and the `decision_note` column of [adopted.csv](data/adopted.csv).
+## Methodology
 
-## Pareto charts by leaderboard
+- **Monthly allowance.** Tokens per month at saturated use. A month is four weeks unless the vendor defines its own monthly pool (Kimi's is 5× the weekly pool; Droid's month is 2× its weekly allowance). Input, output and cache tokens all count.
+- **Quota windows.** Per-model `5h`, `7d` and `1m` caps sit on top of a shared monthly pool. They are displayed next to each point for planning; the monthly allowance stays the pool total and windows are never summed.
+- **Measured first.** The strongest evidence is a direct measurement: tokens used against the change in a dashboard quota percentage, local usage logs, controlled saturation runs, or an official absolute-token table. Samples with a token breakdown are converted to list worth and then to the channel's workload tier; raw totals without a breakdown keep their totals and are flagged as not workload-normalized.
+- **Converted when necessary.** Dollar or credit pools and metered API prices use one comparison workload: 97% cache reads, 2.5% fresh input, 0.5% output. Anthropic models price the fresh-input share at the 5-minute cache-write rate; Google and StepFun use a low-cache variant (85% / 14.5% / 0.5%). This is a convention, not a claim about anyone's real usage.
+- **Off-peak pricing** (GLM, DeepSeek, MiMo) appears as separate scenario points, never averaged.
+- **Confidence.** High means a dashboard back-calculation, controlled test or official table; medium means an official multiplier on a strong anchor or multiple consistent sources; low means a single report or cross-plan assumption. Derived values are never presented as measurements.
+- **One plan, several models.** Every served model gets its own point; those allowances are alternatives and do not add up.
+- **Cost per task.** `real_usd_per_mtok × AA cost_per_task ÷ benchmark_list_price`. When a list price is missing, the documented median-task-token fallback applies; raw AA API cost is never presented as subscription cost.
+- **Scores** come from each leaderboard and are never mixed across boards. Missing stays missing.
+- **Permanent unmetered.** A model a plan does not meter is drawn at ≈$0 on a dedicated slot at the right edge. Currently <!-- stat:points_unmetered -->1<!-- /stat --> such point: SWE-2 in Devin Desktop and CLI on Devin Pro, a permanent Teams/Pro/Max benefit confirmed by Cognition.
 
-Each leaderboard gets its own chart, with its own scores and snapshot date. A model missing from a board is left off that chart but stays in the price and allowance data.
+Every adopted value, its evidence and the reason for the choice: [DECISIONS.md](DECISIONS.md), [CONVENTIONS.md](CONVENTIONS.md) and the `decision_note` column of [adopted.csv](data/adopted.csv).
 
-### AA Intelligence
+## Leaderboards
 
-[SVG](charts/en/pareto/pareto-aa-intelligence.svg) · [PNG](charts/en/pareto/pareto-aa-intelligence.png) · [中文 SVG](charts/zh/pareto/帕累托_AA智力榜.svg) · [中文 PNG](charts/zh/pareto/帕累托_AA智力榜.png) · chart shown at the top
+Seven active boards, each with its own snapshot, metric and source — never merged or rescaled.
 
-Artificial Analysis Intelligence Index v4.3. Scores are not comparable with earlier index versions: a lower number after the version change does not mean a model got worse. Rows marked [AA estimate] are Artificial Analysis's own estimates.
+| Board | Metric | Snapshot | Links |
+|---|---|---|---|
+| Artificial Analysis Intelligence Index v5.0.2 | Intelligence Index | 2026-12-18 | [SVG](charts/en/pareto/pareto-aa-intelligence.svg) · [PNG](charts/en/pareto/pareto-aa-intelligence.png) · [中文](charts/zh/pareto/帕累托_AA智力榜.svg) |
+| Artificial Analysis Coding Agent Index v2.1 | Coding Agent Index | 2026-12-18 | [SVG](charts/en/pareto/pareto-aa-coding-agent.svg) · [PNG](charts/en/pareto/pareto-aa-coding-agent.png) · [中文](charts/zh/pareto/帕累托_AA编程Agent榜.svg) |
+| Code Arena \| WebDev Overall | Arena Score | 2026-10-19 | [SVG](charts/en/pareto/pareto-code-arena.svg) · [PNG](charts/en/pareto/pareto-code-arena.png) · [中文](charts/zh/pareto/帕累托_CodeArena榜.svg) |
+| Agent Arena · Overall | Net Improvement % | 2026-11-12 | [SVG](charts/en/pareto/pareto-agent-arena.svg) · [PNG](charts/en/pareto/pareto-agent-arena.png) · [中文](charts/zh/pareto/帕累托_AgentArena榜.svg) |
+| OpenDesign Arena · Quality ranking | Average task score | 2026-10-01 | [SVG](charts/en/pareto/pareto-open-design-arena.svg) · [PNG](charts/en/pareto/pareto-open-design-arena.png) · [中文](charts/zh/pareto/帕累托_OpenDesign设计榜.svg) |
+| Terminal-Bench 4.0 (official) | Resolution Rate % | 2026-10-06 | [SVG](charts/en/pareto/pareto-terminal-bench-4.svg) · [PNG](charts/en/pareto/pareto-terminal-bench-4.png) · [中文](charts/zh/pareto/帕累托_TB4终端榜.svg) |
+| Terminal-Bench 4.1 (AA) | Resolution Rate % | 2026-12-18 | [SVG](charts/en/pareto/pareto-aa-terminal-bench-4.svg) · [PNG](charts/en/pareto/pareto-aa-terminal-bench-4.png) · [中文](charts/zh/pareto/帕累托_TB4·AA榜.svg) |
 
-### AA Coding Agent
+- **AA Intelligence v5.0.2** — Artificial Analysis Intelligence Index. Scores are not comparable across index versions: a lower number after a version change does not mean a model got worse. Rows marked `[AA estimate]` are Artificial Analysis's own estimates.
+- **AA Coding Agent v2.1** — each score belongs to a tested harness × model × effort configuration. Higher effort does not change price per token, but it can change how many tokens a task uses.
+- **Code Arena** — WebDev Overall arena score; it measures web-app building, not general coding ability.
+- **Agent Arena** — Overall ranking and net improvement across agent tasks.
+- **OpenDesign Arena** — 0–100 average task score (requirements 30 + design quality 70); the cost/speed-weighted recommendation score is not used. All <!-- stat:configs_mapped_open_design_arena -->16<!-- /stat --> archived configurations map to adopted points.
+- **Terminal-Bench 4.0 (official)** — the official 66-task leaderboard hosted by Stanford, Harbor and the Laude Institute, with all <!-- stat:configs_terminal_bench_4 -->38<!-- /stat --> published configurations. Vendor-reported scores for models the official board does not list are added and labelled `[self-reported]`.
+- **Terminal-Bench 4.1 (AA)** — Artificial Analysis's independent harness on the 66-task Terminal-Bench family. Not interchangeable with the official board: on matched configurations the gap can be large, so the two boards are scored separately.
 
-[SVG](charts/en/pareto/pareto-aa-coding-agent.svg) · [PNG](charts/en/pareto/pareto-aa-coding-agent.png) · [中文 SVG](charts/zh/pareto/帕累托_AA编程Agent榜.svg) · [中文 PNG](charts/zh/pareto/帕累托_AA编程Agent榜.png)
+[All charts — SVG / PNG, both languages](charts/README.md) · [All-configuration interactive HTML](charts/zh/pareto/帕累托交互图.html) (download and open locally; Plotly needs network access).
 
-![AA Coding Agent](charts/en/pareto/pareto-aa-coding-agent.svg)
-
-Coding Agent Index v1.5. Each score belongs to a tested harness × model × effort configuration. Higher effort doesn't change the price per token, but it can change how many tokens a task uses.
-
-### Code Arena
-
-[SVG](charts/en/pareto/pareto-code-arena.svg) · [PNG](charts/en/pareto/pareto-code-arena.png) · [中文 SVG](charts/zh/pareto/帕累托_CodeArena榜.svg) · [中文 PNG](charts/zh/pareto/帕累托_CodeArena榜.png)
-
-![Code Arena](charts/en/pareto/pareto-code-arena.svg)
-
-The WebDev Overall Arena Score. It measures web-app building, not general coding ability.
-
-### Agent Arena
-
-[SVG](charts/en/pareto/pareto-agent-arena.svg) · [PNG](charts/en/pareto/pareto-agent-arena.png) · [中文 SVG](charts/zh/pareto/帕累托_AgentArena榜.svg) · [中文 PNG](charts/zh/pareto/帕累托_AgentArena榜.png)
-
-![Agent Arena](charts/en/pareto/pareto-agent-arena.svg)
-
-### OpenDesign Arena
-
-[SVG](charts/en/pareto/pareto-open-design-arena.svg) · [PNG](charts/en/pareto/pareto-open-design-arena.png) · [中文 SVG](charts/zh/pareto/帕累托_OpenDesign设计榜.svg) · [中文 PNG](charts/zh/pareto/帕累托_OpenDesign设计榜.png)
-
-![OpenDesign Arena](charts/en/pareto/pareto-open-design-arena.svg)
-
-The 0–100 average task score: requirements 30 + design quality 70. OpenDesign's cost- and speed-weighted recommendation score is not used. All <!-- stat:configs_mapped_open_design_arena -->16<!-- /stat --> archived models map to adopted points.
-
-### Terminal-Bench 4.0
-
-[SVG](charts/en/pareto/pareto-terminal-bench-4.svg) · [PNG](charts/en/pareto/pareto-terminal-bench-4.png) · [中文 SVG](charts/zh/pareto/帕累托_TB4终端榜.svg) · [中文 PNG](charts/zh/pareto/帕累托_TB4终端榜.png)
-
-![Terminal-Bench 4.0](charts/en/pareto/pareto-terminal-bench-4.svg)
-
-The official 66-task leaderboard hosted by Stanford, Harbor and the Laude Institute (snapshot 2026-09-03), with all <!-- stat:configs_terminal_bench_4 -->38<!-- /stat --> published configurations. Vendor-reported scores for models the official board doesn't list are added and labelled [self-reported], for example SWE-2 · Devin Pro at 27.3% from Cognition's launch post.
-
-### Terminal-Bench 4.0 (AA)
-
-[SVG](charts/en/pareto/pareto-aa-terminal-bench-4.svg) · [PNG](charts/en/pareto/pareto-aa-terminal-bench-4.png) · [中文 SVG](charts/zh/pareto/帕累托_TB4·AA榜.svg) · [中文 PNG](charts/zh/pareto/帕累托_TB4·AA榜.png)
-
-![Terminal-Bench 4.0 (AA)](charts/en/pareto/pareto-aa-terminal-bench-4.svg)
-
-The same 66 tasks run by Artificial Analysis on its own harness (snapshot 2026-09-23). The two Terminal-Bench boards are not interchangeable. On matched configurations the median gap is about 2.6 points, but it can be much larger: Grok 4.7 xhigh scores 37.58 on the official board and 25.76 here.
-
-### DeepSWE v1.1
-
-[SVG](charts/en/pareto/pareto-deepswe-1-1.svg) · [PNG](charts/en/pareto/pareto-deepswe-1-1.png) · [中文 SVG](charts/zh/pareto/帕累托_DeepSWE榜.svg) · [中文 PNG](charts/zh/pareto/帕累托_DeepSWE榜.png)
-
-![DeepSWE v1.1](charts/en/pareto/pareto-deepswe-1-1.svg)
-
-Pass@1 on 113 tasks, official rows run on mini-swe-agent (snapshot 2026-09-03). Vendor-reported scores are added as supplements and labelled [self-reported].
-
-## Real price and monthly allowance, all plans
+## Real price and monthly allowance overview
 
 ### Real price
 
-All <!-- stat:points_priced -->505<!-- /stat --> priced subscription and API points on one $/MTok scale.
+All <!-- stat:points_priced -->492<!-- /stat --> priced subscription and API points on one $/MTok scale.
 
 [SVG](charts/en/overview/real-price-overview.svg) · [PNG](charts/en/overview/real-price-overview.png) · [Table](charts/en/overview/real-price-overview-table.txt) · [中文 SVG](charts/zh/overview/单价总览.svg) · [中文 PNG](charts/zh/overview/单价总览.png) · [中文表](charts/zh/overview/单价总览表.txt)
 
@@ -133,19 +115,17 @@ All <!-- stat:points_priced -->505<!-- /stat --> priced subscription and API poi
 
 ### Monthly allowance
 
-The <!-- stat:points_allowance -->474<!-- /stat --> subscription points with a monthly allowance, split into three bands by monthly fee in USD. Each band is ranked on its own. The undivided chart and a hybrid-scale view are in the [chart index](charts/README.md).
+The <!-- stat:points_allowance -->458<!-- /stat --> subscription points with a monthly allowance, split into three bands by monthly fee in USD. Each band is ranked on its own. The undivided and hybrid-scale charts are in the [chart index](charts/README.md).
 
 **$0–30** · [SVG](charts/en/overview/monthly-allowance-overview-fee-0-30-usd.svg) · [PNG](charts/en/overview/monthly-allowance-overview-fee-0-30-usd.png) · [Table](charts/en/overview/monthly-allowance-overview-fee-0-30-usd-table.txt) · [中文 SVG](charts/zh/overview/额度总览_月费0-30美元.svg) · [中文 PNG](charts/zh/overview/额度总览_月费0-30美元.png) · [中文表](charts/zh/overview/额度总览表_月费0-30美元.txt)
 
-![Monthly allowance, $0–30](charts/en/overview/monthly-allowance-overview-fee-0-30-usd.svg)
+![Monthly allowance $0–30](charts/en/overview/monthly-allowance-overview-fee-0-30-usd.svg)
 
-**Over $30, up to $100** · [SVG](charts/en/overview/monthly-allowance-overview-fee-30-100-usd.svg) · [PNG](charts/en/overview/monthly-allowance-overview-fee-30-100-usd.png) · [Table](charts/en/overview/monthly-allowance-overview-fee-30-100-usd-table.txt) · [中文 SVG](charts/zh/overview/额度总览_月费30-100美元.svg) · [中文 PNG](charts/zh/overview/额度总览_月费30-100美元.png) · [中文表](charts/zh/overview/额度总览表_月费30-100美元.txt)
+**$30–100** · [SVG](charts/en/overview/monthly-allowance-overview-fee-30-100-usd.svg) · [PNG](charts/en/overview/monthly-allowance-overview-fee-30-100-usd.png) · [Table](charts/en/overview/monthly-allowance-overview-fee-30-100-usd-table.txt) · [中文 SVG](charts/zh/overview/额度总览_月费30-100美元.svg) · [中文 PNG](charts/zh/overview/额度总览_月费30-100美元.png) · [中文表](charts/zh/overview/额度总览表_月费30-100美元.txt)
 
-![Monthly allowance, over $30 up to $100](charts/en/overview/monthly-allowance-overview-fee-30-100-usd.svg)
+**$100–300** · [SVG](charts/en/overview/monthly-allowance-overview-fee-100-300-usd.svg) · [PNG](charts/en/overview/monthly-allowance-overview-fee-100-300-usd.png) · [Table](charts/en/overview/monthly-allowance-overview-fee-100-300-usd-table.txt) · [中文 SVG](charts/zh/overview/额度总览_月费100-300美元.svg) · [中文 PNG](charts/zh/overview/额度总览_月费100-300美元.png) · [中文表](charts/zh/overview/额度总览表_月费100-300美元.txt)
 
-**Over $100, up to $300** · [SVG](charts/en/overview/monthly-allowance-overview-fee-100-300-usd.svg) · [PNG](charts/en/overview/monthly-allowance-overview-fee-100-300-usd.png) · [Table](charts/en/overview/monthly-allowance-overview-fee-100-300-usd-table.txt) · [中文 SVG](charts/zh/overview/额度总览_月费100-300美元.svg) · [中文 PNG](charts/zh/overview/额度总览_月费100-300美元.png) · [中文表](charts/zh/overview/额度总览表_月费100-300美元.txt)
-
-![Monthly allowance, over $100 up to $300](charts/en/overview/monthly-allowance-overview-fee-100-300-usd.svg)
+[All plans](charts/en/overview/monthly-allowance-overview.svg) · [Hybrid scale](charts/en/overview/monthly-allowance-overview-hybrid-scale.svg) · [中文全量](charts/zh/overview/额度总览.svg) · [中文混合比例](charts/zh/overview/额度总览_混合比例.svg)
 
 Chinese charts count tokens in 亿 (100 million): 77.37 亿 = 7.737 billion.
 
@@ -153,39 +133,39 @@ Chinese charts count tokens in 亿 (100 million): 77.37 亿 = 7.737 billion.
 
 | Points | Count |
 |---|---:|
-| All plan × model points | <!-- stat:points_total -->506<!-- /stat --> |
-| Subscriptions with a monthly allowance | <!-- stat:points_allowance -->474<!-- /stat --> |
-| Free during a promotion (≈$0) | <!-- stat:points_unmetered -->1<!-- /stat --> |
-| Metered APIs at list price | <!-- stat:points_metered -->31<!-- /stat --> |
+| All plan × model points | <!-- stat:points_total -->493<!-- /stat --> |
+| Subscriptions with a monthly allowance | <!-- stat:points_allowance -->458<!-- /stat --> |
+| Permanent unmetered (≈$0) | <!-- stat:points_unmetered -->1<!-- /stat --> |
+| Metered APIs at list price | <!-- stat:points_metered -->34<!-- /stat --> |
 
 | Leaderboard | Scored points |
 |---|---:|
-| AA Intelligence | <!-- stat:scored_aa_intelligence_index -->304<!-- /stat --> |
-| AA Coding Agent | <!-- stat:scored_aa_coding_agent_index -->210<!-- /stat --> |
-| Code Arena | <!-- stat:scored_arena_code -->351<!-- /stat --> |
-| Agent Arena | <!-- stat:scored_arena_agent_mode -->333<!-- /stat --> |
-| OpenDesign Arena | <!-- stat:scored_open_design_arena -->128<!-- /stat --> |
-| Terminal-Bench 4.0 | <!-- stat:scored_terminal_bench_4 -->197<!-- /stat --> |
-| Terminal-Bench 4.0 (AA) | <!-- stat:scored_aa_terminal_bench_4 -->306<!-- /stat --> |
-| DeepSWE v1.1 | <!-- stat:scored_deepswe_1_1 -->250<!-- /stat --> |
+| AA Intelligence | <!-- stat:scored_aa_intelligence_index -->316<!-- /stat --> |
+| AA Coding Agent | <!-- stat:scored_aa_coding_agent_index -->219<!-- /stat --> |
+| Code Arena | <!-- stat:scored_arena_code -->328<!-- /stat --> |
+| Agent Arena | <!-- stat:scored_arena_agent_mode -->308<!-- /stat --> |
+| OpenDesign Arena | <!-- stat:scored_open_design_arena -->111<!-- /stat --> |
+| Terminal-Bench 4.0 (official) | <!-- stat:scored_terminal_bench_4 -->187<!-- /stat --> |
+| Terminal-Bench 4.1 (AA) | <!-- stat:scored_aa_terminal_bench_4 -->316<!-- /stat --> |
 
-The largest plan families are Command Code GOAT (<!-- stat:plans_command_code_goat -->66<!-- /stat --> points), MiMo Token Plan (<!-- stat:plans_mimo_token -->32<!-- /stat -->), OpenCode Go (<!-- stat:plans_opencode_go -->29<!-- /stat -->), Droid Max (<!-- stat:plans_droid_max -->28<!-- /stat -->), Ollama (<!-- stat:plans_ollama -->22<!-- /stat -->) and Step Plan (<!-- stat:plans_step_plan -->20<!-- /stat -->).
+Largest plan families: Command Code GOAT (<!-- stat:plans_command_code_goat -->67<!-- /stat --> points), MiMo Token Plan (<!-- stat:plans_mimo_token -->32<!-- /stat -->), OpenCode Go (<!-- stat:plans_opencode_go -->30<!-- /stat -->), Droid Max (<!-- stat:plans_droid_max -->28<!-- /stat -->), Ollama (<!-- stat:plans_ollama -->22<!-- /stat -->) and Step Plan (<!-- stat:plans_step_plan -->20<!-- /stat -->).
 
-**Downloads:** [adopted values (CSV)](data/adopted.csv) · [computed points (CSV)](derived/points.csv) / [JSON](derived/points.json) · [data notes](data/README.md) · [dated evidence](data/research/)
+**Downloads:** [adopted values (CSV)](data/adopted.csv) · [computed points (CSV)](derived/points.csv) / [JSON](derived/points.json) · [data notes](data/README.md) · [dated evidence](data/research/) · [conventions](data/conventions.json)
 
-**Every benchmark configuration**, not just the highest per model: the [configuration archive](derived/benchmark-configurations.json) ([CSV](derived/benchmark-configurations.csv)) keeps all <!-- stat:configs_total -->575<!-- /stat --> records with their original labels, harness, effort, score intervals and task costs. The [plan-to-configuration mappings](derived/benchmark-points.json) ([CSV](derived/benchmark-points.csv)) hold <!-- stat:refs_total -->4128<!-- /stat --> explicit references. Unknown harnesses, efforts and intervals stay empty instead of being guessed. The [all-configuration interactive chart](charts/zh/pareto/帕累托交互图.html) (Chinese; download and open locally, needs network access for Plotly) lets you switch between configurations and effort levels.
+**Every benchmark configuration**, not just the highest per model: the [configuration archive](derived/benchmark-configurations.json) ([CSV](derived/benchmark-configurations.csv)) keeps all <!-- stat:configs_total -->508<!-- /stat --> records with original labels, harness, effort, score intervals and task costs. The [plan-to-configuration mappings](derived/benchmark-points.json) ([CSV](derived/benchmark-points.csv)) hold <!-- stat:refs_total -->3492<!-- /stat --> explicit references. Unknown harnesses, efforts and intervals stay empty instead of being guessed.
 
 ## Known limitations
 
 - Real prices are lower bounds. They assume the full allowance is used.
-- Benchmark scores are references for a harness × model × effort configuration. They are not tests of each subscription channel, and whether a quota measurement used the same effort and harness is unverified.
-- Score intervals are kept (visible on hover in the interactive views) but don't yet affect which points are on the frontier. Confidence labels are qualitative, not error bars.
-- Source task costs are kept as separate fields. They are not the cost of the same task on a subscription.
-- Tokenizer differences between vendors are not corrected.
-- Promotional ≈$0 points have to be re-checked when the promotion ends.
+- Benchmark scores are references for a harness × model × effort configuration, not measurements of each subscription channel; harness and quota-measurement effort alignment is unverified.
+- Score intervals are kept and shown, but do not change frontier membership. Confidence labels are qualitative, not error bars.
+- Source task costs are stored separately and are not the cost of the same task on a subscription.
+- Tokenizer differences and caching behavior between vendors are not corrected.
+- Quota windows describe current per-model caps; they can change without notice and do not alter the shared monthly pool total.
+- Promotional ≈$0 points and vendor terms have to be re-checked when conditions change.
 
-## Reproduce, contribute, credit
+## Reproduce, contribute, license
 
-- Rebuild everything: `CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o bin/realplan ./cmd/realplan && ./bin/realplan update` (Go 1.24 + Node 22; see [BUILD.md](BUILD.md)). Rules and conversions: [CONVENTIONS.md](CONVENTIONS.md). Why each value was chosen: [DECISIONS.md](DECISIONS.md).
-- Have a usage measurement of your own (tokens used vs. quota percentage)? [Open a data issue](https://github.com/Fei2411/real-api-pricing/issues/new?template=contribute-data.md).
+- Rebuild everything: `CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o bin/realplan ./cmd/realplan && ./bin/realplan update` (Go 1.24 + Node 22; Rust helpers optional. See [BUILD.md](BUILD.md)). Rules and conversions: [CONVENTIONS.md](CONVENTIONS.md). Why each value was chosen: [DECISIONS.md](DECISIONS.md).
+- Have a usage measurement of your own (tokens used vs. quota percentage)? [Open a data issue](https://github.com/FEI352/real-api-pricing/issues/new?template=contribute-data.md).
 - Original software is [MIT](LICENSE). Data references include [Awesome Coding Plan](https://github.com/mahonzhan/awesome-coding-plan) (CC BY 4.0) and the Caijing article 《Token经济，中国账本》. Attribution, changes and third-party terms: [SOURCES.md](SOURCES.md). Redaction scope of this public edition: [PUBLICATION.md](PUBLICATION.md).

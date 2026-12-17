@@ -242,21 +242,22 @@ test("Devin Pro SWE-2 is a permanent unmetered $0 point that joins and leads the
   assert.ok(!rowsFor(data, { ...defaultState(), view: "allowance" }).some((r) => r.point.id === p.id));
   assert.ok(rowsFor(data, { ...defaultState(), view: "price" }).some((r) => r.point.id === p.id));
 });
-test("DeepSWE keeps effort levels and vendor provenance through the adapter", () => {
-  const state = { ...defaultState(), board: "deepswe_1_1", configuration: "all" as const };
+test("Leaderboard adapters keep effort levels and vendor provenance", () => {
+  const state = { ...defaultState(), board: "aa_intelligence_index", configuration: "all" as const };
   const rows = rowsFor(data, state);
   const astra = rows.filter((r) => r.point.id === "chatgpt_plus::gpt-6-astra");
   assert.equal(astra.length, 5);
-  assert.equal(astra.reduce((best, r) => r.score! > best.score! ? r : best).mapping?.reasoning_effort, "xhigh");
+  assert.equal(astra.reduce((best, r) => r.score! > best.score! ? r : best).mapping?.reasoning_effort, "max");
   const low = rowsFor(data, { ...state, effort: ["low"] });
   assert.equal(low.filter((r) => r.point.id === "chatgpt_plus::gpt-6-astra").length, 1);
-  const deepseek = rows.find(
-    (r) => r.point.id === "mistral_vibe_pro::deepseek-v4.1-flash-1017" && r.score === 77,
+  const tbRows = rowsFor(data, { ...defaultState(), board: "terminal_bench_4", configuration: "all" as const });
+  const deepseek = tbRows.find(
+    (r) => r.point.id === "mistral_vibe_pro::deepseek-v4.1-flash-1017" && r.score === 42.3,
   )!;
   assert.ok(deepseek);
-  assert.equal(deepseek.score, 77);
+  assert.equal(deepseek.score, 42.3);
   assert.equal(deepseek.mapping?.score_is_self_reported, true);
-  assert.equal(deepseek.mapping?.agent_harness, "mini-SWE");
+  assert.equal(deepseek.mapping?.agent_harness, "Claude Code");
 });
 test("Command Code GOAT DeepSeek V4.1 Flash uses official $100 allowance", () => {
   const p = data.points.find((p) => p.id === "command_code_goat::deepseek-v4.1-flash-1214")!;

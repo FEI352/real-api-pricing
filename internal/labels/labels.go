@@ -113,7 +113,6 @@ var boardByTag = map[string]string{
 	"OpenDesign设计榜":              "open_design_arena",
 	"TB4终端榜":                     "terminal_bench_4",
 	"TB4·AA榜":                    "aa_terminal_bench_4",
-	"DeepSWE榜":                   "deepswe_1_1",
 	"pareto-aa-intelligence":     "aa_intelligence_index",
 	"pareto-aa-coding-agent":     "aa_coding_agent_index",
 	"pareto-agent-arena":         "arena_agent_mode",
@@ -121,7 +120,6 @@ var boardByTag = map[string]string{
 	"pareto-open-design-arena":   "open_design_arena",
 	"pareto-terminal-bench-4":    "terminal_bench_4",
 	"pareto-aa-terminal-bench-4": "aa_terminal_bench_4",
-	"pareto-deepswe-1-1":         "deepswe_1_1",
 }
 
 func inferBoard(path string) string {

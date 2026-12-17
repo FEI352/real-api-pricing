@@ -51,7 +51,6 @@ var boardShort = map[string]string{
 	"arena_code":            "arena_code",
 	"arena_agent_mode":      "arena_agent",
 	"open_design_arena":     "open_design",
-	"deepswe_1_1":           "deepswe",
 }
 
 type pointsDoc struct {
