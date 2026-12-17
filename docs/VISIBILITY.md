@@ -1,21 +1,21 @@
 # 模型 × 榜 可见性矩阵 / Model-by-board visibility
 
 > 由 `python scripts/visibility_matrix.py --write-docs` 生成，请勿手改。
-> 生成时间：2026-12-16 09:28 UTC+08:00；数据：`web/public/data/site.json`（generatedAt=2026-12-16）。
+> 生成时间：2026-12-17 09:28 UTC+08:00；数据：`web/public/data/site.json`（generatedAt=2026-12-17）。
 > 口径：mappings 与 configurations 的 join 与 `web/src/loadData.ts` 的 `unpackData()` 完全一致；可见性判据与 `web/src/domain.ts` 一致。
 
 ## 1. 榜覆盖统计
 
 | 榜 | 名称 | 快照 | 配置数 | 映射数 | 有分模型 | 最高分 |
 | --- | --- | --- | ---: | ---: | ---: | --- |
-| `aa_intelligence_index` | Artificial Analysis Intelligence Index v5.0.2 | 2026-12-16 | 122 | 838 | 45 | 64.7656 · `claude-fable-5.2` |
-| `terminal_bench_4` | Terminal-Bench 4.0 | 2026-10-06 | 38 | 298 | 25 | 64.85 · `claude-opus-5.5` |
-| `aa_terminal_bench_4` | Terminal-Bench 4.1 (AA) | 2026-12-16 | 119 | 840 | 42 | 68.1818 · `kimi-k3.1-pro` |
-| `arena_code` | Code Arena \| WebDev Overall | 2026-10-19 | 65 | 430 | 54 | 1807 · `claude-opus-5.5` |
-| `arena_agent_mode` | Agent Arena · Overall (Ranking / Pareto) | 2026-11-12 | 54 | 372 | 46 | 30.48 · `claude-fable-5.2` |
-| `aa_coding_agent_index` | Artificial Analysis Coding Agent Index v2.1 | 2026-12-16 | 70 | 699 | 25 | 58.6396 · `gemini-4-neon` |
-| `open_design_arena` | OpenDesign Arena · Quality ranking | 2026-10-01 | 16 | 128 | 16 | 90.1 · `gpt-6.1-sol` |
-| `deepswe_1_1` | DeepSWE v1.1 | 2026-09-03 | 71 | 523 | 28 | 77 · `deepseek-v4.1-flash` |
+| `aa_intelligence_index` | Artificial Analysis Intelligence Index v5.0.2 | 2026-12-17 | 122 | 812 | 46 | 64.7656 · `claude-fable-5.2` |
+| `terminal_bench_4` | Terminal-Bench 4.0 | 2026-10-06 | 38 | 274 | 25 | 64.85 · `claude-opus-5.5` |
+| `aa_terminal_bench_4` | Terminal-Bench 4.1 (AA) | 2026-12-17 | 119 | 812 | 43 | 68.1818 · `kimi-k3.1-pro` |
+| `arena_code` | Code Arena \| WebDev Overall | 2026-10-19 | 65 | 404 | 54 | 1807 · `claude-opus-5.5` |
+| `arena_agent_mode` | Agent Arena · Overall (Ranking / Pareto) | 2026-11-12 | 54 | 350 | 46 | 30.48 · `claude-fable-5.2` |
+| `aa_coding_agent_index` | Artificial Analysis Coding Agent Index v2.1 | 2026-12-17 | 70 | 702 | 26 | 58.6396 · `gemini-4-neon` |
+| `open_design_arena` | OpenDesign Arena · Quality ranking | 2026-10-01 | 16 | 111 | 16 | 90.1 · `gpt-6.1-sol` |
+| `deepswe_1_1` | DeepSWE v1.1 | 2026-09-03 | 71 | 474 | 28 | 77 · `deepseek-v4.1-flash-1017` |
 
 ## 2. 全模型 × 榜 可见性总表
 
@@ -37,7 +37,8 @@
 | `deepseek-v4-flash-fast` | — | — | — | — | — | — | — | — | 0 |
 | `deepseek-v4-flash-vision-exp` | — | — | ✓ | — | — | — | — | — | 1 |
 | `deepseek-v4-pro` | ✓ | — | ✓ | ✓ | — | — | — | ✓ | 4 |
-| `deepseek-v4.1-flash` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 8 |
+| `deepseek-v4.1-flash-1017` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 8 |
+| `deepseek-v4.1-flash-1214` | ✓ | — | ✓ | — | — | ✓ | — | — | 3 |
 | `deepseek-v4.1-flash-eco` | — | — | — | — | — | — | — | — | 0 |
 | `deepseek-v4.1-flash-fast` | — | — | — | — | — | — | — | — | 0 |
 | `gemini-3.6-flash` | — | — | — | ✓ | — | — | — | ✓ | 2 |
@@ -137,7 +138,7 @@
 
 ### 案例 2：「任务用时轴没有 Haiku」
 
-`claude-haiku-5.5` 的 130 条映射配置全部没有 `response_time_seconds`（榜单未发布响应时间/速度档），因此「任务用时」轴上没有任何一行可画；切回「真实单价」轴即可看到（该轴不需要榜分数）。
+`claude-haiku-5.5` 的 156 条映射配置全部没有 `response_time_seconds`（榜单未发布响应时间/速度档），因此「任务用时」轴上没有任何一行可画；切回「真实单价」轴即可看到（该轴不需要榜分数）。
 
 ## 5. 自查命令
 
@@ -153,4 +154,4 @@
 python3 -c "import json;d=json.load(open('web/public/data/site.json'));c={x['configuration_id']:x for x in d['configurations']};print(sorted({c[m['configuration_id']]['board'] for m in d['mappings'] if c[m['configuration_id']]['model']=='claude-haiku-5.5' and c[m['configuration_id']]['score'] is not None}))"
 ```
 
-（当前快照：98 个模型 / 8 个榜 / 4128 条映射；其中 15 个模型在所有榜均无分。）
+（当前快照：99 个模型 / 8 个榜 / 3939 条映射；其中 15 个模型在所有榜均无分。）

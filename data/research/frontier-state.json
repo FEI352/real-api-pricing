@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-16",
-  "total_points": 506,
+  "date": "2026-12-17",
+  "total_points": 484,
   "cost_frontier": [
     {
       "id": "droid_max::gpt-6-luna",
@@ -66,9 +66,15 @@
   "price_frontier": [
     {
       "id": "opendesign_go::deepseek-v4.1-flash-eco",
+      "variant": "DeepSeek V4.1 Flash 1017 (max)",
+      "score": 32.4042,
+      "real_price": 0.00043909143
+    },
+    {
+      "id": "openkodo_pro::deepseek-v4.1-flash-1214",
       "variant": "DeepSeek V4.1 Flash 1214 (max)",
       "score": 40.6424,
-      "real_price": 0.00043909143
+      "real_price": 0.00076893651
     },
     {
       "id": "google_ai_pro_student::gemini-4-hydrogen",

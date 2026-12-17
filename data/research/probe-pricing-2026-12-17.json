@@ -1,0 +1,268 @@
+{
+  "collectedAt": "2026-12-17",
+  "checkedAt": "2026-12-17T09:15:00+08:00",
+  "probeType": "daily-pricing-verification",
+  "scope": "2026-12-17 Stage 2 Worker-Pricing（本机 Jaupuihing）只读核查：1) upstream_check.py 上游提交判定（undetermined → 人工延长 fetch 后 review）；2) 今日 AA 载荷（/tmp/aa_models.html sha256 1b518f38…）与昨日快照 scores-aa-round7-2026-12-16.json 逐行对比，核对在役模型标价/新模型/三段价；3) 与 data/research/manifest.json（scoreFiles 95 / listPriceFiles 26 / 65 个 model 键）及 derived 产物交叉核对；4) 自搜候选（AA / OpenRouter / 官方页）；5) 本轮零改动确认。",
+  "summary": "2026-12-17 结论：本轮零改动（list-prices 0 新建 / 0 修改；adopted/采用值 0 修改）。AA 今日：新增模型 0、改分 0、在役模型标价变动 0；唯一价格差异为未服役模型 Gemma 4 31B (non-reasoning) input $0.175→$0.15（项目 0 行，NO_ACTION）。AA 快照 314 scores / 336 raw rows（37 个 deprecated 由 Worker-AA 详情页恢复），榜单版本仍 v5.0.2 / Coding Agent v2.1 / TB 4.1。上游：前两次 upstream_check 均 fetch_timeout（undetermined，不是 noop）；延长 fetch 至 280s 成功后重跑得 review，但 553 个提交是 shallow clone 边界（.git/shallow=8df25fcc 2026-12-11）造成的假计数；以昨日已复核 head f963d447 为基线，真实新增仅 6 个提交 / 3 个文件，全部 data/research/*.json（research-only，不动 scripts/list-prices/adopted）。",
+  "upstreamEvaluation": {
+    "script": "scripts/upstream_check.py --json /tmp/upstream.json",
+    "attempts": [
+      {
+        "checkedAt": "2026-12-17T09:02:29+08:00",
+        "verdict": "undetermined",
+        "reason": "fetch_timeout",
+        "message": "git fetch upstream 超过 120.0s 未返回；网络或远端异常，无法判定（不是 noop）。",
+        "elapsedSeconds": 120.1
+      },
+      {
+        "checkedAt": "2026-12-17T09:04:45+08:00",
+        "verdict": "undetermined",
+        "reason": "fetch_timeout",
+        "elapsedSeconds": 120.11
+      },
+      {
+        "checkedAt": "2026-12-17T09:11:35+08:00",
+        "verdict": "review",
+        "commitCount": 553,
+        "note": "先手工执行 `timeout 280 git fetch upstream --no-tags` 成功（exit 0，约 4 分钟），再重跑脚本得 review。"
+      }
+    ],
+    "remote": "upstream = https://github.com/Fei-Craft/real-api-pricing.git（runbook 里写的 FeiZhuLulu 已不是当前 URL）",
+    "head": "f91767ad5c4de34d3de6bc3d734aab875562a184",
+    "upstreamHead": "4a85f718d5dfc20e153c3906216ea0fa05870ea4",
+    "commitCountExplanation": "553 = `git log HEAD..upstream/main` 在 shallow clone 下的假计数。仓库 .git/shallow = 8df25fcc（2026-12-11），本地仅有 19 个提交，upstream 历史回溯到 2026-09-06（553 个提交）；merge-base 被解析为 HEAD，导致 diff 集把 upstream 全部历史文件（scripts/docs/web）都算进来。不是真实 553 个待合并提交。",
+    "substantiveSinceLastReviewedHead": {
+      "baseline": "f963d447（2026-12-16 复核过的 head）",
+      "commits": 6,
+      "files": [
+        "data/research/goat-qwen38-27b-dsv41-flash-fast-credits-subq-free-round1-2026-12-15.json (PR #309, 昨日已复核)",
+        "data/research/goat-dsv41-flash-1214-kimi-k31-pro-credits-round1-2026-12-16.json (PR #310, 新)",
+        "data/research/opencode-go-dsv41-flash-fast-round2-2026-12-16.json (PR #311, 新)"
+      ],
+      "commitList": [
+        {"hash": "4a85f718", "date": "2026-12-16", "subject": "Merge PR #311 opencode-go dsv41-flash-fast API + muse-ember landing (research-only)"},
+        {"hash": "da1be526", "date": "2026-12-16", "subject": "Merge PR #310 GOAT dsv41-flash-1214 + kimi-k31-pro credits (research-only)"},
+        {"hash": "ce19e50b", "date": "2026-12-16", "subject": "Research: OpenCode Go lists DeepSeek V4.1 Flash Fast in models API and Muse Ember 1.1 Free on landing page (research-only)"},
+        {"hash": "60be48e8", "date": "2026-12-16", "subject": "Research: Command Code GOAT adds DeepSeek V4.1 Flash 1214 row and raises Kimi K3.1 Pro credits (research-only)"},
+        {"hash": "506a3130", "date": "2026-12-15", "subject": "Merge PR #309 GOAT qwen38-27b / dsv41-flash-fast credits / subq free (research-only)"},
+        {"hash": "a576dd79", "date": "2026-12-15", "subject": "Research: GOAT cuts Qwen 3.8 27B and DeepSeek V4.1 Flash Fast credits and relists SubQ Savant 1.4 free tier (research-only)"}
+      ]
+    },
+    "flags": {
+      "conflictRiskPrefixes": [],
+      "localOverlap": "工作区仅 M data/conventions.json、M data/research/manifest.json、?? scores-aa-round7-2026-12-17.json、?? or-tasktime-2026-12-17.json（Worker-AA 产出）；上游新增 3 个文件全为 data/research/ 新文件，无重叠。",
+      "touchesDataSignificant": "553 假集合里为 true（含 data/adopted.csv 等），但真实新增 6 提交仅 3 个 data/research/*.json，均为 research-only。",
+      "riskTouchedUpstream": "553 假集合列出 scripts/*、docs/*、web/*（均为 upstream 历史文件，非本轮新增）。"
+    },
+    "verdict": "review（实质结论：research-only 2 个新文件，无需入库；无脚本/采用值改动）",
+    "action": "NO_INGEST：不 merge、不 checkout、不改任何文件。两个新 research JSON 的结论：GOAT 新增 DeepSeek V4.1 Flash 1214 行（$100 credits，与 (latest) 同价；本地 command_code_goat/deepseek-v4.1-flash-1214 已有行 103.52 亿）、GOAT Kimi K3.1 Pro credits $20→$50 属 DEAL boosted（本地维持 $20，12-16 已裁定）、OpenCode Go 目录新增 DeepSeek V4.1 Flash Fast（models API，限时）与 Muse Ember 1.1 Free（限时免费），均无 adopted 行。"
+  },
+  "aaPayloadCheck": {
+    "html": "/tmp/aa_models.html",
+    "htmlSha256": "1b518f38f4b45702192711c34c09afc857bcf53dab25a6208cf7b312e8dc37cf",
+    "agentsHtmlSha256": "70d890f811b6a8d67f4a8ebe00b1c6a28db19b448f294e7046051028e707ca85",
+    "parser": "仓库 scripts/aa_fetch_parse.py 已在 Go 迁移中删除（见 anomalies）；改用 /tmp/aaparse（go run，import github.com/FEI352/real-api-pricing/internal/aa 的 ParseModelsHTML）解析同一 HTML，未自造解析规则。",
+    "liveRows": 299,
+    "scoredRows": 139,
+    "scoredWithInputAndOutput": 120,
+    "scoredWithAllThree": 115,
+    "scoredMissingOutput": 19,
+    "scoredMissingCacheHit": 24,
+    "newModels": 0,
+    "priceChanges": 1,
+    "priceChangeDetail": [
+      {
+        "model": "Gemma 4 31B (non-reasoning)",
+        "slug": "gemma-4-31b",
+        "field": "price1mInputTokens",
+        "from": 0.175,
+        "to": 0.15,
+        "aaScore": 0,
+        "inProject": false,
+        "action": "NO_ACTION：data/subscriptions.json、data/adopted.csv、data/research/list-prices-*.json 均 0 行。"
+      }
+    ],
+    "scoreChanges": 0,
+    "secondaryNumericDiffs": 0,
+    "cosmeticDiffs": "10 条 secondary.modelCreatorName 'Z AI' → 'Z.ai'（非价格/分数）",
+    "vanishedFromLiveBoard": 37,
+    "vanishedRecoveredByWorkerAA": 37,
+    "recoveredModels": ["claude-fable-5-1", "claude-fable-5-1-high", "claude-fable-5-1-low", "claude-fable-5-1-medium", "claude-fable-5-1-xhigh", "deepseek-v4-1-flash-1017", "deepseek-v4-1-flash-1017-high", "deepseek-v4-1-flash-1017-non-reasoning", "gemini-3-8-flash-low", "gemini-3-8-flash-medium", "glm-5-3", "glm-5-3-flash", "glm-5-3-low", "gpt-5-6-terra", "gpt-6-1-sol", "gpt-6-1-sol-high", "gpt-6-1-sol-low", "gpt-6-1-sol-medium", "gpt-6-1-sol-xhigh", "gpt-6-2-astra-high", "gpt-6-2-astra-low", "gpt-6-2-astra-medium", "gpt-6-2-astra-xhigh", "gpt-6-astra", "gpt-6-astra-high", "gpt-6-astra-low", "gpt-6-astra-medium", "gpt-6-astra-xhigh", "inkling-small", "kimi-k3-low", "ling-3-1-flash", "minimax-m3", "muse-ember", "muse-ember-xhigh", "muse-spark-1-3", "qwen3-8-27b-low", "qwen3-8-27b-medium"],
+    "todaySnapshot": "data/research/scores-aa-round7-2026-12-17.json（Worker-AA 09:05 产出）：scores 314、rawRecords 336、extraction.payloadSha256 与上列一致、recoveredDeprecated 37、mappingAdditions intelligenceSlug deepseek-v4-1-flash-1214 → deepseek-v4.1-flash-1214。",
+    "boardVersions": {
+      "aa_intelligence_index": "Artificial Analysis Intelligence Index v5.0.2",
+      "aa_coding_agent_index": "Artificial Analysis Coding Agent Index v2.1",
+      "aa_terminal_bench_4": "Terminal-Bench 4.1 (AA)",
+      "changedVsPrior": false
+    },
+    "verdict": "新增模型 0 / 调价 1（非在役）/ 改分 0；在役模型 AA 标价变动 0；三段价在 AA 侧 139 个有分行中 115 个齐全（缺 cached 24、缺 output 19，均非项目在役模型）。"
+  },
+  "listPricesInventory": {
+    "manifestRegisteredFiles": 26,
+    "manifestIgnoredFiles": 3,
+    "modelKeys": 65,
+    "newFileToday": null,
+    "newFileReason": "无新模型、无在役模型调价；不需要新建或修改 data/research/list-prices-*.json。",
+    "threePartCompleteness": "69 条 list-price 行：input/output 全齐；3 条 cachedInput 为 null（按 input×0.1 兜底，schema 允许）。"
+  },
+  "priceReconciliation": {
+    "priorSnapshot": "data/research/scores-aa-round7-2026-12-16.json（scores 314 / raw 336）",
+    "todaySnapshot": "data/research/scores-aa-round7-2026-12-17.json（scores 314 / raw 336）",
+    "scoresDiff": "0 added / 0 gone / 0 score changed（按 boardId+model+variantLabel）",
+    "rawPriceDiff": "1 条（Gemma 4 31B non-reasoning，非在役）",
+    "secondaryNumericDiff": 0,
+    "activeModelPriceChanges": 0,
+    "divergenceGuard": "本轮无 list-price 变更，无需重跑；derived/list-price-divergence.json 仍为 2026-12-16 版本。"
+  },
+  "gateRegistration": {
+    "computePyExists": false,
+    "buildAdoptedPyExists": false,
+    "note": "scripts/compute.py 与 scripts/build_adopted.py 均已在 Go 引擎迁移（commit 48c4e06，2026-12-16）中删除；采用值现由 data/subscriptions.json 数据驱动（internal/adopted），标价与分数注册由 data/research/manifest.json 驱动（internal/manifest），DISPLAY 在 data/models.json::display，DATA_DATES 在 data/subscriptions.json 每行 data_date 字段。",
+    "scoreFilesInsertion": {
+      "needed": false,
+      "alreadyDoneBy": "Worker-AA / realplan sync-aa",
+      "file": "data/research/manifest.json",
+      "line": 85,
+      "position": "紧跟被替换的 scores-aa-round7-2026-12-16.json（line 84）之后、scores-terminal-bench4-round3-2026-10-01.json 之前，符合插位规则。"
+    },
+    "listPriceFilesInsertion": "无需插入（本轮无新文件）。若将来新增，仍须插在它所取代的旧文件之后（manifest 后出现的文件覆盖同名 model 键）。",
+    "displayName": "无需新增（DISPLAY 已改为 data/models.json::display，非 scripts/compute.py；无新模型）。",
+    "dataDates": "无需新增（data/subscriptions.json 每行 data_date 已存在；无新 adopted 行）。"
+  },
+  "candidatesAndWatchlist": [
+    {
+      "model": "Gemini Titanium",
+      "source": "https://siliconangle.com/2026/12/16/google-launches-gemini-titanium-cybersecurity-model-and-two-new-gemini-live-voice-models/ ; https://aitokencost.dev/ai-api-price-changes/",
+      "price": "$6 / $30 per 1M tokens（仅 Fairwind Beacon 审批客户）",
+      "hasAaScore": false,
+      "suggestAdopt": false,
+      "reason": "受限访问的网络安全专用模型（Fairwind Beacon 需 enhanced due diligence），无公开 API 价目表、无 AA 分；不进智力榜，无法计算每任务成本。"
+    },
+    {
+      "model": "Gemini Live 1",
+      "source": "https://aitokencost.dev/ai-api-price-changes/ (2026-12-16)",
+      "price": "text $0.75 / $4.50 per 1M；audio 约 $0.005/min in、$0.018/min out；cached input 95% off",
+      "hasAaScore": false,
+      "suggestAdopt": false,
+      "reason": "实时语音模型，AA 无分，项目只跟踪文本/Agent 智力榜模型。"
+    },
+    {
+      "model": "Gemini Live Duplex 1",
+      "source": "https://aitokencost.dev/ai-api-price-changes/ (2026-12-16)",
+      "price": "$0.09/session minute（audio）+ thinking tokens",
+      "hasAaScore": false,
+      "suggestAdopt": false,
+      "reason": "语音会话模型，无 AA 分，超出采用范围。"
+    },
+    {
+      "model": "Gemini Decision 2",
+      "source": "https://aitokencost.dev/ai-api-price-changes/ (2026-12-15)",
+      "price": "$0.10 per 1M input tokens（output 0）",
+      "hasAaScore": false,
+      "suggestAdopt": false,
+      "reason": "决策专用 API，无 AA 分；仅登记观察。"
+    },
+    {
+      "model": "Meta Muse Video 2",
+      "source": "https://aitokencost.dev/ai-api-price-changes/ (2026-12-16)",
+      "price": "$0.08 / 秒视频",
+      "hasAaScore": false,
+      "suggestAdopt": false,
+      "reason": "视频生成，无 AA 分。"
+    },
+    {
+      "model": "Gemini Transcribe 1",
+      "source": "https://aitokencost.dev/ai-api-price-changes/ (2026-12-10)",
+      "price": "$1.25 / $7.50 per 1M",
+      "hasAaScore": false,
+      "suggestAdopt": false,
+      "reason": "语音转写，无 AA 分。"
+    },
+    {
+      "model": "Google Lyria 4",
+      "source": "https://aitokencost.dev/ai-api-price-changes/ (2026-12-15)",
+      "price": "$0.10 / song request",
+      "hasAaScore": false,
+      "suggestAdopt": false,
+      "reason": "音乐生成，无 AA 分。"
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "source": "https://openrouter.ai/api/v1/models (created 2026-12-15); AA payload slug qwen3-8-flash-next",
+      "price": "AA $0.15/$0.47/c$0.016；OpenRouter $0.15/$0.50",
+      "hasAaScore": true,
+      "aaScore": 28.474,
+      "suggestAdopt": false,
+      "reason": "已有 AA 分且已被项目 qwen3.8-flash 映射（config/aa-slug-map.json intelligenceSlug qwen3-8-flash-next → qwen3.8-flash），无新增采用行需要；AA 标价今日无变动。"
+    },
+    {
+      "model": "MagicPath Juice 1 (juice/juice-1)",
+      "source": "https://openrouter.ai/api/v1/models (created 2026-12-15)",
+      "price": "$3.20 / $17.60 per 1M，context 32k",
+      "hasAaScore": false,
+      "suggestAdopt": false,
+      "reason": "AA 无分，无法计算每任务成本；仅观察。"
+    },
+    {
+      "model": "GOAT × Kimi K3.1 Pro boosted credits $50",
+      "source": "upstream PR #310 data/research/goat-dsv41-flash-1214-kimi-k31-pro-credits-round1-2026-12-16.json",
+      "price": "三段价不变 $2.00/$10.00/c$0.20；credits $20→$50（DEAL 'kimi-k3.1-pro-boosted-credits'，无截止日）",
+      "hasAaScore": true,
+      "suggestAdopt": false,
+      "reason": "官网标 DEAL（限时/促销类），本地 command_code_goat/kimi-k3.1-pro 维持常设 $20（monthly_yi 0.68，2026-12-03 建档）；12-16 已按此裁定，今日复核无变化。"
+    },
+    {
+      "model": "OpenCode Go × DeepSeek V4.1 Flash Fast",
+      "source": "upstream PR #311 data/research/opencode-go-dsv41-flash-fast-round2-2026-12-16.json",
+      "price": "models API 登记：$0.30/$1.20/c$0.006，go.monthly_usage go 20 / go-plus 80 / go-teams 25；限时（landing/docs 未列）",
+      "hasAaScore": true,
+      "suggestAdopt": false,
+      "reason": "models API 限时条目，落地页/文档仍不列；本地无 adopted 行。属跨作用域新增订阅点，交 Lead 决策。"
+    },
+    {
+      "model": "OpenCode Go × Muse Ember 1.1 Free",
+      "source": "upstream PR #311 同上",
+      "price": "免费限时（∞ 请求，limited regions）",
+      "hasAaScore": true,
+      "suggestAdopt": false,
+      "reason": "限时免费条目，本地无 adopted 行；维持观察。"
+    },
+    {
+      "model": "GOAT × DeepSeek V4.1 Flash 1214",
+      "source": "upstream PR #310 同上",
+      "price": "$0.15/$0.60/c$0.003 off-peak（peak $0.30/$1.20），GOAT credits $100",
+      "hasAaScore": true,
+      "suggestAdopt": false,
+      "reason": "本地 command_code_goat/deepseek-v4.1-flash-1214 已存在（monthly_yi 103.52，2026-12-16 建档），无需新增。"
+    }
+  ],
+  "observations": [
+    "【管线迁移】scripts/compute.py、scripts/build_adopted.py、scripts/aa_fetch_parse.py、scripts/aa_build_snapshot.py、scripts/aa_recover_deprecated.py 均已随 Go 引擎迁移（commit 48c4e06 / a642a86）删除；当前 CLI 为 ./bin/realplan（sync-aa / build-adopted / compute / refresh-tasktime / check / query / update）。runbook §1/§2.1/§2.2 仍写这些 .py 路径，属文档漂移。",
+    "【采用值入口】新增 adopted 行现在是编辑 data/subscriptions.json（schema 校验 internal/adopted），不是 scripts/build_adopted.py；DISPLAY 在 data/models.json::display；DATA_DATES 在每行 data_date。",
+    "【manifest】data/research/manifest.json 的 note 仍写 'scripts/compute.py'，实际由 internal/manifest 读取；结构未变（scoreFiles 95 / listPriceFiles 26）。",
+    "【shallow clone】仓库 .git/shallow = 8df25fcc（2026-12-11），本地 19 提交；upstream_check 首次 120s fetch 超时、延长 fetch 成功后 review 553 提交为假计数。建议 Lead 记录：判定前先 `git fetch upstream`（可能需 >2min）或改用 GitHub REST 对比 f963d447。",
+    "【上游 URL】upstream 现为 https://github.com/Fei-Craft/real-api-pricing.git，runbook 写的 FeiZhuLulu 已过时。",
+    "【watchlist 前瞻】Google 官方页确认：2027-01-12 起 Gemini 4 全系 cache write 1.25× input；2027-01-01 Gemini 3.8 Flash / 3.6 Flash 首促价到期（第三方 aitokencost 记录，待官方页复核）。项目 gemini-3.6-flash list price $0.75/$3.75 需在 1 月前复核。",
+    "【计划变化】Google AI Ultra 可在 eligible coding agents 中使用（blog.google 2026-12-09，非今日新闻）；不改标价，仅额度/入口变化，观察。",
+    "【AA 无分】Gemini Titanium / Decision 2 / Live 1 / Duplex 1 / Transcribe 1 / Lyria 4 / Muse Video 2 / Juice 1 在今日 AA models 载荷中均无行。"
+  ],
+  "recommendationsForLead": {
+    "listPrices": "零改动。",
+    "adopted": "零改动（scripts/build_adopted.py 已不存在；data/subscriptions.json 无变化）。",
+    "gateRegistration": "无需登记：新 AA 快照已由 sync-aa 写入 manifest.scoreFiles L85（紧跟 12-16 版），listPriceFiles 不变。",
+    "i18n": "无新增字符串，无需 i18n。",
+    "upstream": "research-only 3 个新 research 文件（PR #310/#311 各 1 个 + PR #309 昨日已复核）；不 merge。",
+    "watch": "GOAT Kimi K3.1 Pro $50 DEAL、OpenCode Go DeepSeek V4.1 Flash Fast / Muse Ember 1.1 Free、Gemini 3.6/3.8 Flash 2027-01-01 促价到期、Gemini 4 cache-write 2027-01-12。"
+  },
+  "changeList": {
+    "result": "本轮零改动",
+    "listPrices": [],
+    "buildAdopted": "不适用（文件已删除）；data/subscriptions.json 未改",
+    "notes": "本文件 data/research/probe-pricing-2026-12-17.json 为唯一写入产物。"
+  },
+  "anomalies": [
+    "scripts/compute.py / scripts/build_adopted.py / scripts/aa_fetch_parse.py 不存在（Go 迁移），任务书与 runbook 的路径口径已过期。",
+    "upstream_check 判定受 shallow clone 影响：undetermined(fetch_timeout)×2 → review(553 假提交)；真实新增 6 提交/3 文件，全 research-only。",
+    "AA 今日 37 个在役/历史模型从公开榜消失，Worker-AA 已按详情页恢复（336 raw rows 不变）；若不恢复会误判下线。"
+  ]
+}
