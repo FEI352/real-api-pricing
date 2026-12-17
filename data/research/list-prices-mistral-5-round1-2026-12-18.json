@@ -1,0 +1,34 @@
+{
+  "collectedAt": "2026-12-18",
+  "sourceType": "official Mistral AI API pricing docs",
+  "source": "https://docs.mistral.ai/inference/pricing",
+  "checkedAt": "2026-12-18",
+  "launchAt": "2026-12-17",
+  "scope": "Mistral 5 Flash Preview (mistral-5-flash) and Mistral 5 Nano Preview (mistral-5-nano) official metered standard list prices per 1M tokens: Flash input $0.21 / cached input $0.025 / output $0.60; Nano input $0.105 / cached input $0.0125 / output $0.30. Standard project workload 97/2.5/0.5 blend = $0.0325/MTok (Flash) and $0.01625/MTok (Nano). OpenRouter endpoints currently list Mistral-provider rates 50% lower with no published end date; tracked as a promo caveat, not used as official list price.",
+  "models": [
+    {
+      "model": "mistral-5-flash",
+      "vendor": "Mistral",
+      "input": 0.21,
+      "cachedInput": 0.025,
+      "output": 0.6,
+      "currency": "USD",
+      "source": "https://docs.mistral.ai/models/mistral-5-flash",
+      "checkedAt": "2026-12-18",
+      "confidence": "high",
+      "note": "Mistral official model page (updated 2026-12-17T17:38:51Z, released 2026-12-17T15:00:00Z, status publicPreview): cached input $0.025 / input $0.21 / output $0.60 per 1M tokens; 1M context, 256K max output. Standard blend 97% cached / 2.5% input / 0.5% output = 0.0325 USD/MTok. Caveat: OpenRouter endpoint mistralai/mistral-5-flash-20261217 (provider Mistral) currently shows half price ($0.105 in / $0.30 out / $0.0125 cache read) with pricing.discount 0.5 and no end date; third-party reports say 50% launch discount, so re-check at expiry."
+    },
+    {
+      "model": "mistral-5-nano",
+      "vendor": "Mistral",
+      "input": 0.105,
+      "cachedInput": 0.0125,
+      "output": 0.3,
+      "currency": "USD",
+      "source": "https://docs.mistral.ai/models/mistral-5-nano",
+      "checkedAt": "2026-12-18",
+      "confidence": "high",
+      "note": "Mistral official model page (updated 2026-12-17T17:38:52Z, released 2026-12-17T15:00:00Z, status publicPreview): cached input $0.0125 / input $0.105 / output $0.30 per 1M tokens; 1M context, 256K max output. Standard blend 97% cached / 2.5% input / 0.5% output = 0.01625 USD/MTok. Caveat: OpenRouter endpoint mistralai/mistral-5-nano-20261217 (provider Mistral) currently shows half price ($0.0525 in / $0.15 out / $0.00625 cache read) with pricing.discount 0.5 and no end date; third-party reports say 50% launch discount, so re-check at expiry."
+    }
+  ]
+}

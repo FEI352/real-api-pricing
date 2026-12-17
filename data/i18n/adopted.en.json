@@ -2343,6 +2343,22 @@
       "en": "List price cached 0.002/in 0.07/out 0.35 x project unified standard workload 97.0%/2.50%/0.50%; 1M context with no long-context surcharge; AA costPerTask $0.0773; no 5h/7d cap"
     },
     {
+      "zh": "https://docs.mistral.ai/models/mistral-5-flash 官方模型页与 https://docs.mistral.ai/inference/pricing 官方按量标准价；list-prices-mistral-5-round1-2026-12-18.json",
+      "en": "https://docs.mistral.ai/models/mistral-5-flash official model page and https://docs.mistral.ai/inference/pricing official metered standard rates; list-prices-mistral-5-round1-2026-12-18.json"
+    },
+    {
+      "zh": "标价 cached 0.025/in 0.21/out 0.60 × 项目统一标准负载 97.0%/2.50%/0.50% = 0.0325 USD/MTok（Mistral 官方 docs 标准价；OpenRouter 端点现标 50% 折扣且无结束日期，按促销另记，复核前不并入）",
+      "en": "List price cached 0.025/in 0.21/out 0.60 × project standard workload 97.0%/2.50%/0.50% = 0.0325 USD/MTok (Mistral official docs standard rates; OpenRouter endpoints currently list a 50% discount with no end date, recorded as a promo and excluded until re-checked)"
+    },
+    {
+      "zh": "https://docs.mistral.ai/models/mistral-5-nano 官方模型页与 https://docs.mistral.ai/inference/pricing 官方按量标准价；list-prices-mistral-5-round1-2026-12-18.json",
+      "en": "https://docs.mistral.ai/models/mistral-5-nano official model page and https://docs.mistral.ai/inference/pricing official metered standard rates; list-prices-mistral-5-round1-2026-12-18.json"
+    },
+    {
+      "zh": "标价 cached 0.0125/in 0.105/out 0.30 × 项目统一标准负载 97.0%/2.50%/0.50% = 0.01625 USD/MTok（Mistral 官方 docs 标准价；OpenRouter 端点现标 50% 折扣且无结束日期，按促销另记，复核前不并入）",
+      "en": "List price cached 0.0125/in 0.105/out 0.30 × project standard workload 97.0%/2.50%/0.50% = 0.01625 USD/MTok (Mistral official docs standard rates; OpenRouter endpoints currently list a 50% discount with no end date, recorded as a promo and excluded until re-checked)"
+    },
+    {
       "zh": "官方模型卡（MIT）第 3 节 Evaluation Results 表 DeepSWE v1.1 行：Pro 71.9 / Flash 67.9 / V2.5 Pro 19.0。同一模型的 DeepSWE 数字有三个互相矛盾的口径，按只记录不择一的规矩全部登记：①模型卡 71.9（本档采用，与 DeepSeek V4.1 Flash 自报同为模型卡口径）；②官方发布页 mimo.mi.com/docs/en-US/news/latest/v2-6 记 RL 曲线 58.4→72.6；③第三方 orcarouter 读小米 Live 面板终点 72.57（面板图注 mini-swe-agent, avg@3）。差异来自 checkpoint 选取、取整与 avg@k，②③未采用。官方榜无 MiMo 行。",
       "en": "The official model card (MIT), section 3 Evaluation Results table, DeepSWE v1.1 row: Pro 71.9 / Flash 67.9 / V2.5 Pro 19.0. The same model has three mutually contradictory DeepSWE figures; per the record-all-choose-none rule all three are registered: ①the model card 71.9 (adopted for this tier — the same model-card basis as DeepSeek V4.1 Flash's self-report); ②the official release page mimo.mi.com/docs/en-US/news/latest/v2-6 records an RL curve 58.4→72.6; ③the third-party orcarouter read the Xiaomi Live panel endpoint 72.57 (panel captioned mini-swe-agent, avg@3). The differences come from checkpoint selection, rounding and avg@k; ② and ③ were not adopted. The official board has no MiMo row."
     },

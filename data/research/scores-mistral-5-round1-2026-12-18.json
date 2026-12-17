@@ -1,0 +1,107 @@
+{
+  "collectedAt": "2026-12-18",
+  "supplement": true,
+  "supplementNote": "Mistral 5 Flash Preview (422B total / 24B active) and Mistral 5 Nano Preview (95B / 6.7B active) released 2026-12-17. Vendor Hugging Face model cards publish Artificial Analysis Intelligence Index v5.0.2 and Artificial Analysis Coding Agent Index v2.1 tables; no AA raw leaderboard records, model pages, or per-task timing exist for these models, so this supplement records vendor-published scores as self-reported and excludes AA timing (task_time_s and AA cost_per_task left null). Standalone Terminal-Bench 4.1 rows come from the Intelligence Index table (Flash 44.4, Nano 32.8); the Coding Agent table reports a different Mistral Vibe harness score (47.0 / 25.8) and is not blended. Cyber Index v1 (65.0 / 64.4) has no project board and is omitted.",
+  "boards": [
+    {
+      "boardId": "aa_intelligence_index",
+      "name": "Artificial Analysis Intelligence Index v5.0.2",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "metric": "Intelligence Index",
+      "snapshotDate": "2026-12-18",
+      "note": "Vendor Hugging Face model card reproduces an Artificial Analysis Intelligence Index v5.0.2 table; no corresponding AA leaderboard raw record exists."
+    },
+    {
+      "boardId": "aa_terminal_bench_4",
+      "name": "Terminal-Bench 4.1 (AA)",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "metric": "Resolution Rate %",
+      "snapshotDate": "2026-12-18",
+      "note": "Vendor Hugging Face model card reproduces the standalone Artificial Analysis Intelligence Index v5.0.2 table row Terminal-Bench 4.1."
+    },
+    {
+      "boardId": "aa_coding_agent_index",
+      "name": "Artificial Analysis Coding Agent Index v2.1",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "metric": "Coding Agent Index",
+      "snapshotDate": "2026-12-18",
+      "note": "Vendor Hugging Face model card reproduces an Artificial Analysis Coding Agent Index v2.1 table run in the Mistral Vibe harness (Max effort)."
+    }
+  ],
+  "scores": [
+    {
+      "boardId": "aa_intelligence_index",
+      "model": "mistral-5-flash",
+      "variantLabel": "Mistral 5 Flash Preview (Max)",
+      "score": 40.4,
+      "secondary": {
+        "selfReported": true,
+        "reportedBy": "Mistral"
+      },
+      "source": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "boardId": "aa_intelligence_index",
+      "model": "mistral-5-nano",
+      "variantLabel": "Mistral 5 Nano Preview (Max)",
+      "score": 35.7,
+      "secondary": {
+        "selfReported": true,
+        "reportedBy": "Mistral"
+      },
+      "source": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "boardId": "aa_terminal_bench_4",
+      "model": "mistral-5-flash",
+      "variantLabel": "Mistral 5 Flash Preview (Max)",
+      "score": 44.4,
+      "secondary": {
+        "selfReported": true,
+        "reportedBy": "Mistral"
+      },
+      "source": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "boardId": "aa_terminal_bench_4",
+      "model": "mistral-5-nano",
+      "variantLabel": "Mistral 5 Nano Preview (Max)",
+      "score": 32.8,
+      "secondary": {
+        "selfReported": true,
+        "reportedBy": "Mistral"
+      },
+      "source": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "boardId": "aa_coding_agent_index",
+      "model": "mistral-5-flash",
+      "variantLabel": "Mistral Vibe - Mistral 5 Flash Preview (Max)",
+      "score": 43.1,
+      "secondary": {
+        "selfReported": true,
+        "reportedBy": "Mistral",
+        "agentHarness": "Mistral Vibe"
+      },
+      "source": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "boardId": "aa_coding_agent_index",
+      "model": "mistral-5-nano",
+      "variantLabel": "Mistral Vibe - Mistral 5 Nano Preview (Max)",
+      "score": 31.1,
+      "secondary": {
+        "selfReported": true,
+        "reportedBy": "Mistral",
+        "agentHarness": "Mistral Vibe"
+      },
+      "source": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "checkedAt": "2026-12-18"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "note": "Data-driven registry for scripts/compute.py (auto-maintained by realplan sync-aa). Order matters: newest AA snapshot follows the snapshot it revises; later list-price files override earlier models.",
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-18",
   "scoreFiles": [
     "scores-2026-09.json",
     "scores-code-arena-round1-2026-09-06.json",
@@ -97,7 +97,8 @@
     "scores-deepswe-selfreport-1017-2026-10-20.json",
     "scores-qwen4-max-round1-2026-11-19.json",
     "scores-hy4-round1-2026-11-19.json",
-    "scores-muse-wonder-round1-2026-11-19.json"
+    "scores-muse-wonder-round1-2026-11-19.json",
+    "scores-mistral-5-round1-2026-12-18.json"
   ],
   "listPriceFiles": [
     "list-prices-2026-09.json",
@@ -126,7 +127,8 @@
     "list-prices-glm54-minimax-m4-round1-2026-12-05.json",
     "list-prices-gpt-63-round1-2026-12-14.json",
     "list-prices-deepseek-v41-split-round1-2026-12-16.json",
-    "list-prices-muse-ember-1-1-round1-2026-12-17.json"
+    "list-prices-muse-ember-1-1-round1-2026-12-17.json",
+    "list-prices-mistral-5-round1-2026-12-18.json"
   ],
   "ignoredScoreFiles": [
     "scores-aa-round2-2026-09-09.json",

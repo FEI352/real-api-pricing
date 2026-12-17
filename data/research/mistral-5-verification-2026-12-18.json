@@ -1,0 +1,305 @@
+{
+  "collectedAt": "2026-12-18",
+  "checkedAtUtc": "2026-12-17T17:44Z",
+  "subject": "Mistral 5 Flash / Mistral 5 Nano (NemoChonk Preview) verification",
+  "verdict": {
+    "releaseReal": true,
+    "officialNames": ["Mistral 5 Flash", "Mistral 5 Nano"],
+    "officialStatus": "publicPreview",
+    "releaseTimeUtc": "2026-12-17T15:00:00.000Z",
+    "screenshotBenchmarkTableMatchesOfficialCards": true,
+    "screenshotComparisonScoresMatchAaLiveV502": true,
+    "mistral5ListedOnAaLiveLeaderboard": false,
+    "aaRawFieldsAvailableForMistral5": false,
+    "officialListPricingAvailable": true,
+    "openRouterPromoActive": true
+  },
+  "sources": [
+    "https://docs.mistral.ai/inference/pricing",
+    "https://docs.mistral.ai/models/mistral-5-flash",
+    "https://docs.mistral.ai/models/mistral-5-nano",
+    "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+    "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+    "https://openrouter.ai/api/v1/models",
+    "https://openrouter.ai/api/v1/models/mistralai/mistral-5-flash/endpoints",
+    "https://openrouter.ai/api/v1/models/mistralai/mistral-5-nano/endpoints",
+    "https://openrouter.ai/mistralai/mistral-5-flash",
+    "https://openrouter.ai/mistralai/mistral-5-nano",
+    "https://artificialanalysis.ai/leaderboards/models",
+    "https://artificialanalysis.ai/agents/coding-agents"
+  ],
+  "officialMistralDocs": {
+    "pricingPage": "https://docs.mistral.ai/inference/pricing",
+    "fetchNote": "Fresh fetch with cache-busting query returned updated catalog (previous cached HTML lacked Mistral 5 rows).",
+    "models": [
+      {
+        "slug": "mistral-5-flash",
+        "name": "Mistral 5 Flash",
+        "version": "5.0",
+        "status": "publicPreview",
+        "releasedAt": "2026-12-17T15:00:00.000Z",
+        "sizeLabel": ["422B", "24B active"],
+        "contextWindow": 1000000,
+        "maxInputTokens": 1000000,
+        "maxOutputTokens": 256000,
+        "modelIds": ["mistral-5-flash", "mistral-5-0-flash"],
+        "pricing": [
+          {"direction": "input", "priceUsd": 0.21, "unit": "/M Tokens"},
+          {"direction": "inputCached", "priceUsd": 0.025, "unit": "/M Tokens"},
+          {"direction": "output", "priceUsd": 0.6, "unit": "/M Tokens"}
+        ],
+        "documentationUrl": "https://docs.mistral.ai/models/mistral-5-flash",
+        "huggingFaceUrl": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+        "blogUrl": "https://mistral.ai/news/mistral-5",
+        "blogHttpStatus": 404,
+        "license": "Mistral Ecosystem Open-Weight"
+      },
+      {
+        "slug": "mistral-5-nano",
+        "name": "Mistral 5 Nano",
+        "version": "5.0",
+        "status": "publicPreview",
+        "releasedAt": "2026-12-17T15:00:00.000Z",
+        "sizeLabel": ["95B", "7B active"],
+        "descriptionActiveParams": "6.7B active",
+        "contextWindow": 1000000,
+        "maxInputTokens": 1000000,
+        "maxOutputTokens": 256000,
+        "modelIds": ["mistral-5-nano", "mistral-5-0-nano"],
+        "pricing": [
+          {"direction": "input", "priceUsd": 0.105, "unit": "/M Tokens"},
+          {"direction": "inputCached", "priceUsd": 0.0125, "unit": "/M Tokens"},
+          {"direction": "output", "priceUsd": 0.3, "unit": "/M Tokens"}
+        ],
+        "documentationUrl": "https://docs.mistral.ai/models/mistral-5-nano",
+        "huggingFaceUrl": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+        "blogUrl": "https://mistral.ai/news/mistral-5",
+        "blogHttpStatus": 404,
+        "license": "Mistral Ecosystem Open-Weight"
+      }
+    ]
+  },
+  "huggingFaceCards": {
+    "flash": {
+      "repo": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "createdAt": "2026-12-16T13:27:53.000Z",
+      "title": "Mistral 5 Flash Preview",
+      "parameters": {"total": "422.1B", "active": "24.1B"},
+      "contextWindow": "1M tokens",
+      "modalities": "text and image input, text output",
+      "reasoningEffort": ["low", "high", "max"],
+      "benchmarks": {
+        "artificialAnalysisIntelligenceIndexV5.0.2": {
+          "Intelligence Index total": 40.4,
+          "AA-Briefcase v1.1": 58.7,
+          "AutomationBench-AA": 71.4,
+          "GDP.pdf": 27.0,
+          "FrontierCode 2.0-AA": 24.9,
+          "Terminal-Bench 4.1": 44.4,
+          "Terminal-Bench-Science 0.1": 22.9,
+          "CritPt v2 Hard": 53.5,
+          "AA-Omniscience v1.1 Accuracy": 36.7,
+          "AA-Omniscience v1.1 Non-hallucination": 54.9,
+          "HLE-Diamond": 32.7
+        },
+        "artificialAnalysisCodingAgentIndexV2.1": {
+          "Coding Agent Index total": 43.1,
+          "harness": "Mistral Vibe",
+          "Terminal-Bench 4.1": 47.0,
+          "SWE-Atlas-QnA-AA": 57.5,
+          "FrontierCode 2.0": 24.7
+        },
+        "artificialAnalysisCyberIndexV1": {
+          "Cyber Index total": 65.0,
+          "CWE-Bench-AA": 67.5,
+          "DeepsecBench-AA (F2)": 45.2,
+          "CyberGym-E2E-AA": 82.4
+        }
+      }
+    },
+    "nano": {
+      "repo": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "createdAt": "2026-12-16T13:29:19.000Z",
+      "title": "Mistral 5 Nano - NemoChonk 95B (Preview)",
+      "parameters": {"total": "95.2B", "active": "6.7B"},
+      "contextWindow": "1M tokens",
+      "hardware": "1x H100 or 1x H200 (FP8)",
+      "modalities": "text and image input, text output",
+      "reasoningEffort": ["low", "high", "max"],
+      "benchmarks": {
+        "artificialAnalysisIntelligenceIndexV5.0.2": {
+          "Intelligence Index total": 35.7,
+          "AA-Briefcase v1.1": 54.6,
+          "AutomationBench-AA": 70.2,
+          "GDP.pdf": 23.6,
+          "FrontierCode 2.0-AA": 28.2,
+          "Terminal-Bench 4.1": 32.8,
+          "Terminal-Bench-Science 0.1": 18.1,
+          "CritPt v2 Hard": 40.0,
+          "AA-Omniscience v1.1 Accuracy": 19.7,
+          "AA-Omniscience v1.1 Non-hallucination": 82.4,
+          "HLE-Diamond": 24.6
+        },
+        "artificialAnalysisCodingAgentIndexV2.1": {
+          "Coding Agent Index total": 31.1,
+          "harness": "Mistral Vibe",
+          "Terminal-Bench 4.1": 25.8,
+          "SWE-Atlas-QnA-AA": 48.4,
+          "FrontierCode 2.0": 19.2
+        },
+        "artificialAnalysisCyberIndexV1": {
+          "Cyber Index total": 64.4,
+          "CWE-Bench-AA": 68.3,
+          "DeepsecBench-AA (F2)": 41.6,
+          "CyberGym-E2E-AA": 83.2
+        }
+      }
+    }
+  },
+  "openRouter": {
+    "modelsEndpoint": "https://openrouter.ai/api/v1/models",
+    "entries": [
+      {
+        "id": "mistralai/mistral-5-flash",
+        "canonical_slug": "mistralai/mistral-5-flash-20261217",
+        "name": "Mistral: Mistral 5 Flash",
+        "created": 1797522689,
+        "context_length": 1048576,
+        "pricing": {"prompt": "0.000000105", "completion": "0.0000003", "input_cache_read": "0.0000000125"},
+        "reasoning": {"mandatory": true, "supported_efforts": ["max", "high", "low"], "default_effort": "high"}
+      },
+      {
+        "id": "mistralai/mistral-5-nano",
+        "canonical_slug": "mistralai/mistral-5-nano-20261217",
+        "name": "Mistral: Mistral 5 Nano",
+        "created": 1797522689,
+        "context_length": 1048576,
+        "pricing": {"prompt": "0.0000000525", "completion": "0.00000015", "input_cache_read": "0.00000000625"},
+        "reasoning": {"mandatory": true, "supported_efforts": ["max", "high", "low"], "default_effort": "high"}
+      }
+    ],
+    "endpoints": [
+      {
+        "model_id": "mistralai/mistral-5-flash",
+        "provider_name": "Mistral",
+        "name": "Mistral | mistralai/mistral-5-flash-20261217",
+        "context_length": 1048576,
+        "tag": "mistral/zdr",
+        "pricing": {"prompt": "0.000000105", "completion": "0.0000003", "input_cache_read": "0.0000000125", "discount": 0.5},
+        "created_at": "2026-12-17T15:51:30.416Z",
+        "discount_to_user": 0.5,
+        "pageDisplayedListPrices": {"input": 0.21, "cachedInput": 0.025, "output": 0.6},
+        "pageDisplayedEffectivePrices": {"input": 0.105, "cachedInput": 0.0125, "output": 0.3},
+        "euInRegion": {"input": 0.1155, "cachedInput": 0.01375, "output": 0.33}
+      },
+      {
+        "model_id": "mistralai/mistral-5-nano",
+        "provider_name": "Mistral",
+        "name": "Mistral | mistralai/mistral-5-nano-20261217",
+        "context_length": 1048576,
+        "tag": "mistral/zdr",
+        "pricing": {"prompt": "0.0000000525", "completion": "0.00000015", "input_cache_read": "0.00000000625", "discount": 0.5},
+        "created_at": "2026-12-17T15:51:30.416Z",
+        "discount_to_user": 0.5,
+        "pageDisplayedListPrices": {"input": 0.105, "cachedInput": 0.0125, "output": 0.3},
+        "pageDisplayedEffectivePrices": {"input": 0.0525, "cachedInput": 0.00625, "output": 0.15},
+        "euInRegion": {"input": 0.05775, "cachedInput": 0.006875, "output": 0.165}
+      }
+    ],
+    "pageStats": {
+      "flash": [
+        {"p50_latency_ms": 631, "p50_throughput_tps": 205, "request_count": 19263, "window_minutes": 30},
+        {"p50_latency_ms": 522, "p50_throughput_tps": 153}
+      ],
+      "nano": [
+        {"p50_latency_ms": 566, "p50_throughput_tps": 279}
+      ],
+      "note": "Stats parsed from OpenRouter model page embedded JSON; endpoint API returned latency_last_30m=null/throughput_last_30m=null. No AA tokens_per_task exists for these models, so task_time_s cannot be computed."
+    },
+    "promo": {
+      "discount": 0.5,
+      "labelOnPage": "50% off",
+      "endDateShown": null,
+      "note": "OpenRouter provider endpoint shows 50% off with struck-through standard prices and no published end date. Real-plan records the official Mistral docs standard list price, not the promo."
+    }
+  },
+  "artificialAnalysis": {
+    "leaderboardUrl": "https://artificialanalysis.ai/leaderboards/models",
+    "fetchedAtUtc": "2026-12-17T17:44:46Z",
+    "payloadSha256": "8164c904df39fd4c518339ee59117270bbb206fae7652d22f997bfde4110bdcb",
+    "boardVersion": "Artificial Analysis Intelligence Index v5.0.2",
+    "codingAgentVersion": "Artificial Analysis Coding Agent Index v2.1",
+    "mistral5PresentInLiveLeaderboard": false,
+    "mistral5PresentInCodingAgentsPage": false,
+    "modelPageSlugsTested404": [
+      "mistral-5-flash",
+      "mistral-5-nano",
+      "mistral-5-flash-preview",
+      "mistral-5-nano-preview",
+      "mistral-5-flash-max",
+      "mistral-5-nano-max",
+      "mistral-5",
+      "mistral-5-preview",
+      "nemochonk",
+      "nemochonk-flash",
+      "nemochonk-nano"
+    ],
+    "sitemapContainsMistral5": false,
+    "comparisonScoresFromProjectSnapshot": {
+      "snapshot": "scores-aa-round7-2026-12-17.json",
+      "DeepSeek V4.1 Flash 1214 (max)": 40.6424,
+      "Amazon Ergo (raw record, unmapped in project scores)": 38.0205690673569,
+      "Claude Fable 5.2 (max)": 64.7656,
+      "GPT-6.3 Astra (max)": 64.0301,
+      "Gemini 4 Neon (xhigh)": 61.5498,
+      "Claude Opus 5.5 (max)": 59.125
+    },
+    "amazonErgoRawRecord": {
+      "slug": "amazon-ergo",
+      "name": "Amazon Ergo",
+      "intelligenceIndex": 38.0205690673569,
+      "intelligenceIndexCostPerTask": 1.674554817086041,
+      "price1mInputTokens": 1,
+      "price1mOutputTokens": 3,
+      "cacheHitPrice": 0.03,
+      "outputSpeed": 339.847971572401,
+      "timeToFirstToken": 18.5587969526292
+    },
+    "note": "AA live leaderboard (fresh fetch with Chrome UA + cache-buster) has v5.0.2 and comparison rows but no Mistral 5 / NemoChonk rows or model pages. Mistral 5 scores exist only in official Hugging Face model cards citing AA v5.0.2; AA cost_per_task, tokens_per_task, speed and latency fields are therefore unavailable."
+  },
+  "thirdPartyHosts": {
+    "nvidiaNim": "https://integrate.api.nvidia.com/v1/models public list checked; no mistral-5/nemochonk entry",
+    "deepinfra": "https://api.deepinfra.com/v1/openai/models public list checked; no mistral-5/nemochonk entry",
+    "together": "https://api.together.xyz/v1/models returned 401 without API key; not verified",
+    "fireworks": "https://api.fireworks.ai/inference/v1/models returned 401 without API key; not verified",
+    "mistralVibe": "https://mistral.ai/pricing mentions Free/Pro/Team/Enterprise Vibe plans but no Mistral 5 model mention; no new subscription rows adopted"
+  },
+  "realPlan": {
+    "listBlendedUsdPerMTok": {
+      "mistral-5-flash": 0.0325,
+      "mistral-5-nano": 0.01625
+    },
+    "formula": "0.97*cachedInput + 0.025*input + 0.005*output",
+    "calc": {
+      "mistral-5-flash": "0.97*0.025 + 0.025*0.21 + 0.005*0.60 = 0.0325",
+      "mistral-5-nano": "0.97*0.0125 + 0.025*0.105 + 0.005*0.30 = 0.01625"
+    },
+    "costPerTaskUsd": {
+      "mistral-5-flash": null,
+      "mistral-5-nano": null,
+      "reason": "AA raw cost_per_task unavailable; not fabricated"
+    },
+    "taskTimeS": {
+      "mistral-5-flash": null,
+      "mistral-5-nano": null,
+      "reason": "AA model page / tokens_per_task unavailable; OpenRouter stats exist but no tokens_per_task to compute generation time"
+    },
+    "scoresSupplement": {
+      "file": "data/research/scores-mistral-5-round1-2026-12-18.json",
+      "selfReported": true,
+      "aaIntelligenceIndex": {"mistral-5-flash": 40.4, "mistral-5-nano": 35.7},
+      "aaTerminalBench4": {"mistral-5-flash": 44.4, "mistral-5-nano": 32.8},
+      "aaCodingAgentIndex": {"mistral-5-flash": 43.1, "mistral-5-nano": 31.1}
+    }
+  }
+}
