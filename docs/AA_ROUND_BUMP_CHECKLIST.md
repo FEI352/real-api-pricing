@@ -34,7 +34,7 @@
 2. **score 引用的 slug 在 `rawRecords` 里不存在** → `FAIL every aa_intelligence_index score slug resolves to a rawRecords row: 1 missing, e.g. ['…']`（`verify_aa_payload_fields`），以及 `verify_aa_snapshot` 第 30 行抛 **StopIteration**（报错形式不友好，别以为脚本坏了）。含义：榜上删了模型但 scores 仍引用它。
 3. **`checkedAt` 与 `collectedAt` 不一致** → `verify_aa_snapshot` 第 40 行 `assert row["checkedAt"] == raw_archives[name]["collectedAt"]`。正常由 `realplan-rs aa-build-snapshot` 统一写入（第 203/224/250 行覆盖 models 与 agents 两页）；**手工改快照时必须同步所有榜的 `checkedAt`**——预演里只改了一个榜，造成 159 行假阳性。
 4. **derived 陈旧** → `verify_benchmark_configs` 第 52 行 `assert c["archive"] == file and c["raw_record"] == record`。含义：`derived/` 还是上一版快照算出来的，忘了跑 Go compute。处置：重跑管线，不要改守卫。
-5. **`verify_deepswe_removed` / `verify_list_blended` / `verify_scenario_points` 任何红**：DeepSWE v1.1 已下线，该守卫只验证退役状态未被重新引入；其余两个在预演的全部 5 个场景下都是绿的 → 它们与 AA 换榜无关，红了就是真错（或情景点/清单没登记），按各自 FAIL 文案查。
+5. **`verify_retired_boards` / `verify_list_blended` / `verify_scenario_points` 任何红**：`verify_retired_boards` 只验证已下线榜单未被重新引入；其余两个在预演的全部 5 个场景下都是绿的 → 它们与 AA 换榜无关，红了就是真错（或情景点/清单没登记），按各自 FAIL 文案查。
 
 ## 4. 预演证据（2026-10-08，/tmp 沙盒）
 

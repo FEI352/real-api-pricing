@@ -44,13 +44,9 @@ type Output struct {
 }
 
 var boardShort = map[string]string{
+	"singularity_index":     "singularity",
 	"aa_intelligence_index": "aa",
-	"aa_terminal_bench_4":   "tb4_aa",
-	"aa_coding_agent_index": "coding_agent",
-	"terminal_bench_4":      "tb4",
-	"arena_code":            "arena_code",
 	"arena_agent_mode":      "arena_agent",
-	"open_design_arena":     "open_design",
 }
 
 type pointsDoc struct {

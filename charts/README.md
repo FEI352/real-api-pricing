@@ -10,13 +10,9 @@ Token mixes and conversion rules: [CONVENTIONS.md](../CONVENTIONS.md). / 负载�
 
 | Chart / 图表 | English SVG | 中文 SVG | English PNG | 中文 PNG |
 |---|---|---|---|---|
+| Singularity Index / 奇点指数榜 | [SVG](en/pareto/pareto-singularity-index.svg) | [SVG](zh/pareto/帕累托_奇点指数榜.svg) | [PNG](en/pareto/pareto-singularity-index.png) | [PNG](zh/pareto/帕累托_奇点指数榜.png) |
 | AA Intelligence / AA智力榜 | [SVG](en/pareto/pareto-aa-intelligence.svg) | [SVG](zh/pareto/帕累托_AA智力榜.svg) | [PNG](en/pareto/pareto-aa-intelligence.png) | [PNG](zh/pareto/帕累托_AA智力榜.png) |
-| AA Coding Agent / AA编程Agent榜 | [SVG](en/pareto/pareto-aa-coding-agent.svg) | [SVG](zh/pareto/帕累托_AA编程Agent榜.svg) | [PNG](en/pareto/pareto-aa-coding-agent.png) | [PNG](zh/pareto/帕累托_AA编程Agent榜.png) |
-| Code Arena / CodeArena榜 | [SVG](en/pareto/pareto-code-arena.svg) | [SVG](zh/pareto/帕累托_CodeArena榜.svg) | [PNG](en/pareto/pareto-code-arena.png) | [PNG](zh/pareto/帕累托_CodeArena榜.png) |
 | Agent Arena / AgentArena榜 | [SVG](en/pareto/pareto-agent-arena.svg) | [SVG](zh/pareto/帕累托_AgentArena榜.svg) | [PNG](en/pareto/pareto-agent-arena.png) | [PNG](zh/pareto/帕累托_AgentArena榜.png) |
-| OpenDesign Arena / OpenDesign设计榜 | [SVG](en/pareto/pareto-open-design-arena.svg) | [SVG](zh/pareto/帕累托_OpenDesign设计榜.svg) | [PNG](en/pareto/pareto-open-design-arena.png) | [PNG](zh/pareto/帕累托_OpenDesign设计榜.png) |
-| Terminal-Bench 4.0 / TB4终端榜 | [SVG](en/pareto/pareto-terminal-bench-4.svg) | [SVG](zh/pareto/帕累托_TB4终端榜.svg) | [PNG](en/pareto/pareto-terminal-bench-4.png) | [PNG](zh/pareto/帕累托_TB4终端榜.png) |
-| Terminal-Bench 4.0 (AA) / TB4·AA榜 | [SVG](en/pareto/pareto-aa-terminal-bench-4.svg) | [SVG](zh/pareto/帕累托_TB4·AA榜.svg) | [PNG](en/pareto/pareto-aa-terminal-bench-4.png) | [PNG](zh/pareto/帕累托_TB4·AA榜.png) |
 
 ## Overviews / 总览
 
@@ -33,39 +29,23 @@ Token mixes and conversion rules: [CONVENTIONS.md](../CONVENTIONS.md). / 负载�
 
 | Chart / 图表 | English SVG | 中文 SVG | English PNG | 中文 PNG |
 |---|---|---|---|---|
+| Frontier price · Singularity Index / 前沿单价 · 奇点指数榜 | [SVG](en/frontier/frontier-price-singularity-index.svg) | [SVG](zh/frontier/前沿单价_奇点指数榜.svg) | [PNG](en/frontier/frontier-price-singularity-index.png) | [PNG](zh/frontier/前沿单价_奇点指数榜.png) |
 | Frontier price · AA Intelligence / 前沿单价 · AA智力榜 | [SVG](en/frontier/frontier-price-aa-intelligence.svg) | [SVG](zh/frontier/前沿单价_AA智力榜.svg) | [PNG](en/frontier/frontier-price-aa-intelligence.png) | [PNG](zh/frontier/前沿单价_AA智力榜.png) |
-| Frontier price · AA Coding Agent / 前沿单价 · AA编程Agent榜 | [SVG](en/frontier/frontier-price-aa-coding-agent.svg) | [SVG](zh/frontier/前沿单价_AA编程Agent榜.svg) | [PNG](en/frontier/frontier-price-aa-coding-agent.png) | [PNG](zh/frontier/前沿单价_AA编程Agent榜.png) |
-| Frontier price · Code Arena / 前沿单价 · CodeArena榜 | [SVG](en/frontier/frontier-price-code-arena.svg) | [SVG](zh/frontier/前沿单价_CodeArena榜.svg) | [PNG](en/frontier/frontier-price-code-arena.png) | [PNG](zh/frontier/前沿单价_CodeArena榜.png) |
 | Frontier price · Agent Arena / 前沿单价 · AgentArena榜 | [SVG](en/frontier/frontier-price-agent-arena.svg) | [SVG](zh/frontier/前沿单价_AgentArena榜.svg) | [PNG](en/frontier/frontier-price-agent-arena.png) | [PNG](zh/frontier/前沿单价_AgentArena榜.png) |
-| Frontier price · OpenDesign Arena / 前沿单价 · OpenDesign设计榜 | [SVG](en/frontier/frontier-price-open-design-arena.svg) | [SVG](zh/frontier/前沿单价_OpenDesign设计榜.svg) | [PNG](en/frontier/frontier-price-open-design-arena.png) | [PNG](zh/frontier/前沿单价_OpenDesign设计榜.png) |
-| Frontier price · Terminal-Bench 4.0 / 前沿单价 · TB4终端榜 | [SVG](en/frontier/frontier-price-terminal-bench-4.svg) | [SVG](zh/frontier/前沿单价_TB4终端榜.svg) | [PNG](en/frontier/frontier-price-terminal-bench-4.png) | [PNG](zh/frontier/前沿单价_TB4终端榜.png) |
-| Frontier price · Terminal-Bench 4.0 (AA) / 前沿单价 · TB4·AA榜 | [SVG](en/frontier/frontier-price-aa-terminal-bench-4.svg) | [SVG](zh/frontier/前沿单价_TB4·AA榜.svg) | [PNG](en/frontier/frontier-price-aa-terminal-bench-4.png) | [PNG](zh/frontier/前沿单价_TB4·AA榜.png) |
+| Frontier allowance · Singularity Index / 前沿额度 · 奇点指数榜 | [SVG](en/frontier/frontier-allowance-singularity-index.svg) | [SVG](zh/frontier/前沿额度_奇点指数榜.svg) | [PNG](en/frontier/frontier-allowance-singularity-index.png) | [PNG](zh/frontier/前沿额度_奇点指数榜.png) |
 | Frontier allowance · AA Intelligence / 前沿额度 · AA智力榜 | [SVG](en/frontier/frontier-allowance-aa-intelligence.svg) | [SVG](zh/frontier/前沿额度_AA智力榜.svg) | [PNG](en/frontier/frontier-allowance-aa-intelligence.png) | [PNG](zh/frontier/前沿额度_AA智力榜.png) |
-| Frontier allowance · AA Coding Agent / 前沿额度 · AA编程Agent榜 | [SVG](en/frontier/frontier-allowance-aa-coding-agent.svg) | [SVG](zh/frontier/前沿额度_AA编程Agent榜.svg) | [PNG](en/frontier/frontier-allowance-aa-coding-agent.png) | [PNG](zh/frontier/前沿额度_AA编程Agent榜.png) |
-| Frontier allowance · Code Arena / 前沿额度 · CodeArena榜 | [SVG](en/frontier/frontier-allowance-code-arena.svg) | [SVG](zh/frontier/前沿额度_CodeArena榜.svg) | [PNG](en/frontier/frontier-allowance-code-arena.png) | [PNG](zh/frontier/前沿额度_CodeArena榜.png) |
 | Frontier allowance · Agent Arena / 前沿额度 · AgentArena榜 | [SVG](en/frontier/frontier-allowance-agent-arena.svg) | [SVG](zh/frontier/前沿额度_AgentArena榜.svg) | [PNG](en/frontier/frontier-allowance-agent-arena.png) | [PNG](zh/frontier/前沿额度_AgentArena榜.png) |
-| Frontier allowance · OpenDesign Arena / 前沿额度 · OpenDesign设计榜 | [SVG](en/frontier/frontier-allowance-open-design-arena.svg) | [SVG](zh/frontier/前沿额度_OpenDesign设计榜.svg) | [PNG](en/frontier/frontier-allowance-open-design-arena.png) | [PNG](zh/frontier/前沿额度_OpenDesign设计榜.png) |
-| Frontier allowance · Terminal-Bench 4.0 / 前沿额度 · TB4终端榜 | [SVG](en/frontier/frontier-allowance-terminal-bench-4.svg) | [SVG](zh/frontier/前沿额度_TB4终端榜.svg) | [PNG](en/frontier/frontier-allowance-terminal-bench-4.png) | [PNG](zh/frontier/前沿额度_TB4终端榜.png) |
-| Frontier allowance · Terminal-Bench 4.0 (AA) / 前沿额度 · TB4·AA榜 | [SVG](en/frontier/frontier-allowance-aa-terminal-bench-4.svg) | [SVG](zh/frontier/前沿额度_TB4·AA榜.svg) | [PNG](en/frontier/frontier-allowance-aa-terminal-bench-4.png) | [PNG](zh/frontier/前沿额度_TB4·AA榜.png) |
 
 ## Data tables / 数据表
 
 | Table | 中文 TXT | English TXT |
 |---|---|---|
+| Frontier price · Singularity Index / 前沿单价 · 奇点指数榜 | [TXT](zh/frontier/前沿单价表_奇点指数榜.txt) | [TXT](en/frontier/frontier-price-singularity-index-table.txt) |
 | Frontier price · AA Intelligence / 前沿单价 · AA智力榜 | [TXT](zh/frontier/前沿单价表_AA智力榜.txt) | [TXT](en/frontier/frontier-price-aa-intelligence-table.txt) |
-| Frontier price · AA Coding Agent / 前沿单价 · AA编程Agent榜 | [TXT](zh/frontier/前沿单价表_AA编程Agent榜.txt) | [TXT](en/frontier/frontier-price-aa-coding-agent-table.txt) |
-| Frontier price · Code Arena / 前沿单价 · CodeArena榜 | [TXT](zh/frontier/前沿单价表_CodeArena榜.txt) | [TXT](en/frontier/frontier-price-code-arena-table.txt) |
 | Frontier price · Agent Arena / 前沿单价 · AgentArena榜 | [TXT](zh/frontier/前沿单价表_AgentArena榜.txt) | [TXT](en/frontier/frontier-price-agent-arena-table.txt) |
-| Frontier price · OpenDesign Arena / 前沿单价 · OpenDesign设计榜 | [TXT](zh/frontier/前沿单价表_OpenDesign设计榜.txt) | [TXT](en/frontier/frontier-price-open-design-arena-table.txt) |
-| Frontier price · Terminal-Bench 4.0 / 前沿单价 · TB4终端榜 | [TXT](zh/frontier/前沿单价表_TB4终端榜.txt) | [TXT](en/frontier/frontier-price-terminal-bench-4-table.txt) |
-| Frontier price · Terminal-Bench 4.0 (AA) / 前沿单价 · TB4·AA榜 | [TXT](zh/frontier/前沿单价表_TB4·AA榜.txt) | [TXT](en/frontier/frontier-price-aa-terminal-bench-4-table.txt) |
+| Frontier allowance · Singularity Index / 前沿额度 · 奇点指数榜 | [TXT](zh/frontier/前沿额度表_奇点指数榜.txt) | [TXT](en/frontier/frontier-allowance-singularity-index-table.txt) |
 | Frontier allowance · AA Intelligence / 前沿额度 · AA智力榜 | [TXT](zh/frontier/前沿额度表_AA智力榜.txt) | [TXT](en/frontier/frontier-allowance-aa-intelligence-table.txt) |
-| Frontier allowance · AA Coding Agent / 前沿额度 · AA编程Agent榜 | [TXT](zh/frontier/前沿额度表_AA编程Agent榜.txt) | [TXT](en/frontier/frontier-allowance-aa-coding-agent-table.txt) |
-| Frontier allowance · Code Arena / 前沿额度 · CodeArena榜 | [TXT](zh/frontier/前沿额度表_CodeArena榜.txt) | [TXT](en/frontier/frontier-allowance-code-arena-table.txt) |
 | Frontier allowance · Agent Arena / 前沿额度 · AgentArena榜 | [TXT](zh/frontier/前沿额度表_AgentArena榜.txt) | [TXT](en/frontier/frontier-allowance-agent-arena-table.txt) |
-| Frontier allowance · OpenDesign Arena / 前沿额度 · OpenDesign设计榜 | [TXT](zh/frontier/前沿额度表_OpenDesign设计榜.txt) | [TXT](en/frontier/frontier-allowance-open-design-arena-table.txt) |
-| Frontier allowance · Terminal-Bench 4.0 / 前沿额度 · TB4终端榜 | [TXT](zh/frontier/前沿额度表_TB4终端榜.txt) | [TXT](en/frontier/frontier-allowance-terminal-bench-4-table.txt) |
-| Frontier allowance · Terminal-Bench 4.0 (AA) / 前沿额度 · TB4·AA榜 | [TXT](zh/frontier/前沿额度表_TB4·AA榜.txt) | [TXT](en/frontier/frontier-allowance-aa-terminal-bench-4-table.txt) |
 | Monthly allowance · $0–30 / 月额度 · $0–30 | [TXT](zh/overview/额度总览表_月费0-30美元.txt) | [TXT](en/overview/monthly-allowance-overview-fee-0-30-usd-table.txt) |
 | Monthly allowance · $30–100 / 月额度 · $30–100 | [TXT](zh/overview/额度总览表_月费30-100美元.txt) | [TXT](en/overview/monthly-allowance-overview-fee-30-100-usd-table.txt) |
 | Monthly allowance · $100–300 / 月额度 · $100–300 | [TXT](zh/overview/额度总览表_月费100-300美元.txt) | [TXT](en/overview/monthly-allowance-overview-fee-100-300-usd-table.txt) |

@@ -29,7 +29,6 @@ type Conventions struct {
 type Models struct {
 	Display               map[string]string `json:"display"`
 	VendorPrefixes        [][]string        `json:"vendorPrefixes"`
-	OpenDesignModels      map[string]string `json:"openDesignModels"`
 	ServedModelAliases    map[string]string `json:"servedModelAliases"`
 	TimeFallbacks         map[string]float64 `json:"timeFallbacks"`
 	OpenCodeGoModels      [][]any           `json:"openCodeGoModels"`
@@ -50,8 +49,7 @@ type BoardsConfig struct {
 
 // BoardOrder is the canonical board ordering used by compute/charts.
 var BoardOrder = []string{
-	"aa_intelligence_index", "terminal_bench_4", "aa_terminal_bench_4", "arena_code",
-	"arena_agent_mode", "aa_coding_agent_index", "open_design_arena",
+	"singularity_index", "aa_intelligence_index", "arena_agent_mode",
 }
 
 var boardSet = func() map[string]bool {
@@ -138,8 +136,7 @@ func (m *Models) displayOf(model string) string {
 
 func (m *Models) aliasFor(served, board string) string {
 	switch board {
-	case "aa_intelligence_index", "terminal_bench_4", "aa_terminal_bench_4", "arena_code",
-		"arena_agent_mode", "aa_coding_agent_index", "open_design_arena":
+	case "singularity_index", "aa_intelligence_index", "arena_agent_mode":
 		if a, ok := m.ServedModelAliases[served]; ok {
 			return a
 		}
@@ -149,8 +146,7 @@ func (m *Models) aliasFor(served, board string) string {
 
 func isAgentBoard(board string) bool {
 	switch board {
-	case "arena_code", "arena_agent_mode", "aa_coding_agent_index", "open_design_arena",
-		"terminal_bench_4", "aa_terminal_bench_4":
+	case "arena_agent_mode":
 		return true
 	}
 	return false

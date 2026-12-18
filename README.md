@@ -4,30 +4,38 @@
 
 **[Live dashboard → https://real-plan.fja.su/](https://real-plan.fja.su/)** — English / 中文 · no sign-up · open data, open methodology.
 
-AI coding plans sell a monthly subscription, not a per-token price. This project converts every plan into a real USD-per-million-token price — **monthly fee ÷ usable monthly tokens** — and plots it against seven independent leaderboards.
+AI coding plans sell a monthly subscription, not a per-token price. This project converts every plan into a real USD-per-million-token price — **monthly fee ÷ usable monthly tokens** — and plots it against three independent capability boards.
 
-Snapshot <!-- stat:snapshot -->2026-12-18<!-- /stat --> · <!-- stat:points_total -->493<!-- /stat --> plan × model points · 7 leaderboards.
+Snapshot <!-- stat:snapshot -->2026-12-19<!-- /stat --> · <!-- stat:points_total -->500<!-- /stat --> plan × model points · 3 leaderboards.
 
-![Real price vs. AA Intelligence Index Pareto frontier](charts/en/pareto/pareto-aa-intelligence.svg)
+![Real price vs. Singularity Index Pareto frontier](charts/en/pareto/pareto-singularity-index.svg)
 
 ## At a glance
 
 | Metric | Value |
 |---|---:|
-| Plan × model points | <!-- stat:points_total -->493<!-- /stat --> |
-| Subscriptions with a monthly allowance | <!-- stat:points_allowance -->458<!-- /stat --> |
+| Plan × model points | <!-- stat:points_total -->500<!-- /stat --> |
+| Subscriptions with a monthly allowance | <!-- stat:points_allowance -->464<!-- /stat --> |
 | Permanent unmetered (≈$0) | <!-- stat:points_unmetered -->1<!-- /stat --> |
-| Metered APIs at list price | <!-- stat:points_metered -->34<!-- /stat --> |
-| Archived benchmark configurations | <!-- stat:configs_total -->508<!-- /stat --> |
-| Explicit plan ↔ configuration mappings | <!-- stat:refs_total -->3492<!-- /stat --> |
-| Active leaderboards | 7 |
+| Metered APIs at list price | <!-- stat:points_metered -->35<!-- /stat --> |
+| Archived benchmark configurations | <!-- stat:configs_total -->225<!-- /stat --> |
+| Explicit plan ↔ configuration mappings | <!-- stat:refs_total -->1386<!-- /stat --> |
+| Active leaderboards | 3 |
 
 - **Real price, not sticker price.** A price floor at saturated use; every token — input, output, cache reads and writes — counts.
 - **Measured when possible, converted when needed.** Dashboard back-calculations, controlled saturation runs, usage logs and official token tables come first; dollar pools use one documented comparison workload.
-- **Quota windows.** `5h / 7d / 1m` caps on shared pools are shown per point (e.g. OpenCode Go, Command Code GOAT, OpenKodo) and are never added to the monthly allowance.
-- **Cost per task.** The site's real price × Artificial Analysis's benchmark cost per task ÷ benchmark list price — what a task actually costs on that plan, not raw AA API pricing.
+- **Quota windows.** `5h / 7d / 1m` caps on shared pools are shown per point and are never added to the monthly allowance.
+- **Cost per task.** The site's real price × Artificial Analysis's benchmark cost per task ÷ benchmark list price. **Cost per task & speed are temporarily sourced from Artificial Analysis.**
 - **Task time and 3D terrain.** p50 latency + output tokens ÷ p50 throughput, plus an interactive 3D model × plan × score surface in the dashboard.
 - **Every layer is traceable.** Confidence, data date, source, decision note and dated evidence are attached to every adopted row; hidden reference rows remain in the export.
+
+## Why Singularity Index is the primary board
+
+The three active boards are deliberately ordered: **Singularity Index (ECI-weighted) first, Artificial Analysis Intelligence Index second, Agent Arena third.**
+
+- **Singularity Index (primary).** Derived from the ECI latent-variable scale with IRT-style joint estimation of model capability and benchmark difficulty/discrimination. Benchmark weights are balanced by category and organization instead of arbitrary fixed weights; saturated benchmarks automatically lose discriminating weight; versions and cohorts are equated onto one capability scale. See the [Singularity Index methodology](https://singularityindex.xyz/#method).
+- **Artificial Analysis Intelligence Index (secondary).** Retained because AA has the widest model coverage and remains the temporary source of cost-per-task and speed data — no better dataset exists yet. Its fixed index weights are arbitrary and carry known bias, and version bumps break score comparability, so it is not the primary capability ranking. **Cost per task & speed temporarily sourced from Artificial Analysis.**
+- **Agent Arena (third).** Overall performance ranking on real agent tasks; kept as an agentic-workflow check alongside the two capability indices.
 
 ## How to read the charts
 
@@ -36,7 +44,7 @@ Snapshot <!-- stat:snapshot -->2026-12-18<!-- /stat --> · <!-- stat:points_tota
 - The black line is the Pareto frontier of the current selection: no point is both cheaper and higher-scoring.
 - Prices assume the whole allowance is used. Use half of it and your real price doubles.
 - Static charts use each model's highest archived configuration. The interactive dashboard switches between all archived configurations, harnesses and reasoning efforts.
-- Harness, effort, service mode, score intervals and `[AA estimate]` / `[self-reported]` labels are preserved in the data and on hover.
+- Singularity Index score intervals come from the site's published 90% bootstrap range (`siLo`–`siHi`); AA intervals and estimate/self-report labels are preserved on hover.
 
 ## Query from the terminal
 
@@ -49,7 +57,7 @@ npm --prefix cli ci
 npm --prefix cli run build
 node cli/dist/main.js price --company Anthropic
 node cli/dist/main.js allowance --company Anthropic --fee-band 0-30
-node cli/dist/main.js query --board aa_intelligence_index --frontier --format json
+node cli/dist/main.js query --board singularity_index --frontier --format json
 ```
 
 Models, companies, channels and plans are separate columns; JSON and CSV exports, evidence, configuration details and comparisons are available. See the [CLI README](cli/README.md) and the [command reference](docs/cli-command-reference.md). Coding agents can load the [Real Model Price skill](.agents/skills/real-model-price/SKILL.md).
@@ -73,7 +81,7 @@ CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o bin/realplan ./cmd/realplan
 - **Off-peak pricing** (GLM, DeepSeek, MiMo) appears as separate scenario points, never averaged.
 - **Confidence.** High means a dashboard back-calculation, controlled test or official table; medium means an official multiplier on a strong anchor or multiple consistent sources; low means a single report or cross-plan assumption. Derived values are never presented as measurements.
 - **One plan, several models.** Every served model gets its own point; those allowances are alternatives and do not add up.
-- **Cost per task.** `real_usd_per_mtok × AA cost_per_task ÷ benchmark_list_price`. When a list price is missing, the documented median-task-token fallback applies; raw AA API cost is never presented as subscription cost.
+- **Cost per task.** `real_usd_per_mtok × AA cost_per_task ÷ benchmark_list_price`. For Singularity Index rows, cost-per-task and speed fields are temporarily reused from the newest matching AA Intelligence configuration for the same model; no fabricated values. When a list price is missing, the documented median-task-token fallback applies.
 - **Scores** come from each leaderboard and are never mixed across boards. Missing stays missing.
 - **Permanent unmetered.** A model a plan does not meter is drawn at ≈$0 on a dedicated slot at the right edge. Currently <!-- stat:points_unmetered -->1<!-- /stat --> such point: SWE-2 in Devin Desktop and CLI on Devin Pro, a permanent Teams/Pro/Max benefit confirmed by Cognition.
 
@@ -81,25 +89,17 @@ Every adopted value, its evidence and the reason for the choice: [DECISIONS.md](
 
 ## Leaderboards
 
-Seven active boards, each with its own snapshot, metric and source — never merged or rescaled.
+Three active boards, each with its own snapshot, metric and source — never merged or rescaled.
 
 | Board | Metric | Snapshot | Links |
 |---|---|---|---|
-| Artificial Analysis Intelligence Index v5.0.2 | Intelligence Index | 2026-12-18 | [SVG](charts/en/pareto/pareto-aa-intelligence.svg) · [PNG](charts/en/pareto/pareto-aa-intelligence.png) · [中文](charts/zh/pareto/帕累托_AA智力榜.svg) |
-| Artificial Analysis Coding Agent Index v2.1 | Coding Agent Index | 2026-12-18 | [SVG](charts/en/pareto/pareto-aa-coding-agent.svg) · [PNG](charts/en/pareto/pareto-aa-coding-agent.png) · [中文](charts/zh/pareto/帕累托_AA编程Agent榜.svg) |
-| Code Arena \| WebDev Overall | Arena Score | 2026-10-19 | [SVG](charts/en/pareto/pareto-code-arena.svg) · [PNG](charts/en/pareto/pareto-code-arena.png) · [中文](charts/zh/pareto/帕累托_CodeArena榜.svg) |
+| Singularity Index (ECI-weighted) | Singularity Index | 2026-12-18 | [SVG](charts/en/pareto/pareto-singularity-index.svg) · [PNG](charts/en/pareto/pareto-singularity-index.png) · [中文](charts/zh/pareto/帕累托_奇点指数榜.svg) |
+| Artificial Analysis Intelligence Index v5.1 | Intelligence Index | 2026-12-19 | [SVG](charts/en/pareto/pareto-aa-intelligence.svg) · [PNG](charts/en/pareto/pareto-aa-intelligence.png) · [中文](charts/zh/pareto/帕累托_AA智力榜.svg) |
 | Agent Arena · Overall | Net Improvement % | 2026-11-12 | [SVG](charts/en/pareto/pareto-agent-arena.svg) · [PNG](charts/en/pareto/pareto-agent-arena.png) · [中文](charts/zh/pareto/帕累托_AgentArena榜.svg) |
-| OpenDesign Arena · Quality ranking | Average task score | 2026-10-01 | [SVG](charts/en/pareto/pareto-open-design-arena.svg) · [PNG](charts/en/pareto/pareto-open-design-arena.png) · [中文](charts/zh/pareto/帕累托_OpenDesign设计榜.svg) |
-| Terminal-Bench 4.0 (official) | Resolution Rate % | 2026-10-06 | [SVG](charts/en/pareto/pareto-terminal-bench-4.svg) · [PNG](charts/en/pareto/pareto-terminal-bench-4.png) · [中文](charts/zh/pareto/帕累托_TB4终端榜.svg) |
-| Terminal-Bench 4.1 (AA) | Resolution Rate % | 2026-12-18 | [SVG](charts/en/pareto/pareto-aa-terminal-bench-4.svg) · [PNG](charts/en/pareto/pareto-aa-terminal-bench-4.png) · [中文](charts/zh/pareto/帕累托_TB4·AA榜.svg) |
 
-- **AA Intelligence v5.0.2** — Artificial Analysis Intelligence Index. Scores are not comparable across index versions: a lower number after a version change does not mean a model got worse. Rows marked `[AA estimate]` are Artificial Analysis's own estimates.
-- **AA Coding Agent v2.1** — each score belongs to a tested harness × model × effort configuration. Higher effort does not change price per token, but it can change how many tokens a task uses.
-- **Code Arena** — WebDev Overall arena score; it measures web-app building, not general coding ability.
-- **Agent Arena** — Overall ranking and net improvement across agent tasks.
-- **OpenDesign Arena** — 0–100 average task score (requirements 30 + design quality 70); the cost/speed-weighted recommendation score is not used. All <!-- stat:configs_mapped_open_design_arena -->16<!-- /stat --> archived configurations map to adopted points.
-- **Terminal-Bench 4.0 (official)** — the official 66-task leaderboard hosted by Stanford, Harbor and the Laude Institute, with all <!-- stat:configs_terminal_bench_4 -->38<!-- /stat --> published configurations. Vendor-reported scores for models the official board does not list are added and labelled `[self-reported]`.
-- **Terminal-Bench 4.1 (AA)** — Artificial Analysis's independent harness on the 66-task Terminal-Bench family. Not interchangeable with the official board: on matched configurations the gap can be large, so the two boards are scored separately.
+- **Singularity Index (ECI-weighted)** — primary capability board from [singularityindex.xyz](https://singularityindex.xyz/#models). ECI-derived IRT-style index: benchmark difficulty and discrimination are fitted jointly with capability, weights are balanced by category/organization, saturated tests lose discriminating weight, and versions/cohorts share one scale. Ranked models require at least 5 benchmark fits; 90% bootstrap intervals are retained. Exact official-id → project-model mappings live in `config/singularity-slug-map.json`; cost per task and speed are temporarily reused from AA Intelligence.
+- **Artificial Analysis Intelligence Index v5.1** — secondary capability board retained for the broadest model coverage and as the temporary cost-per-task / speed source. Scores are not comparable across index versions; fixed weights are arbitrary and biased.
+- **Agent Arena · Overall** — ranking and net improvement across real agent tasks, retained as an agentic-workflow check.
 
 [All charts — SVG / PNG, both languages](charts/README.md) · [All-configuration interactive HTML](charts/zh/pareto/帕累托交互图.html) (download and open locally; Plotly needs network access).
 
@@ -107,7 +107,7 @@ Seven active boards, each with its own snapshot, metric and source — never mer
 
 ### Real price
 
-All <!-- stat:points_priced -->492<!-- /stat --> priced subscription and API points on one $/MTok scale.
+All <!-- stat:points_priced -->499<!-- /stat --> priced subscription and API points on one $/MTok scale.
 
 [SVG](charts/en/overview/real-price-overview.svg) · [PNG](charts/en/overview/real-price-overview.png) · [Table](charts/en/overview/real-price-overview-table.txt) · [中文 SVG](charts/zh/overview/单价总览.svg) · [中文 PNG](charts/zh/overview/单价总览.png) · [中文表](charts/zh/overview/单价总览表.txt)
 
@@ -115,7 +115,7 @@ All <!-- stat:points_priced -->492<!-- /stat --> priced subscription and API poi
 
 ### Monthly allowance
 
-The <!-- stat:points_allowance -->458<!-- /stat --> subscription points with a monthly allowance, split into three bands by monthly fee in USD. Each band is ranked on its own. The undivided and hybrid-scale charts are in the [chart index](charts/README.md).
+The <!-- stat:points_allowance -->464<!-- /stat --> subscription points with a monthly allowance, split into three bands by monthly fee in USD. Each band is ranked on its own. The undivided and hybrid-scale charts are in the [chart index](charts/README.md).
 
 **$0–30** · [SVG](charts/en/overview/monthly-allowance-overview-fee-0-30-usd.svg) · [PNG](charts/en/overview/monthly-allowance-overview-fee-0-30-usd.png) · [Table](charts/en/overview/monthly-allowance-overview-fee-0-30-usd-table.txt) · [中文 SVG](charts/zh/overview/额度总览_月费0-30美元.svg) · [中文 PNG](charts/zh/overview/额度总览_月费0-30美元.png) · [中文表](charts/zh/overview/额度总览表_月费0-30美元.txt)
 
@@ -133,31 +133,29 @@ Chinese charts count tokens in 亿 (100 million): 77.37 亿 = 7.737 billion.
 
 | Points | Count |
 |---|---:|
-| All plan × model points | <!-- stat:points_total -->493<!-- /stat --> |
-| Subscriptions with a monthly allowance | <!-- stat:points_allowance -->458<!-- /stat --> |
+| All plan × model points | <!-- stat:points_total -->500<!-- /stat --> |
+| Subscriptions with a monthly allowance | <!-- stat:points_allowance -->464<!-- /stat --> |
 | Permanent unmetered (≈$0) | <!-- stat:points_unmetered -->1<!-- /stat --> |
-| Metered APIs at list price | <!-- stat:points_metered -->34<!-- /stat --> |
+| Metered APIs at list price | <!-- stat:points_metered -->35<!-- /stat --> |
 
 | Leaderboard | Scored points |
 |---|---:|
-| AA Intelligence | <!-- stat:scored_aa_intelligence_index -->316<!-- /stat --> |
-| AA Coding Agent | <!-- stat:scored_aa_coding_agent_index -->219<!-- /stat --> |
-| Code Arena | <!-- stat:scored_arena_code -->328<!-- /stat --> |
+| Singularity Index | <!-- stat:scored_singularity_index -->453<!-- /stat --> |
+| AA Intelligence | <!-- stat:scored_aa_intelligence_index -->215<!-- /stat --> |
 | Agent Arena | <!-- stat:scored_arena_agent_mode -->308<!-- /stat --> |
-| OpenDesign Arena | <!-- stat:scored_open_design_arena -->111<!-- /stat --> |
-| Terminal-Bench 4.0 (official) | <!-- stat:scored_terminal_bench_4 -->187<!-- /stat --> |
-| Terminal-Bench 4.1 (AA) | <!-- stat:scored_aa_terminal_bench_4 -->316<!-- /stat --> |
 
 Largest plan families: Command Code GOAT (<!-- stat:plans_command_code_goat -->67<!-- /stat --> points), MiMo Token Plan (<!-- stat:plans_mimo_token -->32<!-- /stat -->), OpenCode Go (<!-- stat:plans_opencode_go -->30<!-- /stat -->), Droid Max (<!-- stat:plans_droid_max -->28<!-- /stat -->), Ollama (<!-- stat:plans_ollama -->22<!-- /stat -->) and Step Plan (<!-- stat:plans_step_plan -->20<!-- /stat -->).
 
-**Downloads:** [adopted values (CSV)](data/adopted.csv) · [computed points (CSV)](derived/points.csv) / [JSON](derived/points.json) · [data notes](data/README.md) · [dated evidence](data/research/) · [conventions](data/conventions.json)
+**Downloads:** [adopted values (CSV)](data/adopted.csv) · [computed points (CSV)](derived/points.csv) / [JSON](derived/points.json) · [data notes](data/README.md) · [dated evidence](data/research/) · [conventions](data/conventions.json) · [Singularity Index raw snapshot](data/research/singularity-index-2026-12-18.json) · [model id map](config/singularity-slug-map.json)
 
-**Every benchmark configuration**, not just the highest per model: the [configuration archive](derived/benchmark-configurations.json) ([CSV](derived/benchmark-configurations.csv)) keeps all <!-- stat:configs_total -->508<!-- /stat --> records with original labels, harness, effort, score intervals and task costs. The [plan-to-configuration mappings](derived/benchmark-points.json) ([CSV](derived/benchmark-points.csv)) hold <!-- stat:refs_total -->3492<!-- /stat --> explicit references. Unknown harnesses, efforts and intervals stay empty instead of being guessed.
+**Every benchmark configuration**, not just the highest per model: the [configuration archive](derived/benchmark-configurations.json) ([CSV](derived/benchmark-configurations.csv)) keeps all <!-- stat:configs_total -->225<!-- /stat --> records with original labels, harness, effort, score intervals and task costs. The [plan-to-configuration mappings](derived/benchmark-points.json) ([CSV](derived/benchmark-points.csv)) hold <!-- stat:refs_total -->1386<!-- /stat --> explicit references. Unknown harnesses, efforts and intervals stay empty instead of being guessed.
 
 ## Known limitations
 
 - Real prices are lower bounds. They assume the full allowance is used.
-- Benchmark scores are references for a harness × model × effort configuration, not measurements of each subscription channel; harness and quota-measurement effort alignment is unverified.
+- Benchmark scores are references for a harness × model × effort configuration, not measurements of each subscription channel.
+- **Singularity Index rows reuse AA cost-per-task and speed values temporarily; there is no independent Singularity Index cost/speed dataset yet.** AA cost/speed is taken from the newest matching AA Intelligence configuration for the same model.
+- AA Intelligence Index fixed weights are arbitrary/biased and version bumps break comparability; it is retained for coverage and cost/speed fallback, not as the primary capability ranking.
 - Score intervals are kept and shown, but do not change frontier membership. Confidence labels are qualitative, not error bars.
 - Source task costs are stored separately and are not the cost of the same task on a subscription.
 - Tokenizer differences and caching behavior between vendors are not corrected.
@@ -168,4 +166,4 @@ Largest plan families: Command Code GOAT (<!-- stat:plans_command_code_goat -->6
 
 - Rebuild everything: `CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o bin/realplan ./cmd/realplan && ./bin/realplan update` (Go 1.24 + Node 22; Rust helpers optional. See [BUILD.md](BUILD.md)). Rules and conversions: [CONVENTIONS.md](CONVENTIONS.md). Why each value was chosen: [DECISIONS.md](DECISIONS.md).
 - Have a usage measurement of your own (tokens used vs. quota percentage)? [Open a data issue](https://github.com/FEI352/real-api-pricing/issues/new?template=contribute-data.md).
-- Original software is [MIT](LICENSE). Data references include [Awesome Coding Plan](https://github.com/mahonzhan/awesome-coding-plan) (CC BY 4.0) and the Caijing article 《Token经济，中国账本》. Attribution, changes and third-party terms: [SOURCES.md](SOURCES.md). Redaction scope of this public edition: [PUBLICATION.md](PUBLICATION.md).
+- Original software is [MIT](LICENSE). Data references include [Awesome Coding Plan](https://github.com/mahonzhan/awesome-coding-plan) (CC BY 4.0), [Singularity Index](https://singularityindex.xyz/) (ECI-derived index data) and the Caijing article 《Token经济，中国账本》. Attribution, changes and third-party terms: [SOURCES.md](SOURCES.md). Redaction scope of this public edition: [PUBLICATION.md](PUBLICATION.md).

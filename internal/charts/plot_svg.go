@@ -22,13 +22,9 @@ const (
 )
 
 var svgBoards = map[string][2]string{
-	"arena_code":             {"CodeArena榜", "Code Arena"},
-	"arena_agent_mode":       {"AgentArena榜", "Agent Arena"},
+	"singularity_index":      {"奇点指数榜", "Singularity Index"},
 	"aa_intelligence_index":  {"AA智力榜", "Artificial Analysis"},
-	"aa_coding_agent_index":  {"AA编程Agent榜", "AA Coding Agent"},
-	"open_design_arena":      {"OpenDesign设计榜", "OpenDesign Arena"},
-	"terminal_bench_4":       {"TB4终端榜", "Terminal-Bench 4.0"},
-	"aa_terminal_bench_4":    {"TB4·AA榜", "TB4 (AA)"},
+	"arena_agent_mode":       {"AgentArena榜", "Agent Arena"},
 }
 
 // order matches plot_svg.py COLORS palette order
@@ -242,23 +238,10 @@ func shade(hexColor string, amount float64) string {
 var fullTierLabelOffsets = map[string][3]any{
 	"deepseek-v4.1-flash-1214::aa_intelligence_index": {40.0, 40.0, "middle"},
 	"claude-haiku-5.5::aa_intelligence_index": { -8.0, -60.0, "middle"},
-	"deepseek-v4.1-flash-1214::aa_terminal_bench_4": { -32.0, -20.0, "end"},
-	"claude-haiku-5.5::aa_terminal_bench_4": { -8.0, 40.0, "end"},
 	"claude-sonnet-5.5::arena_agent_mode": { -220.0, 20.0, "end"},
 	"deepseek-v4.1-flash-1017::arena_agent_mode": {40.0, 60.0, "middle"},
 	"claude-haiku-5.5::arena_agent_mode": { -8.0, -60.0, "middle"},
-	"claude-sonnet-5.5::arena_code": { -8.0, 20.0, "end"},
-	"deepseek-v4.1-flash-1017::arena_code": { -8.0, -60.0, "start"},
-	"claude-haiku-5.5::arena_code": { -8.0, 20.0, "end"},
-	"claude-opus-5.5::terminal_bench_4": {16.0, 40.0, "end"},
-	"claude-sonnet-5.5::terminal_bench_4": {40.0, -40.0, "middle"},
-	"deepseek-v4.1-flash-1017::terminal_bench_4": { -32.0, -20.0, "end"},
-	"mimo-v2.6-flash::open_design_arena": { -8.0, -140.0, "end"},
 	"deepseek-v4.1-flash-eco::aa_intelligence_index": { -20.0, -7.0, "end"},
-	"deepseek-v4.1-flash-eco::aa_coding_agent_index": { -20.0, 45.0, "end"},
-	"deepseek-v4.1-flash-eco::aa_terminal_bench_4": { -20.0, -70.0, "end"},
-	"kimi-k3.1-pro::aa_terminal_bench_4": { -20.0, -110.0, "end"},
-	"gemini-4-carbon::aa_terminal_bench_4": { -250.0, 40.0, "end"},
 }
 
 // labelPosition ports plot_svg.label_position: it only moves labels, never points.
@@ -274,14 +257,11 @@ func (c *svgCtx) labelPosition(model, board string, x, y float64, tier string) (
 	}
 	switch model {
 	case "claude-opus-5":
-		if board == "aa_coding_agent_index" { return off(24, -72, "start") }
 		return off(-24, -49, "end")
 	case "gpt-6-astra":
 		if board == "aa_intelligence_index" { return off(-24, 30, "end") }
-		if board == "aa_coding_agent_index" { return off(24, -108, "start") }
 	case "claude-opus-4.8":
 		if board == "aa_intelligence_index" { return off(24, 43, "start") }
-		if board == "aa_coding_agent_index" { return off(-24, 47, "end") }
 		return off(-24, 13, "end")
 	case "claude-sonnet-5":
 		if board == "arena_agent_mode" && tier == "full" { return off(-40, -100, "end") }
@@ -289,39 +269,23 @@ func (c *svgCtx) labelPosition(model, board string, x, y float64, tier string) (
 	case "deepseek-v4.1-flash-eco":
 		if board == "arena_agent_mode" { return off(-26, -46, "end") }
 	case "claude-sonnet-5.5":
-		if board == "aa_terminal_bench_4" { return off(16, -80, "start") }
 		if tier == "full" {
 			switch board {
-			case "aa_coding_agent_index": return off(-16, -35, "end")
 			case "aa_intelligence_index": return off(24, -40, "start")
-			case "arena_code": return off(-90, -20, "end")
-			case "open_design_arena": return off(-64, -70, "end")
 			}
 		}
 	case "claude-opus-5.5":
 		if board == "aa_intelligence_index" { return off(-20, -18, "end") }
-		if tier == "full" {
-			if board == "aa_terminal_bench_4" { return off(12, -20, "start") }
-			if board == "aa_coding_agent_index" { return off(12, -80, "start") }
-		}
 	case "gpt-6.3-astra":
 		if board == "aa_intelligence_index" { return off(63, -57, "end") }
-	case "gpt-6.1-sol":
-		if board == "open_design_arena" && tier == "full" { return off(0, -90, "end") }
 	case "muse-spark-1.3-contributor":
 		if board == "aa_intelligence_index" && tier == "full" { return off(-40, -52, "end") }
-	case "gpt-6-sol":
-		if board == "open_design_arena" && tier == "full" { return off(-20, 80, "end") }
 	case "mimo-v2.6-pro":
 		if board == "aa_intelligence_index" { return off(-30, 20, "end") }
-		if board == "arena_code" { return off(28, -47, "start") }
 	case "mimo-v2.6-flash":
 		if board == "aa_intelligence_index" && tier == "full" { return off(10, 0, "start") }
-		if board == "aa_terminal_bench_4" && tier == "full" { return off(-168, -236, "end") }
-		if board == "open_design_arena" && tier == "full" { return off(-40, -40, "end") }
 	case "mimo-v2.5":
 		if board == "aa_intelligence_index" { return off(22, -25, "start") }
-		if board == "arena_code" && tier == "full" { return off(0, 20, "start") }
 	}
 	if model == "muse-spark-1.3-contributor" {
 		if board == "aa_intelligence_index" { return off(20, -150, "end") }
@@ -329,32 +293,14 @@ func (c *svgCtx) labelPosition(model, board string, x, y float64, tier string) (
 	switch model {
 	case "step-5-preview":
 		if board == "aa_intelligence_index" { return off(45, -140, "start") }
-		if board == "aa_terminal_bench_4" {
-			if tier == "full" { return off(-4, -156, "start") }
-			return off(-1, 41, "end")
-		}
-	case "gemini-3.8-flash":
-		if board == "aa_coding_agent_index" { return off(-30, -30, "end") }
 	case "gemini-4-hydrogen":
 		if board == "aa_intelligence_index" { return off(-20, 8, "end") }
-		if board == "aa_terminal_bench_4" { return off(-20, 20, "end") }
-		if board == "aa_coding_agent_index" { return off(-20, 20, "end") }
 	case "glm-5.3":
 		if board == "aa_intelligence_index" { return off(24, -108, "start") }
-		if board == "arena_code" {
-			if tier == "full" { return off(-5, 201, "middle") }
-			return off(10, -65, "start")
-		}
 		return off(24, -31, "start")
 	case "glm-5.3-flash":
 		if board == "aa_intelligence_index" { return off(95, -93, "start") }
-		if board == "open_design_arena" { return off(-24, 45, "end") }
 		if board == "arena_agent_mode" { return off(14, -68, "start") }
-		if board == "arena_code" {
-			if tier == "full" { return off(-120, -23, "end") }
-			return off(16, 15, "start")
-		}
-		if board == "aa_terminal_bench_4" && tier == "full" { return off(-292, 20, "end") }
 		return off(23, -40, "start")
 	case "deepseek-v4-flash":
 		return off(-24, 49, "end")
@@ -363,31 +309,14 @@ func (c *svgCtx) labelPosition(model, board string, x, y float64, tier string) (
 			if tier == "full" { return off(-20, 25, "end") }
 			return off(10, -50, "start")
 		}
-		if model == "deepseek-v4.1-flash-1017" && board == "terminal_bench_4" { return off(-141, 21, "end") }
 		if model == "deepseek-v4.1-flash-1017" && board == "arena_agent_mode" && tier == "full" { return off(0, -170, "middle") }
-		if model == "deepseek-v4.1-flash-1017" && board == "arena_code" && tier == "full" { return off(0, -160, "middle") }
-		if board == "aa_terminal_bench_4" && tier == "full" { return off(-4, 124, "end") }
-		if board == "aa_coding_agent_index" { return off(-20, -60, "end") }
 		return off(-24, 49, "end")
 	case "gpt-6-luna":
-		if board == "aa_terminal_bench_4" {
-			if tier == "full" { return off(-8, 28, "end") }
-			return off(-150, -30, "end")
-		}
 		if board == "aa_intelligence_index" { return off(20, -40, "start") }
-		if board == "aa_coding_agent_index" {
-			if tier == "full" { return off(0, -110, "middle") }
-			return off(10, -78, "end")
-		}
 		if board == "arena_agent_mode" && tier == "full" { return off(0, -140, "middle") }
-		if board == "arena_code" && tier == "full" { return off(0, -140, "middle") }
-		if board == "open_design_arena" && tier == "full" { return off(-10, 118, "end") }
 		return off(-20, -52, "end")
 	case "gpt-5.6-luna":
-		if board == "terminal_bench_4" || board == "aa_terminal_bench_4" { return off(5, 25, "end") }
 		if board == "aa_intelligence_index" { return off(-24, 58, "end") }
-		if board == "aa_coding_agent_index" && tier == "full" { return off(-30, -20, "end") }
-		if board == "arena_code" && tier == "full" { return off(-10, 110, "end") }
 		return off(5, 57, "end")
 	case "gpt-5.6-terra":
 		if board == "aa_intelligence_index" { return off(-24, 65, "end") }
@@ -396,21 +325,13 @@ func (c *svgCtx) labelPosition(model, board string, x, y float64, tier string) (
 		if board == "aa_intelligence_index" { return off(0, -70, "start") }
 	case "step-3.5-flash":
 		if board == "aa_intelligence_index" { return off(0, 20, "end") }
-	case "swe-2":
-		if board == "terminal_bench_4" { return off(74, 27, "end") }
-	case "claude-haiku-5.5":
-		if board == "aa_coding_agent_index" { return off(-20, 30, "end") }
 	case "gemini-4-carbon":
-		if board == "aa_terminal_bench_4" { return off(-20, 40, "end") }
 		if board == "aa_intelligence_index" { return off(16, -80, "start") }
 		return off(24, 10, "start")
 	case "gemini-4-neon":
-		if board == "aa_terminal_bench_4" { return off(20, -52, "start") }
 		if board == "aa_intelligence_index" { return off(24, -64, "start") }
-		if board == "aa_coding_agent_index" { return off(-28, -82, "end") }
 	case "gpt-6.1-terra":
 		if board == "aa_intelligence_index" { return off(16, -45, "start") }
-		if board == "aa_terminal_bench_4" { return off(16, 30, "start") }
 	}
 	if x-180 < svgLeft { return off(20, -52, "start") }
 	return off(-20, -52, "end")
@@ -510,7 +431,6 @@ func (c *svgCtx) draw(board string, meta map[string]any, points []map[string]any
 	if hasZero { zeroSlot = 0.055 }
 	logRight := svgRight - (svgRight-svgLeft)*zeroSlot
 	ystep := 5.0
-	if board == "arena_code" { ystep = 50.0 }
 	yminVal := math.Inf(1)
 	ymaxVal := math.Inf(-1)
 	for _, p := range valid {
@@ -760,21 +680,19 @@ func (c *svgCtx) draw(board string, meta map[string]any, points []map[string]any
 	}
 	noteEn := "Claude Max: permanent allowance estimate from Sep 14; Pro: historical Opus 4.8 measurement. Y uses the top archived variant per model."
 	noteZh := "Claude Max：9/14 起永久额度估算；Pro：Opus 5 周池面板反推。Y 取同模型存档最高分变体。"
-	if board == "open_design_arena" {
-		noteEn = "OpenDesign Harness reference; product/quota alignment unverified, not channel measurements."
-		noteZh = "OpenDesign Harness 配置参考；产品/额度实测配置未对齐，不代表各渠道的实测成绩。"
-	} else if board == "aa_coding_agent_index" || board == "terminal_bench_4" || board == "aa_terminal_bench_4" {
-		noteEn = "Highest archived configuration reference; harness and effort shown. Product/quota alignment unverified, not channel measurements."
-		noteZh = "最高存档配置参考；标注harness与effort。产品/额度实测配置未对齐，不代表各渠道的实测成绩。"
+	if board == "singularity_index" {
+		noteEn = "Singularity Index (ECI-weighted) is the primary capability index. Cost per task & speed temporarily sourced from Artificial Analysis."
+		noteZh = "Singularity Index（ECI 加权）为主能力指数；每任务成本与速度暂沿用 Artificial Analysis 数据。"
+	} else if board == "aa_intelligence_index" {
+		noteEn = "AA Intelligence Index retained for broad model coverage. Cost per task & speed temporarily sourced from Artificial Analysis."
+		noteZh = "AA 智力榜用于补充模型覆盖；每任务成本与速度暂沿用 Artificial Analysis 数据。"
 	}
 	note := noteZh
 	if language == "en" { note = noteEn }
 	promo := "≈$0 为 SWE-2 永久免费权益：Devin Desktop 与 CLI 中，Teams、Pro、Max 不计额度"
-	if board == "terminal_bench_4" { promo += "；TB4 分数为 Cognition 自报" }
 	promo += "。"
 	if language == "en" {
 		promo = "≈$0 = free SWE-2 in Devin Desktop and CLI: a permanent unmetered benefit on Teams, Pro and Max"
-		if board == "terminal_bench_4" { promo += "; TB4 score self-reported by Cognition" }
 		promo += "."
 	}
 	y := float64(legendBase + 40)
@@ -815,7 +733,7 @@ func (c *svgCtx) draw(board string, meta map[string]any, points []map[string]any
 		Coordinates: coords, Frontier: frontOut}, nil
 }
 
-// PlotSVG generates all 28 Pareto SVGs and _build/SVG坐标核对.json.
+// PlotSVG generates all 12 Pareto SVGs and _build/SVG坐标核对.json.
 func PlotSVG(root string) (int, error) {
 	theme, err := LoadTheme(root)
 	if err != nil { return 0, err }
@@ -838,8 +756,7 @@ func PlotSVG(root string) (int, error) {
 	}
 	// board iteration order from points.json object (json decode into map loses order);
 	// use canonical BoardOrder list from compute order matching data["boards"] insertion.
-	boardOrder := []string{"aa_intelligence_index", "terminal_bench_4", "aa_terminal_bench_4", "arena_code",
-		"arena_agent_mode", "aa_coding_agent_index", "open_design_arena"}
+	boardOrder := []string{"singularity_index", "aa_intelligence_index", "arena_agent_mode"}
 	var results []svgChartResult
 	for _, board := range boardOrder {
 		meta := doc.Boards[board]

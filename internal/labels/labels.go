@@ -106,20 +106,12 @@ var (
 )
 
 var boardByTag = map[string]string{
+	"奇点指数榜":                     "singularity_index",
 	"AA智力榜":                      "aa_intelligence_index",
-	"AA编程Agent榜":                 "aa_coding_agent_index",
 	"AgentArena榜":                "arena_agent_mode",
-	"CodeArena榜":                 "arena_code",
-	"OpenDesign设计榜":              "open_design_arena",
-	"TB4终端榜":                     "terminal_bench_4",
-	"TB4·AA榜":                    "aa_terminal_bench_4",
+	"pareto-singularity-index":   "singularity_index",
 	"pareto-aa-intelligence":     "aa_intelligence_index",
-	"pareto-aa-coding-agent":     "aa_coding_agent_index",
 	"pareto-agent-arena":         "arena_agent_mode",
-	"pareto-code-arena":          "arena_code",
-	"pareto-open-design-arena":   "open_design_arena",
-	"pareto-terminal-bench-4":    "terminal_bench_4",
-	"pareto-aa-terminal-bench-4": "aa_terminal_bench_4",
 }
 
 func inferBoard(path string) string {

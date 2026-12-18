@@ -9,13 +9,9 @@ import (
 )
 
 var publishBoards = [][3]string{
+	{"奇点指数榜", "singularity-index", "Singularity Index"},
 	{"AA智力榜", "aa-intelligence", "AA Intelligence"},
-	{"AA编程Agent榜", "aa-coding-agent", "AA Coding Agent"},
-	{"CodeArena榜", "code-arena", "Code Arena"},
 	{"AgentArena榜", "agent-arena", "Agent Arena"},
-	{"OpenDesign设计榜", "open-design-arena", "OpenDesign Arena"},
-	{"TB4终端榜", "terminal-bench-4", "Terminal-Bench 4.0"},
-	{"TB4·AA榜", "aa-terminal-bench-4", "Terminal-Bench 4.0 (AA)"},
 }
 
 var publishOverviews = [][2]string{

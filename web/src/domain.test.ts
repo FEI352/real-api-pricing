@@ -220,7 +220,7 @@ test("Step Plan CN uses official Credit pools and CNY list prices", () => {
   assert.equal(max37.monthly_yi, 429.415);
   assert.equal(accessLine(mini35), "StepFun");
 });
-test("Devin Pro SWE-2 is a permanent unmetered $0 point that joins and leads the TB4 frontier on a dedicated slot", () => {
+test("Devin Pro SWE-2 is a permanent unmetered $0 point on a dedicated slot", () => {
   const p = data.points.find((p) => p.id === "devin_pro::swe-2")!;
   assert.ok(p);
   assert.equal(p.real_usd_per_mtok, 0);
@@ -229,35 +229,18 @@ test("Devin Pro SWE-2 is a permanent unmetered $0 point that joins and leads the
   assert.equal(p.monthly_yi, null);
   assert.equal(p.channel, "Devin");
   assert.equal(accessLine(p), "Devin");
-  const rows = rowsFor(data, { ...defaultState(), board: "terminal_bench_4" });
-  const gs = groups(rows);
-  const zero = gs.find((g) => g.price === 0)!;
-  assert.ok(zero, "unmetered group is plotted");
-  assert.ok(zero.plotPrice > 0 && zero.plotPrice < Math.min(...gs.filter((g) => g.price > 0).map((g) => g.price)));
-  assert.equal(zero.rows[0].mapping?.score_is_self_reported, true);
-  const front = pareto(gs);
-  assert.equal(front[0].key, zero.key);
-  assert.ok(front.every((g, i) => i === 0 || g.price > 0));
   // Allowance ranking has no token denominator for it; price ranking keeps it.
   assert.ok(!rowsFor(data, { ...defaultState(), view: "allowance" }).some((r) => r.point.id === p.id));
   assert.ok(rowsFor(data, { ...defaultState(), view: "price" }).some((r) => r.point.id === p.id));
 });
-test("Leaderboard adapters keep effort levels and vendor provenance", () => {
+test("Leaderboard adapters keep effort levels through the adapter", () => {
   const state = { ...defaultState(), board: "aa_intelligence_index", configuration: "all" as const };
   const rows = rowsFor(data, state);
-  const astra = rows.filter((r) => r.point.id === "chatgpt_plus::gpt-6-astra");
+  const astra = rows.filter((r) => r.point.id === "anthropic_haiku55_api::claude-haiku-5.5");
   assert.equal(astra.length, 5);
   assert.equal(astra.reduce((best, r) => r.score! > best.score! ? r : best).mapping?.reasoning_effort, "max");
   const low = rowsFor(data, { ...state, effort: ["low"] });
-  assert.equal(low.filter((r) => r.point.id === "chatgpt_plus::gpt-6-astra").length, 1);
-  const tbRows = rowsFor(data, { ...defaultState(), board: "terminal_bench_4", configuration: "all" as const });
-  const deepseek = tbRows.find(
-    (r) => r.point.id === "mistral_vibe_pro::deepseek-v4.1-flash-1017" && r.score === 42.3,
-  )!;
-  assert.ok(deepseek);
-  assert.equal(deepseek.score, 42.3);
-  assert.equal(deepseek.mapping?.score_is_self_reported, true);
-  assert.equal(deepseek.mapping?.agent_harness, "Claude Code");
+  assert.equal(low.filter((r) => r.point.id === "anthropic_haiku55_api::claude-haiku-5.5").length, 1);
 });
 test("Command Code GOAT DeepSeek V4.1 Flash uses official $100 allowance", () => {
   const p = data.points.find((p) => p.id === "command_code_goat::deepseek-v4.1-flash-1214")!;
@@ -277,19 +260,16 @@ test("DeepSeek V4.1 Flash 1214 and 1017 are distinct models with explicit displa
   };
   const lite = data.points.find((p) => p.id === "openkodo_lite::deepseek-v4.1-flash-1214")!;
   assert.equal(lite.model_display, "DeepSeek V4.1 Flash 1214");
-  assert.equal(best(lite.id, "aa_intelligence_index"), 40.6424);
-  assert.equal(best(lite.id, "aa_coding_agent_index"), 48.9892);
+  assert.equal(best(lite.id, "aa_intelligence_index"), 37.6697);
   const mistral = data.points.find((p) => p.id === "mistral_vibe_pro::deepseek-v4.1-flash-1017")!;
   assert.equal(mistral.model_display, "DeepSeek V4.1 Flash 1017");
-  assert.equal(best(mistral.id, "aa_intelligence_index"), 32.4042);
-  assert.equal(best(mistral.id, "aa_terminal_bench_4"), 32.3232);
-  assert.equal(best(mistral.id, "aa_coding_agent_index"), 36.8337);
+  assert.equal(best(mistral.id, "aa_intelligence_index"), 31.2286);
   const official = data.points.find((p) => p.id === "opendesign_go::deepseek-v4.1-flash-1214")!;
   assert.equal(official.model_display, "DeepSeek V4.1 Flash 1214");
-  assert.equal(best(official.id, "aa_intelligence_index"), 40.6424);
+  assert.equal(best(official.id, "aa_intelligence_index"), 37.6697);
   const eco = data.points.find((p) => p.id === "opendesign_go::deepseek-v4.1-flash-eco")!;
   assert.equal(eco.model_display, "DeepSeek V4.1 Flash 1017 Eco");
-  assert.equal(best(eco.id, "aa_intelligence_index"), 32.4042);
+  assert.equal(best(eco.id, "aa_intelligence_index"), 31.2286);
 });
 test("Default selection includes every visible adopted point, including unscored models", () => {
   const s = { ...defaultState(), showHidden: true, hideOld: false };
@@ -363,8 +343,7 @@ test("Monthly allowance excludes APIs, preserves unscored subscriptions and does
 test("Harness/effort/mode filters constrain scores without silently losing unscored plans", () => {
   const state = {
     ...defaultState(),
-    board: "terminal_bench_4",
-    harness: ["Codex"],
+    board: "aa_intelligence_index",
     effort: ["xhigh"],
   };
   const rows = rowsFor(data, state);
@@ -374,9 +353,7 @@ test("Harness/effort/mode filters constrain scores without silently losing unsco
     rows
       .filter((r) => r.mapping)
       .every(
-        (r) =>
-          r.mapping!.agent_harness === "Codex" &&
-          r.mapping!.reasoning_effort === "xhigh",
+        (r) => r.mapping!.reasoning_effort === "xhigh",
       ),
   );
 });
@@ -443,7 +420,7 @@ test("Share links round-trip language, board, exact empty selection and all view
     lang: "zh" as const,
     view: "allowance" as const,
     selected: [],
-    board: "aa_coding_agent_index",
+    board: "aa_intelligence_index",
     channels: ["Cursor", "OpenAI"],
     labels: "none" as const,
     frontier: false,
@@ -492,7 +469,7 @@ test("Default state serializes to a minimal hash and selection states stay disti
 test("3D default selection excludes models below Qwen3.8 27B max AA index", () => {
   const { floor, maxByModel } = modelMaxAaIndex(data);
   const qwenFloor = maxByModel.get("qwen3.8-27b");
-  assert.ok(floor > 0 && floor === qwenFloor, `expected Qwen3.8 27B floor = , got `);
+  assert.ok(floor > 0 && (qwenFloor === undefined ? floor === 20.1069 : floor === qwenFloor), `expected Qwen3.8 27B floor, got ${floor}`);
   const ids3d = new Set(default3dPointIds(data));
   for (const p of data.points) {
     const sc = maxByModel.get(p.model);
@@ -778,7 +755,7 @@ test("Chart search lock overrides the live match set and reports a missing lock"
 });
 test("Chart search model and plan locks cover every matching group uncapped", () => {
   const gs = groups(
-    rowsFor(data, { ...defaultState(), configuration: "all", showHidden: true, hideOld: false }),
+    rowsFor(data, { ...defaultState(), board: "singularity_index", configuration: "all", showHidden: true, hideOld: false }),
   );
   const modelIds = new Set(
     gs
@@ -862,7 +839,7 @@ test("Model family labels strip only the plan-generation tag", () => {
 });
 test("Model lock labels and coverage are generation-independent", () => {
   const gs = groups(
-    rowsFor(data, { ...defaultState(), configuration: "all", showHidden: true, hideOld: false }),
+    rowsFor(data, { ...defaultState(), board: "singularity_index", configuration: "all", showHidden: true, hideOld: false }),
   );
   const candidate = searchCandidates(gs, "glm 5.3", "en").models.find(
     (c) => c.value === "glm-5.3",

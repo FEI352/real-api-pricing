@@ -1523,20 +1523,44 @@
       "en": "Allowance matches the 3.8 Flash tier (Antigravity measures the same 2B/month, so 2.581B is reused); $19.99/mo over 2581 MTok gives real = $0.007745/MTok. During the promo Flash costs half of Hydrogen; from 2027-01-01 both are the same price."
     },
     {
+      "zh": "Google Cloud Model Garden 价格页（https://cloud.google.com/model-garden/pricing）：Gemini 3.8 Flash 的 $0.75/$3.75 是 2026-12-31 前的初次体验价，2027-01-01 起恢复标准价 $1.50/$7.50；Gemini 4 Hydrogen 的 $1.50/$7.50 就是这一标准价（无促销）。订阅侧 Antigravity 实测两者额度同为 20 亿/月，故按同额度录入。 Gemini 4 Helium 与 Gemini 4 Hydrogen 共用同一订阅额度（同池同额），额度与单价按 Hydrogen 行克隆。",
+      "en": "Google Cloud Model Garden pricing: https://cloud.google.com/model-garden/pricing — the $0.75/$3.75 for Gemini 3.8 Flash is an introductory rate until 2026-12-31, reverting to the standard $1.50/$7.50 on 2027-01-01; Gemini 4 Hydrogen's $1.50/$7.50 is that standard rate (no promo). In Antigravity both tiers measure the same 2B/month, so the allowance is recorded as equal. Gemini 4 Helium uses the same subscription quota as Gemini 4 Hydrogen (same pool, same allowance); allowance and pricing are cloned from the Hydrogen row."
+    },
+    {
+      "zh": "额度与 3.8 Flash 同档（Antigravity 实测同为 20 亿/月，故沿用 25.81 亿）；19.99 美元/月 ÷ 2581 MTok → real = $0.007745/MTok。促销期内 Flash 现价只有氢的一半，2027-01-01 起两者同价。 Gemini 4 Helium 与 Gemini 4 Hydrogen 共用同一订阅额度（同池同额），额度与单价按 Hydrogen 行克隆。",
+      "en": "Allowance matches the 3.8 Flash tier (Antigravity measures the same 2B/month, so 2.581B is reused); $19.99/mo over 2581 MTok gives real = $0.007745/MTok. During the promo Flash costs half of Hydrogen; from 2027-01-01 both are the same price. Gemini 4 Helium uses the same subscription quota as Gemini 4 Hydrogen (same pool, same allowance); allowance and pricing are cloned from the Hydrogen row."
+    },
+    {
       "zh": "额度与 3.8 Flash 同档（Antigravity 实测同为 20 亿/月，故沿用 129.05 亿）；99.99 美元/月 ÷ 12905 MTok → real = $0.007748/MTok。促销期内 Flash 现价只有氢的一半，2027-01-01 起两者同价。",
       "en": "Allowance matches the 3.8 Flash tier (Antigravity measures the same 2B/month, so 12.905B is reused); $99.99/mo over 12905 MTok gives real = $0.007748/MTok. During the promo Flash costs half of Hydrogen; from 2027-01-01 both are the same price."
+    },
+    {
+      "zh": "额度与 3.8 Flash 同档（Antigravity 实测同为 20 亿/月，故沿用 129.05 亿）；99.99 美元/月 ÷ 12905 MTok → real = $0.007748/MTok。促销期内 Flash 现价只有氢的一半，2027-01-01 起两者同价。 Gemini 4 Helium 与 Gemini 4 Hydrogen 共用同一订阅额度（同池同额），额度与单价按 Hydrogen 行克隆。",
+      "en": "Allowance matches the 3.8 Flash tier (Antigravity measures the same 2B/month, so 12.905B is reused); $99.99/mo over 12905 MTok gives real = $0.007748/MTok. During the promo Flash costs half of Hydrogen; from 2027-01-01 both are the same price. Gemini 4 Helium uses the same subscription quota as Gemini 4 Hydrogen (same pool, same allowance); allowance and pricing are cloned from the Hydrogen row."
     },
     {
       "zh": "额度与 3.8 Flash 同档（Antigravity 实测同为 20 亿/月，故沿用 516.2 亿）；199.99 美元/月 ÷ 51620 MTok → real = $0.003874/MTok。促销期内 Flash 现价只有氢的一半，2027-01-01 起两者同价。",
       "en": "Allowance matches the 3.8 Flash tier (Antigravity measures the same 2B/month, so 51.62B is reused); $199.99/mo over 51620 MTok gives real = $0.003874/MTok. During the promo Flash costs half of Hydrogen; from 2027-01-01 both are the same price."
     },
     {
+      "zh": "额度与 3.8 Flash 同档（Antigravity 实测同为 20 亿/月，故沿用 516.2 亿）；199.99 美元/月 ÷ 51620 MTok → real = $0.003874/MTok。促销期内 Flash 现价只有氢的一半，2027-01-01 起两者同价。 Gemini 4 Helium 与 Gemini 4 Hydrogen 共用同一订阅额度（同池同额），额度与单价按 Hydrogen 行克隆。",
+      "en": "Allowance matches the 3.8 Flash tier (Antigravity measures the same 2B/month, so 51.62B is reused); $199.99/mo over 51620 MTok gives real = $0.003874/MTok. During the promo Flash costs half of Hydrogen; from 2027-01-01 both are the same price. Gemini 4 Helium uses the same subscription quota as Gemini 4 Hydrogen (same pool, same allowance); allowance and pricing are cloned from the Hydrogen row."
+    },
+    {
       "zh": "额度与 3.8 Flash 同档（Antigravity 实测同为 20 亿/月，故沿用 129.05 亿）；29.73 美元/月 ÷ 12905 MTok → real = $0.002304/MTok。促销期内 Flash 现价只有氢的一半，2027-01-01 起两者同价。【2026-12-04 已从默认榜下架】目前土区直开已不可用，仅可尝试靠 SKU 方式开通但不稳定，故先从默认榜单下架（数据保留在隐藏参考项）。",
       "en": "Allowance matches the 3.8 Flash tier (Antigravity measures the same 2B/month, so 12.905B is reused); $29.73/mo over 12905 MTok gives real = $0.002304/MTok. During the promo Flash costs half of Hydrogen; from 2027-01-01 both are the same price. [Delisted from default leaderboard 2026-12-04] Direct Turkey signup is no longer available; can still be attempted via SKU workarounds, but is unstable. Retained under hidden reference rows."
     },
     {
+      "zh": "额度与 3.8 Flash 同档（Antigravity 实测同为 20 亿/月，故沿用 129.05 亿）；29.73 美元/月 ÷ 12905 MTok → real = $0.002304/MTok。促销期内 Flash 现价只有氢的一半，2027-01-01 起两者同价。【2026-12-04 已从默认榜下架】目前土区直开已不可用，仅可尝试靠 SKU 方式开通但不稳定，故先从默认榜单下架（数据保留在隐藏参考项）。 Gemini 4 Helium 与 Gemini 4 Hydrogen 共用同一订阅额度（同池同额），额度与单价按 Hydrogen 行克隆。",
+      "en": "Allowance matches the 3.8 Flash tier (Antigravity measures the same 2B/month, so 12.905B is reused); $29.73/mo over 12905 MTok gives real = $0.002304/MTok. During the promo Flash costs half of Hydrogen; from 2027-01-01 both are the same price. [Delisted from default leaderboard 2026-12-04] Direct Turkey signup is no longer available; can still be attempted via SKU workarounds, but is unstable. Retained under hidden reference rows. Gemini 4 Helium uses the same subscription quota as Gemini 4 Hydrogen (same pool, same allowance); allowance and pricing are cloned from the Hydrogen row."
+    },
+    {
       "zh": "额度与 3.8 Flash 同档（Antigravity 实测同为 20 亿/月，故沿用 25.81 亿）；5 美元/月 ÷ 2581 MTok → real = $0.001937/MTok。促销期内 Flash 现价只有氢的一半，2027-01-01 起两者同价。",
       "en": "Allowance matches the 3.8 Flash tier (Antigravity measures the same 2B/month, so 2.581B is reused); $5/mo over 2581 MTok gives real = $0.001937/MTok. During the promo Flash costs half of Hydrogen; from 2027-01-01 both are the same price."
+    },
+    {
+      "zh": "额度与 3.8 Flash 同档（Antigravity 实测同为 20 亿/月，故沿用 25.81 亿）；5 美元/月 ÷ 2581 MTok → real = $0.001937/MTok。促销期内 Flash 现价只有氢的一半，2027-01-01 起两者同价。 Gemini 4 Helium 与 Gemini 4 Hydrogen 共用同一订阅额度（同池同额），额度与单价按 Hydrogen 行克隆。",
+      "en": "Allowance matches the 3.8 Flash tier (Antigravity measures the same 2B/month, so 2.581B is reused); $5/mo over 2581 MTok gives real = $0.001937/MTok. During the promo Flash costs half of Hydrogen; from 2027-01-01 both are the same price. Gemini 4 Helium uses the same subscription quota as Gemini 4 Hydrogen (same pool, same allowance); allowance and pricing are cloned from the Hydrogen row."
     },
     {
       "zh": "Anthropic 官方定价沿用 Claude Fable 5.1 同档（输入 $10 / 输出 $50 每百万 token，cache 读 $0.25）；额度与 5.1 同价同池，沿用其实测口径 claude-fable51-round1-2026-09-13.json。",
@@ -1565,6 +1589,14 @@
     {
       "zh": "印度区 Ultra 5x：官方 feed 的 PRICE_GEN_AI_ULTRA_100_MONTHLY = ₹6,500，按 2026-11-13 USD/INR 94.4 折 USD 68.86，为美国版 $99.99 的 68.9%（便宜 31%），但仍为土耳其版 $29.73 的 2.32 倍。印度标价含 18% GST，土区标价不含 VAT，计入税后实际差距比标价更大。额度沿用美国版口径（与地区无关），real = 68.86 ÷ 4,061 MTok = $0.016956/MTok。印度 Ultra 20x（₹19,500 约 $206.57）与 AI Pro（₹1,950 约 $20.66）均高于美国同档，故不录入。",
       "en": "India Ultra 5x: the official feed's PRICE_GEN_AI_ULTRA_100_MONTHLY = ₹6,500, i.e. USD 68.86 at the 2026-11-13 USD/INR rate of 94.4 — 68.9% of the US $99.99 (31% cheaper), but still 2.32x Turkey's $29.73. India's sticker price includes 18% GST while Turkey's excludes VAT, so the gap after tax is wider than the sticker suggests. Allowance follows the US definition and is region-independent; real = 68.86 / 4,061 MTok = $0.016956/MTok. India's Ultra 20x (₹19,500, about $206.57) and AI Pro (₹1,950, about $20.66) both cost more than their US counterparts, so they are not recorded."
+    },
+    {
+      "zh": "Google 官方印度区定价 feed：PRICE_GEN_AI_ULTRA_100_MONTHLY = ₹6,500（即 5x 档，与美国 $99.99 同档），按 2026-11-13 USD/INR 94.4 折算 USD 68.86；额度沿用美国版口径，与地区无关。来源 https://one.google.com/intl/ALL_in/about/feeds/pricing_2026_07_28.json Gemini 4 Helium 与 Gemini 4 Hydrogen 共用同一订阅额度（同池同额），额度与单价按 Hydrogen 行克隆。",
+      "en": "Google official India pricing feed: PRICE_GEN_AI_ULTRA_100_MONTHLY = ₹6,500 (the 5x tier, same tier as the US $99.99 plan), converted to USD 68.86 at the 2026-11-13 USD/INR rate of 94.4; allowance follows the US definition and is region-independent. Source: https://one.google.com/intl/ALL_in/about/feeds/pricing_2026_07_28.json Gemini 4 Helium uses the same subscription quota as Gemini 4 Hydrogen (same pool, same allowance); allowance and pricing are cloned from the Hydrogen row."
+    },
+    {
+      "zh": "印度区 Ultra 5x：官方 feed 的 PRICE_GEN_AI_ULTRA_100_MONTHLY = ₹6,500，按 2026-11-13 USD/INR 94.4 折 USD 68.86，为美国版 $99.99 的 68.9%（便宜 31%），但仍为土耳其版 $29.73 的 2.32 倍。印度标价含 18% GST，土区标价不含 VAT，计入税后实际差距比标价更大。额度沿用美国版口径（与地区无关），real = 68.86 ÷ 4,061 MTok = $0.016956/MTok。印度 Ultra 20x（₹19,500 约 $206.57）与 AI Pro（₹1,950 约 $20.66）均高于美国同档，故不录入。 Gemini 4 Helium 与 Gemini 4 Hydrogen 共用同一订阅额度（同池同额），额度与单价按 Hydrogen 行克隆。",
+      "en": "India Ultra 5x: the official feed's PRICE_GEN_AI_ULTRA_100_MONTHLY = ₹6,500, i.e. USD 68.86 at the 2026-11-13 USD/INR rate of 94.4 — 68.9% of the US $99.99 (31% cheaper), but still 2.32x Turkey's $29.73. India's sticker price includes 18% GST while Turkey's excludes VAT, so the gap after tax is wider than the sticker suggests. Allowance follows the US definition and is region-independent; real = 68.86 / 4,061 MTok = $0.016956/MTok. India's Ultra 20x (₹19,500, about $206.57) and AI Pro (₹1,950, about $20.66) both cost more than their US counterparts, so they are not recorded. Gemini 4 Helium uses the same subscription quota as Gemini 4 Hydrogen (same pool, same allowance); allowance and pricing are cloned from the Hydrogen row."
     },
     {
       "zh": "OpenAI 官方定价与 Codex 积分表 https://learn.chatgpt.com/docs/pricing ；GPT-6.2 Astra 积分单价 200/10/1000（$8/$0.40/$40 per MTok），较 GPT-6 Astra 250/25/1250（$10/$1/$50）按项目标准负载折算混合价比 $1.47/$0.788 = 1.865482×，由同套餐 chatgpt_plus::gpt-6-astra 实测值 1.59 亿派生；list-prices-gpt-62-round1-2026-11-18.json",
@@ -2379,16 +2411,12 @@
       "en": "Added 10.1538B: Vibe Student monthly pool $165 (coding $150 + Studio API $15) ÷ project standard-workload weighted price $0.01625/MTok (cached 0.0125/in 0.105/out 0.30); $6.0 subscription; Mistral 5 Nano available to all Vibe paid users; USD budget conversion, not measured token count -\u003e low"
     },
     {
-      "zh": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（models 榜载荷 scores.terminalbench-4-1 优先、缺失回退 terminalBench40/4.0，fraction×100）；与 tbench.ai 官方榜分开计分。",
-      "en": "AA harness Terminal-Bench 4.1 (models leaderboard payload scores.terminalbench-4-1 preferred, falling back to terminalBench40/4.0; fraction × 100); scored separately from the official tbench.ai leaderboard."
+      "zh": "https://artificialanalysis.ai/leaderboards/models AA v5.1 公开载荷（2026-12-19）：Gemini Helium input $1.50 / cached input $0.075 / output $7.50 per 1M tokens，1M 上下文；list-prices-gemini-helium-round1-2026-12-19.json",
+      "en": "https://artificialanalysis.ai/leaderboards/models AA v5.1 public payload (2026-12-19): Gemini Helium input $1.50 / cached input $0.075 / output $7.50 per 1M tokens, 1M context; list-prices-gemini-helium-round1-2026-12-19.json"
     },
     {
-      "zh": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（fraction×100）；由 aa_recover_deprecated.py 沿用上期载荷补回。",
-      "en": "AA harness Terminal-Bench 4.1 (fraction × 100); backfilled by aa_recover_deprecated.py from the prior payload."
-    },
-    {
-      "zh": "AA 自家 harness 独立实测的 Terminal-Bench 4.0（fraction×100）；由 aa_recover_deprecated.py 沿用上期载荷补回。",
-      "en": "AA harness Terminal-Bench 4.0 (fraction × 100); backfilled by aa_recover_deprecated.py from the prior payload."
+      "zh": "标价 cached 0.075/in 1.5/out 7.5 × 项目统一标准负载 97.0%/2.50%/0.50% = 0.14775 USD/MTok（AA v5.1 载荷 2026-12-19；Gemini Helium 五个 effort 档共用同一标价）",
+      "en": "List price cached 0.075/in 1.5/out 7.5 × project unified standard workload 97.0%/2.50%/0.50% = 0.14775 USD/MTok (AA v5.1 payload 2026-12-19; all five Gemini Helium effort tiers share the same list price)"
     },
     {
       "zh": "测算环境与纯硬件依据：纯单卡 NVIDIA RTX 5090 (32GB GDDR7, sm_120) 本地运行环境。基于开源仓库 shiftedx/Qwen3.8-27B-RTX5090-SGLang-DFlash 实测：Qwen3.8-27B NVFP4 主模型配合 SGLang 运行时与 DFlash2 投机草稿头。在 8,187-in / 1,024-out 标准编码任务评测下，投机命中峰值 405.5 tok/s，AA 综合基准折算端到端 Task Time 为 14.8 秒；满血 155K~256K 上下文实测解码速率 193 tok/s。",
@@ -2401,22 +2429,6 @@
     {
       "zh": "测算环境与纯硬件依据：纯单卡 24GB (RTX 3080/3090/4090) 本地运行环境。基于开源仓库 syv-ai/HyperQwen 实测：Qwen3.8-27B W4A16 AutoRound 量化配合打补丁的 vLLM 与 KVarN INT4 KV Cache 压缩。端到端基准 Task Time 为 27.7 秒，单用户解码速率 127 tok/s，满 256k 极限长文本下约为 96~105 tok/s（35.2s）。",
       "en": "Measurement environment and pure-hardware basis: single 24GB (RTX 3080/3090/4090) local runtime. Measured against the open-source syv-ai/HyperQwen repo: Qwen3.8-27B W4A16 AutoRound quantization with patched vLLM and KVarN INT4 KV cache compression. End-to-end benchmark task time 27.7 seconds, single-user decode 127 tok/s, about 96-105 tok/s at the full 256k long-context limit (35.2s)."
-    },
-    {
-      "zh": "厂商自报，非 tbench.ai 官方榜运行。Cognition 博客 Coding benchmark results 表 Terminal-Bench 4 列 27.3%。同表 Astra/Sol/Grok 4.6 与官方榜一致，Fable 5.1 55.8 与官方榜 57.88 不一致。无 CI、无成本/token 数据。见 devin-swe2-round1-2026-09-12.json。",
-      "en": "Vendor self-report, not an official tbench.ai leaderboard run. The Cognition blog's Coding benchmark results table lists Terminal-Bench 4 at 27.3%. The same table's Astra/Sol/Grok 4.6 agree with the official leaderboard; Fable 5.1's 55.8 does not match the official 57.88. No CI, no cost/token data. See devin-swe2-round1-2026-09-12.json."
-    },
-    {
-      "zh": "厂商自报，非 tbench.ai 官方榜运行。HF 模型卡 Terminal-Bench 4.0 列 42.3。",
-      "en": "Vendor self-report, not an official tbench.ai leaderboard run. The HF model card lists Terminal-Bench 4.0 at 42.3."
-    },
-    {
-      "zh": "AA 自家 harness 独立实测的 Terminal-Bench 4.0（models 榜载荷 terminalBench40 字段，fraction×100）；与 tbench.ai 官方榜分开计分。",
-      "en": "AA's own-harness independent measurement of Terminal-Bench 4.0 (the terminalBench40 field in the models-board payload, fraction×100); scored separately from the official tbench.ai board."
-    },
-    {
-      "zh": "官方 Terminal-Bench 4.0 榜单行；分数属于该 harness × 模型 × effort 的具体配置。",
-      "en": "Official Terminal-Bench 4.0 leaderboard row; score belongs to this harness × model × effort configuration."
     }
   ]
 }

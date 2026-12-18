@@ -3,6 +3,14 @@
 本地 `AGENTS.md`（不入库）只放 Agent 工作流程；口径与规则见 [`CONVENTIONS.md`](CONVENTIONS.md)；本文件记录每条采用值的取舍（旧值 → 新值 → 依据 → 未采来源）。
 最权威的表述仍在 `scripts/build_adopted.py` 的 `decision_note` 和 `data/research/` 证据文件里；本文件是按时间的索引摘要。改数只能改 `build_adopted.py`，改完在这里同步记一笔。
 
+## 2026-12-19 · 榜单收敛为 3 个：Singularity Index（ECI）主榜 + AA Intelligence + Agent Arena
+
+- **下线 5 榜**：`terminal_bench_4`（TB4 4.0 官方）、`aa_terminal_bench_4`（TB4 4.1 AA）、`arena_code`（Code Arena）、`aa_coding_agent_index`（AA Coding Agent）、`open_design_arena`（OpenDesign）全部从 `config/boards.json`、Go 引擎 `BoardOrder`/query/labels/charts/checks、Rust `visibility.rs`、前端标签与 `derived/`、`charts/`、README 中移除；纯对应榜单的 21 个 manifest 存档从 `scoreFiles` 摘除（原始 JSON 留在 `data/research/` 供审计）。compute 在 `currentScoreRecords` 增加 boardSet 过滤，避免混合 supplement 档案中的已下线记录泄漏。
+- **新增主榜 Singularity Index**：来自 `https://singularityindex.xyz/#models` / `data/index.json`（快照 2026-12-18，`siOffset=1.0443`，ranked 214 模型，>=5 fits）。ECI 派生、IRT 式联合估计能力与基准难度/区分度，权重按类别/机构平衡，饱和基准自动失去区分权重，版本等值到同一尺度。按 `config/singularity-slug-map.json` 精确映射 82 个在用模型（ranked only；7 个 provisional 跳过、19 个未匹配）；90% CI 写入 `ciMinus/ciPlus`；原始快照与排行榜载荷存 `data/research/singularity-index-2026-12-18.json` / `-rankings-2026-12-18.json`，精选分数 `scores-singularity-index-2026-12-18.json` 注册 manifest。
+- **AA 的成本/速度暂沿用**：Singularity 行逐模型取 manifest 中最新含该模型的 AA Intelligence 快照的最高分配置（80/82 命中 raw row，71/82 有 cost），复制 `costPerTaskUsd`/`medianCostPerTaskUsd` 与三段价，并把对应 AA raw row 放入 Singularity 快照 `rawRecords.aa_intelligence_index` 以复用 task-time/speed；每行 `secondary.costSpeedReuse` 与 `costSpeedReuse` 配置注明来源，未编造任何成本/速度数字。
+- **榜序与方法学说明**：最终顺序为 Singularity Index（ECI 加权，主榜）→ AA Intelligence Index（辅榜：模型覆盖最广 + 成本/速度暂沿用；其固定权重任意/有偏向、换版破坏可比性）→ Agent Arena。README 双语、站点方法页、图表脚注与每任务成本轴均添加说明：`cost per task & speed temporarily sourced from Artificial Analysis`。
+- **守卫/构建**：`verify_deepswe_removed` 扩展为 `verify_retired_boards`（board 顺序 + retired 不得回归 + manifest/charts/site 检查），`verify_four_boards` 改为 `verify_boards`；SVG 清单 12 张、发布导出 83 件、22 项检查保持全绿。
+
 ## 2026-12-18 · 下线 DeepSWE v1.1 榜单，重建 7 榜产品面
 
 - **下线**：DeepSWE v1.1 已过时且基准饱和，从 `config/boards.json` 移除 `deepswe_1_1`；Go 引擎（`internal/compute` 的 `BoardOrder`、`internal/query`、`internal/labels`、`internal/charts`、`internal/checks`）与 Rust 辅助引擎（`visibility.rs`、移除 `import-deepswe` 子命令与模块）同步清理；前端移除榜单标签与 DeepSWE 适配测试。

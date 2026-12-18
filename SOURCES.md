@@ -33,11 +33,9 @@ The project's original software is licensed under [MIT](LICENSE). This does not 
 
 ## Leaderboards and other evidence
 
-- [Code Arena](https://arena.ai/leaderboard/code) and [Agent Arena](https://arena.ai/leaderboard/agent): separate score snapshots.
-- [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/leaderboards/models) and [Coding Agent Index](https://artificialanalysis.ai/agents/coding-agents): separate score snapshots; coding-agent configuration names are retained.
-- [OpenDesign Arena](https://open-design.ai/llm-arena-for-design/): 0–100 average task-score snapshot from OpenDesign's private frontend-design benchmark; requirements and design-quality scores are used, while cost/speed recommendation weights are excluded.
-- [Terminal-Bench 4.0](https://www.tbench.ai/leaderboard): official 66-task leaderboard hosted by Stanford / Harbor / the Laude Institute; every harness × model × effort row is retained with its 95% interval and run cost. See `data/research/scores-terminal-bench4-round1-2026-09-10.json`.
-- Terminal-Bench 4.0 (AA): Artificial Analysis independently benchmarks the same 66 tasks on its own `Artificial Analysis` harness (its pages note "Independently benchmarked by Artificial Analysis"); scored as a separate board because same-task results are not interchangeable with official-harness runs. Source site: [artificialanalysis.ai](https://artificialanalysis.ai/). Rows are recorded as `boardId=terminal_bench_4` with `secondary.agentHarness="Artificial Analysis"` in `data/research/scores-stepfun-step5-round1-2026-09-21.json`, `scores-new-models-round1-2026-09-23.json`, `scores-gpt6sol-round1-2026-09-24.json` and `scores-gpt6luna-round1-2026-09-26.json`.
+- [Singularity Index](https://singularityindex.xyz/#models): ECI-derived, IRT-style capability index with balanced benchmark weights; the primary capability board. Snapshot and model pages: [index.json](https://singularityindex.xyz/data/index.json); raw archive at `data/research/singularity-index-2026-12-18.json`, curated scores at `data/research/scores-singularity-index-2026-12-18.json`, id mapping at `config/singularity-slug-map.json`. Cost per task and speed fields are temporarily reused from Artificial Analysis configurations, as recorded per row in `secondary.costSpeedReuse`.
+- [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/leaderboards/models): retained secondarily for broad model coverage and as the temporary source of cost-per-task and speed data; fixed index weights are arbitrary/biased and version bumps break comparability.
+- [Agent Arena](https://arena.ai/leaderboard/agent): Overall ranking and net improvement on real agent tasks.
 - Official pricing and quota documents, community reports and aggregate local usage measurements: individual sources and adoption rationale are recorded in the data and adoption script.
 
 See [PUBLICATION.md](PUBLICATION.md) for the redaction scope.

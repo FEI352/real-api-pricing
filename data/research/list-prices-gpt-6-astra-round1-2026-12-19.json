@@ -1,0 +1,22 @@
+{
+  "collectedAt": "2026-12-19",
+  "sourceType": "AA snapshot price fallback preservation (model retired from AA v5.1 payload)",
+  "source": "https://artificialanalysis.ai/leaderboards/models",
+  "checkedAt": "2026-12-19",
+  "launchAt": null,
+  "scope": "Preserve the AA-derived list price for gpt-6-astra after AA v5.1 (2026-12-19) removed the model from the leaderboard and its detail page returned 404. Prior snapshot scores-aa-round7-2026-12-18.json rawRecords recorded price1mInputTokens=10, price1mOutputTokens=50, cacheHitPrice=1 for gpt-6-astra (source https://artificialanalysis.ai/models/gpt-6-astra); OpenAI docs evidence in chatgpt-astra-quota-round8-2026-09-11.json notes the same $10/$1/$50 API list price.",
+  "models": [
+    {
+      "model": "gpt-6-astra",
+      "vendor": "OpenAI",
+      "input": 10,
+      "cachedInput": 1,
+      "output": 50,
+      "currency": "USD",
+      "source": "https://artificialanalysis.ai/models/gpt-6-astra",
+      "checkedAt": "2026-12-19",
+      "confidence": "high",
+      "note": "Last AA v5.0.2 snapshot (scores-aa-round7-2026-12-18.json) listed price1mInputTokens=10, price1mOutputTokens=50, cacheHitPrice=1 for all five gpt-6-astra effort variants; blended standard workload = 0.97*1 + 0.025*10 + 0.005*50 = 1.47 USD/MTok. Added 2026-12-19 because AA v5.1 dropped the model (vanished, detail page 404), which removed the raw-record price fallback and left five subscription points without list_blended."
+    }
+  ]
+}

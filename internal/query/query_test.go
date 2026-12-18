@@ -36,7 +36,8 @@ func TestCompactQueryAndSync(t *testing.T) {
 		{
 			"id": "plan_a::deepseek-v4.1-flash", "model": "deepseek-v4.1-flash", "billing": "subscription",
 			"tier": "main", "real_usd_per_mtok": 0.001, "monthly_yi": 100.0,
-			"aa_intelligence_index__score": 40.6424, "aa_terminal_bench_4__score": 53.0303,
+			"aa_intelligence_index__score": 40.6424, "arena_agent_mode__score": 2.5,
+			"singularity_index__score": 155.8,
 		},
 		{
 			"id": "plan_b::deepseek-v4.1-flash", "model": "deepseek-v4.1-flash", "billing": "metered",
@@ -71,7 +72,7 @@ func TestCompactQueryAndSync(t *testing.T) {
 	if out.Matched != 2 || out.Shown != 2 || out.Omitted != 0 {
 		t.Fatalf("matched/shown/omitted = %d/%d/%d", out.Matched, out.Shown, out.Omitted)
 	}
-	if out.Scores["aa"] != 40.6424 || out.Scores["tb4_aa"] != 53.0303 {
+	if out.Scores["aa"] != 40.6424 || out.Scores["arena_agent"] != 2.5 || out.Scores["singularity"] != 155.8 {
 		t.Fatalf("scores = %v", out.Scores)
 	}
 	if out.Deploy == nil || !out.Deploy.Site || out.Deploy.Matched != 2 || out.Deploy.InSync != 2 {

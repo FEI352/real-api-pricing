@@ -1,0 +1,22 @@
+{
+  "collectedAt": "2026-12-19",
+  "sourceType": "Artificial Analysis public model leaderboard payload (v5.1)",
+  "source": "https://artificialanalysis.ai/leaderboards/models",
+  "checkedAt": "2026-12-19",
+  "launchAt": null,
+  "scope": "Gemini Helium 五个 effort 档（minimal/low/medium/high/xhigh）共用同一 AA v5.1 公开载荷标价：input $1.50 / cached input $0.075 / output $7.50 per 1M tokens，1M 上下文；标准负载混合价 0.14775 USD/MTok。",
+  "models": [
+    {
+      "model": "gemini-helium",
+      "vendor": "Google",
+      "input": 1.5,
+      "cachedInput": 0.075,
+      "output": 7.5,
+      "currency": "USD",
+      "source": "https://artificialanalysis.ai/leaderboards/models",
+      "checkedAt": "2026-12-19",
+      "confidence": "high",
+      "note": "AA v5.1 models leaderboard payload 2026-12-19: all five Gemini Helium effort variants list price1mInputTokens=1.5, price1mOutputTokens=7.5, cacheHitPrice=0.075, contextWindowTokens=1000000. Standard project workload blend (97% cached / 2.5% input / 0.5% output) = 0.97*0.075 + 0.025*1.5 + 0.005*7.5 = 0.14775 USD/MTok."
+    }
+  ]
+}

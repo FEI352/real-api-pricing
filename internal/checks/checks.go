@@ -54,7 +54,7 @@ var checkChain = []checkEntry{
 	{"scripts/checks/verify_i18n.py", checkI18n},
 	{"scripts/checks/verify_benchmark_configs.py", checkBenchmarkConfigs},
 	{"scripts/checks/verify_aa_snapshot.py", checkAASnapshot},
-	{"scripts/checks/verify_deepswe_removed.py", checkDeepSWERemoved},
+	{"scripts/checks/verify_retired_boards.py", checkRetiredBoards},
 	{"scripts/checks/verify_aa_payload_fields.py", checkAAPayloadFields},
 	{"scripts/checks/verify_haiku55_tiers.py", checkHaiku55Tiers},
 	{"scripts/checks/verify_list_blended.py", checkListBlended},
@@ -66,7 +66,7 @@ var checkChain = []checkEntry{
 	{"scripts/checks/verify_svg.py", checkSVG},
 	{"scripts/checks/verify_label_overlap.py", checkLabelOverlap},
 	{"scripts/checks/verify_front_label_overlap.py", checkLabelOverlap},
-	{"scripts/checks/verify_four_boards.py", checkFourBoards},
+	{"scripts/checks/verify_boards.py", checkBoards},
 	{"scripts/checks/verify_publication.py", checkPublication},
 	{"scripts/checks/verify_hidden_defaults.py", checkHiddenDefaults},
 	{"scripts/checks/verify_deploy_assets.py", checkDeployAssets},
@@ -177,7 +177,7 @@ func checkBenchmarkConfigs(root string) ([]string, string, error) {
 	for _, p := range points {
 		id := sj(p["id"])
 		pointIDs[id] = p
-		for _, board := range []string{"aa_intelligence_index", "terminal_bench_4", "aa_terminal_bench_4", "arena_code", "arena_agent_mode", "aa_coding_agent_index", "open_design_arena"} {
+		for _, board := range []string{"singularity_index", "aa_intelligence_index", "arena_agent_mode"} {
 			want := byPB[id+"::"+board]
 			cnt := int(nfOr(p[board+"__configuration_count"], 0))
 			if cnt != want { probs = append(probs, fmt.Sprintf("%s %s configuration_count %d != %d", id, board, cnt, want)) }
@@ -231,28 +231,44 @@ func checkAASnapshot(root string) ([]string, string, error) {
 	return probs, fmt.Sprintf("PASS: %d AA configuration records present in raw-backed snapshots", count), nil
 }
 
-// ---- 4 DeepSWE removal guard ----
-func checkDeepSWERemoved(root string) ([]string, string, error) {
+// ---- 4 retired-board guard ----
+func checkRetiredBoards(root string) ([]string, string, error) {
 	var probs []string
+	expected := []string{"singularity_index", "aa_intelligence_index", "arena_agent_mode"}
+	retired := []string{"deepswe_1_1", "terminal_bench_4", "aa_terminal_bench_4", "arena_code", "aa_coding_agent_index", "open_design_arena"}
+	retiredSet := map[string]bool{}
+	for _, b := range retired { retiredSet[b] = true }
 	var boardsDoc struct {
 		Boards []struct {
 			ID string `json:"id"`
 		} `json:"boards"`
 	}
 	if err := jsonRead(filepath.Join(root, "config/boards.json"), &boardsDoc); err != nil { return nil, "", err }
-	for _, b := range boardsDoc.Boards {
-		if b.ID == "deepswe_1_1" { probs = append(probs, "config/boards.json still declares deepswe_1_1") }
+	if len(boardsDoc.Boards) != len(expected) {
+		probs = append(probs, fmt.Sprintf("config/boards.json has %d boards, want %d", len(boardsDoc.Boards), len(expected)))
+	}
+	for i, b := range boardsDoc.Boards {
+		if i < len(expected) && b.ID != expected[i] {
+			probs = append(probs, fmt.Sprintf("config/boards.json board %d = %s, want %s", i, b.ID, expected[i]))
+		}
+		if retiredSet[b.ID] { probs = append(probs, "config/boards.json still declares retired board "+b.ID) }
 	}
 	var ptsDoc struct {
 		Boards map[string]any   `json:"boards"`
 		Points []map[string]any `json:"points"`
 	}
 	if err := jsonRead(filepath.Join(root, "derived/points.json"), &ptsDoc); err != nil { return nil, "", err }
-	if _, ok := ptsDoc.Boards["deepswe_1_1"]; ok { probs = append(probs, "derived/points.json still exposes deepswe_1_1 board") }
+	if len(ptsDoc.Boards) != len(expected) { probs = append(probs, fmt.Sprintf("derived/points.json has %d boards, want %d", len(ptsDoc.Boards), len(expected))) }
+	for _, b := range expected {
+		if _, ok := ptsDoc.Boards[b]; !ok { probs = append(probs, "derived/points.json missing board "+b) }
+	}
+	for b := range ptsDoc.Boards {
+		if retiredSet[b] { probs = append(probs, "derived/points.json still exposes retired board "+b) }
+	}
 	for _, p := range ptsDoc.Points {
 		for k := range p {
-			if strings.HasPrefix(k, "deepswe_1_1__") {
-				probs = append(probs, "derived point still carries DeepSWE columns: "+sj(p["id"]))
+			if i := strings.Index(k, "__"); i > 0 && retiredSet[k[:i]] {
+				probs = append(probs, "derived point still carries retired-board columns: "+sj(p["id"]))
 				break
 			}
 		}
@@ -260,30 +276,51 @@ func checkDeepSWERemoved(root string) ([]string, string, error) {
 	var cfgs []map[string]any
 	if err := jsonRead(filepath.Join(root, "derived/benchmark-configurations.json"), &cfgs); err != nil { return nil, "", err }
 	for _, c := range cfgs {
-		if sj(c["board"]) == "deepswe_1_1" {
-			probs = append(probs, "derived benchmark configurations still reference deepswe_1_1")
+		if retiredSet[sj(c["board"])] {
+			probs = append(probs, "derived benchmark configurations still reference retired board "+sj(c["board"]))
 			break
 		}
 	}
 	var links []map[string]any
 	if err := jsonRead(filepath.Join(root, "derived/benchmark-points.json"), &links); err != nil { return nil, "", err }
 	for _, l := range links {
-		if sj(l["board"]) == "deepswe_1_1" {
-			probs = append(probs, "derived benchmark mappings still reference deepswe_1_1")
+		if retiredSet[sj(l["board"])] {
+			probs = append(probs, "derived benchmark mappings still reference retired board "+sj(l["board"]))
 			break
 		}
 	}
 	var man struct{ ScoreFiles []string `json:"scoreFiles"` }
 	if err := jsonRead(filepath.Join(root, "data/research/manifest.json"), &man); err != nil { return nil, "", err }
+	hasSingularity := false
 	for _, f := range man.ScoreFiles {
-		if strings.Contains(strings.ToLower(f), "deepswe") {
-			probs = append(probs, "manifest scoreFiles still activates "+f)
+		if f == "scores-singularity-index-2026-12-18.json" { hasSingularity = true }
+		var arch map[string]any
+		if err := jsonRead(filepath.Join(root, "data/research", f), &arch); err != nil { continue }
+		allRetired := true
+		seen := 0
+		for _, key := range []string{"boards", "scores"} {
+			for _, bv := range sl(arch[key]) {
+				b := sm(bv)
+				bid := sj(b["boardId"])
+				if bid == "" { continue }
+				seen++
+				if !retiredSet[bid] { allRetired = false }
+			}
+		}
+		if seen > 0 && allRetired {
+			probs = append(probs, "manifest scoreFiles still activates retired-board archive "+f)
 		}
 	}
+	if !hasSingularity { probs = append(probs, "manifest scoreFiles missing scores-singularity-index-2026-12-18.json") }
+	retiredChartNames := []string{"deepswe", "terminal-bench-4", "tb4终端", "tb4·aa", "code-arena", "codearena", "aa-coding-agent", "aa编程agent", "open-design-arena", "opendesign"}
 	filepath.Walk(filepath.Join(root, "charts"), func(path string, info os.FileInfo, err error) error {
 		if err != nil || info.IsDir() { return nil }
-		if strings.Contains(strings.ToLower(info.Name()), "deepswe") {
-			probs = append(probs, "stray DeepSWE chart artifact "+strings.TrimPrefix(path, root+"/"))
+		lower := strings.ToLower(info.Name())
+		for _, pat := range retiredChartNames {
+			if strings.Contains(lower, pat) {
+				probs = append(probs, "stray retired-board chart artifact "+strings.TrimPrefix(path, root+"/"))
+				break
+			}
 		}
 		return nil
 	})
@@ -291,10 +328,16 @@ func checkDeepSWERemoved(root string) ([]string, string, error) {
 	if _, err := os.Stat(sitePath); err == nil {
 		var site struct{ Boards map[string]any `json:"boards"` }
 		if err := jsonRead(sitePath, &site); err == nil {
-			if _, ok := site.Boards["deepswe_1_1"]; ok { probs = append(probs, "site.json still exposes deepswe_1_1") }
+			if len(site.Boards) != len(expected) { probs = append(probs, fmt.Sprintf("site.json has %d boards, want %d", len(site.Boards), len(expected))) }
+			for _, b := range expected {
+				if _, ok := site.Boards[b]; !ok { probs = append(probs, "site.json missing board "+b) }
+			}
+			for b := range site.Boards {
+				if retiredSet[b] { probs = append(probs, "site.json still exposes retired board "+b) }
+			}
 		}
 	}
-	return probs, "PASS: DeepSWE v1.1 retired from boards, derived data, manifest, charts and site snapshot", nil
+	return probs, fmt.Sprintf("PASS: retired boards absent; active board order = %v", expected), nil
 }
 
 // ---- 5 AA payload fields ----
@@ -315,7 +358,7 @@ func checkAAPayloadFields(root string) ([]string, string, error) {
 	if latest == nil { return []string{"no non-supplement archive declares aa_intelligence_index"}, "", nil }
 	boards := map[string]bool{}
 	for _, bv := range sl(latest["boards"]) { boards[sj(sm(bv)["boardId"])] = true }
-	for _, req := range []string{"aa_intelligence_index", "aa_terminal_bench_4", "aa_coding_agent_index"} {
+	for _, req := range []string{"aa_intelligence_index"} {
 		if !boards[req] { probs = append(probs, "missing board "+req) }
 	}
 	rawMap := sm(latest["rawRecords"])
@@ -444,7 +487,7 @@ func checkScenarioPoints(root string) ([]string, string, error) {
 	var probs []string
 	var doc struct{ Points []map[string]any `json:"points"`; Boards map[string]any `json:"boards"` }
 	if err := jsonRead(filepath.Join(root, "derived/points.json"), &doc); err != nil { return nil, "", err }
-	boards := []string{"aa_intelligence_index", "terminal_bench_4", "aa_terminal_bench_4", "arena_code", "arena_agent_mode", "aa_coding_agent_index", "open_design_arena"}
+	boards := []string{"singularity_index", "aa_intelligence_index", "arena_agent_mode"}
 	scenario := map[string]bool{"claude_pro_over100k": true, "claude_pro_mix5050": true, "claude_max_20x_over100k": true, "claude_max_20x_mix5050": true}
 	taskCost := func(p map[string]any, board string) (float64, bool) {
 		cost, okC := nf(p[board+"__mean_cost_usd_per_task"])
@@ -640,7 +683,7 @@ func checkSVG(root string) ([]string, string, error) {
 		if _, isDep := depDoc.Models[sj(p["model"])]; isDep { continue }
 		points = append(points, p)
 	}
-	if len(charts) != 28 { probs = append(probs, fmt.Sprintf("SVG manifest entries=%d want 28", len(charts))) }
+	if len(charts) != 12 { probs = append(probs, fmt.Sprintf("SVG manifest entries=%d want 12", len(charts))) }
 	for _, ch := range charts {
 		key := ch.Board + "__score"
 		if len(ch.Bounds) != 4 { probs = append(probs, ch.Stem+": bad bounds"); continue }
@@ -748,15 +791,15 @@ func checkLabelOverlap(root string) ([]string, string, error) {
 	return probs, fmt.Sprintf("PASS: %d Pareto SVGs, %d front labels geometry-clean", len(svgs), total), nil
 }
 
-// ---- 16 four boards ----
-func checkFourBoards(root string) ([]string, string, error) {
+// ---- 16 active boards ----
+func checkBoards(root string) ([]string, string, error) {
 	var probs []string
 	var pdoc struct{ Boards map[string]map[string]any `json:"boards"`; Points []map[string]any `json:"points"` }
 	if err := jsonRead(filepath.Join(root, "derived/points.json"), &pdoc); err != nil { return nil, "", err }
 	var manifest []svgManifest
 	if err := jsonRead(filepath.Join(root, "_build/SVG坐标核对.json"), &manifest); err != nil { return []string{"missing SVG manifest"}, "", nil }
-	if len(manifest) != 28 { probs = append(probs, fmt.Sprintf("manifest len=%d want 28", len(manifest))) }
-	boardIDs := []string{"aa_intelligence_index", "terminal_bench_4", "aa_terminal_bench_4", "arena_code", "arena_agent_mode", "aa_coding_agent_index", "open_design_arena"}
+	if len(manifest) != 12 { probs = append(probs, fmt.Sprintf("manifest len=%d want 12", len(manifest))) }
+	boardIDs := []string{"singularity_index", "aa_intelligence_index", "arena_agent_mode"}
 	for _, b := range boardIDs {
 		if pdoc.Boards[b] == nil { probs = append(probs, "missing board "+b) }
 	}
@@ -827,7 +870,7 @@ func checkPublication(root string) ([]string, string, error) {
 	if err != nil { return []string{"missing _build/published-charts.json (run realplan publish)"}, "", nil }
 	var exported []string
 	_ = json.Unmarshal(b, &exported)
-	if len(exported) != 147 { probs = append(probs, fmt.Sprintf("exported files=%d want 147", len(exported))) }
+	if len(exported) != 83 { probs = append(probs, fmt.Sprintf("exported files=%d want 83", len(exported))) }
 	destSet := map[string]bool{}
 	svgSet := map[string]bool{}
 	for _, rel := range exported {

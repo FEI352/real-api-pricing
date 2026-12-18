@@ -1098,6 +1098,7 @@ export function listPriceLine(p: Point, lang: string): string {
     : `Official API list (cached / in / out, per MTok): ${parts}`;
 }
 const METRIC_ZH: Record<string, string> = {
+  "Singularity Index": "奇点指数（ECI 加权）",
   "Intelligence Index": "智力指数",
   "Resolution Rate %": "解决率 %",
   "Arena Score": "Arena 分数",

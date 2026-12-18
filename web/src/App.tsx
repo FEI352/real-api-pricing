@@ -89,22 +89,14 @@ import {
 
 const REPO = "https://github.com/FEI352/real-api-pricing";
 const boardLabels: Record<string, string> = {
-  arena_code: "Code Arena",
-  arena_agent_mode: "Agent Arena",
+  singularity_index: "Singularity Index",
   aa_intelligence_index: "AA Intelligence",
-  aa_coding_agent_index: "AA Coding Agent",
-  open_design_arena: "OpenDesign Arena",
-  terminal_bench_4: "Terminal-Bench 4.0",
-  aa_terminal_bench_4: "Terminal-Bench 4.0 (AA)",
+  arena_agent_mode: "Agent Arena",
 };
 const boardZh: Record<string, string> = {
-  arena_code: "Code Arena · 网页开发",
-  arena_agent_mode: "Agent Arena",
+  singularity_index: "奇点指数（ECI）",
   aa_intelligence_index: "AA 智力榜",
-  aa_coding_agent_index: "AA 编程 Agent",
-  open_design_arena: "OpenDesign 设计榜",
-  terminal_bench_4: "Terminal-Bench 4.0 终端榜",
-  aa_terminal_bench_4: "TB4（AA 实测）",
+  arena_agent_mode: "Agent Arena",
 };
 const filterLabels: Record<FilterKey, [string, string]> = {
   vendors: ["Model developer", "模型厂商"],
@@ -855,7 +847,6 @@ function Explorer({
                     <span>
                       {metricLabel(boardInfo.metric, state.lang)}
                       {boardVersion ? ` ${boardVersion}` : ""}
-                      {state.board === "arena_code" ? t(" · WebDev Overall", " · 网页开发 Overall") : ""}
                     </span>
                     <span>
                       {t("Snapshot", "快照")} {boardInfo.snapshot}
@@ -863,8 +854,8 @@ function Explorer({
                     {state.xMode === "cost" && (
                       <span>
                         {t(
-                          "Cost/task = site real price × AA cost per task",
-                          "每任务成本 = 本站真实单价 × AA 每任务成本折算",
+                          "Cost/task = site real price × AA cost per task (cost & speed temporarily sourced from Artificial Analysis)",
+                          "每任务成本 = 本站真实单价 × AA 每任务成本折算（成本与速度暂用 Artificial Analysis 数据）",
                         )}
                       </span>
                     )}
@@ -1268,8 +1259,8 @@ function Explorer({
                   <Info size={16} />
                   <p>
                     {t(
-                      "Source: Subscription cost per task combines this site’s actual subscription allowance (real price) with Artificial Analysis’s benchmark cost per task (AA cost per task × site real price ÷ list price), not raw AA API pricing.",
-                      "数据来源：订阅每任务成本由本站实际可用量折算的真实单价与 Artificial Analysis 每任务基准成本换算（AA 每任务成本 × 本站真实单价 ÷ 基准标价），并非 AA 原生 API 成本。",
+                      "Source: Subscription cost per task combines this site’s actual subscription allowance (real price) with Artificial Analysis’s benchmark cost per task (AA cost per task × site real price ÷ list price), not raw AA API pricing. Cost per task & speed are temporarily sourced from Artificial Analysis.",
+                      "数据来源：订阅每任务成本由本站实际可用量折算的真实单价与 Artificial Analysis 每任务基准成本换算（AA 每任务成本 × 本站真实单价 ÷ 基准标价），并非 AA 原生 API 成本。每任务成本与速度暂用 Artificial Analysis 数据。",
                     )}
                   </p>
                 </aside>
@@ -1386,8 +1377,8 @@ function Explorer({
               <Info size={16} />
               <p>
                 {t(
-                  "A price floor at saturated use. All tokens count; a month is 4 weeks, except Kimi’s independent 5-week pool and Droid’s 2× weekly month. Model allowances within a plan are alternatives, not additive.",
-                  "这是饱和使用时的价格下限。所有 token 均计入；默认月为 4 周，Kimi 独立月池为周池的 5 倍，Droid 月额度为周额度的 2 倍。同套餐不同模型额度不能相加。",
+                  "A price floor at saturated use. All tokens count; a month is 4 weeks, except Kimi’s independent 5-week pool and Droid’s 2× weekly month. Model allowances within a plan are alternatives, not additive. Capability ranking: Singularity Index (ECI-weighted) is primary; AA Intelligence Index is retained for broad model coverage, and cost per task & speed are temporarily sourced from Artificial Analysis.",
+                  "这是饱和使用时的价格下限。所有 token 均计入；默认月为 4 周，Kimi 独立月池为周池的 5 倍，Droid 月额度为周额度的 2 倍。同套餐不同模型额度不能相加。能力排名以 Singularity Index（ECI 加权）为主榜；AA 智力榜仅用于补充更广的模型覆盖，每任务成本与速度暂沿用 Artificial Analysis 数据。",
                 )}{" "}
                 <button onClick={() => patch({ view: "method" })}>
                   {t("Read the methodology", "查看完整口径")}
@@ -2369,8 +2360,14 @@ function Method({
           </h2>
           <p>
             {t(
-              "Each leaderboard uses one selected snapshot; different benchmark versions are never mixed. Code Arena refers to WebDev Overall, not general coding ability. The default view shows each model’s highest-scoring configuration to avoid cloning the same model across every effort tier; switching to all archived configurations (all reasoning-effort levels and harnesses) and the reasoning-effort filter remain available. Harness, reasoning effort, service mode, and known score intervals are retained.",
-              "每张榜单使用一份选定快照，不混合不同版本的分数。Code Arena 指 WebDev Overall，不代表通用编程能力。默认展示每个模型的最高分配置，避免同一模型按各推理强度拆出多个分身挤占前沿；仍可一键切换为全部存档评测配置（含各推理强度与框架）或按推理强度筛选。保留框架、推理强度、模式与已知分数区间。",
+              "Each leaderboard uses one selected snapshot; different benchmark versions are never mixed. The default view shows each model’s highest-scoring configuration to avoid cloning the same model across every effort tier; switching to all archived configurations (all reasoning-effort levels and harnesses) and the reasoning-effort filter remain available. Harness, reasoning effort, service mode, and known score intervals are retained.",
+              "每张榜单使用一份选定快照，不混合不同版本的分数。默认展示每个模型的最高分配置，避免同一模型按各推理强度拆出多个分身挤占前沿；仍可一键切换为全部存档评测配置（含各推理强度与框架）或按推理强度筛选。保留框架、推理强度、模式与已知分数区间。",
+            )}
+          </p>
+          <p>
+            {t(
+              "Primary capability board: Singularity Index (SingularityIndex), an ECI-derived IRT-style latent-variable index that jointly calibrates model capability and benchmark difficulty/discrimination. It avoids arbitrary fixed benchmark weights, lets saturated benchmarks lose discriminating weight, and equates versions and cohorts onto one scale. AA Intelligence Index is kept secondarily for its broad model coverage and as the temporary source of cost-per-task and speed data; its fixed weights are arbitrary/biased and version bumps break comparability.",
+              "主能力榜为 Singularity Index（SingularityIndex）：基于 ECI 的 IRT 式潜变量指数，联合估计模型能力与基准难度/区分度，避免人为固定基准权重；饱和基准自动失去区分权重，不同版本与批次被等值到同一尺度。AA 智力榜仅作次要补充：模型覆盖最广，且每任务成本与速度数据暂沿用 AA；但其固定权重具有任意性与偏向性，版本更替会破坏可比性。",
             )}
           </p>
           <p>

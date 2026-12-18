@@ -1,32 +1,18 @@
 {
   "boards": [
     {
+      "id": "singularity_index",
+      "metric": "Singularity Index",
+      "name": "Singularity Index (ECI-weighted)",
+      "snapshot": "2026-12-18",
+      "url": "https://singularityindex.xyz/#overview"
+    },
+    {
       "id": "aa_intelligence_index",
       "metric": "Intelligence Index",
-      "name": "Artificial Analysis Intelligence Index v5.0.2",
-      "snapshot": "2026-12-16",
+      "name": "Artificial Analysis Intelligence Index v5.1",
+      "snapshot": "2026-12-19",
       "url": "https://artificialanalysis.ai/leaderboards/models"
-    },
-    {
-      "id": "terminal_bench_4",
-      "metric": "Resolution Rate %",
-      "name": "Terminal-Bench 4.0",
-      "snapshot": "2026-10-06",
-      "url": "https://www.tbench.ai/leaderboard"
-    },
-    {
-      "id": "aa_terminal_bench_4",
-      "metric": "Resolution Rate %",
-      "name": "Terminal-Bench 4.1 (AA)",
-      "snapshot": "2026-12-16",
-      "url": "https://artificialanalysis.ai/leaderboards/models"
-    },
-    {
-      "id": "arena_code",
-      "metric": "Arena Score",
-      "name": "Code Arena | WebDev Overall",
-      "snapshot": "2026-10-19",
-      "url": "https://arena.ai/leaderboard/code"
     },
     {
       "id": "arena_agent_mode",
@@ -34,20 +20,6 @@
       "name": "Agent Arena · Overall (Ranking / Pareto)",
       "snapshot": "2026-11-12",
       "url": "https://arena.ai/leaderboard/agent"
-    },
-    {
-      "id": "aa_coding_agent_index",
-      "metric": "Coding Agent Index",
-      "name": "Artificial Analysis Coding Agent Index v2.1",
-      "snapshot": "2026-12-16",
-      "url": "https://artificialanalysis.ai/agents/coding-agents"
-    },
-    {
-      "id": "open_design_arena",
-      "metric": "Average task score",
-      "name": "OpenDesign Arena · Quality ranking",
-      "snapshot": "2026-10-01",
-      "url": "https://open-design.ai/zh/llm-arena-for-design/"
     }
   ],
   "note": "Board order and display metadata; snapshots are refreshed from score archives by internal/compute.",

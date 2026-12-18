@@ -11,13 +11,9 @@ const NO_SCORE_NOTE: &str = "无分数 → 该榜图不显示";
 
 fn short(board: &str) -> String {
     match board {
+        "singularity_index" => "singularity".to_string(),
         "aa_intelligence_index" => "aa-intel".to_string(),
-        "terminal_bench_4" => "tb4".to_string(),
-        "aa_terminal_bench_4" => "tb4-aa".to_string(),
-        "arena_code" => "arena-code".to_string(),
         "arena_agent_mode" => "arena-agent".to_string(),
-        "aa_coding_agent_index" => "aa-coding".to_string(),
-        "open_design_arena" => "open-design".to_string(),
         other => other.chars().take(11).collect(),
     }
 }

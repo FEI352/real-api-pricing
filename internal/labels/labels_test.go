@@ -150,11 +150,11 @@ func TestFixLabelsResolvesCollisionsAcrossLanguages(t *testing.T) {
 
 func TestFixBoundsMargin(t *testing.T) {
 	root := t.TempDir()
-	board := "arena_code"
+	board := "arena_agent_mode"
 	body := svgLabel("edge-model", board, 140, 300, -20, -52, "end",
 		[]string{"Very Long Model Name Here", "Plan Name With Many Words", "$0.123"}, true)
-	writeChart(t, root, "zh", "帕累托_CodeArena榜.svg", body)
-	writeChart(t, root, "en", "pareto-code-arena.svg", body)
+	writeChart(t, root, "zh", "帕累托_AgentArena榜.svg", body)
+	writeChart(t, root, "en", "pareto-agent-arena.svg", body)
 	res, err := Fix(root, "2026-12-16")
 	if err != nil {
 		t.Fatal(err)

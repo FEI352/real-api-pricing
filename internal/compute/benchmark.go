@@ -14,7 +14,6 @@ import (
 	"unicode/utf16"
 )
 
-const aaTB4Board = "aa_terminal_bench_4"
 const scoreTolerance = 1e-9
 
 // archive is one parsed scores-*.json payload.
@@ -167,14 +166,7 @@ func loadArchives(root string, manifest []string) ([]*archive, error) {
 
 // routedBoard mirrors benchmark_configs.routed_board.
 func routedBoard(record map[string]any) string {
-	board := mapGetString(record, "boardId")
-	if board == "terminal_bench_4" {
-		sec := mapOf(record["secondary"])
-		if mapGetString(sec, "agentHarness") == "Artificial Analysis" {
-			return aaTB4Board
-		}
-	}
-	return board
+	return mapGetString(record, "boardId")
 }
 
 // currentScoreRecords mirrors compute.current_score_records.
@@ -218,6 +210,9 @@ func currentScoreRecords(archives []*archive) []struct {
 		for _, rv := range sliceOf(a.Doc["scores"]) {
 			rec := mapOf(rv)
 			if rec == nil {
+				continue
+			}
+			if !boardSet[routedBoard(rec)] {
 				continue
 			}
 			if current(index, a.Name, a, rec) {
@@ -413,11 +408,6 @@ func (e *engine) configuration(record map[string]any, archiveName string) OMap {
 	if mv, ok := record["model"]; ok && pyTruthy(mv) {
 		modelAny = mv
 		modelIsNil = false
-	} else if strings.HasPrefix(board, "open_design_arena") {
-		if m, ok := e.models.OpenDesignModels[label]; ok {
-			modelAny = m
-			modelIsNil = false
-		}
 	}
 	modelStr := ""
 	if !modelIsNil {
@@ -445,10 +435,6 @@ func (e *engine) configuration(record map[string]any, archiveName string) OMap {
 	}
 	if harnessIsNil && strings.Contains(strings.ToLower(label), "codex-harness") {
 		harness = "Codex"
-		harnessIsNil = false
-	}
-	if harnessIsNil && mapGetString(record, "boardId") == "open_design_arena" {
-		harness = "OpenDesign"
 		harnessIsNil = false
 	}
 
