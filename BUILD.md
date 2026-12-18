@@ -55,6 +55,7 @@ npm --prefix web run build
 Other engine commands:
 
 ```sh
+./bin/realplan sync-singularity [--date YYYY-MM-DD] [--skip-fetch] [--dry-run] [--deploy] [--force]
 ./bin/realplan sync-aa [--date YYYY-MM-DD] [--skip-fetch] [--dry-run] [--deploy] [--force]
 ./bin/realplan fix-labels [--check]
 ./bin/realplan refresh-tasktime [--model ID] [--refresh-cache]

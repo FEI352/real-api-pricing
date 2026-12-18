@@ -164,6 +164,7 @@ Largest plan families: Command Code GOAT (<!-- stat:plans_command_code_goat -->6
 
 ## Reproduce, contribute, license
 
+- **Daily automation.** `realplan sync-singularity --deploy` (alias `sync-eci`) runs daily at 09:30 Asia/Singapore via systemd timer `rap-sync-singularity.timer`: it fetches `data/index.json` + `api/v1/rankings.json`, maps official ids via `config/singularity-slug-map.json`, reuses AA cost/speed fields, updates `manifest.json` and `conventions.json`, then rebuilds and redeploys. AA sync runs at 09:00 Asia/Singapore.
 - Rebuild everything: `CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o bin/realplan ./cmd/realplan && ./bin/realplan update` (Go 1.24 + Node 22; Rust helpers optional. See [BUILD.md](BUILD.md)). Rules and conversions: [CONVENTIONS.md](CONVENTIONS.md). Why each value was chosen: [DECISIONS.md](DECISIONS.md).
 - Have a usage measurement of your own (tokens used vs. quota percentage)? [Open a data issue](https://github.com/FEI352/real-api-pricing/issues/new?template=contribute-data.md).
 - Original software is [MIT](LICENSE). Data references include [Awesome Coding Plan](https://github.com/mahonzhan/awesome-coding-plan) (CC BY 4.0), [Singularity Index](https://singularityindex.xyz/) (ECI-derived index data) and the Caijing article 《Token经济，中国账本》. Attribution, changes and third-party terms: [SOURCES.md](SOURCES.md). Redaction scope of this public edition: [PUBLICATION.md](PUBLICATION.md).

@@ -29,8 +29,8 @@ func TestGoldenParity(t *testing.T) {
 	root, _ := filepath.Abs(filepath.Join("..", ".."))
 	cases := map[string]string{
 		"data/adopted.csv":                  "68c548330dd04cc20adc62dbd65688ef965b0ae5b375e404c60e46d385fc4cbe",
-		"derived/points.json":               "e46a4a16d463ab79e4123a618dfee87b6763b93237652daf38f0005e1c908655",
-		"derived/benchmark-points.json":     "17bc0dffbb2f7938acf6d60234a60a3338b80767ff839dd39d2e034c5e679f48",
+		"derived/points.json":               "8868609ce1fd6c2c311e7d32f590eedad55cd9a5108e9c17cfb39697c5532f43",
+		"derived/benchmark-points.json":     "62944003844482829cc3809c756ae9d00441a56f08071c6a6730c99a0dea485d",
 	}
 	for rel, want := range cases {
 		b, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(rel)))

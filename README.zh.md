@@ -164,6 +164,7 @@ CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o bin/realplan ./cmd/realplan
 
 ## 复现、贡献与致谢
 
+- **每日自动同步。** `realplan sync-singularity --deploy`（别名 `sync-eci`）每日 09:30（Asia/Singapore）由 systemd timer `rap-sync-singularity.timer` 触发：抓取 `data/index.json` 与 `api/v1/rankings.json`，按 `config/singularity-slug-map.json` 映射官方模型 id，暂沿用 AA 成本/速度字段，更新 `manifest.json` / `conventions.json` 并重建部署；AA 同步在 09:00（Asia/Singapore）。
 - 从头重建：`CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o bin/realplan ./cmd/realplan && ./bin/realplan update`（Go 1.24 + Node 22，Rust 辅助工具可选；详见 [BUILD.md](BUILD.md)）。口径与换算规则：[CONVENTIONS.md](CONVENTIONS.md)。每个值为什么这么取：[DECISIONS.md](DECISIONS.md)。
 - 手上有自己的用量实测（用了多少 token、额度走了百分之几）？欢迎[提交数据 Issue](https://github.com/FEI352/real-api-pricing/issues/new?template=contribute-data.md)。
 - 原创代码采用 [MIT](LICENSE)。数据参考 [Awesome Coding Plan](https://github.com/mahonzhan/awesome-coding-plan)（CC BY 4.0）、[Singularity Index](https://singularityindex.xyz/)（ECI 派生指数数据）及《财经》的《Token经济，中国账本》。署名、改动和第三方许可见 [SOURCES.md](SOURCES.md)，公开版的脱敏范围见 [PUBLICATION.md](PUBLICATION.md)。

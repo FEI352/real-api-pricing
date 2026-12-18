@@ -26,6 +26,7 @@ import (
 	"github.com/FEI352/real-api-pricing/internal/project"
 	"github.com/FEI352/real-api-pricing/internal/query"
 	"github.com/FEI352/real-api-pricing/internal/report"
+	"github.com/FEI352/real-api-pricing/internal/singularity"
 	"github.com/FEI352/real-api-pricing/internal/subs"
 	"github.com/FEI352/real-api-pricing/internal/tasktime"
 )
@@ -46,6 +47,7 @@ func usage() {
 
 Usage:
   realplan sync-aa [--date YYYY-MM-DD] [--skip-fetch] [--dry-run] [--deploy] [--force]
+  realplan sync-singularity [--date YYYY-MM-DD] [--skip-fetch] [--dry-run] [--deploy] [--force]
   realplan fix-labels [--check]
   realplan build-adopted
   realplan compute
@@ -107,6 +109,18 @@ func main() {
 		agentsHTML := fs.String("agents-html", "", "override coding-agents HTML cache path")
 		_ = fs.Parse(rest)
 		sum, err := aa.RunSync(aa.SyncOptions{Root: resolveRoot(), Date: *date, SkipFetch: *skipFetch, DryRun: *dryRun, Deploy: *deploy, Force: *force, ModelsHTMLPath: *modelsHTML, AgentsHTMLPath: *agentsHTML})
+		printJSON(sum, true)
+		if err != nil || !sum.OK { os.Exit(1) }
+
+	case "sync-singularity", "sync-eci":
+		fs := flag.NewFlagSet("sync-singularity", flag.ExitOnError)
+		date := fs.String("date", "", "sync date YYYY-MM-DD (default: today Asia/Singapore)")
+		skipFetch := fs.Bool("skip-fetch", false, "reuse cached singularity raw archives")
+		dryRun := fs.Bool("dry-run", false, "plan only; do not write data files")
+		deploy := fs.Bool("deploy", false, "run full build + deploy + checks after syncing")
+		force := fs.Bool("force", false, "overwrite existing snapshot/raw archives")
+		_ = fs.Parse(rest)
+		sum, err := singularity.RunSync(singularity.Options{Root: resolveRoot(), Date: *date, SkipFetch: *skipFetch, DryRun: *dryRun, Deploy: *deploy, Force: *force})
 		printJSON(sum, true)
 		if err != nil || !sum.OK { os.Exit(1) }
 

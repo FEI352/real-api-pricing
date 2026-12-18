@@ -263,3 +263,13 @@ nginx 对 `/data/` 与 `/index.html` 发 `no-cache, must-revalidate`，部署后
 | 15 | 漏传 `--slug-map`（只给主 slug、漏 effort 变体） | **静默少行**：实测漏 4 条 → 303 vs 311（少 8 行 = 4 智力榜 + 4 TB4）。照 §1「每日必改常量清单」逐条给全 |
 | 16 | 收尾步骤（可见性索引 / 图表指纹）缺失或报错就跳过 | 答案静默失真：`docs/VISIBILITY.md` 与图表指纹停在旧数据且无记录。按 §7 记为「无法判定」并写 daily-log（`[需人工介入] …`） |
 | 17 | **分母取错会翻转事故方向**：把「跨模型配置的 AA 价」当成点的档价（分母偏大 36.7×） | 每任务成本被**低估**同样倍数 → 假便宜 → 假前沿（2026-10-08 `muse-spark-1.3-contributor` 实测 36.4×，成本 0.0073 → 0.2695）。当时先误判成「假贵」；判定方向必须由实测数字决定，别靠直觉。两层分歧守卫（§2.1）就是为此 |
+
+
+## 8. Singularity Index 自动同步（sync-singularity / sync-eci）
+
+- 命令：`realplan sync-singularity [--date YYYY-MM-DD] [--skip-fetch] [--dry-run] [--deploy] [--force]`（别名 `sync-eci`）。
+- 输入：`https://singularityindex.xyz/data/index.json` + `https://singularityindex.xyz/api/v1/rankings.json`；`config/singularity-slug-map.json::modelMap` 做官方 id → 项目 id 精确映射；仅 `ranked=true`（≥5 基准拟合）入榜，未映射官方模型在摘要 `unmappedOfficialModels` 报告。
+- 成本/速度：逐模型取 manifest 中最新含该模型的 AA Intelligence 快照最高分配置，复制 `costPerTaskUsd`/中位数与三段价字段，并把 AA raw row 复制到快照 `rawRecords.aa_intelligence_index`；每行 `secondary.costSpeedReuse` 注明来源。
+- 输出：`data/research/scores-singularity-index-<snapshotDate>.json`（登记 manifest `scoreFiles`）、原始归档 `singularity-index-<date>.json` / `singularity-index-rankings-<date>.json`，更新 `manifest.json::updatedAt` 与 `conventions.json::updatedAt`。
+- 定时：systemd timer `rap-sync-singularity.timer` 每日 09:30 Asia/Singapore（`OnCalendar=*-*-* 01:30:00 UTC`，在 AA 09:00 同步之后），`/usr/local/bin/rap-sync-singularity` 调用 `realplan sync-singularity --deploy`；失败保留旧快照，不静默降级。
+- 验证：`systemctl list-timers rap-sync-singularity.timer --no-pager`；手动演练 `/usr/local/bin/rap-sync-singularity --dry-run` 或 `./bin/realplan sync-singularity --deploy`（须 22/22 PASS）。
