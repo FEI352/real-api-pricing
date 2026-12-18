@@ -1,0 +1,222 @@
+{
+  "collectedAt": "2026-12-18",
+  "checkedAt": "2026-12-18T09:08:00+08:00",
+  "probeType": "daily-pricing-verification",
+  "scope": "2026-12-18 Stage 2 Worker-Pricing（本机 Jaupuihing 直跑，非跨节点）：1) 独立解析今日 AA 公开载荷（/tmp/aa_models.html sha256 eee83609…，用 Go internal/aa.ParseModelsHTML 与自写 Node RSC 解码器双路各解一次）并与 data/research/scores-aa-round7-2026-12-17.json 逐行对比；2) 核对今日已落库的 scores-aa-round7-2026-12-18.json / list-prices-mistral-5-round1-2026-12-18.json / manifest 登记；3) realplan-rs upstream-check 上游判定 + 逐 PR 结论；4) data/research/manifest.json、derived/list-price-divergence.json、data/subscriptions.json 灰区复核；5) 本轮零改动确认。",
+  "summary": "2026-12-18 结论：Worker-Pricing 本轮零改动（未新建/未修改任何 list-prices、未改 scripts/build_adopted.py——该文件已在 2026-12-16 Go 引擎迁移中删除、未改 data/subscriptions.json）。AA 今日公开载荷 301 live 行（与昨日 299 行比 +2），新增 2 个模型 Mistral 5 Flash (Max) 40.3760 / Mistral 5 Nano (Max) 35.6429，二者均已在今日凌晨（01:56/02:27 提交 f2513319）由既有会话建档：list-prices-mistral-5-round1-2026-12-18.json 已建并登记（manifest 第 127 行）、config/aa-slug-map.json 已映射（第 121-122 行）、data/subscriptions.json 已有 6 行（2 官方按量 + 4 Mistral Vibe 派生）、data/models.json::display 已有显示名（第 557-558 行）。在役模型 AA 三段价变动 0、分数变动 0、live 行消失 0。上游 verdict=mergeable（557 提交为 shallow clone 假计数），相对昨日已复核 head 4a85f718 真实新增仅 4 提交 / 2 文件，均为 data/research/*.json research-only，NO_INGEST。",
+  "upstreamEvaluation": {
+    "script": "/usr/local/bin/realplan-rs upstream-check --json /tmp/upstream.json",
+    "attempts": [
+      {
+        "checkedAt": "2026-12-18T09:05:26+08:00",
+        "verdict": "mergeable",
+        "commitCount": 557,
+        "fetch": {"attempted": true, "ok": true, "elapsedSeconds": 1.1},
+        "reason": "557 个新提交；触及非生成物数据目录；上游改动风险前缀 87 个"
+      }
+    ],
+    "remote": "upstream = https://github.com/Fei-Craft/real-api-pricing.git（runbook 写的 FeiZhuLulu 已过时，昨日已记录）",
+    "head": "5715abb0d0955a3389a99113332e629b1b20f0e0",
+    "upstreamHead": "69a351b8c4306fe5fcf09c78330d2e1abfd5959a",
+    "commitCountExplanation": "557 仍是 shallow clone 假计数（.git/shallow = 8df25fcc 2026-12-11，本地 26 个提交，upstream 历史回溯到 2026-09）。不是真实待合并提交数；真实新增见下节。",
+    "substantiveSinceLastReviewedHead": {
+      "baseline": "4a85f718（2026-12-17 复核过的 upstreamHead）",
+      "commits": 4,
+      "files": [
+        "data/research/opencode-go-muse-ember-1-1-round1-2026-12-17.json (PR #313)",
+        "data/research/goat-glm53-kimi-k31-pro-credits-round1-2026-12-17.json (PR #312)"
+      ],
+      "commitList": [
+        {"hash": "69a351b8", "date": "2026-12-17", "subject": "Merge PR #313 opencode-go muse-ember-1-1 (research-only)"},
+        {"hash": "f5e7c149", "date": "2026-12-17", "subject": "Merge PR #312 goat glm53 + kimi-k31-pro credits (research-only)"},
+        {"hash": "c2c624ea", "date": "2026-12-17", "subject": "Research: OpenCode Go adds paid Muse Ember 1.1 in place of Muse Ember 1.1 Free (research-only)"},
+        {"hash": "a2271a0f", "date": "2026-12-17", "subject": "Research: Command Code GOAT lowers GLM-5.3 credits and raises Kimi K3.1 Pro credits (research-only)"}
+      ],
+      "perCommitConclusions": [
+        {
+          "ref": "PR #313 / c2c624ea",
+          "file": "data/research/opencode-go-muse-ember-1-1-round1-2026-12-17.json",
+          "changed": "OpenCode Go models API 由 38→37 条目：新增 muse-ember-1.1（$0.07 in / $0.35 out / cache read $0.002，go.monthly_usage go 60 / go-plus 240 / go-teams 65，limited regions），移除 muse-ember-1.1-free、muse-spark-1.2-contributor、muse-spark-1.3-contributor。",
+          "verdict": "research-only 不采（NO_INGEST）：文件自述 adoptionStatus=research-only，且无 adopted 行、未动 scripts/list-prices/adopted；新增付费条目与两个 contributor 下架属跨作用域新增/删除订阅点，需 Lead 单独裁定。",
+          "requiresListPrices": false,
+          "requiresBuildAdopted": false
+        },
+        {
+          "ref": "PR #312 / a2271a0f",
+          "file": "data/research/goat-glm53-kimi-k31-pro-credits-round1-2026-12-17.json",
+          "changed": "Command Code GOAT 两处额度变动：GLM-5.3 credits $70→$60（Go $10 不变、Pro $80→$70）；Kimi K3.1 Pro credits $50→$60（Go $6 不变、Pro $60→$70）。两者三段价均不变（$1.40/$4.40/c$0.26 与 $2.00/$10.00/c$0.20）。另 Muse Spark 1.2/1.3 Contributor 两行已从 GOAT 页下架（记录在 otherObservations，留给上游）。",
+          "verdict": "research-only 不采（NO_INGEST）：属 DEAL/boosted-credits 类无截止日的额度调整，与本地常设口径一致（本地 command_code_goat 的 GLM-5.3 / Kimi K3.1 Pro 额度沿用常设值）；改动 adopted 需 Lead 裁决。",
+          "requiresListPrices": false,
+          "requiresBuildAdopted": false
+        }
+      ]
+    },
+    "flags": {
+      "conflictRiskPrefixes": [],
+      "localOverlap": "工作区脏文件仅 34 个 charts/**/*.png（mtime 2026-12-18 09:05，非本 Worker 产生，见 anomalies）；上游新增 2 文件均为 data/research/ 新文件，无重叠。",
+      "touchesDataSignificant": "557 假集合里为 true（含 data/adopted.csv 等），但真实新增 4 提交仅 2 个 data/research/*.json。",
+      "riskTouchedUpstream": "557 假集合列出 scripts/*、docs/*、web/*（均为 upstream 历史文件，非本轮新增）。"
+    },
+    "verdict": "mergeable（实质结论：research-only 2 个新文件，无需入库；无脚本/采用值改动）",
+    "action": "NO_INGEST：不 merge、不 checkout、不改任何文件。"
+  },
+  "aaPayloadCheck": {
+    "html": "/tmp/aa_models.html",
+    "htmlSha256": "eee8360993f9acaf9d13a0067da309c7eca83d901803db724541ccb838cbcfa2",
+    "htmlSha256MatchesSnapshot": true,
+    "parser": "双路独立解析：① 仓库 Go internal/aa.ParseModelsHTML（经 /tmp/aaparse go run，与 realplan sync-aa 同源）→ 301 行；② 自写 Node RSC 解码器（正则取 self.__next_f.push 载荷后拼串、括号配平切出最大模型数组）→ 301 行；两路逐行一致。realplan-rs aa-fetch-parse 对同一 HTML 返回 'models rows: 0'（回归，见 anomalies），本轮未采用其输出。",
+    "liveRows": 301,
+    "scoredRows": 141,
+    "scoredWithInputAndOutput": 122,
+    "scoredWithAllThree": 117,
+    "scoredMissingOutput": 19,
+    "scoredMissingCacheHit": 24,
+    "deprecatedRowsInLivePayload": 0,
+    "newModels": 2,
+    "newModelDetail": [
+      {
+        "model": "mistral-5-flash",
+        "aaSlug": "mistral-5-0-flash-max",
+        "aaName": "Mistral 5 Flash (Max)",
+        "intelligenceIndex": 40.3759719427351,
+        "terminalBench40": 0.444444444444444,
+        "codingAgentIndex": 42.7551,
+        "aaPrices": {"input": 0.21, "output": 0.6, "cacheHit": 0.025, "costPerTaskUsd": 0.8301968211003626},
+        "inProject": true,
+        "listPricesFile": "data/research/list-prices-mistral-5-round1-2026-12-18.json",
+        "adoptedRows": 3,
+        "action": "已建档，无需新增：项目模型 id mistral-5-flash；list-prices 三段价 $0.21/$0.60/c$0.025 与 AA 完全一致；config/aa-slug-map.json:121 已映射；data/models.json:557 已有显示名；subscriptions 行 mistral_5_flash_api（official, data_date 2026-12-17）+ mistral_vibe_pro / mistral_vibe_student 派生。"
+      },
+      {
+        "model": "mistral-5-nano",
+        "aaSlug": "mistral-5-0-nano-max",
+        "aaName": "Mistral 5 Nano (Max)",
+        "intelligenceIndex": 35.6428770910356,
+        "terminalBench40": 0.328282828282828,
+        "codingAgentIndex": 31.6346,
+        "aaPrices": {"input": 0.105, "output": 0.3, "cacheHit": 0.0125, "costPerTaskUsd": 0.4785832489006951},
+        "inProject": true,
+        "listPricesFile": "data/research/list-prices-mistral-5-round1-2026-12-18.json",
+        "adoptedRows": 3,
+        "action": "已建档，无需新增：项目模型 id mistral-5-nano；list-prices $0.105/$0.30/c$0.0125 与 AA 一致；config/aa-slug-map.json:122；data/models.json:558；subscriptions 行 mistral_5_nano_api + 2 条 Vibe 派生。"
+      }
+    ],
+    "newMappableModels": 0,
+    "newUnmappedScoredSlugs": [],
+    "priceChanges": 0,
+    "priceChangeDetail": [],
+    "scoreChanges": 0,
+    "secondaryNumericDiffs": 0,
+    "vanishedFromLiveBoard": 0,
+    "vanishedVsPrevSnapshotRows": 37,
+    "vanishedNote": "与 12-17 相同：37 个 deprecated/历史 slug 不在今日 live 榜，但已由 Worker-AA 按详情页恢复进快照（rawRecords 338 = 301 live + 37 recovered）；今日 live 侧相对昨日 299 行是纯 +2，无消失。",
+    "todaySnapshot": "data/research/scores-aa-round7-2026-12-18.json（03:27 由 Worker-AA 产出、03:33 提交 a02646d4）：scores 323（+6：mistral 2 模型 × Intel/TB4/Coding 三榜）、rawRecords 338（+2）、extraction.payloadSha256 与上列一致。",
+    "boardVersions": {
+      "aa_intelligence_index": "Artificial Analysis Intelligence Index v5.0.2",
+      "aa_coding_agent_index": "Artificial Analysis Coding Agent Index v2.1",
+      "aa_terminal_bench_4": "Terminal-Bench 4.1 (AA)",
+      "changedVsPrior": false
+    },
+    "verdict": "新增模型 2（均已在今日凌晨建档）/ 调价 0 / 改分 0 / 无新的可映射未映射 slug；在役模型 AA 标价变动 0。"
+  },
+  "listPricesInventory": {
+    "manifestRegisteredFiles": 28,
+    "manifestIgnoredFiles": 3,
+    "manifestDeltaVs1217": "listPriceFiles 26→28：+list-prices-muse-ember-1-1-round1-2026-12-17.json（昨日 14:14 提交 1c609300 引入）+list-prices-mistral-5-round1-2026-12-18.json（今日 01:56）；scoreFiles 95→92：+scores-aa-round7-2026-12-18.json，-4 个 deepswe 分数档（04:09 提交 e99884a2 退役 DeepSWE v1.1 板）。",
+    "newFileToday": "data/research/list-prices-mistral-5-round1-2026-12-18.json",
+    "newFileAuthor": "非本 Worker：今日 01:56 落盘、02:27 提交 f2513319（早于本轮 09:01 开工），本 Worker 仅复核",
+    "newFileContentCheck": "2 条 models[]：mistral-5-flash（input 0.21 / cachedInput 0.025 / output 0.6）与 mistral-5-nano（0.105 / 0.0125 / 0.3），currency USD，必填键齐；与今日 AA 载荷三段价逐项相等；scope 已注明 OpenRouter 端点显示 50% 折扣属促销 caveat。",
+    "newFileNeededByThisWorker": false,
+    "newFileReason": "无未建档新模型、无在役模型调价；本轮不新建 round2+ 档。",
+    "threePartCompleteness": "122 条有分且有 input+output，其中 117 条 cachedHit 也齐（缺 cached 24 / 缺 output 19，均为非项目在役模型，与昨日同口径）。"
+  },
+  "priceReconciliation": {
+    "priorSnapshot": "data/research/scores-aa-round7-2026-12-17.json（scores 317 / raw 336）",
+    "todaySnapshot": "data/research/scores-aa-round7-2026-12-18.json（scores 323 / raw 338）",
+    "scoresDiff": "+6 added / 0 gone / 0 score changed（按 boardId+model+variantLabel；新增全为 mistral-5-flash / mistral-5-nano 的 Intel/TB4/Coding 三行）",
+    "rawPriceDiff": "0（301 live 行与 12-17 live 行逐行比价，三段价 + cacheWrite 全等）",
+    "rawIntelDiff": "0",
+    "secondaryNumericDiff": 0,
+    "activeModelPriceChanges": 0,
+    "divergenceGuard": "derived/list-price-divergence.json generatedAt=2026-12-18：counts consistent 117 / data_quality_suspect 0 / no_curated_baseline 18 / cross_model_suspect 5；cross_model_cells 6 条均为已知项（muse-spark-1.3-contributor 36.40× ×2、deepseek-v4.1-flash-eco 2.00× ×3、command_code_goat::deepseek-v4.1-flash-fast 0.8617×），无新增。"
+  },
+  "gateRegistration": {
+    "computePyExists": false,
+    "buildAdoptedPyExists": false,
+    "note": "scripts/compute.py 与 scripts/build_adopted.py 均已在 2026-12-16 Go 引擎迁移（48c4e062）中删除；标价/分数注册由 data/research/manifest.json 驱动（internal/manifest），采用值由 data/subscriptions.json 驱动（internal/adopted），显示名在 data/models.json::display，日期在每行 data_date / data_date_kind / data_date_from。",
+    "scoreFilesInsertion": {
+      "needed": false,
+      "alreadyDoneBy": "Worker-AA / realplan sync-aa",
+      "file": "data/research/manifest.json",
+      "line": 83,
+      "position": "紧跟 scores-aa-round7-2026-12-17.json（第 82 行）之后，符合插位规则；scores-mistral-5-round1-2026-12-18.json 已被移入 ignoredScoreFiles（被全量快照取代，防重复计分）。"
+    },
+    "listPriceFilesInsertion": "无需插入（今日文件已由早先会话登记在 manifest 第 127 行，位于旧档之后，满足后出现覆盖同名 model 键的规则）。",
+    "displayName": "无需新增（mistral-5-flash / mistral-5-nano 已在 data/models.json:557-558）。",
+    "dataDates": "无需新增（data/subscriptions.json 493 行 data_date / data_date_kind 无一为空；mistral-5 的 2 条 official 行为 2026-12-17，4 条 Vibe 派生行为 2026-11-04 derived，与同计划既有行口径一致）。"
+  },
+  "candidatesAndWatchlist": [
+    {
+      "model": "GOAT × GLM-5.3 boosted credits $70→$60",
+      "source": "upstream PR #312 data/research/goat-glm53-kimi-k31-pro-credits-round1-2026-12-17.json",
+      "price": "三段价不变 $1.40/$4.40/c$0.26；GOAT credits $70→$60（Pro $80→$70，Go $10 不变），无截止日",
+      "hasAaScore": true,
+      "suggestAdopt": false,
+      "reason": "DEAL/boosted-credits 类无期额度调整；本地 command_code_goat/glm-5.3 沿用常设额度，改动属跨作用域（subscriptions.json），交 Lead 裁决。"
+    },
+    {
+      "model": "GOAT × Kimi K3.1 Pro boosted credits $50→$60",
+      "source": "upstream PR #312 同上",
+      "price": "三段价不变 $2.00/$10.00/c$0.20；GOAT credits $50→$60（Pro $60→$70，Go $6 不变）",
+      "hasAaScore": true,
+      "suggestAdopt": false,
+      "reason": "同上：12-16/12-17 已按「DEAL 不覆盖常设」裁定，今日复核仍无截止日，维持观察。"
+    },
+    {
+      "model": "OpenCode Go × Muse Ember 1.1（付费）",
+      "source": "upstream PR #313 data/research/opencode-go-muse-ember-1-1-round1-2026-12-17.json",
+      "price": "$0.07 in / $0.35 out / cache read $0.002；go.monthly_usage go 60 / go-plus 240 / go-teams 65；limited regions",
+      "hasAaScore": true,
+      "suggestAdopt": false,
+      "reason": "替代限时免费的 muse-ember-1.1-free（免费条目下架），属新增付费订阅点，需 Lead 裁定是否建 adopted 行；本轮只记录。"
+    },
+    {
+      "model": "GOAT × Muse Spark 1.2 / 1.3 Contributor 下架",
+      "source": "upstream PR #312 otherObservations",
+      "price": "原各 $20 GOAT credits；现 plan 页 / pricing-limits / docs/moat 均不再列",
+      "hasAaScore": true,
+      "suggestAdopt": false,
+      "reason": "下架属删除订阅点；本地 command_code_goat 是否仍有这两行需 Lead 与 Verify 复核（本轮写作用域不含 subscriptions.json，仅提示）。"
+    }
+  ],
+  "observations": [
+    "【P1 工具回归】realplan-rs aa-fetch-parse 对今日 AA HTML 返回 'models rows: 0'（stderr: decoded rsc chars 433768 / models rows: 0，退出码 0、静默写空数组）。根因：rust/src/aa.rs:biggest_models_array 要求首元素同时含 name+slug+intelligenceIndex，而 AA 行只有 release.slug + suffix（Go internal/aa/rsc.go:100 是 `hasSlug || hasRelease` 并在 111-133 派生 slug 写回）。该要求由 09e15560（2026-12-18 02:17 Rust 重写 21 个 Python helper）引入；runbook §1.2 仍把 aa-fetch-parse 列为第一步，照做会得到空载荷并静默少 301 行。修复点不在本 Worker 写作用域（rust/src/aa.rs），请 Lead 派工修。",
+    "【解析交叉验证】用与 sync-aa 同源的 Go internal/aa.ParseModelsHTML 与自写 Node RSC 解码器各解一次，均得 301 行且逐行一致（含 mistral 两行三段价），可确认今日快照不是空/半截载荷。",
+    "【shallow clone】.git/shallow=8df25fcc（2026-12-11），本地 26 提交；upstream-check 的 557 提交是假计数（与昨日 553 同因）。真实新增以 4a85f718 为基线 = 4 提交 / 2 文件。",
+    "【工作区脏文件】34 个 charts/**/*.png 在 09:05 被改动（非本 Worker；本 Worker 只写本 probe 文件）。不含任何 data/ 文件，不影响本轮数据口径。",
+    "【订阅覆盖】data/subscriptions.json 493 行 data_date 全非空；快照 63 个项目模型中有 12 个无订阅行（gemini-3.1-pro、step-5-preview、claude-fable-5.1-{high,low,medium,xhigh}、gemini-3.8-flash-{low,medium}、kimi-k3-low、ling-3.1-flash、muse-ember、muse-ember-xhigh），与昨日 61 模型/12 缺口完全相同，属 effort 档/未采用模型的既有状态，非今日新增缺口。",
+    "【manifest 漂移】scoreFiles 95→92 是 04:09 提交 e99884a2「退役 DeepSWE v1.1 板」删除 4 个 deepswe 分数档所致，非本轮 AA 同步造成；本轮 AA 只 +1 快照。",
+    "【AA 榜版本】Intelligence v5.0.2 / Coding Agent v2.1 / TB 4.1，与 12-17 一致。"
+  ],
+  "recommendationsForLead": {
+    "listPrices": "零改动（mistral-5 档已存在且与 AA 一致）。",
+    "adopted": "零改动；data/subscriptions.json 未动（493 行 data_date 全非空，mistral 行齐）。",
+    "gateRegistration": "无需登记：新 AA 快照已在 manifest.scoreFiles 第 83 行，mistral list-prices 在第 127 行。",
+    "i18n": "无新增字符串，无需 i18n。",
+    "upstream": "research-only 2 个新文件（PR #312 / #313），不 merge；GOAT 额度两处变动与 OpenCode Go 付费 Muse Ember 1.1 属跨作用域，交 Lead 裁决。",
+    "blocker": "realplan-rs aa-fetch-parse 回归（0 行）需在 rust/src/aa.rs 修（补 release.slug+suffix 派生与 hasRelease 判据）；在修好前 runbook §1.2 不可照跑。",
+    "watch": "GOAT GLM-5.3 $60 / Kimi K3.1 Pro $60 boosted credits（无截止日）、OpenCode Go Muse Ember 1.1 付费档、GOAT Muse Spark 1.2/1.3 Contributor 下架、Mistral 5 系列 OpenRouter 50% 促销到期。"
+  },
+  "changeList": {
+    "result": "本轮零改动",
+    "listPrices": [],
+    "buildAdopted": "不适用（scripts/build_adopted.py 已于 48c4e062 删除）；data/subscriptions.json 未改",
+    "notes": "唯一写入产物 = data/research/probe-pricing-2026-12-18.json。"
+  },
+  "anomalies": [
+    "realplan-rs aa-fetch-parse 回归：对真实 AA HTML 输出 0 行（退出码 0），根因是 biggest_models_array 缺 release.slug+suffix 派生（rust/src/aa.rs:69-74），与 Go internal/aa/rsc.go:100-133 不一致；由 09e15560 引入。",
+    "upstream-check 判定受 shallow clone 影响：mergeable 557 提交为假计数；真实新增 4 提交 / 2 文件。",
+    "工作区 34 个 charts PNG 于 09:05 被外部进程改动（非本 Worker，未触碰 data/）。",
+    "AA 今日 37 个 deprecated slug 不在 live 榜，Worker-AA 已按详情页恢复；若不恢复会误判下线（与昨日同）。"
+  ]
+}

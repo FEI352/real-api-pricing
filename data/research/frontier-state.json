@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-17",
-  "total_points": 484,
+  "date": "2026-12-18",
+  "total_points": 493,
   "cost_frontier": [
     {
       "id": "droid_max::gpt-6-luna",
@@ -71,10 +71,22 @@
       "real_price": 0.00043909143
     },
     {
+      "id": "mistral_vibe_student::mistral-5-nano",
+      "variant": "Mistral 5 Nano (max)",
+      "score": 35.6429,
+      "real_price": 0.00059091178
+    },
+    {
       "id": "openkodo_pro::deepseek-v4.1-flash-1214",
       "variant": "DeepSeek V4.1 Flash 1214 (max)",
       "score": 40.6424,
       "real_price": 0.00076893651
+    },
+    {
+      "id": "opencode_go::muse-ember-1.1",
+      "variant": "Muse Ember 1.1 (max)",
+      "score": 40.7613,
+      "real_price": 0.00090666763
     },
     {
       "id": "google_ai_pro_student::gemini-4-hydrogen",

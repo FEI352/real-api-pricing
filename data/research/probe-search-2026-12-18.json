@@ -1,0 +1,450 @@
+{
+  "date": "2026-12-18",
+  "probeDate": "2026-12-18",
+  "checkedDate": "2026-12-18",
+  "checkedAt": "2026-12-18T09:45:00+08:00",
+  "collectedAt": "2026-12-18T09:45:00+08:00",
+  "scannedAt": "2026-12-18T09:45:00+08:00",
+  "collector": "Worker-Search (real-api-pricing automated daily sync agent team)",
+  "scope": "evidence-only; no adopted values modified",
+  "inheritFrom": "probe-search-2026-12-17.json",
+  "notes": "只收集证据，未改动任何 adopted/derived/采用值。所有建议仅为候选，需 Lead/Pricing 裁决。本轮唯一可立即核对的硬伤仍是 OpenKodo quota_window 未随 12-15 公告/12-16 官方 API 更新。",
+  "summary": "AA 侧今日 no-op：changelog 最新仍为 12-17，Intelligence Index v5.0.2、Coding Agent v2.1，无新语言模型分。渠道侧：① OpenKodo 32 行 quota_window 仍为 Lite $10/$15、Go $20/$30、Pro $40/$60（data_date 2026-12-15），而 12-15 公告与 12-16T08:22Z 官方 API 已改为 Lite $9/$18、Go $18/$36、Pro $37.5/$75，且现值既非旧规则（Go $25/$50）也非新规则，属确定性 stale；② OpenCode Go 控制台现列 31 模型，Go Plus $40 与 Go Teams $20/成员仍未入 repo，Beam/Iceman/SubQ 三个 ∞ 免费模型缺失，repo 反而多出 hy4-preview、hy3；Step 5 限时 Go $60/Plus $180（repo 仍 $15）；③ OpenDesign 只跟踪 Go $10 两行，Go Plus/Pro/Max/Ultra 四档全缺，Go 的 DS 1214 今日活动价 $140（repo $120，2026-10-10），Eco $220 一致；Ultra 今日展示 $200/$300/$400 与 12-17 记录的 $500/$750/$1000 冲突，需复核；④ Command Code 的 GLM-5.1 官方页 $1.40/$4.40/cache $0.26，与 repo y0.647（$20 额度）折算 $0.309/M 自洽，不是错价，无需改；新增 Ling 3.1 Flash 未映射；⑤ DeepSeek 官方价未变，infkey 所称 1214 $0.034/$0.46 与官方矛盾且 12-18 页面 404，标未证实。全部为证据，未落地。",
+  "items": [
+    {
+      "id": "OPENKODO_QUOTA_WINDOWS_STALE",
+      "claim": "OpenKodo 官方 2026-12-15 公告把 5h/7d 窗口统一为月池的 15%/30%：Lite 月池 $60 → 5h $9 / 7d $18；Go $120 → 5h $18 / 7d $36；Pro $250 → 5h $37.5 / 7d $75；官方 API updated_at 2026-12-16T08:22:07Z 已同步该值。repo 全部 32 行（Lite 6 + Go 10 + Pro 16）仍是 Lite 5h $10/7d $15、Go $20/$30、Pro $40/$60，data_date 均为 2026-12-15。repo 自身 decision_note 写「5h 由 $25 降至 $20、7d 由 $50 降至 $30」，说明现值既不是升级前的旧规则（Go $25/$50），也不是升级后的新规则（$18/$36），而是第三组数字。",
+      "sourceUrl": "https://openkodo.ai/announcements/plan-upgrade-2026-12",
+      "sourceUrls": [
+        "https://openkodo.ai/announcements/plan-upgrade-2026-12",
+        "https://openkodo.ai/api/public/plans",
+        "https://openkodo.ai/pricing",
+        "data/subscriptions.json"
+      ],
+      "sourceType": "一手（官方公告 + 官方 API）+ repo",
+      "date": "2026-12-15",
+      "hasAaScore": false,
+      "aaScoreNote": "订阅额度类证据，不涉及 AA 分。",
+      "adoptionSuggestion": "这是本轮唯一的确定性数据修正：把 32 行的 quota_window 改为 Lite「5h $9 · 7d $18 · 1m $60」、Go「5h $18 · 7d $36 · 1m $120」、Pro「5h $37.5 · 7d $75 · 1m $250」；monthly_yi 不变。若产品口径要模拟「老订户本周期沿用旧规则」，旧值应为 Go $25/$50，而不是当前 $20/$30，仍需修正。代表行：data/subscriptions.json:3617（Lite）、:3773（Go）、:4033（Pro）。"
+    },
+    {
+      "id": "OPENCODE_GO_PLUS_AND_TEAMS",
+      "claim": "OpenCode Go 控制台今日列出 Go $10/mo 与 Go Plus $40/mo 两档，Go 与 Go Plus 共用同一套 5h/weekly/monthly 限额，仅 per-model 月限额不同（Go → Go Plus）：GLM-5.3 $200/$400；Hy4 $60/$240；Step 5（New/Limited time）$60/$180；DeepSeek V4.1 Flash 1214（New）$100/$200；Kimi K3.1 Pro $60/$120；Muse Ember 1.1（New/Limited regions）$60/$240；MiniMax M3.1 Flash $20/$80；Qwen3.8 Flash $30/$90；Hy4 flash $100/$200；DeepSeek V4 Pro $15/$60；GPT-6 Luna $15/$60；Claude Haiku 5.5 $15/$60；GLM-5.3 Flash $60/$180；LongCat-2.5 $60/$240；Kimi K3 / Gemini 4 Argon / Qwen3.8 Max / Grok 4.7 / GLM-5.4 / Qwen4 Max / MiniMax M4 均 $15/$60。repo 只有 opencode_go 30 行，无 go_plus / go_teams 任何行。",
+      "sourceUrl": "https://opencode.ai/console/go",
+      "sourceUrls": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/",
+        "data/subscriptions.json"
+      ],
+      "sourceType": "一手（官方控制台）",
+      "date": "2026-12-18",
+      "hasAaScore": false,
+      "aaScoreNote": "套餐额度证据。",
+      "adoptionSuggestion": "候选：新增 opencode_go_plus $40 计划，并按上表补 31 个模型行；Go Teams $20/成员需先确认 repo 是否要跟踪团队档。Go/Plus 共享 allowance 的语义要在 decision_note 写清，避免把 per-model 月限额误当独立池。"
+    },
+    {
+      "id": "OPENCODE_GO_FREE_MODELS_MISSING",
+      "claim": "OpenCode Go 今日在模型表中列出三个 ∞ 免费模型：Beam Contributor（New/Limited regions/Limited time）、Iceman Contributor Free（Free）、SubQ Savant 1.4（Free/Limited regions/Limited time）。repo 的 opencode_go 30 行中没有 beam / iceman / subq 任何一行（grep 为空）。",
+      "sourceUrl": "https://opencode.ai/console/go",
+      "sourceUrls": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "sourceType": "一手（官方控制台）",
+      "date": "2026-12-18",
+      "hasAaScore": false,
+      "aaScoreNote": "免费模型，无 AA 分证据。",
+      "adoptionSuggestion": "候选：若要跟踪，用 unmetered/∞ 行并标注 limited regions/time；否则在 notes 中记录「存在但未建模」。SubQ 与 Command Code 的状态已分叉（见 SUBQ_STATUS_SPLIT），不要合并成一条结论。"
+    },
+    {
+      "id": "OPENCODE_GO_MODEL_SET_DRIFT",
+      "claim": "控制台今日 31 个模型，repo 30 个。差集：repo 缺 beam-contributor、iceman-contributor-free、subq-savant-1.4；repo 多 hy4-preview、hy3（控制台今日列表未见）。其余 28 个模型名一一对应。",
+      "sourceUrl": "https://opencode.ai/console/go",
+      "sourceUrls": [
+        "https://opencode.ai/console/go",
+        "data/subscriptions.json"
+      ],
+      "sourceType": "一手（官方控制台）+ repo",
+      "date": "2026-12-18",
+      "hasAaScore": false,
+      "aaScoreNote": "目录对账，不涉及分数。",
+      "adoptionSuggestion": "候选：先确认 hy4-preview / hy3 是否已下线（控制台可能分页/折叠），再决定删除或保留；新增免费模型按上一条处理。"
+    },
+    {
+      "id": "OPENCODE_GO_STEP5_LIMITED_PROMO",
+      "claim": "控制台把 Step 5 标为 New / Limited time，并在横幅写「Step 5 gets higher usage limits for a limited time」；月限额 Go $60 / Go Plus $180。repo step-5 行 monthly_yi 1.107（对应 Go $15）data_date 2026-12-01，quota_window 为通用「5h 月额 20% · 7d 月额 50%」。12-17 探针已记录该限时提升，今日仍生效。",
+      "sourceUrl": "https://opencode.ai/console/go",
+      "sourceUrls": [
+        "https://opencode.ai/console/go",
+        "data/subscriptions.json"
+      ],
+      "sourceType": "一手（官方控制台）",
+      "date": "2026-12-18",
+      "hasAaScore": false,
+      "aaScoreNote": "限时额度，不是长期定价。",
+      "adoptionSuggestion": "候选/观察：若采用 $60，应同步 monthly_yi 约 4.428（1.107×4），并加 promo_until 或 decision_note 标 limited time；不要把它当永久基准。"
+    },
+    {
+      "id": "OPENDESIGN_TIERS_ABSENT",
+      "claim": "Open Design 定价页今日列五档（促销价/标准价，年付首年/续费）：Go $7/$10（$84/$120 年），credits ≤$220；Go Plus $14/$20（$168/$240），credits ≤$310，DS 1214 $190、Eco $290，含 $20 credits；Go Pro $60/$100（$720/$1,200），credits ≤$780，14 天不限量旗舰，含 $120，$300 bonus/月；Go Max $100/$200（$1,200/$2,400），credits ≤$1,410，30 天不限量，含 $300；Ultra 卡片 $400/mo（列表 $1,000，首年 $4,800），365 天不限量旗舰，含 $2,000，500 RPM。repo 仅 opendesign_go 两行（DS 1214 / Eco）。",
+      "sourceUrl": "https://open-design.ai/pricing/",
+      "sourceUrls": [
+        "https://open-design.ai/pricing/",
+        "data/subscriptions.json"
+      ],
+      "sourceType": "一手（官方定价页，cloak 渲染）",
+      "date": "2026-12-18",
+      "hasAaScore": false,
+      "aaScoreNote": "套餐定价证据。",
+      "adoptionSuggestion": "候选：Go Plus/Pro/Max/Ultra 均未建模，需 Lead/Pricing 决定跟踪粒度；注意年付首年价与续费价不同，别把 $7/$14 当长期月价。"
+    },
+    {
+      "id": "OPENDESIGN_GO_1214_PRICE_140_PROMO",
+      "claim": "Open Design 今日 Go 档把 DeepSeek V4.1 Flash 1214 标为 $140/mo、Eco $220/mo；页面顶部横幅「Up to 60% Off: Cheapest DeepSeek Plans — Go $8 for $140」，倒计时 08:49:05（抓取时，约 2026-12-18 18:00 SGT 结束，疑似每日重置）。repo Go 行 DS 1214 monthly_yi 124.224、data_date 2026-10-10，quota_window「5h $10 · 7d $30 · 1m $120」；Eco 行 y227.743、d2026-11-06，$220 一致。",
+      "sourceUrl": "https://open-design.ai/pricing/",
+      "sourceUrls": [
+        "https://open-design.ai/pricing/",
+        "data/subscriptions.json"
+      ],
+      "sourceType": "一手（官方定价页）",
+      "date": "2026-12-18",
+      "hasAaScore": false,
+      "aaScoreNote": "活动价，非稳定基准。",
+      "adoptionSuggestion": "观察：$140 是 Year-End Sale/活动条件价，repo 的 $120 是 10-10 基准；活动结束后复核再决定是否改。若临时采用，按 124.224×140/120≈144.928 同步并标 promo_until。"
+    },
+    {
+      "id": "OPENDESIGN_ULTRA_PRICE_DISCREPANCY",
+      "claim": "今日页面 Ultra 显示为月付 $400（列表 $1,000，60% off，首年 $4,800），并有 $200/$300/$400 的档位滑块、含 $2,000 credits、旗舰不限量（数量口径待复核）。12-17 探针记录的是 Go Ultra $500/$750/$1000（credits $3,200/$5,400/$8,000）。两组数字不一致，可能是页面改版/年付与月付混读/滑块档位，不能直接判定涨价或降价。",
+      "sourceUrl": "https://open-design.ai/pricing/",
+      "sourceUrls": [
+        "https://open-design.ai/pricing/",
+        "data/research/probe-search-2026-12-17.json"
+      ],
+      "sourceType": "一手（官方定价页）+ 上一轮探针",
+      "date": "2026-12-18",
+      "hasAaScore": false,
+      "aaScoreNote": "待复核项。",
+      "adoptionSuggestion": "观察，暂不采用：先截图/再抓一次确认 Ultra 的月价、年价与 credits 档位口径，再决定是否新增行。"
+    },
+    {
+      "id": "OPENDESIGN_DOMAIN",
+      "claim": "opendesign.dev 已是 2023 年的 Ceros 占位页，不是现行产品；Open Design 官方域名为 open-design.ai（Powerformer, Inc.）。repo 现有来源已用 open-design.ai，本轮不引入 .dev。",
+      "sourceUrl": "https://open-design.ai/pricing/",
+      "sourceUrls": [
+        "https://open-design.ai/pricing/",
+        "https://opendesign.dev/"
+      ],
+      "sourceType": "一手（域名页面）",
+      "date": "2026-12-18",
+      "hasAaScore": false,
+      "aaScoreNote": "来源卫生，不涉及分数。",
+      "adoptionSuggestion": "无需改动；后续抓取/引用统一用 open-design.ai。"
+    },
+    {
+      "id": "COMMANDCODE_GLM51_PRICE_CONSISTENT",
+      "claim": "Command Code 的 GLM-5.1 模型页今日确认：输入 $1.40/M、输出 $4.40/M、cache read $0.26/M、200K 上下文、TB 2（未评分）。repo command_code_goat::glm-5.1 行（quota_window 在 data/subscriptions.json:6035）monthly_yi 0.647、price $10、模型 allowance $20、data_date 2026-09-30；按 allowance $20 折算统一负载价 $20/(0.647 亿)= $0.309/M，落在 cache $0.26 与 output $4.40 之间，与高缓存命中负载自洽。结论：价格没有错，只是 data_date 旧。",
+      "sourceUrl": "https://commandcode.ai/models/glm-5-1",
+      "sourceUrls": [
+        "https://commandcode.ai/models/glm-5-1",
+        "https://commandcode.ai/models",
+        "data/subscriptions.json"
+      ],
+      "sourceType": "一手（官方模型页）+ repo 核算",
+      "date": "2026-12-18",
+      "hasAaScore": false,
+      "aaScoreNote": "GLM-5.1 在 AA 无 Intelligence 分（TB 2 未评分）。",
+      "adoptionSuggestion": "无需改价；如要动，只更新 data_date/decision_note 的取价日期。不要把 infkey 的「$0.939→$1.40」传闻当独立证据。"
+    },
+    {
+      "id": "COMMANDCODE_PLAN_GAP_AND_DEALS",
+      "claim": "Command Code pricing-limits 今日：Go $1/mo（$10 credits）、GOAT $10（$100）、Pro $20（$110）、Max 10× $100（$150）、Max 20× $200（$300）、Teams $40；Deals：ds-1214 $10 Go/$100 GOAT/$110 Pro；glm-5.3-flash 同；ling-3.1-flash 与 ling-3.1-flash-1019 $100 GOAT/$110 Pro；glm-5.3 $10 Go/$60 GOAT/$70 Pro；kimi-k3.1-pro $60 GOAT/$70 Pro；minimax-m3 2×。免费名单今日只剩 glyph-cluster、crux-alpha（至 12-22 00:00 UTC）、flint-v1.1、beam-contributor；SubQ 已从 Command Code 的 deals/免费名单消失。repo 只有 command_code_goat（67 行）与 command_code_max_10x（1 行）。",
+      "sourceUrl": "https://commandcode.ai/docs/resources/pricing-limits",
+      "sourceUrls": [
+        "https://commandcode.ai/docs/resources/pricing-limits",
+        "https://commandcode.ai/pricing",
+        "data/subscriptions.json"
+      ],
+      "sourceType": "一手（官方文档）",
+      "date": "2026-12-18",
+      "hasAaScore": false,
+      "aaScoreNote": "套餐与促销证据。",
+      "adoptionSuggestion": "候选：command_code_go $1 / pro $20 / max_20x $200 / teams $40 均无行；是否跟踪由 Lead/Pricing 定。SubQ 在 Command Code 侧的免费窗已按 12-17 00:00 PST 结束，未见延期。"
+    },
+    {
+      "id": "COMMANDCODE_LING31_UNMAPPED",
+      "claim": "Command Code 模型目录含 Ling 3.1 Flash：$0.30/M 输入、$0.90/M 输出、262K 上下文，并有 ling-3.1-flash 与 ling-3.1-flash-1019 的 GOAT/Pro boosted 额度（$100/$110）。repo 无任何 ling 行。AA 侧 12-16 的 provider performance 出现 Ling 3.2 Flash（仅性能页，未抓到 Intelligence 分）。",
+      "sourceUrl": "https://commandcode.ai/models",
+      "sourceUrls": [
+        "https://commandcode.ai/models",
+        "https://artificialanalysis.ai/changelog",
+        "data/subscriptions.json"
+      ],
+      "sourceType": "一手（官方模型目录）+ AA",
+      "date": "2026-12-18",
+      "hasAaScore": false,
+      "aaScoreNote": "未抓到 Ling 3.1/3.2 的 AA Intelligence 分；此前仅有 ling-3.1-flash-1019 29.7 的二手记录，需复核。",
+      "adoptionSuggestion": "候选：先补 AA 分与价格文件，再决定是否入 row；当前仅登记为未映射模型。"
+    },
+    {
+      "id": "DEEPSEEK_OFFICIAL_UNCHANGED",
+      "claim": "DeepSeek 官方定价页今日未变：deepseek-flash（V4.1-Flash-1214）off-peak $0.15/$0.60、peak $0.30/$1.20（peak 01–04、06–10 UTC 周一至周五），cache $0.003/$0.006；deepseek-v4-pro（0813）off-peak $0.66/$1.98、peak $1.32/$3.96。repo 现有 off-peak/peak 行与该口径一致。infkey.com/changes/2026-12-17 所称「DS 1214 → $0.034/$0.46」与官方矛盾，更像把 OpenRouter 头部价当成官方价；该站 12-18 页面 404。",
+      "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing",
+      "sourceUrls": [
+        "https://api-docs.deepseek.com/quick_start/pricing",
+        "https://infkey.com/changes/2026-12-17",
+        "data/subscriptions.json"
+      ],
+      "sourceType": "一手（官方文档）+ 二手（infkey，未证实）",
+      "date": "2026-12-18",
+      "hasAaScore": false,
+      "aaScoreNote": "官方价证据，不涉及 AA 分。",
+      "adoptionSuggestion": "无需改动。infkey 条目标「观察、未证实」，不得据此改 adopted/derived。"
+    },
+    {
+      "id": "SUBQ_STATUS_SPLIT",
+      "claim": "SubQ Savant 1.4 在 OpenCode Go 今日仍列 Free（∞，Limited regions/Limited time）；Command Code 的 pricing-limits 今日已不再列 SubQ 免费（按上一轮记录，Command Code 免费窗到 2026-12-17 00:00 PST 结束，未延期）。第三方早期「免费到 12-13」的说法与现状冲突。SubQ 列表价 $0.10/$0.50、cache $0.01、4M 上下文，repo 无 SubQ 行。",
+      "sourceUrl": "https://opencode.ai/console/go",
+      "sourceUrls": [
+        "https://opencode.ai/console/go",
+        "https://commandcode.ai/docs/resources/pricing-limits"
+      ],
+      "sourceType": "一手（两个官方页面）",
+      "date": "2026-12-18",
+      "hasAaScore": false,
+      "aaScoreNote": "未抓到 AA 分。",
+      "adoptionSuggestion": "观察：两个渠道状态不同步，不能写「SubQ 免费已结束」或「仍在免费」的单一结论；等 OpenCode 明确截止日或获得 AA 分再评估。"
+    },
+    {
+      "id": "AA_NO_NEW_SCORES",
+      "claim": "AA changelog 最新条目仍是 2026-12-17（Mistral 5 Flash 40、Mistral 5 Nano 36、Perplexity CLI 60、Koa Decisions 81、DeepSeek 1214 41 等），2026-12-18 无新增语言模型评分、无版本变更；Intelligence Index 仍 v5.0.2，Coding Agent Index 仍 v2.1。",
+      "sourceUrl": "https://artificialanalysis.ai/changelog",
+      "sourceUrls": [
+        "https://artificialanalysis.ai/changelog",
+        "https://artificialanalysis.ai/agents/coding-agents"
+      ],
+      "sourceType": "一手（AA 官方页面）",
+      "date": "2026-12-18",
+      "hasAaScore": true,
+      "aaScoreNote": "今日无新分；12-17 的 Mistral 5 Flash/Nano 已在昨日探针记录。",
+      "adoptionSuggestion": "AA 侧 no-op；等 v5.0.3 或新模型分再动。"
+    }
+  ],
+  "sourcesChecked": [
+    {
+      "id": "AA_changelog",
+      "url": "https://artificialanalysis.ai/changelog + https://artificialanalysis.ai/agents/coding-agents",
+      "fetched": "2026-12-18 fetchweb live",
+      "findings": [
+        "最新条目 17 Dec；18 Dec 无新语言模型分。",
+        "Intelligence Index v5.0.2、Coding Agent v2.1 未变。",
+        "16 Dec 的 Ling 3.2 Flash 仅为 provider performance，无 Intelligence 分。"
+      ]
+    },
+    {
+      "id": "OpenCode_Go_console",
+      "url": "https://opencode.ai/console/go + https://opencode.ai/docs/console/go/",
+      "fetched": "2026-12-18 fetchweb live",
+      "findings": [
+        "Go $10、Go Plus $40、Go Teams $20/成员；两档共享 5h/weekly/monthly 限额。",
+        "31 模型；Beam Contributor / Iceman Contributor Free / SubQ Savant 1.4 为 ∞ 免费（limited regions/time）。",
+        "Step 5 New/Limited time，Go $60 / Plus $180；DS 1214 New，$100/$200。"
+      ]
+    },
+    {
+      "id": "OpenKodo_announcement",
+      "url": "https://openkodo.ai/announcements/plan-upgrade-2026-12 + https://openkodo.ai/api/public/plans",
+      "fetched": "2026-12-18 fetchweb live",
+      "findings": [
+        "12-15 公告：Lite $4.99/$60、Go $9.9/$120、Pro $19.9/$250；5h/7d = 15%/30%，即 Lite $9/$18、Go $18/$36、Pro $37.5/$75。",
+        "官方 API updated_at 2026-12-16T08:22:07Z 已是新窗口。",
+        "0% fee 60 并发 1:1 Wallet；Max/Ultra 停新；GLM-5.3 FlashX 下架；Muse Ember 1.1 促销后转 1:1 Wallet。"
+      ]
+    },
+    {
+      "id": "OpenDesign_pricing",
+      "url": "https://open-design.ai/pricing/",
+      "fetched": "2026-12-18 cloak live",
+      "findings": [
+        "五档：Go $7/$10、Go Plus $14/$20、Go Pro $60/$100、Go Max $100/$200、Ultra 卡 $400/mo（列表 $1,000）。",
+        "Year-End Sale 最高 60% off，横幅「Go $8 for $140」；倒计时约 8h49m（~18:00 SGT）。",
+        "Go 的 DS 1214 $140、Eco $220；Go Plus DS 1214 $190、Eco $290。"
+      ]
+    },
+    {
+      "id": "CommandCode_models_pricinglimits",
+      "url": "https://commandcode.ai/models + https://commandcode.ai/models/glm-5-1 + https://commandcode.ai/docs/resources/pricing-limits",
+      "fetched": "2026-12-18 fetchweb live",
+      "findings": [
+        "118 模型；GLM-5.1 $1.40/$4.40、cache $0.26、200K；GLM-5.4 $1.40/$4.40 1M；GLM-5.3 Flash $0.15/$0.50；FlashX $0.37/$1.25。",
+        "套餐 Go $1/GOAT $10/Pro $20/Max 10× $100/Max 20× $200/Teams $40。",
+        "免费名单仅 glyph-cluster、crux-alpha（12-22 00:00 UTC）、flint-v1.1、beam-contributor；SubQ 已不在列。"
+      ]
+    },
+    {
+      "id": "DeepSeek_pricing",
+      "url": "https://api-docs.deepseek.com/quick_start/pricing",
+      "fetched": "2026-12-18 fetchweb live",
+      "findings": [
+        "1214 off-peak $0.15/$0.60、peak $0.30/$1.20；cache $0.003/$0.006。",
+        "V4 Pro 0813 off-peak $0.66/$1.98、peak $1.32/$3.96。",
+        "与 repo 一致，无新变化。"
+      ]
+    },
+    {
+      "id": "Zai_pricing_unavailable",
+      "url": "https://z.ai/pricing",
+      "fetched": "2026-12-18 fetchweb live",
+      "findings": [
+        "仅返回导航壳，未渲染价格；无法据此验证 GLM-5.1/5.4 调价。",
+        "GLM-5.1 的 $1.40/$4.40 由 Command Code 官方模型页交叉确认。"
+      ]
+    }
+  ],
+  "candidateModels": [
+    {
+      "model": "Beam Contributor",
+      "aaScore": null,
+      "aaDisplayScore": null,
+      "aaIndexVersion": "v5.0.2",
+      "officialPrice": "Free / ∞（OpenCode Go 限量区域与时间）",
+      "availability": "OpenCode Go（Beam Contributor New/Limited regions/Limited time）；Command Code 免费名单 beam-contributor",
+      "status": "未映射；repo 无 beam 行",
+      "action": "候选，未采用：观察免费窗与是否转付费"
+    },
+    {
+      "model": "Iceman Contributor Free",
+      "aaScore": null,
+      "aaDisplayScore": null,
+      "aaIndexVersion": "v5.0.2",
+      "officialPrice": "Free / ∞",
+      "availability": "OpenCode Go（Free）；12-17 models API 已出现",
+      "status": "未映射；repo 无 iceman 行",
+      "action": "候选，未采用"
+    },
+    {
+      "model": "SubQ Savant 1.4",
+      "aaScore": null,
+      "aaDisplayScore": null,
+      "aaIndexVersion": "v5.0.2",
+      "officialPrice": "$0.10/M input · $0.50/M output · cache $0.01；OpenCode 仍 Free",
+      "availability": "OpenCode Go（Free/limited regions/time）；Command Code 免费名单已移除（12-17 00:00 PST 到期）",
+      "status": "渠道状态分叉；repo 无 SubQ 行",
+      "action": "观察，未采用：等明确截止日/AA 分"
+    },
+    {
+      "model": "Crux Alpha",
+      "aaScore": null,
+      "aaDisplayScore": null,
+      "aaIndexVersion": "v5.0.2",
+      "officialPrice": "Free（Command Code，500 req/day）",
+      "availability": "Command Code；1M 上下文；至 2026-12-22 00:00 UTC",
+      "status": "未映射；repo 无 crux 行",
+      "action": "观察倒计时；到期后再评估"
+    },
+    {
+      "model": "Ling 3.1 Flash",
+      "aaScore": null,
+      "aaDisplayScore": null,
+      "aaIndexVersion": "v5.0.2",
+      "officialPrice": "$0.30/M input · $0.90/M output（262K）",
+      "availability": "Command Code（ling-3.1-flash / ling-3.1-flash-1019，GOAT/Pro boosted $100/$110）",
+      "status": "未映射；AA 分待复核（二手 29.7 未证实）",
+      "action": "候选，未采用：先补 AA 分/价格文件"
+    },
+    {
+      "model": "Ling 3.2 Flash",
+      "aaScore": null,
+      "aaDisplayScore": null,
+      "aaIndexVersion": "v5.0.2",
+      "officialPrice": "未采集",
+      "availability": "AA 12-16 provider performance 出现（Makora）；Command Code 目录未见",
+      "status": "仅性能页，无 Intelligence 分",
+      "action": "观察"
+    }
+  ],
+  "channelPricingSnapshot": {
+    "OpenCodeGo": "Go $10 / Go Plus $40 / Go Teams $20 per member；Go 与 Plus 共享 5h/weekly/monthly 限额，per-model 月限额 Go→Plus 双倍左右：GLM-5.3 $200/$400、Hy4 $60/$240、Step 5 限时 $60/$180、DS 1214 $100/$200、Kimi K3.1 Pro $60/$120、Muse Ember 1.1 $60/$240；31 模型中 Beam/Iceman/SubQ 为 ∞ 免费；repo 只有 opencode_go 30 行，缺 go_plus/go_teams 与三个免费模型，另多 hy4-preview/hy3。",
+    "OpenDesignGo": "Go $7/$10（credits $220）、Go Plus $14/$20（$310）、Go Pro $60/$100（$780）、Go Max $100/$200（$1,410）、Ultra 卡 $400/mo（列表 $1,000；$200/$300/$400 滑块）；Year-End Sale 最高 60% off；Go DS 1214 $140、Eco $220；repo 仅 Go 两行，DS 1214 仍 $120（d2026-10-10）。",
+    "CommandCode": "Go $1 / GOAT $10 / Pro $20 / Max 10× $100 / Max 20× $200 / Teams $40；GOAT $100、Pro $110、Max10 $150、Max20 $300 credits；Deals：ds-1214、glm-5.3-flash、glm-5.3、ling-3.1-flash(-1019)、kimi-k3.1-pro、minimax-m3 2×；免费仅 glyph-cluster、crux-alpha（12-22）、flint-v1.1、beam-contributor。GLM-5.1 $1.40/$4.40/cache $0.26 与 repo 折算自洽。",
+    "OpenKodo": "Lite $4.99/$60（5h $9/7d $18）、Go $9.9/$120（$18/$36）、Pro $19.9/$250（$37.5/$75）；0% fee 1:1 Wallet；Max/Ultra 停新；GLM-5.3 FlashX 下架；Muse Ember 1.1 促销后转 Wallet；repo 32 行 quota_window 仍为 $10/$15、$20/$30、$40/$60。",
+    "DeepSeek": "1214 off-peak $0.15/$0.60、peak $0.30/$1.20、cache $0.003/$0.006；V4 Pro 0813 off-peak $0.66/$1.98、peak $1.32/$3.96；官方未变，infkey 的 $0.034/$0.46 未证实。",
+    "SubQ": "Savant 1.4 列表 $0.10/$0.50、cache $0.01、4M ctx；OpenCode Go 仍 Free（limited），Command Code 免费名单已移除。",
+    "AA": "Intelligence Index v5.0.2；Coding Agent Index v2.1；18 Dec 无新增语言模型分；12-17 条目为 Mistral 5 Flash 40 / Nano 36、Perplexity CLI 60、Koa Decisions 81、DeepSeek 1214 41。",
+    "Zai": "z.ai/pricing 仅导航壳，价格未渲染；GLM-5.1/5.4 价格以 Command Code 官方模型页交叉为准。"
+  },
+  "countdownAndRiskStatus": [
+    {
+      "item": "Command Code Crux Alpha 免费窗",
+      "deadline": "2026-12-22 00:00 UTC（08:00 SGT）",
+      "status": "T-4 天，仍免费（500 req/day）",
+      "evidence": "Command Code pricing-limits 今日免费名单仍列 crux-alpha，并写 until Dec 22 00:00 UTC。"
+    },
+    {
+      "item": "Google AI Pro Student 12 个月免费领取",
+      "deadline": "2026-12-31",
+      "status": "开放中，无收窄声明",
+      "evidence": "上一轮记录 + 今日无新一手反转；美国 SheerID，非美为 AI Plus 12 个月。"
+    },
+    {
+      "item": "OpenDesign Year-End Sale 倒计时",
+      "deadline": "抓取时约 8h49m（~2026-12-18 18:00 SGT），疑似每日重置",
+      "status": "进行中；活动价与列表价并存",
+      "evidence": "open-design.ai/pricing 横幅「Up to 60% Off」+ 08 HRS 49 MIN 05 SEC；Go $7/$10、Plus $14/$20 等均为促销/标准双价。"
+    },
+    {
+      "item": "OpenCode Go Step 5 限时高额度",
+      "deadline": "未公布（Limited time）",
+      "status": "生效中；repo 未反映",
+      "evidence": "Console 横幅「Step 5 gets higher usage limits for a limited time」；Go $60 / Plus $180 vs repo $15。"
+    },
+    {
+      "item": "OpenCode Go 免费模型（Beam/Iceman/SubQ）",
+      "deadline": "Limited time / Limited regions，未公布",
+      "status": "生效中；repo 无行",
+      "evidence": "Console 模型表 ∞ 标记；SubQ 在 Command Code 侧已到期，OpenCode 侧仍免费。"
+    },
+    {
+      "item": "OpenKodo 12-15 新规对老订户的过渡",
+      "deadline": "本计费周期结束后按新规",
+      "status": "新窗口已生效（官方 API 12-16）；repo 仍为第三组数字",
+      "evidence": "公告写现有订阅本周期可沿用旧规则、下一周期自动新规；旧规则 Go 为 $25/$50，repo 的 $20/$30 与新旧都不符。"
+    },
+    {
+      "item": "OpenDesign Go DS 1214 活动价 $140",
+      "deadline": "随 Year-End Sale 结束（待确认）",
+      "status": "活动条件价；repo 基准 $120",
+      "evidence": "今日 Go 档 $140；12-17 探针记录官方 1214 $120、Eco $220；Eco 今日仍 $220。"
+    },
+    {
+      "item": "OpenDesign Ultra 价格口径",
+      "deadline": "-",
+      "status": "待复核：今日 $400/mo vs 12-17 记录 $500/$750/$1000",
+      "evidence": "今日卡片 $400（列表 $1,000，首年 $4,800），滑块 $200/$300/$400；上一轮探针为 $500/$750/$1000。"
+    },
+    {
+      "item": "Muse Ember 1.1 转 1:1 Wallet",
+      "deadline": "促销结束后（未公布）",
+      "status": "OpenKodo 公告已写；OpenCode Go 仍列 $60/$240",
+      "evidence": "OpenKodo 公告：Muse Ember 1.1 促销后按 1:1 Wallet；repo 今日已采用 opencode_go::muse-ember-1.1 y110.294。"
+    },
+    {
+      "item": "Command Code 容量促销",
+      "deadline": "while capacity lasts",
+      "status": "生效中，随时可能结束",
+      "evidence": "ds-1214 $10/$100/$110、glm-5.3-flash 同、ling-3.1-flash $100/$110、glm-5.3 $10/$60/$70、kimi-k3.1-pro $60/$70。"
+    }
+  ],
+  "pendingWatch": [
+    "OpenKodo 32 行 quota_window 修正（P0，证据已足）；同时决定老订户过渡期是否要单独建模。",
+    "OpenCode Go Plus $40 / Go Teams $20 是否新增计划行；Go/Plus 共享 allowance 的 per-model 限额需逐行核对。",
+    "OpenCode Go 免费模型 Beam/Iceman/SubQ 的建模方式（unmetered/∞）与 SubQ 两个渠道的状态分叉。",
+    "OpenCode Go hy4-preview / hy3 是否已下线；Step 5 限时 $60/$180 的截止日与是否采用。",
+    "OpenDesign Go Plus/Pro/Max/Ultra 四档是否入行；Ultra $200/$300/$400 与 $500/$750/$1000 的口径复核；Go DS 1214 $140 活动结束后的基准。",
+    "OpenDesign 的滚动 7 天共享池说法与 repo 现有 5h/7d quota_window 语义是否一致（今日页面 FAQ 提 rolling 7-day pool）。",
+    "Command Code 的 command_code_go $1 / pro $20 / max_20x $200 / teams $40 是否跟踪；Ling 3.1 Flash 与 Ling 3.2 Flash 的 AA 分/价格。",
+    "SubQ Savant 1.4 是否获 AA 分、OpenCode 免费窗截止日；Command Code 是否重新上架。",
+    "DeepSeek infkey 传闻的后续（已 404）；官方 off-peak/peak 口径是否变化。",
+    "AA v5.0.3 / Coding Agent v2.2 监测；Muse Ember 1.1 映射已在今日采用，观察后续快照是否变化。",
+    "opendesign.dev 为废弃域名，后续抓取统一 open-design.ai。"
+  ]
+}
