@@ -1,0 +1,403 @@
+{
+  "collectedAt": "2026-12-17",
+  "collectionMethod": "Manual capture around 10:30 Beijing time / 02:30Z on 2026-12-17 of the official Command Code GOAT plan page (https://commandcode.ai/docs/plans/goat), the pricing-limits resource page (https://commandcode.ai/docs/resources/pricing-limits), the public pricing page (https://commandcode.ai/pricing), plus /moat, docs/moat and the model pages https://commandcode.ai/models/glm-5-3 and https://commandcode.ai/models/kimi-k3-1-pro. https://commandcode.ai/plans/goat still resolves to /docs/plans/goat. Compared against the 2026-12-16 captures of the same URLs. Every price, credit amount, estimate, limit, term and sentence is transcribed as published. Research-only — no adopted row generated, no adopted value changed, no script changed, no chart or site change.",
+  "sources": [
+    "https://commandcode.ai/docs/plans/goat",
+    "https://commandcode.ai/docs/resources/pricing-limits",
+    "https://commandcode.ai/pricing",
+    "https://commandcode.ai/docs/moat",
+    "https://commandcode.ai/moat",
+    "https://commandcode.ai/models/glm-5-3",
+    "https://commandcode.ai/models/kimi-k3-1-pro"
+  ],
+  "scope": "Command Code GOAT official catalog only. Two quota-relevant changes on 2026-12-17, both to paid models. (1) The paid model 'GLM-5.3' (slug glm-5-3, plan-page id and apiId zai-org/GLM-5.3, pricing-limits id glm-5.3), vendor Z AI, has its GOAT per-model monthly credits lowered from $70 to $60 (plan-page RSC budgetUsd 70 → 60, credits column '$70' → '$60'); pricing-limits planBudgetUsd / planAllowanceUsd move go 10 / goat 70 / pro 80 → go 10 / goat 60 / pro 70. Its three-part price is unchanged at $1.40 input / $4.40 output / $0.26 cached read per 1M tokens. The plan-page official estimated requests move from 947 / 2,370 / 4,740 to 812 / 2,030 / 4,060 (5 hours / week / month). The pricing-limits deal summary changes from 'DEAL glm-5.3 boosted usage: $10 Go, $70 GOAT, $80 Pro.' to 'DEAL glm-5.3 boosted usage: $10 Go, $60 GOAT, $70 Pro.', and the deal card 'glm-5.3-boosted-credits' changes from '$70 on GOAT' / '$80 on Pro' and 'Credits $10 Go · $70 GOAT · $80 Pro' to '$60 on GOAT' / '$70 on Pro' and 'Credits $10 Go · $60 GOAT · $70 Pro'; its detail changes from 'You get $70 of GLM-5.3 on the $10 GOAT plan and $80 on the $20 Pro plan .' to 'You get $60 of GLM-5.3 on the $10 GOAT plan and $70 on the $20 Pro plan .', and the card table changes GOAT ($10/mo) $70 → $60, Pro ($20/mo) $80 → $70, with Go ($1/mo) $10 unchanged. No end date or term is published for this deal. (2) The paid model 'Kimi K3.1 Pro' (slug kimi-k3-1-pro, plan-page id and apiId moonshotai/Kimi-K3.1-Pro, pricing-limits id kimi-k3.1-pro), vendor Moonshot AI, has its GOAT per-model monthly credits raised from $50 to $60 (plan-page RSC budgetUsd 50 → 60, credits column '$50' → '$60'); pricing-limits planBudgetUsd / planAllowanceUsd move go 6 / goat 50 / pro 60 → go 6 / goat 60 / pro 70. Its three-part price is unchanged at $2.00 input / $10.00 output / $0.20 cached read per 1M tokens. The plan-page official estimated requests move from 735 / 1,840 / 3,680 to 882 / 2,210 / 4,410. The pricing-limits deal summary changes from 'DEAL kimi-k3.1-pro boosted usage: $50 GOAT, $60 Pro.' to 'DEAL kimi-k3.1-pro boosted usage: $60 GOAT, $70 Pro.', and the deal card 'kimi-k3.1-pro-boosted-credits' changes from '$50 on GOAT' / '$60 on Pro' and 'Credits $50 GOAT · $60 Pro' to '$60 on GOAT' / '$70 on Pro' and 'Credits $60 GOAT · $70 Pro'; its detail changes from 'You get $50 of Kimi K3.1 Pro on the $10 GOAT plan and $60 on the $20 Pro plan .' to 'You get $60 of Kimi K3.1 Pro on the $10 GOAT plan and $70 on the $20 Pro plan .', and the card table changes GOAT ($10/mo) $50 → $60, Pro ($20/mo) $60 → $70. No end date or term is published for this deal. Separately, the paid rows 'Muse Spark 1.2 Contributor' and 'Muse Spark 1.3 Contributor' (each $20 GOAT credits) are no longer listed on the plan page, pricing-limits or docs/moat; paid budgetUsd rows on the plan page go from 73 to 71. That delisting is recorded under otherObservations only and left to upstream. Research-only — not adopted.",
+  "previousCapture": {
+    "capturedAt": "2026-12-16",
+    "file": "goat-dsv41-flash-1214-kimi-k31-pro-credits-round1-2026-12-16.json",
+    "note": "The immediately preceding official-page capture used for today's comparison is the 2026-12-16 snapshot. On that capture GLM-5.3 was at $70 GOAT credits, Kimi K3.1 Pro was at $50 GOAT credits (raised from $20 on 2026-12-16), and the paid budgetUsd row count was 73.",
+    "baselineValues": {
+      "paidBudgetUsdRowCount": 73,
+      "glm53": {
+        "rscBudgetUsd": 70,
+        "creditsColumnDisplay": "$70",
+        "pricingLimitsPlanBudgetUsd": {
+          "go": 10,
+          "goat": 70,
+          "pro": 80
+        },
+        "estimatedRequests": {
+          "per5Hours": 947,
+          "perWeek": 2370,
+          "perMonth": 4740
+        },
+        "dealSummary": "DEAL glm-5.3 boosted usage: $10 Go, $70 GOAT, $80 Pro."
+      },
+      "kimiK31Pro": {
+        "rscBudgetUsd": 50,
+        "creditsColumnDisplay": "$50",
+        "pricingLimitsPlanBudgetUsd": {
+          "go": 6,
+          "goat": 50,
+          "pro": 60
+        },
+        "estimatedRequests": {
+          "per5Hours": 735,
+          "perWeek": 1840,
+          "perMonth": 3680
+        },
+        "dealSummary": "DEAL kimi-k3.1-pro boosted usage: $50 GOAT, $60 Pro."
+      }
+    }
+  },
+  "adoptionStatus": "research-only; not adopted. adopted.csv has a command_code_goat × glm-5.3 row (2.264 亿 monthly tokens, standard workload, data_date 2026-11-13; decision_note: 'min(共享月池$70, 模型allowance $70) ÷ 统一标准负载加权价；… per-model credits $20→$70（2026-11-13 无截止日常设档）'). The $60 allowance is below the $70 shared pool, so adopting the new value would change that row; whether and when to adopt is left to the upstream pipeline and maintainer review. adopted.csv has no command_code_goat × kimi-k3.1-pro row (Kimi K3.1 Pro on GOAT was recorded research-only in goat-kimi-k31-pro-round1-2026-10-24.json at $20 and in goat-dsv41-flash-1214-kimi-k31-pro-credits-round1-2026-12-16.json at $50); adding one requires maintainer review. This file changes no adopted row.",
+  "observed": {
+    "paidModelChanges": [
+      {
+        "name": "GLM-5.3",
+        "slug": "glm-5-3",
+        "idVariants": {
+          "planPageId": "zai-org/GLM-5.3",
+          "apiId": "zai-org/GLM-5.3",
+          "pricingLimitsId": "glm-5.3"
+        },
+        "vendor": "Z AI",
+        "category": "opensource",
+        "blurb": "frontier coding with emergent cyber capabilities",
+        "launchedAt": "2026-08-18",
+        "releaseDate": "2026-08-18",
+        "minPlanName": "Go",
+        "contextWindow": 1000000,
+        "intelligenceIndex": 31.6,
+        "deal": {
+          "planPageRscDeal": null,
+          "planPageRscDealNote": "The plan-page RSC deal object for this model is unpublished ($undefined) on both captures.",
+          "pricingLimitsDealId": "glm-5.3-boosted-credits",
+          "before": {
+            "summary": "DEAL glm-5.3 boosted usage: $10 Go, $70 GOAT, $80 Pro.",
+            "goat": "$70 on GOAT",
+            "pro": "$80 on Pro",
+            "credits": "Credits $10 Go · $70 GOAT · $80 Pro",
+            "detail": "You get $70 of GLM-5.3 on the $10 GOAT plan and $80 on the $20 Pro plan . On the $1 Go plan it can use the plan's full $10. Per-token prices stay the same, so your plan just buys a lot more GLM-5.3.",
+            "table": {
+              "go": "Go ($1/mo) $10",
+              "goat": "GOAT ($10/mo) $70",
+              "pro": "Pro ($20/mo) $80"
+            }
+          },
+          "after": {
+            "summary": "DEAL glm-5.3 boosted usage: $10 Go, $60 GOAT, $70 Pro.",
+            "goat": "$60 on GOAT",
+            "pro": "$70 on Pro",
+            "credits": "Credits $10 Go · $60 GOAT · $70 Pro",
+            "detail": "You get $60 of GLM-5.3 on the $10 GOAT plan and $70 on the $20 Pro plan . On the $1 Go plan it can use the plan's full $10. Per-token prices stay the same, so your plan just buys a lot more GLM-5.3.",
+            "table": {
+              "go": "Go ($1/mo) $10",
+              "goat": "GOAT ($10/mo) $60",
+              "pro": "Pro ($20/mo) $70"
+            }
+          },
+          "unchangedText": [
+            "Boosted credits",
+            "Rates unchanged · auto-applied when you pick glm-5.3",
+            "GLM-5.3 comes with bigger monthly credits.",
+            "Already on : pick glm-5.3 from /model in the CLI and the bigger allowance is there. Nothing to turn on.",
+            "Go, GOAT and Pro : these are the plans with per-model allowances. Top-up credits bill at GLM-5.3's regular rate, as always."
+          ]
+        },
+        "dealTerm": null,
+        "dealTermNote": "No end date or term is published on the deal card.",
+        "scheduledChange": null,
+        "scheduledChangeNote": "The plan-page RSC scheduledChange object for this model is unpublished ($undefined) on both captures.",
+        "timeOfDay": null,
+        "timeOfDayNote": "The plan-page RSC timeOfDay object for this model is unpublished ($undefined) on both captures.",
+        "threePartPrice": {
+          "unit": "USD / MTok",
+          "before": {
+            "input": 1.4,
+            "output": 4.4,
+            "cachedRead": 0.26
+          },
+          "after": {
+            "input": 1.4,
+            "output": 4.4,
+            "cachedRead": 0.26
+          },
+          "cacheWritePerMTokUsd": null,
+          "cacheWriteNote": "cacheWriteCost is \"$undefined\" on both captures; the rendered cache-write column shows '—' / '-'.",
+          "changed": false
+        },
+        "rscExtraCostFields": {
+          "blendedCostPerMTok": {
+            "before": 2.15,
+            "after": 2.15
+          },
+          "agentLoopInputPerMTok": {
+            "before": 0.6020000000000001,
+            "after": 0.6020000000000001
+          },
+          "note": "Transcribed from the plan-page RSC payload as published; no blended price is derived here."
+        },
+        "monthlyCredits": {
+          "goatBudgetUsd": {
+            "before": 70,
+            "after": 60
+          },
+          "creditsColumnDisplay": {
+            "before": "$70",
+            "after": "$60"
+          }
+        },
+        "pricingLimitsPlanBudgetUsd": {
+          "before": {
+            "go": 10,
+            "goat": 70,
+            "pro": 80
+          },
+          "after": {
+            "go": 10,
+            "goat": 60,
+            "pro": 70
+          }
+        },
+        "pricingLimitsPlanAllowanceUsd": {
+          "before": {
+            "go": 10,
+            "goat": 70,
+            "pro": 80
+          },
+          "after": {
+            "go": 10,
+            "goat": 60,
+            "pro": 70
+          }
+        },
+        "pageRequestShape": {
+          "inputTokens": 800,
+          "outputTokens": 150,
+          "cacheReadTokens": 50000,
+          "note": "Unchanged on both captures."
+        },
+        "estimatedRequests": {
+          "before": {
+            "per5Hours": 947,
+            "perWeek": 2370,
+            "perMonth": 4740
+          },
+          "after": {
+            "per5Hours": 812,
+            "perWeek": 2030,
+            "perMonth": 4060
+          }
+        },
+        "moatMemberDiscount": {
+          "before": "65% off",
+          "after": "60% off",
+          "beforeMemberPrice": {
+            "input": 0.49,
+            "output": 1.54,
+            "cachedRead": 0.091
+          },
+          "afterMemberPrice": {
+            "input": 0.56,
+            "output": 1.76,
+            "cachedRead": 0.104
+          },
+          "note": "MOAT member-discount display on /pricing ('GLM-5.3 65% off' → 'GLM-5.3 60% off'), /moat ('Z.ai: GLM-5.3 save 65%' → 'save 60%') and docs/moat ('GLM-5.3 -65%' → 'GLM-5.3 -60%'). This is the MOAT inference-API member price, not the GOAT plan-page three-part price, which is unchanged. Recorded only."
+        }
+      },
+      {
+        "name": "Kimi K3.1 Pro",
+        "slug": "kimi-k3-1-pro",
+        "idVariants": {
+          "planPageId": "moonshotai/Kimi-K3.1-Pro",
+          "apiId": "moonshotai/Kimi-K3.1-Pro",
+          "pricingLimitsId": "kimi-k3.1-pro"
+        },
+        "vendor": "Moonshot AI",
+        "category": "opensource",
+        "blurb": "frontier reasoning & agentic coding with 1M context",
+        "launchedAt": "2026-10-23",
+        "releaseDate": "2026-10-23",
+        "minPlanName": "Go",
+        "contextWindow": 1048576,
+        "intelligenceIndex": 46.6,
+        "deal": {
+          "planPageRscDeal": null,
+          "planPageRscDealNote": "The plan-page RSC deal object for this model is unpublished ($undefined) on both captures.",
+          "pricingLimitsDealId": "kimi-k3.1-pro-boosted-credits",
+          "before": {
+            "summary": "DEAL kimi-k3.1-pro boosted usage: $50 GOAT, $60 Pro.",
+            "goat": "$50 on GOAT",
+            "pro": "$60 on Pro",
+            "credits": "Credits $50 GOAT · $60 Pro",
+            "detail": "You get $50 of Kimi K3.1 Pro on the $10 GOAT plan and $60 on the $20 Pro plan . Per-token prices stay the same, so your plan just buys a lot more Kimi K3.1 Pro.",
+            "table": {
+              "goat": "GOAT ($10/mo) $50",
+              "pro": "Pro ($20/mo) $60"
+            }
+          },
+          "after": {
+            "summary": "DEAL kimi-k3.1-pro boosted usage: $60 GOAT, $70 Pro.",
+            "goat": "$60 on GOAT",
+            "pro": "$70 on Pro",
+            "credits": "Credits $60 GOAT · $70 Pro",
+            "detail": "You get $60 of Kimi K3.1 Pro on the $10 GOAT plan and $70 on the $20 Pro plan . Per-token prices stay the same, so your plan just buys a lot more Kimi K3.1 Pro.",
+            "table": {
+              "goat": "GOAT ($10/mo) $60",
+              "pro": "Pro ($20/mo) $70"
+            }
+          },
+          "unchangedText": [
+            "Boosted credits",
+            "Rates unchanged · auto-applied when you pick kimi-k3.1-pro",
+            "Kimi K3.1 Pro comes with bigger monthly credits.",
+            "Already on : pick kimi-k3.1-pro from /model in the CLI and the bigger allowance is there. Nothing to turn on.",
+            "GOAT and Pro : these are the plans with per-model allowances. Top-up credits bill at Kimi K3.1 Pro's regular rate, as always."
+          ]
+        },
+        "dealTerm": null,
+        "dealTermNote": "No end date or term is published on the deal card.",
+        "scheduledChange": null,
+        "scheduledChangeNote": "The plan-page RSC scheduledChange object for this model is unpublished ($undefined) on both captures.",
+        "timeOfDay": null,
+        "timeOfDayNote": "The plan-page RSC timeOfDay object for this model is unpublished ($undefined) on both captures.",
+        "threePartPrice": {
+          "unit": "USD / MTok",
+          "before": {
+            "input": 2,
+            "output": 10,
+            "cachedRead": 0.2
+          },
+          "after": {
+            "input": 2,
+            "output": 10,
+            "cachedRead": 0.2
+          },
+          "cacheWritePerMTokUsd": null,
+          "cacheWriteNote": "cacheWriteCost is \"$undefined\" on both captures; the rendered cache-write column shows '—' / '-'.",
+          "changed": false
+        },
+        "rscExtraCostFields": {
+          "blendedCostPerMTok": {
+            "before": 4,
+            "after": 4
+          },
+          "agentLoopInputPerMTok": {
+            "before": 0.7400000000000001,
+            "after": 0.7400000000000001
+          },
+          "note": "Transcribed from the plan-page RSC payload as published; no blended price is derived here."
+        },
+        "monthlyCredits": {
+          "goatBudgetUsd": {
+            "before": 50,
+            "after": 60
+          },
+          "creditsColumnDisplay": {
+            "before": "$50",
+            "after": "$60"
+          }
+        },
+        "pricingLimitsPlanBudgetUsd": {
+          "before": {
+            "go": 6,
+            "goat": 50,
+            "pro": 60
+          },
+          "after": {
+            "go": 6,
+            "goat": 60,
+            "pro": 70
+          }
+        },
+        "pricingLimitsPlanAllowanceUsd": {
+          "before": {
+            "go": 6,
+            "goat": 50,
+            "pro": 60
+          },
+          "after": {
+            "go": 6,
+            "goat": 60,
+            "pro": 70
+          }
+        },
+        "pageRequestShape": {
+          "inputTokens": 800,
+          "outputTokens": 200,
+          "cacheReadTokens": 50000,
+          "note": "Unchanged on both captures."
+        },
+        "estimatedRequests": {
+          "before": {
+            "per5Hours": 735,
+            "perWeek": 1840,
+            "perMonth": 3680
+          },
+          "after": {
+            "per5Hours": 882,
+            "perWeek": 2210,
+            "perMonth": 4410
+          }
+        },
+        "history": "Kimi K3.1 Pro GOAT credits were $20 until 2026-12-16, when they were raised to $50 (recorded in goat-dsv41-flash-1214-kimi-k31-pro-credits-round1-2026-12-16.json); on 2026-12-17 they are raised again to $60.",
+        "moatMemberDiscount": {
+          "value": "50%",
+          "note": "/moat 'Moonshot AI: Kimi K3.1 Pro save 50%' and docs/moat 'Kimi K3.1 Pro -50%' unchanged."
+        }
+      }
+    ]
+  },
+  "notAdopted": {
+    "reason": "Research-only. No adopted.csv change. The command_code_goat × glm-5.3 adopted row is based on the $70 allowance; the new $60 allowance is recorded here for the upstream pipeline and maintainer review. Kimi K3.1 Pro has no GOAT adopted row yet. Whether and how to adopt is left to maintainer review.",
+    "scriptsChangeRequired": "An updated or new adopted row would need maintainer review; this file does not touch scripts.",
+    "adoptedValueWouldChange": true
+  },
+  "otherObservations": [
+    {
+      "topic": "Paid rows Muse Spark 1.2 Contributor and Muse Spark 1.3 Contributor delisted",
+      "observation": "The paid rows 'Muse Spark 1.2 Contributor' and 'Muse Spark 1.3 Contributor' (each plan-page budgetUsd 20, credits column '$20', pricing-limits planBudgetUsd go 6 / goat 20 / pro 30, three-part price $0.10 / $0.20 / $0.002, official estimated requests 18,200 / 45,500 / 90,900 on the 2026-12-16 capture) are no longer listed on the GOAT plan page, pricing-limits or docs/moat on 2026-12-17. Their model pages /models/muse-spark-1-2-contributor and /models/muse-spark-1-3-contributor still return 200. Paid budgetUsd rows on the plan page go from 73 to 71.",
+      "note": "Delisting; removing adopted rows is left to upstream and recorded only."
+    },
+    {
+      "topic": "MOAT member discount display",
+      "observation": "/moat and docs/moat change 'models ▼ 62% off on average' → 'models ▼ 60% off on average'; the example calculation changes 'member discount -65% -$624' → '-60% -$576', 'MEMBER PRICE $912' → '$960', 'YOU KEEP / YEAR $1,428' → '$1,380', 'paid back on day 15' → 'paid back on day 16'. These follow the GLM-5.3 MOAT member discount change from 65% to 60%.",
+      "note": "Not a GOAT quota change. Recorded only."
+    },
+    {
+      "topic": "Non-quota metadata",
+      "observation": "The plan-page RSC intelligenceIndex of 'DeepSeek V4.1 Flash (latest)' (slug deepseek-v4-1-flash) moves from 32.4 to 40.6, matching 'DeepSeek V4.1 Flash 1214'. 'DeepSeek V4.1 Flash Fast (latest)' changes releaseDate '$undefined' → '2026-12-14' and launchedAt '2026-09-28' → '2026-12-14'; it stays at $45 GOAT credits.",
+      "note": "Metadata only; allowances and prices unchanged. Recorded only."
+    },
+    {
+      "topic": "Free SKU SubQ Savant 1.4 Free",
+      "observation": "Still listed with term 'until 00:00 PST on December 17' (expires 2026-12-17T08:00:00Z), up to 1000 requests a day; /pricing still shows 'Free on SubQ Savant 1.4'. /models/subq-savant-1-4-free returns 200. At capture time (02:30Z) the published term had not yet ended.",
+      "note": "Unchanged; recorded only."
+    },
+    {
+      "topic": "Free SKU Crux Alpha",
+      "observation": "Unchanged: term 'until 00:00 UTC on December 22', up to 500 requests a day.",
+      "note": "Recorded only."
+    },
+    {
+      "topic": "Counters",
+      "observation": "Plan page GOAT plan 86 → 84, All plans 118 → 116, Deals 6 and Free 5 unchanged, '86 / 118 Models' → '84 / 116 Models'; pricing-limits All 120 → 118, Deals 6 and Free 5 unchanged, '81 on this plan' → '79 on this plan', '120 / 120 Models' → '118 / 118 Models'; docs/moat All 117 → 115, '117 / 117 Models' → '115 / 115 Models'; /moat '[show all 115 models]' → '[show all 113 models]'. pricing-limits extracted objects 144 → 142 (muse-spark-1.2-contributor and muse-spark-1.3-contributor removed).",
+      "note": "Recorded only."
+    },
+    {
+      "topic": "Other paid rows and shared pool",
+      "observation": "Apart from GLM-5.3, Kimi K3.1 Pro and the two delisted Muse Spark Contributor rows, no paid GOAT row changed rates or budgetUsd; the only other difference in the extracted budgetUsd rows is an RSC reference index shift for 'Jev 1.14.0' with unchanged values. The plan page intro still says 'Your $10 buys up to $100 of credits'. On /pricing the shared-pool phrases 'up to $100' and 'up to $110' are unchanged.",
+      "note": "The script constant for the GOAT shared pool is left to upstream."
+    }
+  ],
+  "computationNote": "This file computes no monthlyYi, no blended per-MTok price, no per-model token allowance and no adopted value. All numbers are transcribed as published. Official request estimates are recorded as published and are not used to derive an adopted allowance.",
+  "relatedFiles": [
+    "goat-dsv41-flash-1214-kimi-k31-pro-credits-round1-2026-12-16.json",
+    "goat-qwen38-27b-dsv41-flash-fast-credits-subq-free-round1-2026-12-15.json",
+    "goat-glm53-boost-round1-2026-11-13.json",
+    "goat-kimi-k31-pro-round1-2026-10-24.json"
+  ],
+  "confidence": "medium",
+  "confidenceNote": "Official Command Code GOAT plan page, pricing-limits page, /pricing, /moat, docs/moat and model pages captured on 2026-12-17 and compared with the 2026-12-16 captures. Both credit changes are consistent across the plan-page budgetUsd and credits column, the pricing-limits planBudgetUsd / planAllowanceUsd, the official estimated-request rows and the deal cards. Medium because neither deal publishes a term, so it is not stated whether the new credit amounts are standing or temporary, and the GLM-5.3 MOAT member discount changed on the same day.",
+  "basis": "official"
+}

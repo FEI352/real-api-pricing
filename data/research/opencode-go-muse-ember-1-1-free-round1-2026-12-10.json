@@ -1,0 +1,180 @@
+{
+  "collectedAt": "2026-12-10",
+  "collectionMethod": "Manual capture around 10:38 Beijing time / 02:38Z on 2026-12-10 of the official OpenCode Go documentation (https://opencode.ai/docs/console/go), the documentation markdown export (https://opencode.ai/docs/console/go.md), the Go landing page (https://opencode.ai/console/go), the OpenCode console changelog RSS feed (https://opencode.ai/console/changelog/rss.xml) and the model catalog endpoint (https://opencode.ai/inference/go/v1/models). https://opencode.ai/docs/go redirects to /docs/console/go/ and https://opencode.ai/go redirects to /console/go. https://opencode.ai/docs/v2/docs/console/go still returns 404. All surfaces were compared against the 2026-12-09 captures of the same URLs. Every price, limit and sentence below is transcribed as published. Research-only — no adopted row generated, no adopted value changed, no script changed, no chart or site change.",
+  "sources": [
+    "https://opencode.ai/docs/console/go",
+    "https://opencode.ai/docs/console/go.md",
+    "https://opencode.ai/console/go",
+    "https://opencode.ai/inference/go/v1/models",
+    "https://opencode.ai/console/changelog/rss.xml"
+  ],
+  "scope": "OpenCode Go official catalog only. The change on 2026-12-10 is that a new free limited-time model 'Muse Ember 1.1 Free' (model id muse-ember-1.1-free, canonical_id meta/muse-ember-1.1) appeared in the official OpenCode Go models API, and the official documentation markdown export added two sentences and one retention-table row for it. The models API catalog moved 36 → 37 entries; muse-ember-1.1-free is the only added entry and no entry was removed. The Go landing page visible text is identical to the 2026-12-09 capture and does not list Muse Ember 1.1 Free; its counters stay 'View all 30 models' and 'Go · Go Plus · 30 models'. This is a free, time-limited entry with no dollar price and no monthly allowance (go.monthly_usage null), so it is recorded here as evidence only. The documentation also added a 'Billing cycles' section with 3-, 6- and 12-month terms for Go and Go Plus and removed the Go Teams '2-member minimum' wording; that is recorded under otherObservations. No leaderboard/score data, no adopted.csv row, no computed allowance, no script change in this file.",
+  "previousCapture": {
+    "capturedAt": "2026-12-09",
+    "file": "opencode-go-step5-limit-round1-2026-12-08.json",
+    "note": "The immediately preceding official-page capture is the 2026-12-09 snapshot. On that capture the models API catalog had 36 entries and no muse-ember-1.1-free entry, and the documentation markdown export had no 'Billing cycles' section.",
+    "baselineValues": {
+      "museEmber11Free": {
+        "present": false
+      },
+      "modelsApiCatalogCount": 36,
+      "landingPageCounters": [
+        "View all 30 models",
+        "Go · Go Plus · 30 models"
+      ],
+      "step5MonthlyUsage": {
+        "go": 60,
+        "goPlus": 180,
+        "goTeams": 65
+      }
+    }
+  },
+  "adoptionStatus": "research-only; not adopted; no opencode_go × muse-ember-1.1-free row in adopted.csv — adding one requires an OPENCODE_GO_MODELS entry in scripts/build_adopted.py, left to maintainer review",
+  "observed": {
+    "freeModel": {
+      "name": "Muse Ember 1.1 Free",
+      "nameNote": "The models API publishes name = 'Muse Ember 1.1 Free'. The documentation markdown export uses the same display name.",
+      "modelId": "muse-ember-1.1-free",
+      "entryType": "free limited-time model",
+      "entryTypeNote": "This is a free, time-limited catalog entry, not a paid row. The models API cost.text block publishes input price 0, cache read 0 and output price 0, and go.monthly_usage is null. The documentation describes it as 'Free for a limited time.' No end date is published.",
+      "canonicalId": "meta/muse-ember-1.1",
+      "canonicalIdNote": "The models API publishes canonical_id = 'meta/muse-ember-1.1'. The same canonical id is used by the paid Command Code GOAT 'Muse Ember 1.1' row and its free SKU recorded in goat-muse-ember-1-1-subq-free-round2-2026-12-09.json; this file records only the OpenCode Go free catalog entry.",
+      "ownedBy": "opencode",
+      "family": "muse-ember-free",
+      "type": "chat",
+      "openWeights": false,
+      "status": null,
+      "statusNote": "The models API entry for muse-ember-1.1-free publishes no status field (the subq-savant-1.4-free entry publishes status 'beta').",
+      "description": "Muse Ember 1.1 is Meta's efficient reasoning model for agent work, free for a limited time",
+      "descriptionSource": "models API description field, transcribed verbatim",
+      "releaseDate": "2026-12-09",
+      "lastUpdated": "2026-12-09",
+      "modalities": {
+        "input": [
+          "text",
+          "image/jpeg",
+          "image/png",
+          "image/gif",
+          "image/webp",
+          "video/mp4",
+          "application/pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "tools": {
+          "supported": true
+        },
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        },
+        "structured_output": true,
+        "temperature": true,
+        "top_p": true,
+        "top_k": false,
+        "system_updates": false,
+        "effort_updates": false
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 270000
+      },
+      "threePartPrice": {
+        "unit": "USD / MTok",
+        "inputPerMTokUsd": 0,
+        "outputPerMTokUsd": 0,
+        "cachedReadPerMTokUsd": 0,
+        "cacheWritePerMTokUsd": null,
+        "cacheWriteNote": "The models API cost.text block has no cache write key; none is invented here.",
+        "sourceQuote": "models API cost.text: input.price = 0, input.cache.read = 0, output.price = 0"
+      },
+      "monthlyUsage": {
+        "apiMonthlyUsage": null,
+        "apiNote": "The models API publishes go.monthly_usage = null for this entry."
+      },
+      "goBlock": {
+        "monthly_usage": null,
+        "training": false,
+        "zdr": false,
+        "limited_regions": true,
+        "featured": false,
+        "source": "models API go block for muse-ember-1.1-free"
+      },
+      "landingPageRow": null,
+      "landingPageNote": "The Go landing page (/console/go) visible text is identical to the 2026-12-09 capture, and neither its visible text nor its raw HTML contains 'Muse Ember'. No landing-page row, label or banner is recorded for this entry.",
+      "documentationQuotes": {
+        "modelNote": "Muse Ember 1.1 Free: Free for a limited time. Availability is limited to regions permitted by Meta's Geographic Use Policy.",
+        "modelNoteSource": "Official documentation markdown export https://opencode.ai/docs/console/go.md — a new bullet next to the 'SubQ Savant 1.4 Free: Free for a limited time.' bullet, above the '### Estimated requests' heading.",
+        "retentionTableRow": "Muse Ember 1.1 Free | 30 days",
+        "retentionTableRowSource": "Official documentation markdown export — a new row in the privacy/ZDR retention table, between 'SubQ Savant 1.4 Free | Not ZDR' and 'Hy4 flash | 0 days'.",
+        "privacyNote": "Muse Ember 1.1 Free: Free for a limited time. No data training: your prompts and completions are not used to train models. Data is retained for 30 days. Availability is limited to regions permitted by Meta's Geographic Use Policy.",
+        "privacyNoteSource": "Official documentation markdown export — the bullet list under the privacy section."
+      },
+      "endpoint": {
+        "apiBaseUrl": "https://opencode.ai/inference/go/openai/v1",
+        "aisdk": "@ai-sdk/openai",
+        "opencodeaiSdk": "@opencode/ai/providers/openai/responses",
+        "recommendedApi": "responses"
+      },
+      "modelCount": {
+        "modelsApi": {
+          "before": 36,
+          "after": 37,
+          "note": "The models API catalog returned 37 model entries on 2026-12-10 versus 36 in the 2026-12-09 capture, with muse-ember-1.1-free as the only added row and no removed row."
+        },
+        "landingPage": {
+          "before": 30,
+          "after": 30,
+          "pageWording": "'View all 30 models' and 'Go · Go Plus · 30 models' on both captures"
+        }
+      }
+    }
+  },
+  "otherObservations": [
+    {
+      "topic": "Billing cycles added in the documentation; monthly plan prices unchanged",
+      "observation": "The documentation markdown export adds a '## Billing cycles' section: 'Go Teams is monthly only. Go and Go Plus also come in 3-, 6-, and 12-month terms, which cost 5%, 7.5%, and 10% less than paying monthly:' The table lists Go: 1 month $10, 3 months $28.50 ($9.50/mo), 6 months $55.50 ($9.25/mo), 12 months $108 ($9/mo); Go Plus: 1 month $40, 3 months $114 ($38/mo), 6 months $222 ($37/mo), 12 months $432 ($36/mo). It adds: 'Your usage limits reset every month, so a longer term does not change them.' The plan table intro changed from 'three monthly plans' to 'three plans' and adds 'Go and Go Plus also come in 3-, 6-, and 12-month terms, up to 10% cheaper per month.' The limit bullet changed from 'Your monthly allowance resets when a new paid period starts.' to 'Your monthly allowance resets every month of your billing cycle.' The monthly plan prices stay Go $10/month, Go Plus $40/month, Go Teams $20/member/month.",
+      "note": "Billing-term pricing only; per-model prices and monthly limits are unchanged. Recorded only; no adopted value changed."
+    },
+    {
+      "topic": "Go Teams minimum removed in the documentation",
+      "observation": "The plan table price cell for Go Teams changed from '$20/member/month, 2-member minimum' to '$20/member/month'. The callout changed from 'Either can upgrade to Go Teams at any time, with the unused part of the month's allowance credited. Go Teams covers every member of the workspace at $20 per member per month, with a 2-member minimum ($40/month). The second seat covers the next member who joins at no extra charge; after that, a member who joins mid-period is charged $20 and gets a full monthly allowance.' to 'Either can upgrade to Go Teams at any time. The unused share of the current month and what you paid per month for each unstarted month of the term are credited. Go Teams covers every member of the workspace at $20 per member per month, starting from one member. A member who joins mid-period is charged $20 and gets a full monthly allowance.'",
+      "note": "Go Teams still has no plan_id in adopted.csv. Recorded only."
+    },
+    {
+      "topic": "Previously listed models unchanged",
+      "observation": "After stripping the catalog-wide created timestamps (1796783886 → 1796870284), no previously listed models API entry changed; no cost or go.monthly_usage difference. Step 5 stays monthly Go $60 / Plus $180 / Teams $65, three-part price $1 / $2.70 / cached $0.10.",
+      "note": "Recorded only."
+    },
+    {
+      "topic": "Landing page and changelog RSS",
+      "observation": "The Go landing page visible text is identical to the 2026-12-09 capture. The OpenCode console changelog RSS is byte-identical to the 2026-12-09 capture (5743 bytes).",
+      "note": "Recorded only."
+    }
+  ],
+  "notAdopted": {
+    "reason": "Research-only. No adopted.csv change. A free limited-time entry with go.monthly_usage null has no dollar allowance to adopt. Billing-term discounts do not change per-model monthly limits.",
+    "scriptsChangeRequired": false,
+    "adoptedValueWouldChange": false
+  },
+  "computationNote": "This file computes no monthlyYi, no blended per-MTok price, no derived allowance and no adopted value; all numbers are transcribed as published on the models API, the Go landing page and the official documentation.",
+  "relatedFiles": [
+    "opencode-go-subq-savant-free-round1-2026-12-06.json",
+    "opencode-go-hungerg-free-round1-2026-11-25.json",
+    "opencode-go-step5-limit-round1-2026-12-08.json",
+    "goat-muse-ember-1-1-subq-free-round2-2026-12-09.json"
+  ],
+  "confidence": "medium",
+  "confidenceNote": "Official OpenCode Go models API and documentation markdown export captured on 2026-12-10 and compared with the 2026-12-09 captures. Medium because the free entry is 'for a limited time' with no published end date, and because the landing page does not list it.",
+  "basis": "official"
+}

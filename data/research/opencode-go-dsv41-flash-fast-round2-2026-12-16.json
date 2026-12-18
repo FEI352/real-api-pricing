@@ -1,0 +1,184 @@
+{
+  "collectedAt": "2026-12-16",
+  "collectionMethod": "Manual capture around 10:32 Beijing time / 02:32Z on 2026-12-16 of the official OpenCode Go documentation (https://opencode.ai/docs/console/go), the documentation markdown export (https://opencode.ai/docs/console/go.md), the Go landing page (https://opencode.ai/console/go), the OpenCode console changelog RSS feed (https://opencode.ai/console/changelog/rss.xml) and the model catalog endpoint (https://opencode.ai/inference/go/v1/models). https://opencode.ai/docs/go redirects to /docs/console/go/ and https://opencode.ai/go redirects to /console/go. https://opencode.ai/v1/docs/v2/docs/console/go still returns 404. All surfaces were compared against the 2026-12-15 captures of the same URLs, and against the 2026-12-12 capture recorded in opencode-go-dsv41-flash-fast-round1-2026-12-12.json. Every price, limit and sentence is transcribed as published. Research-only — no adopted row generated, no adopted value changed, no script changed, no chart or site change.",
+  "sources": [
+    "https://opencode.ai/console/go",
+    "https://opencode.ai/docs/console/go",
+    "https://opencode.ai/docs/console/go.md",
+    "https://opencode.ai/inference/go/v1/models",
+    "https://opencode.ai/console/changelog/rss.xml"
+  ],
+  "scope": "OpenCode Go official catalog only. Two changes on 2026-12-16. (1) The models API catalog goes from 37 to 38 entries and now includes id 'deepseek-v4.1-flash-fast', name 'DeepSeek V4.1 Flash 1214 Fast', canonical_id 'deepseek/deepseek-v4.1-flash-1214', release_date / last_updated 2026-12-15, description 'December 14 update of DeepSeek V4.1 Flash with improved long-horizon agentic tasks, computer use, and project building'. Cost: input $0.30, output $1.20, cache read $0.006 per 1M tokens, with a multiplier of factor 2 during 01:00–04:00 and 06:00–10:00 UTC, Monday–Friday. go.monthly_usage: go 20, go-plus 80, go-teams 25; go.training false, go.zdr true, go.limited_regions false, go.featured false. Context 1,000,000, output limit 384,000. The Go and Go Plus monthly limits match the landing-page limits recorded on 2026-12-12 (Go $20 / Go Plus $80) for the limited-time 'DeepSeek V4.1 Flash Fast' row, which disappeared from the landing page and documentation on 2026-12-13. On 2026-12-16 the landing page and the documentation still do not list DeepSeek V4.1 Flash Fast, and the documentation still has no note or retention row for it. (2) The Go landing page model table now lists 'Muse Ember 1.1 Free' (data-model 'muse-ember-1.1-free') with badges 'New', 'Limited regions', 'Limited time' and '∞' for estimated requests and monthly limit on Go and Go Plus; the landing-page counters move from 'Go · Go Plus · 30 models' / 'View all 30 models' to 'Go · Go Plus · 31 models' / 'View all 31 models'. Muse Ember 1.1 Free has been in the models API and in the documentation since 2026-12-10 (recorded in opencode-go-muse-ember-1-1-free-round1-2026-12-10.json) but was not shown on the landing page until now; its models API entry (cost 0 / 0 / cache read 0, go.monthly_usage null, limited_regions true) is unchanged. Research-only — not adopted.",
+  "previousCapture": {
+    "capturedAt": "2026-12-15",
+    "file": "opencode-go-dsv41-flash-fast-round1-2026-12-12.json",
+    "note": "The immediately preceding official-page capture used for today's comparison is the 2026-12-15 snapshot. On that capture the models API had 37 entries and no deepseek-v4.1-flash-fast; the landing page had 30 model rows and did not list Muse Ember 1.1 Free.",
+    "baselineValues": {
+      "deepseekV41FlashFastInModelsApi": false,
+      "modelsApiCatalogCount": 37,
+      "museEmberFreeOnLandingPage": false,
+      "landingPageCounters": [
+        "View all 30 models",
+        "Go · Go Plus · 30 models"
+      ]
+    }
+  },
+  "adoptionStatus": "research-only; not adopted; adopted.csv has no opencode_go × deepseek-v4.1-flash-fast row and no row for Muse Ember 1.1 Free — adding one would require maintainer review. The adopted opencode_go × deepseek-v4.1-flash row (103.52 亿, data_date 2026-10-30, $100 per-model monthly limit) is unaffected.",
+  "observed": {
+    "modelsApiEntry": {
+      "id": "deepseek-v4.1-flash-fast",
+      "name": "DeepSeek V4.1 Flash 1214 Fast",
+      "canonicalId": "deepseek/deepseek-v4.1-flash-1214",
+      "ownedBy": "opencode",
+      "type": "chat",
+      "family": "deepseek-flash",
+      "openWeights": true,
+      "description": "December 14 update of DeepSeek V4.1 Flash with improved long-horizon agentic tasks, computer use, and project building",
+      "releaseDate": "2026-12-15",
+      "lastUpdated": "2026-12-15",
+      "created": 1797388321,
+      "createdNote": "Catalog-wide created timestamp shared by every entry in this capture; not a quota or price field.",
+      "modalities": {
+        "input": [
+          "text",
+          "image/jpeg",
+          "image/png",
+          "image/gif",
+          "image/webp"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 384000
+      },
+      "threePartPrice": {
+        "unit": "USD / MTok",
+        "inputPerMTokUsd": 0.3,
+        "outputPerMTokUsd": 1.2,
+        "cachedReadPerMTokUsd": 0.006,
+        "peakMultiplier": 2,
+        "peakWindows": "01:00–04:00 and 06:00–10:00 UTC, Monday–Friday",
+        "note": "Transcribed from the models API cost block and its multipliers entry."
+      },
+      "monthlyUsage": {
+        "go": 20,
+        "goPlus": 80,
+        "goTeams": 25
+      },
+      "goFlags": {
+        "training": false,
+        "zdr": true,
+        "limitedRegions": false,
+        "featured": false
+      },
+      "catalogCount": {
+        "before": 37,
+        "after": 38
+      },
+      "listedOn": {
+        "modelsApi": true,
+        "landingPage": false,
+        "documentation": false
+      },
+      "history": "On 2026-12-12 the landing page listed a limited-time 'DeepSeek V4.1 Flash Fast' row (data-model deepseek-v4.1-flash-fast, badges 'New' and 'Limited time') with estimated requests per 5 hours Go 4,330 / Go Plus 17,300 and monthly limits Go $20 / Go Plus $80; the documentation said 'This fast version is temporary and only available for a limited time.'; the models API did not list it, so no token price or Go Teams limit was published. On 2026-12-13 the landing-page row and the documentation note disappeared. On 2026-12-16 the models API lists the entry, while the landing page and documentation still do not.",
+      "relatedModel": {
+        "id": "deepseek-v4.1-flash",
+        "name": "DeepSeek V4.1 Flash 1214",
+        "canonicalId": "deepseek/deepseek-v4.1-flash-1214",
+        "cost": {
+          "inputPerMTokUsd": 0.15,
+          "outputPerMTokUsd": 0.6,
+          "cachedReadPerMTokUsd": 0.003,
+          "peakMultiplier": 2
+        },
+        "monthlyUsage": {
+          "go": 100,
+          "goPlus": 200,
+          "goTeams": 105
+        },
+        "landingPageRow": "Label 'DeepSeek V4.1 Flash 1017' → 'DeepSeek V4.1 Flash 1214' with badge 'New'; 5-hour estimates 43,300 / 86,700 and monthly limits $100 / $200 unchanged.",
+        "note": "Listed for context; limits unchanged."
+      }
+    },
+    "landingPageFreeEntry": {
+      "name": "Muse Ember 1.1 Free",
+      "landingRowModelId": "muse-ember-1.1-free",
+      "badges": [
+        "New",
+        "Limited regions",
+        "Limited time"
+      ],
+      "landingDisplay": {
+        "estimatedRequests": "∞",
+        "monthlyLimit": "∞",
+        "note": "Shown as '∞' for Go and Go Plus ('Go: ∞; Go Plus: ∞')."
+      },
+      "presentOnLandingPage": {
+        "before": false,
+        "after": true
+      },
+      "landingPageCounters": {
+        "before": [
+          "Go · Go Plus · 30 models",
+          "View all 30 models"
+        ],
+        "after": [
+          "Go · Go Plus · 31 models",
+          "View all 31 models"
+        ]
+      },
+      "modelsApiEntry": {
+        "unchanged": true,
+        "cost": "0 / 0 / cache read 0",
+        "monthlyUsage": null,
+        "limitedRegions": true,
+        "note": "Unchanged between 2026-12-15 and 2026-12-16."
+      },
+      "documentation": {
+        "unchanged": true,
+        "quote": "Muse Ember 1.1 Free: Free for a limited time. Availability is limited to regions permitted by Meta's Geographic Use Policy.",
+        "retentionRow": "Muse Ember 1.1 Free | 30 days"
+      },
+      "previouslyRecordedIn": "opencode-go-muse-ember-1-1-free-round1-2026-12-10.json"
+    }
+  },
+  "otherObservations": [
+    {
+      "topic": "Models API non-price field changes",
+      "observation": "go.zdr false → true for deepseek-v4.1-flash, glm-5.4, hy4 and hy4-flash. No cost or go.monthly_usage difference for any existing entry.",
+      "note": "Recorded only."
+    },
+    {
+      "topic": "Landing page labels",
+      "observation": "The landing-page row 'DeepSeek V4.1 Flash 1017' is relabelled 'DeepSeek V4.1 Flash 1214' with a 'New' badge; the 'New' badge is removed from 'Hy4 flash'; 'SubQ Savant 1.4 Free' now shows 'Limited regions · Limited time'. The SubQ Savant 1.4 Free row is still listed.",
+      "note": "Labels only; limits unchanged. Recorded only."
+    },
+    {
+      "topic": "Documentation sidebar",
+      "observation": "The documentation page sidebar adds links 'Responses WebSocket', 'Images' and 'Videos' under Inference. The documentation markdown export https://opencode.ai/docs/console/go.md is byte-identical to the 2026-12-15 capture.",
+      "note": "Not a price or limit change. Recorded only."
+    },
+    {
+      "topic": "Changelog RSS",
+      "observation": "The OpenCode console changelog RSS is byte-identical to the 2026-12-15 capture (5743 bytes).",
+      "note": "Recorded only."
+    }
+  ],
+  "notAdopted": {
+    "reason": "Research-only. No adopted.csv change. The Fast model is published only in the models API on 2026-12-16 and was described as temporary and limited-time on 2026-12-12; whether and how to adopt it is left to maintainer review. Muse Ember 1.1 Free is a free limited-time entry.",
+    "scriptsChangeRequired": "A new adopted row would need maintainer review; this file does not touch scripts.",
+    "adoptedValueWouldChange": false
+  },
+  "computationNote": "This file computes no monthlyYi, no blended per-MTok price, no derived allowance and no adopted value; all numbers are transcribed as published on the Go landing page, the official documentation and the models API.",
+  "relatedFiles": [
+    "opencode-go-dsv41-flash-fast-round1-2026-12-12.json",
+    "opencode-go-muse-ember-1-1-free-round1-2026-12-10.json",
+    "opencode-go-deepseek-v41-round7-2026-10-30.json"
+  ],
+  "confidence": "medium",
+  "confidenceNote": "Official OpenCode Go models API, landing page and documentation captured on 2026-12-16 and compared with the 2026-12-15 captures. The models API entry publishes token prices and Go / Go Plus / Go Teams monthly limits, and the Go and Go Plus limits match the 2026-12-12 landing-page limits. Medium because the landing page and documentation do not list the Fast model on 2026-12-16, it was described as temporary on 2026-12-12 and removed from those surfaces on 2026-12-13, and no end date is published.",
+  "basis": "official"
+}

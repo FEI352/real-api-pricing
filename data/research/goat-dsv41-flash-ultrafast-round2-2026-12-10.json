@@ -1,0 +1,247 @@
+{
+  "collectedAt": "2026-12-10",
+  "collectionMethod": "Manual capture around 10:38 Beijing time / 02:38Z on 2026-12-10 of the official Command Code GOAT plan page (https://commandcode.ai/docs/plans/goat), the pricing-limits resource page (https://commandcode.ai/docs/resources/pricing-limits), the public pricing page (https://commandcode.ai/pricing), plus /moat and docs/moat. https://commandcode.ai/plans/goat still resolves to /docs/plans/goat. Compared against the 2026-12-09 captures of the same URLs. Every price, credit amount, estimate and sentence is transcribed as published. Research-only — no adopted row generated, no adopted value changed, no script changed, no chart or site change.",
+  "sources": [
+    "https://commandcode.ai/docs/plans/goat",
+    "https://commandcode.ai/docs/resources/pricing-limits",
+    "https://commandcode.ai/pricing",
+    "https://commandcode.ai/docs/moat",
+    "https://commandcode.ai/moat"
+  ],
+  "scope": "Command Code GOAT official catalog only. One change to an existing paid model on 2026-12-10: 'DeepSeek V4.1 Flash Ultrafast' (slug deepseek-v4-1-flash-ultrafast, plan-page id deepseek/deepseek-v4.1-flash-ultrafast, pricing-limits id deepseek-v4.1-flash-ultrafast), vendor DeepSeek, category opensource, blurb 'Accelerated V4.1 Flash', launchedAt 2026-11-06, minPlanName GOAT. Its three-part price was halved from $2.40 input / $9.60 output / $0.048 cached read per 1M tokens to $1.20 / $4.80 / $0.024, with no cache-write price on either capture. At the same time its GOAT per-model monthly credits were halved from $20 to $10 (RSC budgetUsd 20 → 10, credits column '$20' → '$10'). pricing-limits planBudgetUsd / planAllowanceUsd moved go 6 / goat 20 / pro 30 → go 6 / goat 10 / pro 20. The plan-page official estimated-requests row for this model is unchanged at 641 / 1,600 / 3,210 (5 hours / week / month). The plan-page FAQ footnote on speed variants now names this model: on 2026-12-09 it read 'MiMo V2.6 Pro UltraSpeed is the one exception. Xiaomi bills that tier at ten times MiMo V2.6 Pro, so it carries $10 in credits.'; on 2026-12-10 it reads 'MiMo V2.6 Pro UltraSpeed and DeepSeek V4.1 Flash Ultrafast are the exceptions, at $10 in credits each. Xiaomi bills UltraSpeed at ten times MiMo V2.6 Pro, and Ultrafast costs several times V4.1 Flash.' No deal and no scheduled change is published for this model on either capture. Separately, the free stealth preview Tinsel Alpha was removed from the catalog (snapshot only, under otherObservations). Paid budgetUsd row count stays 72. Research-only — not adopted.",
+  "previousCapture": {
+    "capturedAt": "2026-12-09",
+    "file": "goat-dsv41-flash-ultrafast-round1-2026-11-07.json",
+    "note": "The immediately preceding official-page capture is the 2026-12-09 snapshot. On that capture DeepSeek V4.1 Flash Ultrafast was listed at $2.40 / $9.60 / $0.048 with GOAT per-model monthly credits $20, the same values recorded when the model was first added on 2026-11-07 in goat-dsv41-flash-ultrafast-round1-2026-11-07.json.",
+    "baselineValues": {
+      "deepseekV41FlashUltrafast": {
+        "threePartPrice": {
+          "inputPerMTokUsd": 2.4,
+          "outputPerMTokUsd": 9.6,
+          "cachedReadPerMTokUsd": 0.048,
+          "cacheWritePerMTokUsd": null
+        },
+        "rscBudgetUsd": 20,
+        "creditsColumnDisplay": "$20",
+        "pricingLimits": {
+          "planBudgetUsd": {
+            "go": 6,
+            "goat": 20,
+            "pro": 30
+          },
+          "planAllowanceUsd": {
+            "go": 6,
+            "goat": 20,
+            "pro": 30
+          }
+        },
+        "estimatedRequests": {
+          "per5Hours": 641,
+          "perWeek": 1600,
+          "perMonth": 3210
+        },
+        "rscExtraCostFields": {
+          "blendedCostPerMTok": 4.199999999999999,
+          "agentLoopInputPerMTok": 0.7536
+        }
+      },
+      "counters": {
+        "planPage": {
+          "goatPlanCount": 87,
+          "allPlansCount": 118,
+          "dealsCount": 8,
+          "freeCount": 7
+        },
+        "pricingLimits": {
+          "allCount": 120,
+          "dealsCount": 8,
+          "freeCount": 7
+        },
+        "moatDocs": {
+          "allCount": 118,
+          "freeCount": 7
+        },
+        "paidBudgetUsdRowCount": 72,
+        "moatLandingShowAllModels": 116
+      }
+    }
+  },
+  "adoptionStatus": "research-only; not adopted; the existing command_code_goat × deepseek-v4.1-flash-ultrafast adopted row (1.294 亿 monthly tokens, standard workload, data_date 2026-11-07) is based on the $20 per-model allowance (decision_note: 'min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价'). This file does not change that row. Updating it to reflect the $10 allowance and the halved three-part price requires scripts/build_adopted.py and is left to maintainer review.",
+  "observed": {
+    "paidModelChange": {
+      "name": "DeepSeek V4.1 Flash Ultrafast",
+      "slug": "deepseek-v4-1-flash-ultrafast",
+      "idVariants": {
+        "planPageId": "deepseek/deepseek-v4.1-flash-ultrafast",
+        "apiId": "deepseek/deepseek-v4.1-flash-ultrafast",
+        "pricingLimitsId": "deepseek-v4.1-flash-ultrafast"
+      },
+      "vendor": "DeepSeek",
+      "category": "opensource",
+      "blurb": "Accelerated V4.1 Flash",
+      "launchedAt": "2026-11-06",
+      "minPlanName": "GOAT",
+      "contextWindow": 1048576,
+      "reasoning": true,
+      "vision": true,
+      "deal": null,
+      "dealNote": "The plan-page RSC deal object for this model is unpublished ($undefined) on both captures.",
+      "scheduledChange": null,
+      "scheduledChangeNote": "The plan-page RSC scheduledChange object for this model is unpublished ($undefined) on both captures.",
+      "timeOfDay": null,
+      "timeOfDayNote": "The plan-page RSC timeOfDay object for this model is unpublished ($undefined) on both captures.",
+      "threePartPrice": {
+        "unit": "USD / MTok",
+        "before": {
+          "inputPerMTokUsd": 2.4,
+          "outputPerMTokUsd": 9.6,
+          "cachedReadPerMTokUsd": 0.048
+        },
+        "after": {
+          "inputPerMTokUsd": 1.2,
+          "outputPerMTokUsd": 4.8,
+          "cachedReadPerMTokUsd": 0.024
+        },
+        "cacheWritePerMTokUsd": null,
+        "cacheWriteNote": "cacheWriteCost is \"$undefined\" on both captures; the rendered cache-write column shows '—' / '-'.",
+        "changed": true
+      },
+      "rscExtraCostFields": {
+        "blendedCostPerMTok": {
+          "before": 4.199999999999999,
+          "after": 2.0999999999999996
+        },
+        "agentLoopInputPerMTok": {
+          "before": 0.7536,
+          "after": 0.3768
+        },
+        "note": "transcribed from the plan-page RSC payload as published; no blended price is derived here."
+      },
+      "monthlyCredits": {
+        "goatBudgetUsd": {
+          "before": 20,
+          "after": 10
+        },
+        "creditsColumnDisplay": {
+          "before": "$20",
+          "after": "$10"
+        },
+        "rscCreditsField": {
+          "before": "$$20",
+          "after": "$$10"
+        }
+      },
+      "pricingLimitsPlanBudgetUsd": {
+        "before": {
+          "go": 6,
+          "goat": 20,
+          "pro": 30
+        },
+        "after": {
+          "go": 6,
+          "goat": 10,
+          "pro": 20
+        }
+      },
+      "pricingLimitsPlanAllowanceUsd": {
+        "before": {
+          "go": 6,
+          "goat": 20,
+          "pro": 30
+        },
+        "after": {
+          "go": 6,
+          "goat": 10,
+          "pro": 20
+        }
+      },
+      "availability": {
+        "individual-go": false,
+        "individual-goat": true,
+        "individual-pro": true,
+        "note": "Unchanged on both captures."
+      },
+      "pageRequestShape": {
+        "inputTokens": 800,
+        "outputTokens": 200,
+        "cacheReadTokens": 50000,
+        "note": "Unchanged on both captures."
+      },
+      "pageRequestEstimate": {
+        "per5Hours": 641,
+        "perWeek": 1600,
+        "perMonth": 3210,
+        "changed": false,
+        "note": "Official estimated-requests table on the GOAT plan page, transcribed as published. The row is the same on 2026-12-09 and 2026-12-10 even though both the three-part price and the credits were halved. This file does not recompute the estimates and does not use them to derive an adopted allowance."
+      },
+      "renderedRows": {
+        "planPageModelsTable": {
+          "before": "DeepSeek V4.1 Flash Ultrafast | 1M | — | $2.40 | $9.60 | $0.048 | —",
+          "after": "DeepSeek V4.1 Flash Ultrafast | 1M | — | $1.20 | $4.80 | $0.024 | —"
+        },
+        "planPageMonthlyCreditsTable": {
+          "before": "DeepSeek V4.1 Flash Ultrafast | $2.40 | $9.60 | $0.048 | - | $20",
+          "after": "DeepSeek V4.1 Flash Ultrafast | $1.20 | $4.80 | $0.024 | - | $10"
+        },
+        "pricingLimitsModelsTable": {
+          "before": "DeepSeek V4.1 Flash Ultrafast | 1M | $2.40 | $9.60 | $0.048 | —",
+          "after": "DeepSeek V4.1 Flash Ultrafast | 1M | $1.20 | $4.80 | $0.024 | —"
+        }
+      },
+      "speedVariantsFootnote": {
+        "before": "Speed variants are separate models with their own credits: GLM-5.2 Fast and Kimi K2.7 Code HighSpeed carry the standard 2x credits ($20 on the $10 GOAT plan), not their base model's boosted allowance. MiMo V2.6 Pro UltraSpeed is the one exception. Xiaomi bills that tier at ten times MiMo V2.6 Pro, so it carries $10 in credits.",
+        "after": "Speed variants are separate models with their own credits: GLM-5.2 Fast and Kimi K2.7 Code HighSpeed carry the standard 2x credits ($20 on the $10 GOAT plan), not their base model's boosted allowance. MiMo V2.6 Pro UltraSpeed and DeepSeek V4.1 Flash Ultrafast are the exceptions, at $10 in credits each. Xiaomi bills UltraSpeed at ten times MiMo V2.6 Pro, and Ultrafast costs several times V4.1 Flash.",
+        "source": "GOAT plan page FAQ section, below the New models credits table"
+      },
+      "newModelsSentenceUnchanged": "New models start at 2x credits i.e. $20 credits on the $10/mo GOAT plan until we negotiate better deals. That's still 2x your money at public API prices, and the allowance updates automatically the moment a deal starts - no codes, no toggles. Qwen 4 Max , Tencent Hy4 Flash , Inkling 2 Mini , GLM-5.4 and SubQ Savant 1.4 start at $15.",
+      "newModelsSentenceNote": "Same on both captures.",
+      "relatedSpeedVariant": "MiMo V2.6 Pro UltraSpeed stays budgetUsd 10, $4.35 / $8.70 / $0.036 on both captures."
+    }
+  },
+  "notAdopted": {
+    "reason": "Research-only. No adopted.csv change. The existing command_code_goat × deepseek-v4.1-flash-ultrafast adopted row stays at 1.294 亿. No token allowance is computed here from the $10 credits or from the halved three-part price.",
+    "scriptsChangeRequired": false,
+    "adoptedValueWouldChange": "Likely, once the maintainer promotes the new $10 allowance and halved prices; not changed by this file."
+  },
+  "otherObservations": [
+    {
+      "topic": "Free stealth preview Tinsel Alpha removed from the catalog, snapshot only",
+      "observation": "Tinsel Alpha (slug tinsel-alpha-free, id stealth/tinsel-alpha:free, pricing-limits id tinsel-alpha:free) is no longer listed. On 2026-12-09 its deal card said 'Tinsel Alpha is a free stealth preview.' with term 'while the stealth preview lasts', 100% off, no daily request limit, and it would not run in a CMD_ZDR=1 session. On 2026-12-10 the plan-page RSC payload no longer has stealth/tinsel-alpha:free, the pricing-limits payload no longer has tinsel-alpha:free or the deal card, and /pricing no longer lists 'Free on Tinsel Alpha'.",
+      "note": "Free stealth previews have been snapshot-only, and removal of delisted rows is left to upstream. No adopted row exists for Tinsel Alpha."
+    },
+    {
+      "topic": "Counters",
+      "observation": "docs/plans/goat GOAT plan 87 → 86, All plans 118 → 117, Deals 8 → 7, Free 7 → 6. pricing-limits All 120 → 119, Deals 8 → 7, Free 7 → 6. docs/moat All 118 → 117, Free 7 → 6. /moat landing '[show all 116 models]' → '[show all 115 models]'. Paid budgetUsd rows stay 72 (no paid row added or removed).",
+      "note": "The -1 in each counter matches the removal of Tinsel Alpha. Recorded only."
+    },
+    {
+      "topic": "Command Code $1 Go plan rolling limits on pricing-limits",
+      "observation": "On the pricing-limits page the Individual plans table shows the $1 Go plan credits/mo as '$10' on 2026-12-09 and 'Up to $10' on 2026-12-10. In the Usage limits table the $1 Go plan shows monthly credits '$10 of usage' → 'Up to $10 of usage', 5-hour limit '$2' → '$3', weekly limit '$5' → '$6'. On 2026-12-09 the same page's FAQ 'I'm on Go today - what changes and when?' already said 'The rolling windows stay at $3 of usage in any 5 hours and $6 in any 7 days'; that FAQ entry is no longer on the page on 2026-12-10. The GOAT row in the same table is unchanged: 'Up to $100 of usage', 5-hour 'Up to $20', weekly 'Up to $50'.",
+      "note": "This concerns the separate $1 Command Code Go plan, which has no plan_id in adopted.csv. Recorded only."
+    },
+    {
+      "topic": "Muse Ember 1.1 intelligence score displayed",
+      "observation": "In the plan-page models table the Intelligence column for Muse Ember 1.1 shows '—' on 2026-12-09 and '40.8' on 2026-12-10. Its prices ($0.07 / $0.35 / $0.002) and credits ($20) are unchanged.",
+      "note": "Score display only, not a price or quota change."
+    },
+    {
+      "topic": "MOAT image models",
+      "observation": "docs/moat adds an 'Image models' section listing GPT Image 2.6 Flare and GPT Image 2.6 Sunburst ($5.00 / $30.00 per 1M tokens input / output), Grok Imagine Image 2.0 ($0.04 to $0.08 per image) and MiniMax H3 Image ($2.30 / $3.80 per 1M tokens), stating 'Image models are for MOAT members only' and 'No plan allowance covers them, so they draw credits even on GOAT, Pro or Max.'",
+      "note": "MOAT membership still has no repository channel. Recorded only."
+    },
+    {
+      "topic": "Other paid rows and shared pool unchanged",
+      "observation": "Apart from DeepSeek V4.1 Flash Ultrafast, no paid GOAT row changed rates or budgetUsd between the 2026-12-09 and 2026-12-10 captures. The MiniMax M3 object only changed an internal RSC pointer index (rows:26 → rows:25) because Tinsel Alpha was removed. Shared-pool wording still includes 'up to $100'.",
+      "note": "Script constant for the GOAT shared pool is left to upstream."
+    }
+  ],
+  "computationNote": "This file computes no monthlyYi, no blended per-MTok price, no per-model token allowance and no adopted value. All numbers are transcribed as published. Official request estimates are recorded as published and are not used to derive an adopted allowance.",
+  "relatedFiles": [
+    "goat-dsv41-flash-ultrafast-round1-2026-11-07.json",
+    "goat-muse-ember-1-1-subq-free-round2-2026-12-09.json",
+    "goat-glm53-boost-round1-2026-11-13.json"
+  ],
+  "confidence": "medium",
+  "confidenceNote": "Official Command Code GOAT plan page, pricing-limits page, /pricing and docs/moat captured on 2026-12-10 and compared with the 2026-12-09 captures. The halved price and halved credits are consistent across the plan page, pricing-limits and docs/moat, and the speed-variants footnote now names this model. Medium because no deal card, term or effective date is published for the change.",
+  "basis": "official"
+}

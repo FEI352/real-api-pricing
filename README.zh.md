@@ -6,7 +6,7 @@
 
 AI 编程订阅卖的是月费，不是每 token 单价。本项目把每个套餐折算成真实的每百万 token 美元单价——**订阅月费 ÷ 每月实际可用 token**——再与三个独立能力榜单对照。
 
-快照 <!-- stat:snapshot -->2026-12-19<!-- /stat --> · <!-- stat:points_total -->500<!-- /stat --> 个「套餐 × 模型」点 · 3 个榜单。
+快照 <!-- stat:snapshot -->2026-12-19<!-- /stat --> · <!-- stat:points_total -->502<!-- /stat --> 个「套餐 × 模型」点 · 3 个榜单。
 
 ![真实单价 × Singularity Index 帕累托前沿](charts/zh/pareto/帕累托_奇点指数榜.svg)
 
@@ -14,12 +14,12 @@ AI 编程订阅卖的是月费，不是每 token 单价。本项目把每个套�
 
 | 指标 | 数值 |
 |---|---:|
-| 全部「套餐 × 模型」点 | <!-- stat:points_total -->500<!-- /stat --> |
-| 有月额度的订阅点 | <!-- stat:points_allowance -->464<!-- /stat --> |
+| 全部「套餐 × 模型」点 | <!-- stat:points_total -->502<!-- /stat --> |
+| 有月额度的订阅点 | <!-- stat:points_allowance -->466<!-- /stat --> |
 | 永久不计额度（≈$0） | <!-- stat:points_unmetered -->1<!-- /stat --> |
 | 按量 API（标价） | <!-- stat:points_metered -->35<!-- /stat --> |
 | 存档评测配置 | <!-- stat:configs_total -->225<!-- /stat --> |
-| 套餐 ↔ 配置显式映射 | <!-- stat:refs_total -->1386<!-- /stat --> |
+| 套餐 ↔ 配置显式映射 | <!-- stat:refs_total -->1390<!-- /stat --> |
 | 在用榜单 | 3 |
 
 - **真实单价，不是标价。** 这是饱和使用下的价格下限；输入、输出、缓存读写全部计入。
@@ -107,7 +107,7 @@ CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o bin/realplan ./cmd/realplan
 
 ### 真实单价
 
-全部 <!-- stat:points_priced -->499<!-- /stat --> 个有价格的订阅和 API 点，放在同一把 $/MTok 尺子上。
+全部 <!-- stat:points_priced -->501<!-- /stat --> 个有价格的订阅和 API 点，放在同一把 $/MTok 尺子上。
 
 [SVG](charts/zh/overview/单价总览.svg) · [PNG](charts/zh/overview/单价总览.png) · [数据表](charts/zh/overview/单价总览表.txt) · [English SVG](charts/en/overview/real-price-overview.svg) · [English PNG](charts/en/overview/real-price-overview.png) · [English table](charts/en/overview/real-price-overview-table.txt)
 
@@ -115,7 +115,7 @@ CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o bin/realplan ./cmd/realplan
 
 ### 月额度
 
-<!-- stat:points_allowance -->464<!-- /stat --> 个有月额度的订阅点，按美元月费分三档，各档单独排序。不分档与混合比例的全量图见[图表目录](charts/README.md)。
+<!-- stat:points_allowance -->466<!-- /stat --> 个有月额度的订阅点，按美元月费分三档，各档单独排序。不分档与混合比例的全量图见[图表目录](charts/README.md)。
 
 **$0–30** · [SVG](charts/zh/overview/额度总览_月费0-30美元.svg) · [PNG](charts/zh/overview/额度总览_月费0-30美元.png) · [数据表](charts/zh/overview/额度总览表_月费0-30美元.txt) · [English SVG](charts/en/overview/monthly-allowance-overview-fee-0-30-usd.svg) · [English PNG](charts/en/overview/monthly-allowance-overview-fee-0-30-usd.png) · [English table](charts/en/overview/monthly-allowance-overview-fee-0-30-usd-table.txt)
 
@@ -133,22 +133,22 @@ CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o bin/realplan ./cmd/realplan
 
 | 点 | 数量 |
 |---|---:|
-| 全部「套餐 × 模型」点 | <!-- stat:points_total -->500<!-- /stat --> |
-| 有月额度的订阅 | <!-- stat:points_allowance -->464<!-- /stat --> |
+| 全部「套餐 × 模型」点 | <!-- stat:points_total -->502<!-- /stat --> |
+| 有月额度的订阅 | <!-- stat:points_allowance -->466<!-- /stat --> |
 | 永久不计额度（≈$0） | <!-- stat:points_unmetered -->1<!-- /stat --> |
 | 按量 API（标价） | <!-- stat:points_metered -->35<!-- /stat --> |
 
 | 榜单 | 有分点 |
 |---|---:|
-| Singularity Index | <!-- stat:scored_singularity_index -->453<!-- /stat --> |
-| AA 智力榜 | <!-- stat:scored_aa_intelligence_index -->215<!-- /stat --> |
+| Singularity Index | <!-- stat:scored_singularity_index -->455<!-- /stat --> |
+| AA 智力榜 | <!-- stat:scored_aa_intelligence_index -->217<!-- /stat --> |
 | Agent Arena | <!-- stat:scored_arena_agent_mode -->308<!-- /stat --> |
 
-点数最多的几个套餐家族：Command Code GOAT <!-- stat:plans_command_code_goat -->67<!-- /stat --> 个、MiMo Token Plan <!-- stat:plans_mimo_token -->32<!-- /stat --> 个、OpenCode Go <!-- stat:plans_opencode_go -->30<!-- /stat --> 个、Droid Max <!-- stat:plans_droid_max -->28<!-- /stat --> 个、Ollama <!-- stat:plans_ollama -->22<!-- /stat --> 个、Step Plan <!-- stat:plans_step_plan -->20<!-- /stat --> 个。
+点数最多的几个套餐家族：Command Code GOAT <!-- stat:plans_command_code_goat -->69<!-- /stat --> 个、MiMo Token Plan <!-- stat:plans_mimo_token -->32<!-- /stat --> 个、OpenCode Go <!-- stat:plans_opencode_go -->30<!-- /stat --> 个、Droid Max <!-- stat:plans_droid_max -->28<!-- /stat --> 个、Ollama <!-- stat:plans_ollama -->22<!-- /stat --> 个、Step Plan <!-- stat:plans_step_plan -->20<!-- /stat --> 个。
 
 **下载：** [采用值 CSV](data/adopted.csv) · [计算结果 CSV](derived/points.csv) / [JSON](derived/points.json) · [数据说明](data/README.md) · [分日期原始证据](data/research/) · [口径文件](data/conventions.json) · [Singularity Index 原始快照](data/research/singularity-index-2026-12-18.json) · [模型映射](config/singularity-slug-map.json)
 
-**全部评测配置**（不只每个模型的最高分）：[评测配置存档](derived/benchmark-configurations.json)（[CSV](derived/benchmark-configurations.csv)）完整保留 <!-- stat:configs_total -->225<!-- /stat --> 条记录，含原始标签、harness、effort、分数区间和任务成本。[套餐与配置的映射](derived/benchmark-points.json)（[CSV](derived/benchmark-points.csv)）有 <!-- stat:refs_total -->1386<!-- /stat --> 条明确对应。不知道的 harness、effort 和区间一律留空，不猜。
+**全部评测配置**（不只每个模型的最高分）：[评测配置存档](derived/benchmark-configurations.json)（[CSV](derived/benchmark-configurations.csv)）完整保留 <!-- stat:configs_total -->225<!-- /stat --> 条记录，含原始标签、harness、effort、分数区间和任务成本。[套餐与配置的映射](derived/benchmark-points.json)（[CSV](derived/benchmark-points.csv)）有 <!-- stat:refs_total -->1390<!-- /stat --> 条明确对应。不知道的 harness、effort 和区间一律留空，不猜。
 
 ## 已知局限
 

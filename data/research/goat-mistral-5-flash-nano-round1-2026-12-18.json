@@ -1,0 +1,241 @@
+{
+  "collectedAt": "2026-12-18",
+  "collectionMethod": "Manual capture around 10:34 Beijing time / 02:34Z on 2026-12-18 of the official Command Code GOAT plan page (https://commandcode.ai/docs/plans/goat), the pricing-limits resource page (https://commandcode.ai/docs/resources/pricing-limits), the public pricing page (https://commandcode.ai/pricing), plus /moat, docs/moat and the model pages https://commandcode.ai/models/mistral-5-flash and https://commandcode.ai/models/mistral-5-nano. https://commandcode.ai/plans/goat still resolves to /docs/plans/goat. Compared against the 2026-12-17 captures of the same URLs. Every price, credit amount, estimate, limit, term and sentence is transcribed as published. Research-only — no adopted row generated, no adopted value changed, no script changed, no chart or site change.",
+  "sources": [
+    "https://commandcode.ai/docs/plans/goat",
+    "https://commandcode.ai/docs/resources/pricing-limits",
+    "https://commandcode.ai/pricing",
+    "https://commandcode.ai/docs/moat",
+    "https://commandcode.ai/moat",
+    "https://commandcode.ai/models/mistral-5-flash",
+    "https://commandcode.ai/models/mistral-5-nano"
+  ],
+  "scope": "Command Code GOAT paid catalog additions on 2026-12-18: Mistral 5 Flash and Mistral 5 Nano (each $15 monthly GOAT credits; pricing-limits go $6 / goat $15 / pro $25). All 71 previously existing paid budgetUsd rows are unchanged.",
+  "previousCapture": "2026-12-17 (data/research/goat-glm53-kimi-k31-pro-credits-round1-2026-12-17.json)",
+  "adoptionStatus": "research-only — no adopted.csv row added or changed; left to upstream pipeline and maintainer review.",
+  "observed": {
+    "newPaidModels": [
+      {
+        "name": "Mistral 5 Flash",
+        "slug": "mistral-5-flash",
+        "idVariants": {
+          "planPageId": "mistral/mistral-5-flash",
+          "apiId": "mistral/mistral-5-flash",
+          "pricingLimitsId": "mistral-5-flash"
+        },
+        "vendor": "Mistral AI",
+        "category": "opensource",
+        "blurb": "open-weight reasoning model for coding & agents",
+        "launchedAt": "2026-12-17",
+        "releaseDate": "2026-12-17",
+        "minPlanName": "Go",
+        "contextWindow": 1048576,
+        "contextWindowNote": "1M tokens; the model page displays \"1.05M tokens\".",
+        "caps": {
+          "reasoning": true,
+          "text": true,
+          "vision": true
+        },
+        "intelligenceIndex": null,
+        "intelligenceIndexNote": "The model page shows Intelligence as \"not yet scored\" for this newly launched model.",
+        "deal": null,
+        "dealNote": "The plan-page RSC deal object for this row is unpublished ($undefined).",
+        "scheduledChange": null,
+        "scheduledChangeNote": "The plan-page RSC scheduledChange object for this model is unpublished ($undefined).",
+        "timeOfDay": null,
+        "timeOfDayNote": "The plan-page RSC timeOfDay object for this model is unpublished ($undefined).",
+        "threePartPrice": {
+          "unit": "USD / MTok",
+          "input": 0.21,
+          "output": 0.6,
+          "cachedRead": 0.025,
+          "cacheWritePerMTokUsd": null,
+          "cacheWriteNote": "cacheWriteCost is \"$undefined\"; the rendered cache-write column shows '—' / '-'."
+        },
+        "rscExtraCostFields": {
+          "blendedCostPerMTok": 0.3075,
+          "agentLoopInputPerMTok": 0.0805,
+          "note": "Transcribed from the plan-page RSC payload as published; no blended price is derived here."
+        },
+        "monthlyCredits": {
+          "goatBudgetUsd": 15,
+          "creditsColumnDisplay": "$15",
+          "planPageProse": "GLM-5.4, SubQ Savant 1.4, Mistral 5 Flash and Mistral 5 Nano start at $15."
+        },
+        "pricingLimitsPlanBudgetUsd": {
+          "go": 6,
+          "goat": 15,
+          "pro": 25
+        },
+        "pricingLimitsPlanAllowanceUsd": {
+          "go": 6,
+          "goat": 15,
+          "pro": 25
+        },
+        "estimatedRequests": {
+          "per5Hours": 1950,
+          "perWeek": 4880,
+          "perMonth": 9750
+        },
+        "pageRequestShape": {
+          "inputTokens": 800,
+          "outputTokens": 200,
+          "cacheReadTokens": 50000
+        },
+        "listedOn": {
+          "planPage": true,
+          "pricingLimits": true,
+          "pricing": null,
+          "moatLanding": true,
+          "moatDocs": null
+        },
+        "listedOnNote": "The GOAT plan page and pricing-limits list the new paid row; the /moat landing ticker adds MIST5FL 50% off. Whether the row appears in the /pricing and docs/moat model lists is not stated in this capture.",
+        "modelPage": {
+          "url": "https://commandcode.ai/models/mistral-5-flash",
+          "released": "December 17, 2026",
+          "contextWindowDisplay": "1.05M tokens",
+          "intelligence": null,
+          "intelligenceNote": "Shown as \"not yet scored\" on the model page.",
+          "terminalBench": null,
+          "terminalBenchNote": "Shown as \"not yet scored\" on the model page.",
+          "cacheReadDisplay": "$0.03 /M",
+          "cacheReadDisplayNote": "The model page rounds the cache-read display to \"$0.03 /M\".",
+          "apiIdShown": "mistral / mistral-5-flash",
+          "cliCommand": "cmd --model mistral/mistral-5-flash"
+        }
+      },
+      {
+        "name": "Mistral 5 Nano",
+        "slug": "mistral-5-nano",
+        "idVariants": {
+          "planPageId": "mistral/mistral-5-nano",
+          "apiId": "mistral/mistral-5-nano",
+          "pricingLimitsId": "mistral-5-nano"
+        },
+        "vendor": "Mistral AI",
+        "category": "opensource",
+        "blurb": "fastest, lowest-cost Mistral 5 reasoning model",
+        "launchedAt": "2026-12-17",
+        "releaseDate": "2026-12-17",
+        "minPlanName": "Go",
+        "contextWindow": 1048576,
+        "contextWindowNote": "1M tokens; the model page displays \"1.05M tokens\".",
+        "caps": {
+          "reasoning": true,
+          "text": true,
+          "vision": true
+        },
+        "intelligenceIndex": null,
+        "intelligenceIndexNote": "The model page shows Intelligence as \"not yet scored\" for this newly launched model.",
+        "deal": null,
+        "dealNote": "The plan-page RSC deal object for this row is unpublished ($undefined).",
+        "scheduledChange": null,
+        "scheduledChangeNote": "The plan-page RSC scheduledChange object for this model is unpublished ($undefined).",
+        "timeOfDay": null,
+        "timeOfDayNote": "The plan-page RSC timeOfDay object for this model is unpublished ($undefined).",
+        "threePartPrice": {
+          "unit": "USD / MTok",
+          "input": 0.105,
+          "output": 0.3,
+          "cachedRead": 0.0125,
+          "cacheWritePerMTokUsd": null,
+          "cacheWriteNote": "cacheWriteCost is \"$undefined\"; the rendered cache-write column shows '—' / '-'."
+        },
+        "rscExtraCostFields": {
+          "blendedCostPerMTok": 0.15375,
+          "agentLoopInputPerMTok": 0.04025,
+          "note": "Transcribed from the plan-page RSC payload as published; no blended price is derived here."
+        },
+        "monthlyCredits": {
+          "goatBudgetUsd": 15,
+          "creditsColumnDisplay": "$15",
+          "planPageProse": "GLM-5.4, SubQ Savant 1.4, Mistral 5 Flash and Mistral 5 Nano start at $15."
+        },
+        "pricingLimitsPlanBudgetUsd": {
+          "go": 6,
+          "goat": 15,
+          "pro": 25
+        },
+        "pricingLimitsPlanAllowanceUsd": {
+          "go": 6,
+          "goat": 15,
+          "pro": 25
+        },
+        "estimatedRequests": {
+          "per5Hours": 3900,
+          "perWeek": 9750,
+          "perMonth": 19500
+        },
+        "pageRequestShape": {
+          "inputTokens": 800,
+          "outputTokens": 200,
+          "cacheReadTokens": 50000
+        },
+        "listedOn": {
+          "planPage": true,
+          "pricingLimits": true,
+          "pricing": null,
+          "moatLanding": true,
+          "moatDocs": null
+        },
+        "listedOnNote": "The GOAT plan page and pricing-limits list the new paid row; the /moat landing ticker adds MIST5NAN 50% off. Whether the row appears in the /pricing and docs/moat model lists is not stated in this capture.",
+        "modelPage": {
+          "url": "https://commandcode.ai/models/mistral-5-nano",
+          "released": "December 17, 2026",
+          "contextWindowDisplay": "1.05M tokens",
+          "intelligence": null,
+          "intelligenceNote": "Shown as \"not yet scored\" on the model page.",
+          "terminalBench": null,
+          "terminalBenchNote": "Shown as \"not yet scored\" on the model page.",
+          "inputDisplay": "$0.10 /M",
+          "cacheReadDisplay": "$0.01 /M",
+          "displayNote": "The model page rounds the input display to \"$0.10 /M\" and the cache-read display to \"$0.01 /M\".",
+          "apiIdShown": "mistral / mistral-5-nano",
+          "cliCommand": "cmd --model mistral/mistral-5-nano"
+        }
+      }
+    ]
+  },
+  "notAdopted": {
+    "reason": "Neither Mistral 5 Flash nor Mistral 5 Nano is added to data/adopted.csv (both are newly launched models with \"not yet scored\" Intelligence / Terminal-Bench on the model pages, and research-only PRs do not modify adopted.csv).",
+    "note": "Delisting of free SubQ Savant 1.4 Free (subq-savant-1.4:free) after its \"until 00:00 PST on December 17\" promo ended is recorded in otherObservations only; delistings are left to upstream.",
+    "scriptsChangeRequired": "A new adopted row would need maintainer review; this file does not touch scripts.",
+    "adoptedValueWouldChange": false
+  },
+  "otherObservations": [
+    {
+      "topic": "Paid row count and plan counters",
+      "observation": "Paid budgetUsd rows on /docs/plans/goat increased 71 → 73 (all 71 existing paid rows unchanged, including GLM-5.3 at $60 and Kimi K3.1 Pro at $60). Plan table counters: GOAT plan 84 → 85, All plans 116 → 117, Deals 6 → 5, Free 5 → 4. pricing-limits object count 142 → 143 (+2 Mistral 5 Flash/Nano, -1 subq-savant-1.4:free).",
+      "note": "Recorded only."
+    },
+    {
+      "topic": "Free SKU SubQ Savant 1.4 Free delisted",
+      "observation": "Limited-time free SubQ Savant 1.4 Free (subq-savant-1.4:free, term \"until 00:00 PST on December 17\") was removed from the plan page, pricing-limits, /pricing and docs/moat; paid SubQ Savant 1.4 ($15 GOAT) remains.",
+      "note": "Delisting left to upstream and recorded only."
+    },
+    {
+      "topic": "/pricing copy",
+      "observation": "/pricing copy streamlined: Go ($1) card adds \"Only this $1 plan may include ads\"; API access wording on Go updated from \"API requests use extra usage\" to \"only with Moat\" / \"the API comes with Moat\".",
+      "note": "Wording only; recorded only."
+    },
+    {
+      "topic": "MOAT membership display",
+      "observation": "MOAT membership (untracked PAYG discount channel, not GOAT quota): landing ticker adds MIST5FL 50% off and MIST5NAN 50% off (113 → 114 models; model pages note \"members pay 50% under list until Dec 31, 00:00 UTC, then list\"); docs/moat adds Session ID prompt-cache section (115 → 116).",
+      "note": "Not a GOAT quota change. Recorded only."
+    },
+    {
+      "topic": "Free SKU Crux Alpha",
+      "observation": "Free stealth Crux Alpha unchanged (\"until 00:00 UTC on December 22\").",
+      "note": "Recorded only."
+    }
+  ],
+  "computationNote": "This file computes no monthlyYi, no blended per-MTok price, no per-model token allowance and no adopted value. All numbers are transcribed as published. Official request estimates are recorded as published and are not used to derive an adopted allowance.",
+  "relatedFiles": [
+    "data/research/goat-glm53-kimi-k31-pro-credits-round1-2026-12-17.json",
+    "data/research/goat-dsv41-flash-1214-kimi-k31-pro-credits-round1-2026-12-16.json",
+    "data/research/goat-subq-savant-free-round1-2026-12-07.json"
+  ],
+  "confidence": "high",
+  "confidenceNote": "Directly transcribed from official Command Code pages (docs/plans/goat, docs/resources/pricing-limits, and the two model pages) captured on 2026-12-18; both entries are standard non-deal $15 GOAT allowances consistent across plan RSC data, pricing-limits JSON, and visible tables.",
+  "basis": "official pages"
+}

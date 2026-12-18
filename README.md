@@ -6,7 +6,7 @@
 
 AI coding plans sell a monthly subscription, not a per-token price. This project converts every plan into a real USD-per-million-token price — **monthly fee ÷ usable monthly tokens** — and plots it against three independent capability boards.
 
-Snapshot <!-- stat:snapshot -->2026-12-19<!-- /stat --> · <!-- stat:points_total -->500<!-- /stat --> plan × model points · 3 leaderboards.
+Snapshot <!-- stat:snapshot -->2026-12-19<!-- /stat --> · <!-- stat:points_total -->502<!-- /stat --> plan × model points · 3 leaderboards.
 
 ![Real price vs. Singularity Index Pareto frontier](charts/en/pareto/pareto-singularity-index.svg)
 
@@ -14,12 +14,12 @@ Snapshot <!-- stat:snapshot -->2026-12-19<!-- /stat --> · <!-- stat:points_tota
 
 | Metric | Value |
 |---|---:|
-| Plan × model points | <!-- stat:points_total -->500<!-- /stat --> |
-| Subscriptions with a monthly allowance | <!-- stat:points_allowance -->464<!-- /stat --> |
+| Plan × model points | <!-- stat:points_total -->502<!-- /stat --> |
+| Subscriptions with a monthly allowance | <!-- stat:points_allowance -->466<!-- /stat --> |
 | Permanent unmetered (≈$0) | <!-- stat:points_unmetered -->1<!-- /stat --> |
 | Metered APIs at list price | <!-- stat:points_metered -->35<!-- /stat --> |
 | Archived benchmark configurations | <!-- stat:configs_total -->225<!-- /stat --> |
-| Explicit plan ↔ configuration mappings | <!-- stat:refs_total -->1386<!-- /stat --> |
+| Explicit plan ↔ configuration mappings | <!-- stat:refs_total -->1390<!-- /stat --> |
 | Active leaderboards | 3 |
 
 - **Real price, not sticker price.** A price floor at saturated use; every token — input, output, cache reads and writes — counts.
@@ -107,7 +107,7 @@ Three active boards, each with its own snapshot, metric and source — never mer
 
 ### Real price
 
-All <!-- stat:points_priced -->499<!-- /stat --> priced subscription and API points on one $/MTok scale.
+All <!-- stat:points_priced -->501<!-- /stat --> priced subscription and API points on one $/MTok scale.
 
 [SVG](charts/en/overview/real-price-overview.svg) · [PNG](charts/en/overview/real-price-overview.png) · [Table](charts/en/overview/real-price-overview-table.txt) · [中文 SVG](charts/zh/overview/单价总览.svg) · [中文 PNG](charts/zh/overview/单价总览.png) · [中文表](charts/zh/overview/单价总览表.txt)
 
@@ -115,7 +115,7 @@ All <!-- stat:points_priced -->499<!-- /stat --> priced subscription and API poi
 
 ### Monthly allowance
 
-The <!-- stat:points_allowance -->464<!-- /stat --> subscription points with a monthly allowance, split into three bands by monthly fee in USD. Each band is ranked on its own. The undivided and hybrid-scale charts are in the [chart index](charts/README.md).
+The <!-- stat:points_allowance -->466<!-- /stat --> subscription points with a monthly allowance, split into three bands by monthly fee in USD. Each band is ranked on its own. The undivided and hybrid-scale charts are in the [chart index](charts/README.md).
 
 **$0–30** · [SVG](charts/en/overview/monthly-allowance-overview-fee-0-30-usd.svg) · [PNG](charts/en/overview/monthly-allowance-overview-fee-0-30-usd.png) · [Table](charts/en/overview/monthly-allowance-overview-fee-0-30-usd-table.txt) · [中文 SVG](charts/zh/overview/额度总览_月费0-30美元.svg) · [中文 PNG](charts/zh/overview/额度总览_月费0-30美元.png) · [中文表](charts/zh/overview/额度总览表_月费0-30美元.txt)
 
@@ -133,22 +133,22 @@ Chinese charts count tokens in 亿 (100 million): 77.37 亿 = 7.737 billion.
 
 | Points | Count |
 |---|---:|
-| All plan × model points | <!-- stat:points_total -->500<!-- /stat --> |
-| Subscriptions with a monthly allowance | <!-- stat:points_allowance -->464<!-- /stat --> |
+| All plan × model points | <!-- stat:points_total -->502<!-- /stat --> |
+| Subscriptions with a monthly allowance | <!-- stat:points_allowance -->466<!-- /stat --> |
 | Permanent unmetered (≈$0) | <!-- stat:points_unmetered -->1<!-- /stat --> |
 | Metered APIs at list price | <!-- stat:points_metered -->35<!-- /stat --> |
 
 | Leaderboard | Scored points |
 |---|---:|
-| Singularity Index | <!-- stat:scored_singularity_index -->453<!-- /stat --> |
-| AA Intelligence | <!-- stat:scored_aa_intelligence_index -->215<!-- /stat --> |
+| Singularity Index | <!-- stat:scored_singularity_index -->455<!-- /stat --> |
+| AA Intelligence | <!-- stat:scored_aa_intelligence_index -->217<!-- /stat --> |
 | Agent Arena | <!-- stat:scored_arena_agent_mode -->308<!-- /stat --> |
 
-Largest plan families: Command Code GOAT (<!-- stat:plans_command_code_goat -->67<!-- /stat --> points), MiMo Token Plan (<!-- stat:plans_mimo_token -->32<!-- /stat -->), OpenCode Go (<!-- stat:plans_opencode_go -->30<!-- /stat -->), Droid Max (<!-- stat:plans_droid_max -->28<!-- /stat -->), Ollama (<!-- stat:plans_ollama -->22<!-- /stat -->) and Step Plan (<!-- stat:plans_step_plan -->20<!-- /stat -->).
+Largest plan families: Command Code GOAT (<!-- stat:plans_command_code_goat -->69<!-- /stat --> points), MiMo Token Plan (<!-- stat:plans_mimo_token -->32<!-- /stat -->), OpenCode Go (<!-- stat:plans_opencode_go -->30<!-- /stat -->), Droid Max (<!-- stat:plans_droid_max -->28<!-- /stat -->), Ollama (<!-- stat:plans_ollama -->22<!-- /stat -->) and Step Plan (<!-- stat:plans_step_plan -->20<!-- /stat -->).
 
 **Downloads:** [adopted values (CSV)](data/adopted.csv) · [computed points (CSV)](derived/points.csv) / [JSON](derived/points.json) · [data notes](data/README.md) · [dated evidence](data/research/) · [conventions](data/conventions.json) · [Singularity Index raw snapshot](data/research/singularity-index-2026-12-18.json) · [model id map](config/singularity-slug-map.json)
 
-**Every benchmark configuration**, not just the highest per model: the [configuration archive](derived/benchmark-configurations.json) ([CSV](derived/benchmark-configurations.csv)) keeps all <!-- stat:configs_total -->225<!-- /stat --> records with original labels, harness, effort, score intervals and task costs. The [plan-to-configuration mappings](derived/benchmark-points.json) ([CSV](derived/benchmark-points.csv)) hold <!-- stat:refs_total -->1386<!-- /stat --> explicit references. Unknown harnesses, efforts and intervals stay empty instead of being guessed.
+**Every benchmark configuration**, not just the highest per model: the [configuration archive](derived/benchmark-configurations.json) ([CSV](derived/benchmark-configurations.csv)) keeps all <!-- stat:configs_total -->225<!-- /stat --> records with original labels, harness, effort, score intervals and task costs. The [plan-to-configuration mappings](derived/benchmark-points.json) ([CSV](derived/benchmark-points.csv)) hold <!-- stat:refs_total -->1390<!-- /stat --> explicit references. Unknown harnesses, efforts and intervals stay empty instead of being guessed.
 
 ## Known limitations
 

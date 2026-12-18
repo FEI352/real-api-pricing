@@ -1,0 +1,536 @@
+{
+  "collectedAt": "2026-12-15",
+  "collectionMethod": "Manual capture around 10:39 Beijing time / 02:39Z on 2026-12-15 of the official Command Code GOAT plan page (https://commandcode.ai/docs/plans/goat), the pricing-limits resource page (https://commandcode.ai/docs/resources/pricing-limits), the public pricing page (https://commandcode.ai/pricing), plus /moat and docs/moat. https://commandcode.ai/plans/goat still resolves to /docs/plans/goat. Compared against the 2026-12-14 captures of the same URLs. Every price, credit amount, estimate, limit, term and sentence is transcribed as published. Research-only — no adopted row generated, no adopted value changed, no script changed, no chart or site change.",
+  "sources": [
+    "https://commandcode.ai/docs/plans/goat",
+    "https://commandcode.ai/docs/resources/pricing-limits",
+    "https://commandcode.ai/pricing",
+    "https://commandcode.ai/docs/moat",
+    "https://commandcode.ai/moat"
+  ],
+  "scope": "Command Code GOAT official catalog only. Three changes on 2026-12-15. (1) The paid model 'Qwen 3.8 27B' (slug qwen3-8-27b, plan-page id Qwen/Qwen3.8-27B, pricing-limits id qwen-3.8-27b), vendor Alibaba, has its GOAT per-model monthly credits reduced from $70 to $15 (plan-page RSC budgetUsd 70 → 15, credits column '$70' → '$15'); pricing-limits planBudgetUsd / planAllowanceUsd move go 10 / goat 70 / pro 80 → go 6 / goat 15 / pro 25. Its three-part price is unchanged at $0.40 input / $3.00 output / $0.04 cached read per 1M tokens, and no deal or scheduled change is published for it on either capture. The plan-page official estimated requests for this model move from 4,790 / 12,000 / 24,000 to 1,030 / 2,570 / 5,140 (5 hours / week / month). On /pricing the GOAT plan card no longer lists '$ 70 on Qwen 3.8 27B', and the separate plan card that listed '$ 10 on Qwen 3.8 27B' no longer lists it; the '+ 35 more models' / '+ 18 more models' counts become '+ 36 more models' / '+ 19 more models'. The plan-page FAQ sentence 'credits are boosted - up to $70 on models like GLM-5.2, Tencent Hy3 and Qwen 3.8 27B, with boosted credits across the Qwen 3.6/3.7 family' now reads 'credits are boosted - up to $70 on models like GLM-5.2 and Tencent Hy3, with boosted credits across the Qwen 3.6/3.7 family'. (2) The paid model 'DeepSeek V4.1 Flash Fast (latest)' (slug deepseek-v4-1-flash-fast, plan-page id deepseek/deepseek-v4.1-flash-fast), vendor DeepSeek, has its GOAT per-model monthly credits reduced from $60 to $45 (budgetUsd 60 → 45, credits column '$60' → '$45'); pricing-limits planBudgetUsd / planAllowanceUsd move go 6 / goat 60 / pro 70 → go 6 / goat 45 / pro 55. Its off-peak three-part price is unchanged at $0.16 / $0.58 / $0.016 (peak $0.32 / $1.16 / $0.032, 01–04 & 06–10 UTC, Mon–Fri), and no deal is published for it. Its official estimated requests move from 11,500 / 28,700 / 57,500 to 8,620 / 21,600 / 43,100. (3) The free SKU 'SubQ Savant 1.4' (slug subq-savant-1-4-free, plan-page id subquadratic/subq-savant-1.4:free, pricing-limits id subq-savant-1.4:free, deal id subq-savant-1-4-free), whose previous term 'until 00:00 UTC on December 13' (expires 2026-12-13T00:00:00Z) had passed, is listed again as a free deal with a new term 'until 00:00 PST on December 17' (expires 2026-12-17T08:00:00Z) and a daily cap of 1000 requests a day per account (previously 2000). /pricing lists 'Free on SubQ Savant 1.4' again and /moat again contains subq-savant-1-4-free. Paid budgetUsd row count stays 72. Separately, the free SKU Muse Ember 1.1 reached its published end (expires 2026-12-15T00:00:00Z) and is no longer listed on /pricing or /moat; this removal is recorded only under otherObservations. Research-only — not adopted.",
+  "previousCapture": {
+    "capturedAt": "2026-12-14",
+    "file": "goat-muse-ember-1-1-subq-free-round2-2026-12-09.json",
+    "note": "The immediately preceding official-page capture is the 2026-12-14 snapshot, which was identical to 2026-12-13 for these rows. On that capture Qwen 3.8 27B was at $70 GOAT credits and DeepSeek V4.1 Flash Fast (latest) at $60 GOAT credits, the same values carried in the adopted rows dated 2026-09-30. The SubQ Savant 1.4 free SKU had been recorded on 2026-12-09 in goat-muse-ember-1-1-subq-free-round2-2026-12-09.json with term 'until 00:00 UTC on December 13' and 2000 requests a day; it stayed listed in the prerendered docs pages through 2026-12-14 but had been removed from /pricing and /moat on 2026-12-13 after that term passed.",
+    "baselineValues": {
+      "qwen38_27b": {
+        "threePartPrice": {
+          "inputPerMTokUsd": 0.4,
+          "outputPerMTokUsd": 3,
+          "cachedReadPerMTokUsd": 0.04,
+          "cacheWritePerMTokUsd": null
+        },
+        "rscBudgetUsd": 70,
+        "creditsColumnDisplay": "$70",
+        "pricingLimits": {
+          "planBudgetUsd": {
+            "go": 10,
+            "goat": 70,
+            "pro": 80
+          },
+          "planAllowanceUsd": {
+            "go": 10,
+            "goat": 70,
+            "pro": 80
+          }
+        },
+        "estimatedRequests": {
+          "per5Hours": 4790,
+          "perWeek": 12000,
+          "perMonth": 24000
+        }
+      },
+      "deepseekV41FlashFast": {
+        "threePartPriceOffPeak": {
+          "inputPerMTokUsd": 0.16,
+          "outputPerMTokUsd": 0.58,
+          "cachedReadPerMTokUsd": 0.016
+        },
+        "threePartPricePeak": {
+          "inputPerMTokUsd": 0.32,
+          "outputPerMTokUsd": 1.16,
+          "cachedReadPerMTokUsd": 0.032
+        },
+        "rscBudgetUsd": 60,
+        "creditsColumnDisplay": "$60",
+        "pricingLimits": {
+          "planBudgetUsd": {
+            "go": 6,
+            "goat": 60,
+            "pro": 70
+          },
+          "planAllowanceUsd": {
+            "go": 6,
+            "goat": 60,
+            "pro": 70
+          }
+        },
+        "estimatedRequests": {
+          "per5Hours": 11500,
+          "perWeek": 28700,
+          "perMonth": 57500
+        }
+      },
+      "subqSavant14Free": {
+        "slug": "subq-savant-1-4-free",
+        "id": "subquadratic/subq-savant-1.4:free",
+        "dealId": "subq-savant-1-4-free",
+        "term": "until 00:00 UTC on December 13",
+        "expires": "2026-12-13T00:00:00Z",
+        "dailyRequests": 2000,
+        "listedOnPricingAndMoat": false,
+        "listedOnPrerenderedDocsPages": true
+      },
+      "counters": {
+        "planPage": {
+          "goatPlanCount": 86,
+          "allPlansCount": 118,
+          "dealsCount": 7,
+          "freeCount": 6
+        },
+        "pricingLimits": {
+          "allCount": 120,
+          "dealsCount": 7,
+          "freeCount": 6
+        },
+        "moatDocs": {
+          "allCount": 118,
+          "freeCount": 6
+        },
+        "paidBudgetUsdRowCount": 72,
+        "moatLandingShowAllModels": 115
+      }
+    }
+  },
+  "adoptionStatus": "research-only; not adopted. The existing command_code_goat × qwen3.8-27b adopted row (10.972 亿 monthly tokens, standard workload, data_date 2026-09-30) is based on the $70 per-model allowance (decision_note: 'min(共享月池$70, 模型allowance $70) ÷ 统一标准负载加权价'). The existing command_code_goat × deepseek-v4.1-flash-fast adopted row (26.762 亿, data_date 2026-09-30) is based on the $60 per-model allowance (decision_note: \"min(共享月池$70, 模型allowance $60) ÷ 统一标准负载加权价\"). This file changes neither row. Updating them to the new $15 and $45 allowances requires scripts/build_adopted.py and is left to maintainer review. There is no adopted row for SubQ Savant 1.4 or its free SKU.",
+  "observed": {
+    "paidModelChanges": [
+      {
+        "name": "Qwen 3.8 27B",
+        "slug": "qwen3-8-27b",
+        "idVariants": {
+          "planPageId": "Qwen/Qwen3.8-27B",
+          "apiId": "Qwen/Qwen3.8-27B",
+          "pricingLimitsId": "qwen-3.8-27b"
+        },
+        "vendor": "Alibaba",
+        "category": "opensource",
+        "blurb": "compact vision-language coding & agentic work",
+        "launchedAt": "2026-08-18",
+        "releaseDate": "2026-08-14",
+        "minPlanName": "Go",
+        "contextWindow": 262144,
+        "intelligenceIndex": 20.1,
+        "deal": null,
+        "dealNote": "The plan-page RSC deal object for this model is unpublished ($undefined) on both captures.",
+        "scheduledChange": null,
+        "scheduledChangeNote": "The plan-page RSC scheduledChange object for this model is unpublished ($undefined) on both captures.",
+        "timeOfDay": null,
+        "timeOfDayNote": "The plan-page RSC timeOfDay object for this model is unpublished ($undefined) on both captures.",
+        "threePartPrice": {
+          "unit": "USD / MTok",
+          "before": {
+            "inputPerMTokUsd": 0.4,
+            "outputPerMTokUsd": 3,
+            "cachedReadPerMTokUsd": 0.04
+          },
+          "after": {
+            "inputPerMTokUsd": 0.4,
+            "outputPerMTokUsd": 3,
+            "cachedReadPerMTokUsd": 0.04
+          },
+          "cacheWritePerMTokUsd": null,
+          "cacheWriteNote": "cacheWriteCost is \"$undefined\" on both captures; the rendered cache-write column shows '—' / '-'.",
+          "changed": false
+        },
+        "rscExtraCostFields": {
+          "blendedCostPerMTok": {
+            "before": 1.05,
+            "after": 1.05
+          },
+          "agentLoopInputPerMTok": {
+            "before": 0.14800000000000002,
+            "after": 0.14800000000000002
+          },
+          "note": "Transcribed from the plan-page RSC payload as published; no blended price is derived here."
+        },
+        "monthlyCredits": {
+          "goatBudgetUsd": {
+            "before": 70,
+            "after": 15
+          },
+          "creditsColumnDisplay": {
+            "before": "$70",
+            "after": "$15"
+          }
+        },
+        "pricingLimitsPlanBudgetUsd": {
+          "before": {
+            "go": 10,
+            "goat": 70,
+            "pro": 80
+          },
+          "after": {
+            "go": 6,
+            "goat": 15,
+            "pro": 25
+          }
+        },
+        "pricingLimitsPlanAllowanceUsd": {
+          "before": {
+            "go": 10,
+            "goat": 70,
+            "pro": 80
+          },
+          "after": {
+            "go": 6,
+            "goat": 15,
+            "pro": 25
+          }
+        },
+        "pageRequestShape": {
+          "inputTokens": 800,
+          "outputTokens": 200,
+          "cacheReadTokens": 50000,
+          "note": "Unchanged on both captures."
+        },
+        "pageRequestEstimate": {
+          "before": {
+            "per5Hours": 4790,
+            "perWeek": 12000,
+            "perMonth": 24000
+          },
+          "after": {
+            "per5Hours": 1030,
+            "perWeek": 2570,
+            "perMonth": 5140
+          },
+          "changed": true,
+          "note": "Official estimated-requests table on the GOAT plan page, transcribed as published, not used to derive an adopted allowance. This file does not recompute them from the three-part price."
+        },
+        "renderedRows": {
+          "planPageModelsTable": {
+            "before": "Qwen 3.8 27B | 262K | 20.1 | $0.40 | $3.00 | $0.04 | —",
+            "after": "Qwen 3.8 27B | 262K | 20.1 | $0.40 | $3.00 | $0.04 | —",
+            "note": "Same on both captures; only the credits column changed."
+          },
+          "planPageMonthlyCreditsTable": {
+            "before": "Qwen 3.8 27B | $0.40 | $3.00 | $0.04 | - | $70",
+            "after": "Qwen 3.8 27B | $0.40 | $3.00 | $0.04 | - | $15"
+          },
+          "planPageEstimatedRequestsRow": {
+            "before": "Qwen 3.8 27B | 4,790 | 12,000 | 24,000",
+            "after": "Qwen 3.8 27B | 1,030 | 2,570 | 5,140"
+          },
+          "pricingLimitsModelsTable": {
+            "before": "Qwen 3.8 27B | 262K | $0.40 | $3.00 | $0.04 | —",
+            "after": "Qwen 3.8 27B | 262K | $0.40 | $3.00 | $0.04 | —",
+            "note": "Same on both captures; only the planBudgetUsd / planAllowanceUsd columns changed."
+          },
+          "pricingPageCards": {
+            "before": "The GOAT plan card lists '$ 70 on Qwen 3.8 27B' and a separate plan card lists '$ 10 on Qwen 3.8 27B'.",
+            "after": "The GOAT plan card no longer lists '$ 70 on Qwen 3.8 27B' and the separate plan card no longer lists '$ 10 on Qwen 3.8 27B'. The '+ 35 more models' and '+ 18 more models' counts become '+ 36 more models' and '+ 19 more models'."
+          }
+        },
+        "boostedCreditsSentence": {
+          "before": "That's also why credits vary by model. Where we've negotiated capacity, credits are boosted - up to $70 on models like GLM-5.2, Tencent Hy3 and Qwen 3.8 27B, with boosted credits across the Qwen 3.6/3.7 family. New models, and models whose public pricing already discounted via deals, carry the 2x credits ($20 credits on the $10/mo GOAT plan) and move up as we land better terms. We regularly move capacity to the latest models that perform better.",
+          "after": "That's also why credits vary by model. Where we've negotiated capacity, credits are boosted - up to $70 on models like GLM-5.2 and Tencent Hy3, with boosted credits across the Qwen 3.6/3.7 family. New models, and models whose public pricing already discounted via deals, carry the 2x credits ($20 credits on the $10/mo GOAT plan) and move up as we land better terms. We regularly move capacity to the latest models that perform better.",
+          "source": "GOAT plan page FAQ section, boosted-credits explanation"
+        },
+        "effectiveDate": null,
+        "effectiveDateNote": "No effective date is published for this credits change; no deal card announces it."
+      },
+      {
+        "name": "DeepSeek V4.1 Flash Fast (latest)",
+        "slug": "deepseek-v4-1-flash-fast",
+        "idVariants": {
+          "planPageId": "deepseek/deepseek-v4.1-flash-fast",
+          "apiId": "deepseek/deepseek-v4.1-flash-fast"
+        },
+        "vendor": "DeepSeek",
+        "category": "opensource",
+        "blurb": "High throughput V4.1 Flash",
+        "launchedAt": "2026-09-28",
+        "minPlanName": "Go",
+        "contextWindow": 1000000,
+        "deal": null,
+        "dealNote": "The plan-page RSC deal object for this model is unpublished ($undefined) on both captures; no deal is published for it.",
+        "scheduledChange": {
+          "note": "From Aug 16: $0.16/$0.58 off-peak, $0.32/$1.16 peak (7h/day)",
+          "changed": false
+        },
+        "timeOfDay": {
+          "effective": "2026-08-16T16:00:00Z",
+          "peak": {
+            "input": 0.32,
+            "output": 1.16,
+            "cacheRead": 0.032
+          },
+          "offPeak": {
+            "input": 0.16,
+            "output": 0.58,
+            "cacheRead": 0.016
+          }
+        },
+        "timeOfDayNote": "Transcribed from the plan-page RSC payload; unchanged on both captures.",
+        "threePartPrice": {
+          "unit": "USD / MTok",
+          "offPeak": {
+            "before": {
+              "inputPerMTokUsd": 0.16,
+              "outputPerMTokUsd": 0.58,
+              "cachedReadPerMTokUsd": 0.016
+            },
+            "after": {
+              "inputPerMTokUsd": 0.16,
+              "outputPerMTokUsd": 0.58,
+              "cachedReadPerMTokUsd": 0.016
+            }
+          },
+          "peak": {
+            "before": {
+              "inputPerMTokUsd": 0.32,
+              "outputPerMTokUsd": 1.16,
+              "cachedReadPerMTokUsd": 0.032
+            },
+            "after": {
+              "inputPerMTokUsd": 0.32,
+              "outputPerMTokUsd": 1.16,
+              "cachedReadPerMTokUsd": 0.032
+            }
+          },
+          "peakWindows": "01–04 & 06–10 UTC, Mon–Fri",
+          "peakHoursPerDay": 7,
+          "offPeakHoursPerDay": 17,
+          "cacheWritePerMTokUsd": null,
+          "cacheWriteNote": "cacheWriteCost is \"$undefined\" on both captures; the rendered cache-write column shows '—' / '-'.",
+          "changed": false
+        },
+        "rscExtraCostFields": {
+          "blendedCostPerMTok": {
+            "before": 0.265,
+            "after": 0.265
+          },
+          "agentLoopInputPerMTok": {
+            "before": 0.05920000000000001,
+            "after": 0.05920000000000001
+          },
+          "note": "Transcribed from the plan-page RSC payload as published; no blended price is derived here."
+        },
+        "monthlyCredits": {
+          "goatBudgetUsd": {
+            "before": 60,
+            "after": 45
+          },
+          "creditsColumnDisplay": {
+            "before": "$60",
+            "after": "$45"
+          }
+        },
+        "pricingLimitsPlanBudgetUsd": {
+          "before": {
+            "go": 6,
+            "goat": 60,
+            "pro": 70
+          },
+          "after": {
+            "go": 6,
+            "goat": 45,
+            "pro": 55
+          }
+        },
+        "pricingLimitsPlanAllowanceUsd": {
+          "before": {
+            "go": 6,
+            "goat": 60,
+            "pro": 70
+          },
+          "after": {
+            "go": 6,
+            "goat": 45,
+            "pro": 55
+          }
+        },
+        "pageRequestShape": {
+          "inputTokens": 800,
+          "outputTokens": 200,
+          "cacheReadTokens": 50000,
+          "note": "Unchanged on both captures."
+        },
+        "pageRequestEstimate": {
+          "before": {
+            "per5Hours": 11500,
+            "perWeek": 28700,
+            "perMonth": 57500
+          },
+          "after": {
+            "per5Hours": 8620,
+            "perWeek": 21600,
+            "perMonth": 43100
+          },
+          "changed": true,
+          "note": "Official estimated-requests table on the GOAT plan page, transcribed as published, not used to derive an adopted allowance. This file does not recompute them from the three-part price."
+        },
+        "renderedRows": {
+          "planPageModelsTable": {
+            "before": "DeepSeek V4.1 Flash Fast (latest) Off-peak shown (17h/day) · peak $0.32 / $1.16 01–04 & 06–10 UTC, Mon–Fri | 1M | — | $0.16 +1 | $0.58 +1 | $0.016 +1 | —",
+            "after": "DeepSeek V4.1 Flash Fast (latest) Off-peak shown (17h/day) · peak $0.32 / $1.16 01–04 & 06–10 UTC, Mon–Fri | 1M | — | $0.16 +1 | $0.58 +1 | $0.016 +1 | —",
+            "note": "Same on both captures; only the credits column changed."
+          },
+          "planPageMonthlyCreditsTable": {
+            "before": "DeepSeek V4.1 Flash Fast (latest) | $0.16 | $0.58 | $0.016 | - | $60",
+            "after": "DeepSeek V4.1 Flash Fast (latest) | $0.16 | $0.58 | $0.016 | - | $45"
+          },
+          "planPageEstimatedRequestsRow": {
+            "before": "DeepSeek V4.1 Flash Fast (latest) | 11,500 | 28,700 | 57,500",
+            "after": "DeepSeek V4.1 Flash Fast (latest) | 8,620 | 21,600 | 43,100"
+          },
+          "pricingLimitsModelsTable": {
+            "before": "DeepSeek V4.1 Flash Fast (latest) | 1M | $0.16 | $0.58 | $0.016 | —",
+            "after": "DeepSeek V4.1 Flash Fast (latest) | 1M | $0.16 | $0.58 | $0.016 | —",
+            "note": "Same on both captures; only the planBudgetUsd / planAllowanceUsd columns changed."
+          }
+        },
+        "effectiveDate": null,
+        "effectiveDateNote": "No effective date is published for this credits change; no deal card announces it.",
+        "distinctFrom": "'DeepSeek V4 Flash Fast' (budgetUsd 20, estimates 1,040 / 2,610 / 5,210) and 'DeepSeek V4.1 Flash Ultrafast' (budgetUsd 10) are separate rows and unchanged."
+      }
+    ],
+    "freeTierChange": {
+      "name": "SubQ Savant 1.4",
+      "changeType": "free tier listed again with a new end date and a lower daily request cap",
+      "slug": "subq-savant-1-4-free",
+      "id": "subquadratic/subq-savant-1.4:free",
+      "pricingLimitsId": "subq-savant-1.4:free",
+      "vendor": "Subquadratic",
+      "launchedAt": "2026-12-07",
+      "minPlanName": "Go",
+      "contextWindow": 4194304,
+      "before": {
+        "capturedAt": "2026-12-14",
+        "note": "The 'until 00:00 UTC on December 13' term had passed, so the free SKU was still listed on the prerendered docs pages but no longer on /pricing or /moat.",
+        "deal": {
+          "id": "subq-savant-1-4-free",
+          "label": "Free",
+          "discountPercent": 100,
+          "term": "until 00:00 UTC on December 13",
+          "expires": "2026-12-13T00:00:00Z",
+          "free": true,
+          "note": "Free until 00:00 UTC on December 13. Every request is billed $0. See the deal for details."
+        },
+        "pricingLimitsTip": "Free until 00:00 UTC on December 13. Up to 2000 requests a day.",
+        "dealsBanner": "DEAL subq-savant-1.4:free is free until 00:00 UTC on December 13, up to 2000 requests a day. until 00:00 UTC on December 13",
+        "dealDetailsIntro": "SubQ Savant 1.4 is free until 00:00 UTC on December 13.",
+        "dailyRequests": 2000,
+        "dailyLimitText": "2000 requests a day, per account : the quota resets at midnight UTC. Because requests cost nothing, credits cannot pace them; the daily count is what does.",
+        "planPageModelsTable": "SubQ Savant 1.4 Free Until 00:00 UTC on December 13 | 4.2M | — | $0.10 Free | $0.50 Free | $0.01 Free | —",
+        "pricingPage": "Did not list 'Free on SubQ Savant 1.4'.",
+        "moatPage": "Did not contain subq-savant-1-4-free."
+      },
+      "after": {
+        "capturedAt": "2026-12-15",
+        "note": "The free deal is listed again with a new term and a lower daily request cap.",
+        "deal": {
+          "id": "subq-savant-1-4-free",
+          "label": "Free",
+          "discountPercent": 100,
+          "term": "until 00:00 PST on December 17",
+          "expires": "2026-12-17T08:00:00Z",
+          "free": true,
+          "note": "Free until 00:00 PST on December 17. Every request is billed $0. See the deal for details."
+        },
+        "pricingLimitsTip": "Free until 00:00 PST on December 17 (08:00 UTC). Up to 1000 requests a day.",
+        "dealsBanner": "DEAL subq-savant-1.4:free is free till Dec 17, up to 1000 requests a day. until 00:00 PST on December 17",
+        "dealDetailsIntro": "SubQ Savant 1.4 is free until 00:00 PST on December 17 (08:00 UTC).",
+        "dailyRequests": 1000,
+        "dailyLimitText": "1000 requests a day, per account : the quota resets at midnight UTC. Because requests cost nothing, credits cannot pace them; the daily count is what does.",
+        "planPageModelsTable": "SubQ Savant 1.4 Free Until 00:00 PST on December 17 | 4.2M | — | $0.10 Free | $0.50 Free | $0.01 Free | —",
+        "pricingPage": "Lists 'Free on SubQ Savant 1.4' and 'SubQ Savant 1.4 effective usage Requests cost no credits until 00:00 PST on December 17'.",
+        "moatPage": "Again contains subq-savant-1-4-free (still '[show all 115 models]')."
+      },
+      "changed": true,
+      "billedRates": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0
+      },
+      "listRates": {
+        "input": 0.1,
+        "output": 0.5,
+        "cacheRead": 0.01
+      },
+      "billedRatesNote": "Billed rates $0 / $0 / $0 with list rates $0.10 / $0.50 / $0.01, unchanged on both captures.",
+      "unchangedDealDetails": {
+        "modelDescription": "SubQ Savant 1.4 is Subquadratic's long-context reasoning model, with a 4M token context, image input, and low, high, and max reasoning effort.",
+        "requestsCostNoCredits": "Requests cost no credits: Input, output, and cache reads are all $0.00 per million tokens.",
+        "availability": "Available to all customers : Go, GOAT, Pro, Max, Ultra, and Team Pro. Need to have $1 of credits in your account to start a session.",
+        "goatAndPro": "On GOAT and Pro : applied automatically. Free requests cost $0, so they don't draw down your per-model allowances. Nothing to enable.",
+        "zdr": "Zero data retention : served under CMD_ZDR=1 too.",
+        "whenFreeTierEnds": "When the free tier ends : switch to the paid subq-savant-1.4 with /model.",
+        "autoAppliedWhen": "auto-applied when you pick subq-savant-1.4:free",
+        "wasNowOffTable": {
+          "input": "$0.10→$0.00 100%",
+          "output": "$0.50→$0.00 100%",
+          "cacheRead": "$0.01→$0.00 100%"
+        },
+        "note": "All of these lines are the same on the 2026-12-14 and 2026-12-15 captures."
+      },
+      "paidCounterpart": {
+        "name": "SubQ Savant 1.4",
+        "slug": "subq-savant-1-4",
+        "id": "subquadratic/subq-savant-1.4",
+        "threePartPrice": "$0.10 / $0.50 / $0.01",
+        "budgetUsd": 15,
+        "estimatedRequests": {
+          "per5Hours": 4410,
+          "perWeek": 11000,
+          "perMonth": 22100
+        },
+        "note": "The separate paid 'SubQ Savant 1.4' row is unchanged on both captures."
+      }
+    }
+  },
+  "notAdopted": {
+    "reason": "Research-only. No adopted.csv change. The existing command_code_goat × qwen3.8-27b row stays at 10.972 亿 and the command_code_goat × deepseek-v4.1-flash-fast row stays at 26.762 亿. No token allowance is computed here from the new $15 and $45 credits. The SubQ Savant 1.4 free tier is a limited-time promotion with no adopted row; its daily request cap and expiry are transcribed, not converted into a monthly token allowance.",
+    "scriptsChangeRequired": false,
+    "adoptedValueWouldChange": "Likely for the two paid rows once the maintainer promotes the new allowances; not changed by this file."
+  },
+  "otherObservations": [
+    {
+      "topic": "Muse Ember 1.1 free SKU reached its published end, snapshot only",
+      "observation": "The free SKU Muse Ember 1.1 (slug muse-ember-1-1-free, id meta/muse-ember-1.1:free, deal id muse-ember-1-1-free) had term 'until December 15', expires 2026-12-15T00:00:00Z (08:00 Beijing time). On the 2026-12-15 capture (02:39Z) /pricing no longer lists 'Free on Muse Ember 1.1' or 'Muse Ember 1.1 effective usage Requests cost no credits until December 15', /moat no longer contains muse-ember-1-1-free, and https://commandcode.ai/models/muse-ember-1-1-free redirects (HTTP 302) to /models. The prerendered docs pages (docs/plans/goat, docs/resources/pricing-limits, docs/moat) still list it: plan page 'Muse Ember 1.1 Free Until December 15', pricing-limits banner 'DEAL muse-ember-1.1:free is free till Dec 15, with no daily request limit. until December 15' and deal details 'No daily request limit : use it as much as you like until December 15.'. The paid Muse Ember 1.1 row ($0.07 / $0.35 / $0.002, budgetUsd 20) is unchanged.",
+      "note": "Removal of an expired free tier is a delisting, which is left to upstream. No adopted row exists for the Muse Ember 1.1 free SKU. Recorded only."
+    },
+    {
+      "topic": "Counters",
+      "observation": "On the prerendered docs pages the counters are unchanged from 2026-12-14: docs/plans/goat GOAT plan 86, All plans 118, Deals 7, Free 6; pricing-limits All 120, Deals 7, Free 6; docs/moat All 118, Free 6. /moat landing stays '[show all 115 models]' (SubQ Savant 1.4 Free returned and Muse Ember 1.1 Free left). Paid budgetUsd rows stay 72 with no paid row added or removed.",
+      "note": "Recorded only."
+    },
+    {
+      "topic": "Other free deals",
+      "observation": "The other free deals on pricing-limits are unchanged: glyph-cluster:free up to 1000 requests a day, crux-alpha:free up to 400 requests a day, flint-v1.1:free up to 1000 requests a day, beam-contributor:free up to 1000 requests a day.",
+      "note": "Recorded only."
+    },
+    {
+      "topic": "Other paid rows and shared pool",
+      "observation": "Apart from Qwen 3.8 27B and DeepSeek V4.1 Flash Fast (latest), no paid GOAT row changed rates or budgetUsd between the 2026-12-14 and 2026-12-15 captures. The plan page intro still says 'Your $10 buys up to $100 of credits'. On /pricing the shared-pool phrases 'up to $100' and 'up to $110' are unchanged.",
+      "note": "The script constant for the GOAT shared pool is left to upstream."
+    },
+    {
+      "topic": "Command Code Go plan wording",
+      "observation": "Two plan-page FAQ answers about the separate $1 Go plan changed wording: 'Plans from GOAT up include API access; the Go plan uses it with credits.' → 'Plans from GOAT up include API access; the Go plan works only in Command Code.'; and 'on Go, API requests need extra usage (see Go → API support )' → 'Go has no API access and works only in Command Code (see Go → Command Code only )'.",
+      "note": "Concerns the separate Command Code Go plan, not GOAT prices or allowances. Recorded only."
+    }
+  ],
+  "computationNote": "This file computes no monthlyYi, no blended per-MTok price, no per-model token allowance and no adopted value. All numbers are transcribed as published. Official request estimates are recorded as published and are not used to derive an adopted allowance.",
+  "relatedFiles": [
+    "goat-dsv41-flash-ultrafast-round2-2026-12-10.json",
+    "goat-muse-ember-1-1-subq-free-round2-2026-12-09.json",
+    "goat-muse-ember-1-1-free-daily-limit-round3-2026-12-11.json",
+    "goat-subq-savant-free-round1-2026-12-07.json"
+  ],
+  "confidence": "medium",
+  "confidenceNote": "Official Command Code GOAT plan page, pricing-limits page, /pricing and docs/moat captured on 2026-12-15 and compared with the 2026-12-14 captures. The reduced credits are consistent across the plan-page budgetUsd and credits column, the pricing-limits planBudgetUsd / planAllowanceUsd, and the official estimated-request rows, and for Qwen 3.8 27B also with the /pricing cards and the FAQ wording. Medium because no deal card, term or effective date is published for either credits change, and the SubQ Savant 1.4 free tier is a limited-time promotion.",
+  "basis": "official"
+}

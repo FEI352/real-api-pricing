@@ -1,0 +1,173 @@
+{
+  "collectedAt": "2026-12-11",
+  "collectionMethod": "Manual capture around 10:39 Beijing time / 02:39Z on 2026-12-11 of the official Command Code GOAT plan page (https://commandcode.ai/docs/plans/goat), the pricing-limits resource page (https://commandcode.ai/docs/resources/pricing-limits), the public pricing page (https://commandcode.ai/pricing), plus /moat and docs/moat. https://commandcode.ai/plans/goat still resolves to /docs/plans/goat. Compared against the 2026-12-10 captures of the same URLs. Every price, limit, term and sentence is transcribed as published. Research-only — no adopted row generated, no adopted value changed, no script changed, no chart or site change.",
+  "sources": [
+    "https://commandcode.ai/docs/plans/goat",
+    "https://commandcode.ai/docs/resources/pricing-limits",
+    "https://commandcode.ai/pricing",
+    "https://commandcode.ai/docs/moat",
+    "https://commandcode.ai/moat"
+  ],
+  "scope": "Command Code GOAT official catalog only. One change to an already-recorded free tier on 2026-12-11: the free SKU 'Muse Ember 1.1' (slug muse-ember-1-1-free, plan-page id meta/muse-ember-1.1:free, pricing-limits id muse-ember-1.1:free, deal id muse-ember-1-1-free), vendor Meta, first recorded on 2026-12-09 in goat-muse-ember-1-1-subq-free-round2-2026-12-09.json with a cap of 1000 requests a day. On 2026-12-11 the pricing-limits page states that the free tier has no daily request limit. The deals banner changed from 'DEAL muse-ember-1.1:free is free until December 15, up to 1000 requests a day. Requests on this model cost no credits.' to 'DEAL muse-ember-1.1:free is free until December 15, with no daily request limit. Requests on this model cost no credits.' The deal-details line changed from '1000 requests a day, per account : the quota resets at midnight UTC. Because requests cost nothing, credits cannot pace them; the daily count is what does.' to 'No daily request limit : use it as much as you like until December 15.' The pricing-limits row tip changed from 'Free until December 15. Up to 1000 requests a day.' to 'Free until December 15. No daily request limit.' The term is unchanged ('until December 15', expires 2026-12-15T00:00:00Z, discountPercent 100), billed rates stay $0 / $0 / $0, and the other deal details (availability, GOAT and Pro auto-apply, zero data retention, switch to the paid muse-ember-1.1 when the free tier ends) are unchanged. The GOAT plan page visible text is identical to the 2026-12-10 capture; its deal note for this SKU does not state a daily count. Paid budgetUsd row count stays 72 with no paid-row field differences. Research-only — not adopted.",
+  "previousCapture": {
+    "capturedAt": "2026-12-10",
+    "file": "goat-muse-ember-1-1-subq-free-round2-2026-12-09.json",
+    "note": "The immediately preceding official-page capture is the 2026-12-10 snapshot. On that capture the Muse Ember 1.1 free SKU was still capped at 1000 requests a day per account, the same cap recorded when the free SKU was first listed on 2026-12-09 in goat-muse-ember-1-1-subq-free-round2-2026-12-09.json.",
+    "baselineValues": {
+      "museEmber11Free": {
+        "slug": "muse-ember-1-1-free",
+        "id": "meta/muse-ember-1.1:free",
+        "dealId": "muse-ember-1-1-free",
+        "term": "until December 15",
+        "expires": "2026-12-15T00:00:00Z",
+        "dailyRequests": 1000,
+        "dailyLimitText": "1000 requests a day, per account",
+        "pricingLimitsTip": "Free until December 15. Up to 1000 requests a day.",
+        "billedRates": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0
+        }
+      },
+      "counters": {
+        "planPage": {
+          "goatPlanCount": 86,
+          "allPlansCount": 117,
+          "dealsCount": 7,
+          "freeCount": 6
+        },
+        "pricingLimits": {
+          "allCount": 119,
+          "dealsCount": 7,
+          "freeCount": 6
+        },
+        "moatDocs": {
+          "allCount": 117,
+          "freeCount": 6
+        },
+        "paidBudgetUsdRowCount": 72,
+        "moatLandingShowAllModels": 115
+      }
+    }
+  },
+  "adoptionStatus": "research-only; not adopted; no command_code_goat × muse-ember-1-1 row and no adopted row for the free SKU meta/muse-ember-1.1:free in adopted.csv. The existing command_code_goat × muse-ember adopted row is the older paid Muse Ember (22.523 亿) and is not changed. Adding or updating adopted rows requires scripts/build_adopted.py and is left to maintainer review.",
+  "observed": {
+    "freeTierChange": {
+      "name": "Muse Ember 1.1",
+      "changeType": "free-tier daily request limit removed",
+      "slug": "muse-ember-1-1-free",
+      "id": "meta/muse-ember-1.1:free",
+      "pricingLimitsId": "muse-ember-1.1:free",
+      "vendor": "Meta",
+      "launchedAt": "2026-12-08",
+      "deal": {
+        "id": "muse-ember-1-1-free",
+        "label": "Free",
+        "discountPercent": 100,
+        "term": "until December 15",
+        "expires": "2026-12-15T00:00:00Z",
+        "changed": false
+      },
+      "planPageDealNote": "Free until December 15. Every request is billed $0. See the deal for details.",
+      "planPageDealNoteNote": "Same on both captures; the plan-page deal note does not state a daily request count.",
+      "billedRates": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0
+      },
+      "billedRatesNote": "Unchanged on both captures.",
+      "dailyRequestLimit": {
+        "before": {
+          "dailyRequests": 1000,
+          "dealsBanner": "DEAL muse-ember-1.1:free is free until December 15, up to 1000 requests a day. Requests on this model cost no credits.",
+          "dealDetails": "1000 requests a day, per account : the quota resets at midnight UTC. Because requests cost nothing, credits cannot pace them; the daily count is what does.",
+          "pricingLimitsTip": "Free until December 15. Up to 1000 requests a day."
+        },
+        "after": {
+          "dailyRequests": null,
+          "dailyRequestsNote": "No daily request limit is published on 2026-12-11.",
+          "dealsBanner": "DEAL muse-ember-1.1:free is free until December 15, with no daily request limit. Requests on this model cost no credits.",
+          "dealDetails": "No daily request limit : use it as much as you like until December 15.",
+          "pricingLimitsTip": "Free until December 15. No daily request limit."
+        },
+        "changed": true,
+        "source": "pricing-limits page (https://commandcode.ai/docs/resources/pricing-limits), deals banner, deal card #muse-ember-1-1-free and the model row tip"
+      },
+      "unchangedDealDetails": {
+        "detailsIntro": "Muse Ember 1.1 is free until December 15.",
+        "modelDescription": "Muse Ember 1.1 is Meta's multimodal reasoning model for conversational and agentic work, with a 1M token context and text, image, and PDF input.",
+        "requestsCostNoCredits": "Requests cost no credits: Input, output, and cache reads are all $0.00 per million tokens.",
+        "availability": "Available to all customers : Go, GOAT, Pro, Max, Ultra, and Team Pro. Need to have $1 of credits in your account to start a session.",
+        "goatAndPro": "On GOAT and Pro : applied automatically. Free requests cost $0, so they don't draw down your per-model allowances. Nothing to enable.",
+        "zdr": "Zero data retention : the free model runs in a CMD_ZDR=1 session.",
+        "whenFreeTierEnds": "When the free tier ends : switch to the paid muse-ember-1.1 with /model.",
+        "autoAppliedWhen": "auto-applied when you pick muse-ember-1.1:free",
+        "note": "All of these lines are the same on the 2026-12-10 and 2026-12-11 captures."
+      },
+      "renderedRows": {
+        "planPageModelsTable": "Muse Ember 1.1 Free Until December 15 | 1M | — | Free | Free | Free | —",
+        "pricingLimitsModelsTable": "Muse Ember 1.1 FREE | 1M | Free | Free | Free | —",
+        "note": "Same on both captures."
+      },
+      "paidCounterpart": {
+        "name": "Muse Ember 1.1",
+        "slug": "muse-ember-1-1",
+        "id": "meta/muse-ember-1.1",
+        "threePartPrice": "$0.07 / $0.35 / $0.002",
+        "goatBudgetUsd": 20,
+        "estimatedRequests": {
+          "per5Hours": 17700,
+          "perWeek": 44200,
+          "perMonth": 88500
+        },
+        "note": "The separate paid Muse Ember 1.1 row is unchanged on both captures."
+      }
+    }
+  },
+  "notAdopted": {
+    "reason": "Research-only. No adopted.csv change. There is no adopted row for Muse Ember 1.1 or its free SKU. The older command_code_goat × muse-ember row stays. Free-tier daily request limits and expiry timestamps are transcribed, not converted into a monthly token allowance.",
+    "scriptsChangeRequired": false,
+    "adoptedValueWouldChange": false
+  },
+  "otherObservations": [
+    {
+      "topic": "Other free deals unchanged",
+      "observation": "On pricing-limits the other free deals are the same on 2026-12-10 and 2026-12-11: glyph-cluster:free up to 1000 requests a day, crux-alpha:free up to 400 requests a day, flint-v1.1:free up to 1000 requests a day, beam-contributor:free up to 1000 requests a day, and subq-savant-1.4:free free until 00:00 UTC on December 13, up to 2000 requests a day. /pricing still lists 'Free on Glyph Cluster', 'Free on Crux Alpha', 'Free on Flint 1.1', 'Free on Beam 1.0 Contributor', 'Free on SubQ Savant 1.4' and 'Free on Muse Ember 1.1'.",
+      "note": "Recorded only."
+    },
+    {
+      "topic": "Counters",
+      "observation": "docs/plans/goat GOAT plan 86, All plans 117, Deals 7, Free 6. pricing-limits All 119, Deals 7, Free 6. docs/moat All 117, Free 6. /moat landing '[show all 115 models]'. Paid budgetUsd rows stay 72. All unchanged from 2026-12-10.",
+      "note": "Recorded only."
+    },
+    {
+      "topic": "GOAT plan page",
+      "observation": "The GOAT plan page visible text is identical to the 2026-12-10 capture. The raw HTML differs only in Next.js build id and static asset hashes.",
+      "note": "Recorded only."
+    },
+    {
+      "topic": "MOAT Kimi K3.1 Pro discount",
+      "observation": "On docs/moat and the /moat landing page the MOAT member discount for Kimi K3.1 Pro changed from -30% ($2.00 → $1.40 / $10.00 → $7.00 / $0.20 → $0.14) to -50% ($2.00 → $1.00 / $10.00 → $5.00 / $0.20 → $0.10). On the GOAT plan page Kimi K3.1 Pro is unchanged at $2.00 / $10.00 / $0.20 with credits $20 and estimated requests 294 / 735 / 1,470, and its plan-page deal object is unpublished ($undefined) on both captures.",
+      "note": "MOAT membership still has no repository channel, and the GOAT price is unchanged. Recorded only."
+    },
+    {
+      "topic": "MOAT image models",
+      "observation": "The MOAT image-model list adds Gemini Nano Banana 3 (google/gemini-nano-banana-3), '$0.0336 to $0.0504 per image, plus $1.50 / $7.50 per 1M tokens (input / output)'. Image models are for MOAT members, billed at list price from credits, and no plan allowance covers them.",
+      "note": "MOAT membership still has no repository channel. Recorded only."
+    },
+    {
+      "topic": "Paid rows and shared pool unchanged",
+      "observation": "No paid GOAT row changed rates or budgetUsd between the 2026-12-10 and 2026-12-11 captures. DeepSeek V4.1 Flash Ultrafast stays $1.20 / $4.80 / $0.024 with budgetUsd 10. Shared-pool wording still includes 'up to $100'.",
+      "note": "Script constant for the GOAT shared pool is left to upstream."
+    }
+  ],
+  "computationNote": "This file computes no monthlyYi, no blended per-MTok price, no per-model token allowance and no adopted value. All numbers are transcribed as published. Free-tier request limits are recorded as published and are not used to derive an adopted allowance.",
+  "relatedFiles": [
+    "goat-muse-ember-1-1-subq-free-round2-2026-12-09.json",
+    "goat-dsv41-flash-ultrafast-round2-2026-12-10.json",
+    "goat-subq-savant-free-round1-2026-12-07.json"
+  ],
+  "confidence": "medium",
+  "confidenceNote": "Official Command Code pricing-limits page captured on 2026-12-11 and compared with the 2026-12-10 capture. The removal of the daily request limit is stated consistently in the deals banner, the deal-details card and the model row tip. Medium because the free tier is a limited-time promotion (until December 15) whose terms can still change, and the GOAT plan page itself does not state the daily limit.",
+  "basis": "official"
+}

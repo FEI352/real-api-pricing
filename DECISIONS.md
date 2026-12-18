@@ -11,6 +11,13 @@
 - **榜序与方法学说明**：最终顺序为 Singularity Index（ECI 加权，主榜）→ AA Intelligence Index（辅榜：模型覆盖最广 + 成本/速度暂沿用；其固定权重任意/有偏向、换版破坏可比性）→ Agent Arena。README 双语、站点方法页、图表脚注与每任务成本轴均添加说明：`cost per task & speed temporarily sourced from Artificial Analysis`。
 - **守卫/构建**：`verify_deepswe_removed` 扩展为 `verify_retired_boards`（board 顺序 + retired 不得回归 + manifest/charts/site 检查），`verify_four_boards` 改为 `verify_boards`；SVG 清单 12 张、发布导出 83 件、22 项检查保持全绿。
 
+## 2026-12-19 · 上游 GOAT 额度刷新与新增 Mistral 5 Flash / Nano 行
+
+- **`command_code_goat × glm-5.3` credits $70→$60**：月额度 2.264→**1.94 亿**，真实单价 $0.044169611→**$0.051546392/MTok**（$10/月 ÷ 1.94 亿）。三段价不变（cached $0.26 / in $1.40 / out $4.40，标准负载加权 $0.3092/MTok），`min(共享月池 $100, 模型 allowance $60)=60`。data_date 2026-12-17 official。证据：上游 PR #312 `goat-glm53-kimi-k31-pro-credits-round1-2026-12-17.json`。
+- **`command_code_goat × kimi-k3.1-pro` credits $20→$60**：月额度 0.68→**2.041 亿**，真实单价 $0.14705882→**$0.04899559/MTok**（$10/月 ÷ 2.041 亿）。三段价不变（cached $0.20 / in $2.00 / out $10.00，标准负载加权 $0.294/MTok）；上游 12-16 先由 $20 提至 $50（PR #310）、12-17 再提至 $60（PR #312）。data_date 2026-12-17 official。
+- **新增 `command_code_goat × mistral-5-flash` / `mistral-5-nano`**：官方 GOAT 2026-12-18 新增付费行，各 **$15 credits**（pricing-limits go $6 / goat $15 / pro $25）。按 `min(共享月池 $100, 模型 allowance $15)=15` ÷ 标准负载加权价：Flash $0.0325/MTok（cached $0.025 / in $0.21 / out $0.60）→ **4.615 亿**，真实单价 **$0.021668472/MTok**；Nano $0.01625/MTok（cached $0.0125 / in $0.105 / out $0.30）→ **9.231 亿**，真实单价 **$0.010833063/MTok**。价格沿用 `list-prices-mistral-5-round1-2026-12-18.json`；data_date 2026-12-18 official；四行 quota window 维持 `5h $20 · 7d $50 · 1m $100`。证据：上游 PR #314 `goat-mistral-5-flash-nano-round1-2026-12-18.json`。
+- **未采（仅记录）**：`command_code_goat × deepseek-v4.1-flash-ultrafast`（上游 12-10 记录三段价与 credits 腰斩，但本仓无该行，暂不新建）；GOAT / OpenCode Go `SubQ Savant 1.4 Free` 限免（无 AA 分、无额度可采）；OpenCode Go 限时 `DeepSeek V4.1 Flash Fast` 与 GOAT 免费档变动（research-only）。
+
 ## 2026-12-18 · 下线 DeepSWE v1.1 榜单，重建 7 榜产品面
 
 - **下线**：DeepSWE v1.1 已过时且基准饱和，从 `config/boards.json` 移除 `deepswe_1_1`；Go 引擎（`internal/compute` 的 `BoardOrder`、`internal/query`、`internal/labels`、`internal/charts`、`internal/checks`）与 Rust 辅助引擎（`visibility.rs`、移除 `import-deepswe` 子命令与模块）同步清理；前端移除榜单标签与 DeepSWE 适配测试。

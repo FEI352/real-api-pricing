@@ -1,0 +1,376 @@
+{
+  "collectedAt": "2026-12-16",
+  "collectionMethod": "Manual capture around 10:32 Beijing time / 02:32Z on 2026-12-16 of the official Command Code GOAT plan page (https://commandcode.ai/docs/plans/goat), the pricing-limits resource page (https://commandcode.ai/docs/resources/pricing-limits), the public pricing page (https://commandcode.ai/pricing), plus /moat, docs/moat and the model pages https://commandcode.ai/models/deepseek-v4-1-flash-1214 and https://commandcode.ai/models/deepseek-v4-1-flash. https://commandcode.ai/plans/goat still resolves to /docs/plans/goat. Compared against the 2026-12-15 captures of the same URLs. Every price, credit amount, estimate, limit, term and sentence is transcribed as published. Research-only — no adopted row generated, no adopted value changed, no script changed, no chart or site change.",
+  "sources": [
+    "https://commandcode.ai/docs/plans/goat",
+    "https://commandcode.ai/docs/resources/pricing-limits",
+    "https://commandcode.ai/pricing",
+    "https://commandcode.ai/docs/moat",
+    "https://commandcode.ai/moat",
+    "https://commandcode.ai/models/deepseek-v4-1-flash-1214",
+    "https://commandcode.ai/models/deepseek-v4-1-flash"
+  ],
+  "scope": "Command Code GOAT official catalog only. Two quota-relevant changes on 2026-12-16. (1) A new paid row 'DeepSeek V4.1 Flash 1214' (slug deepseek-v4-1-flash-1214, plan-page id and apiId deepseek/deepseek-v4.1-flash, pricing-limits id deepseek-v4.1-flash-1214), vendor DeepSeek, blurb 'December 2026 update of V4.1 Flash, with reasoning and vision', launchedAt / releaseDate 2026-12-14, is listed on the GOAT plan page and on pricing-limits next to the existing row 'DeepSeek V4.1 Flash (latest)' (slug deepseek-v4-1-flash, same plan-page id and apiId deepseek/deepseek-v4.1-flash). The new row has GOAT per-model monthly credits of $100 (plan-page RSC budgetUsd 100, credits column '$100'); pricing-limits planBudgetUsd / planAllowanceUsd go 10 / goat 100 / pro 110. Off-peak three-part price $0.15 input / $0.60 output / $0.003 cached read per 1M tokens, peak $0.30 / $1.20 / $0.006 (01–04 & 06–10 UTC, Mon–Fri). Plan-page official estimated requests 51,300 / 128,000 / 256,000 (5 hours / week / month). These values are the same as those of 'DeepSeek V4.1 Flash (latest)', which is unchanged at budgetUsd 100 with the same prices and the same estimates. The two rows differ in blurb and in the intelligence index shown in the plan-page table (1214: 40.6; (latest): 32.4), while both model pages show Intelligence 40.6 and Released December 14, 2026. The (latest) row's RSC launchedAt / releaseDate moved from 2026-10-17 to 2026-12-14. No deal is published for the new row (deal $undefined). The new row is not listed on /pricing, /moat or docs/moat. Paid budgetUsd rows on the plan page go from 72 to 73. (2) The paid model 'Kimi K3.1 Pro' (slug kimi-k3-1-pro, plan-page id moonshotai/Kimi-K3.1-Pro, pricing-limits id kimi-k3.1-pro), vendor Moonshot AI, has its GOAT per-model monthly credits raised from $20 to $50 (plan-page RSC budgetUsd 20 → 50, credits column '$20' → '$50'); pricing-limits planBudgetUsd / planAllowanceUsd move go 6 / goat 20 / pro 30 → go 6 / goat 50 / pro 60. Its three-part price is unchanged at $2.00 input / $10.00 output / $0.20 cached read per 1M tokens. The plan-page official estimated requests move from 294 / 735 / 1,470 to 735 / 1,840 / 3,680. pricing-limits adds a new deal 'kimi-k3.1-pro-boosted-credits' with the summary 'DEAL kimi-k3.1-pro boosted usage: $50 GOAT, $60 Pro.' and the text 'Boosted credits', '$50 on GOAT', '$60 on Pro', 'Rates unchanged · auto-applied when you pick kimi-k3.1-pro', 'Kimi K3.1 Pro comes with bigger monthly credits.', 'You get $50 of Kimi K3.1 Pro on the $10 GOAT plan and $60 on the $20 Pro plan . Per-token prices stay the same, so your plan just buys a lot more Kimi K3.1 Pro.', 'Already on : pick kimi-k3.1-pro from /model in the CLI and the bigger allowance is there. Nothing to turn on.', 'GOAT and Pro : these are the plans with per-model allowances. Top-up credits bill at Kimi K3.1 Pro's regular rate, as always.', table 'GOAT ($10/mo) $50', 'Pro ($20/mo) $60'. No end date or term is published for this deal. Research-only — not adopted.",
+  "previousCapture": {
+    "capturedAt": "2026-12-15",
+    "file": "goat-qwen38-27b-dsv41-flash-fast-credits-subq-free-round1-2026-12-15.json",
+    "note": "The immediately preceding official-page capture used for today's comparison is the 2026-12-15 snapshot. On that capture there was no 'DeepSeek V4.1 Flash 1214' row, the paid budgetUsd row count was 72, and Kimi K3.1 Pro was at $20 GOAT credits.",
+    "baselineValues": {
+      "deepseekV41Flash1214": {
+        "present": false
+      },
+      "paidBudgetUsdRowCount": 72,
+      "kimiK31Pro": {
+        "rscBudgetUsd": 20,
+        "creditsColumnDisplay": "$20",
+        "pricingLimitsPlanBudgetUsd": {
+          "go": 6,
+          "goat": 20,
+          "pro": 30
+        },
+        "estimatedRequests": {
+          "per5Hours": 294,
+          "perWeek": 735,
+          "perMonth": 1470
+        },
+        "deal": null
+      }
+    }
+  },
+  "adoptionStatus": "research-only; not adopted. adopted.csv has a command_code_goat × deepseek-v4.1-flash row (72.464 亿 monthly tokens, standard workload, data_date 2026-10-31; decision_note: 'min(共享月池$70, 模型allowance $100) ÷ 统一标准负载加权价'); the new 'DeepSeek V4.1 Flash 1214' row shares the apiId deepseek/deepseek-v4.1-flash and the same $100 GOAT allowance and prices, so it does not change that row, and whether it is a separate model is left to maintainer review. adopted.csv has no command_code_goat × kimi-k3.1-pro row (Kimi K3.1 Pro on GOAT was recorded research-only in goat-kimi-k31-pro-round1-2026-10-24.json at $20); adding one requires maintainer review. This file changes no adopted row.",
+  "observed": {
+    "newPaidModel": {
+      "name": "DeepSeek V4.1 Flash 1214",
+      "slug": "deepseek-v4-1-flash-1214",
+      "idVariants": {
+        "planPageId": "deepseek/deepseek-v4.1-flash",
+        "apiId": "deepseek/deepseek-v4.1-flash",
+        "pricingLimitsId": "deepseek-v4.1-flash-1214"
+      },
+      "vendor": "DeepSeek",
+      "category": "opensource",
+      "blurb": "December 2026 update of V4.1 Flash, with reasoning and vision",
+      "launchedAt": "2026-12-14",
+      "releaseDate": "2026-12-14",
+      "minPlanName": "Go",
+      "contextWindow": 1000000,
+      "caps": {
+        "reasoning": true,
+        "text": true,
+        "vision": true
+      },
+      "intelligenceIndex": 40.6,
+      "intelligenceIndexNote": "Shown as 40.6 in the plan-page models table and on the model page.",
+      "deal": null,
+      "dealNote": "The plan-page RSC deal object for this row is unpublished ($undefined).",
+      "scheduledChange": {
+        "effective": "2026-08-16T16:00:00Z",
+        "note": "From Aug 16: $0.15/$0.60 off-peak, $0.30/$1.20 peak (7h/day)",
+        "rates": {
+          "cacheRead": 0.003,
+          "input": 0.15,
+          "output": 0.6
+        }
+      },
+      "timeOfDay": {
+        "effective": "2026-08-16T16:00:00Z",
+        "offPeak": {
+          "cacheRead": 0.003,
+          "input": 0.15,
+          "output": 0.6
+        },
+        "offPeakHoursPerDay": 17,
+        "peak": {
+          "cacheRead": 0.006,
+          "input": 0.3,
+          "output": 1.2
+        },
+        "peakHoursPerDay": 7,
+        "windows": "01–04 & 06–10 UTC, Mon–Fri"
+      },
+      "threePartPrice": {
+        "unit": "USD / MTok",
+        "offPeak": {
+          "inputPerMTokUsd": 0.15,
+          "outputPerMTokUsd": 0.6,
+          "cachedReadPerMTokUsd": 0.003
+        },
+        "peak": {
+          "inputPerMTokUsd": 0.3,
+          "outputPerMTokUsd": 1.2,
+          "cachedReadPerMTokUsd": 0.006
+        },
+        "cacheWritePerMTokUsd": null,
+        "cacheWriteNote": "cacheWriteCost is \"$undefined\"; the rendered cache-write column shows '—' / '-'."
+      },
+      "rscExtraCostFields": {
+        "blendedCostPerMTok": 0.26249999999999996,
+        "agentLoopInputPerMTok": 0.0471,
+        "note": "Transcribed from the plan-page RSC payload as published; no blended price is derived here."
+      },
+      "monthlyCredits": {
+        "goatBudgetUsd": 100,
+        "creditsColumnDisplay": "$100"
+      },
+      "pricingLimitsPlanBudgetUsd": {
+        "go": 10,
+        "goat": 100,
+        "pro": 110
+      },
+      "pricingLimitsPlanAllowanceUsd": {
+        "go": 10,
+        "goat": 100,
+        "pro": 110
+      },
+      "estimatedRequests": {
+        "per5Hours": 51300,
+        "perWeek": 128000,
+        "perMonth": 256000
+      },
+      "pageRequestShape": {
+        "inputTokens": 800,
+        "outputTokens": 200,
+        "cacheReadTokens": 50000
+      },
+      "listedOn": {
+        "planPage": true,
+        "pricingLimits": true,
+        "pricing": false,
+        "moatLanding": false,
+        "moatDocs": false
+      },
+      "modelPage": {
+        "url": "https://commandcode.ai/models/deepseek-v4-1-flash-1214",
+        "httpStatus": 200,
+        "released": "December 14, 2026",
+        "intelligence": 40.6,
+        "terminalBench": 53,
+        "apiIdShown": "deepseek / deepseek-v4.1-flash",
+        "cliCommand": "cmd --model deepseek/deepseek-v4.1-flash"
+      },
+      "relationToLatestRow": {
+        "name": "DeepSeek V4.1 Flash (latest)",
+        "slug": "deepseek-v4-1-flash",
+        "idVariants": {
+          "planPageId": "deepseek/deepseek-v4.1-flash",
+          "apiId": "deepseek/deepseek-v4.1-flash"
+        },
+        "blurb": "V4.1 hybrid-attention reasoning with vision",
+        "budgetUsd": {
+          "before": 100,
+          "after": 100
+        },
+        "creditsColumnDisplay": "$100",
+        "threePartPrice": {
+          "unit": "USD / MTok",
+          "offPeak": {
+            "inputPerMTokUsd": 0.15,
+            "outputPerMTokUsd": 0.6,
+            "cachedReadPerMTokUsd": 0.003
+          },
+          "peak": {
+            "inputPerMTokUsd": 0.3,
+            "outputPerMTokUsd": 1.2,
+            "cachedReadPerMTokUsd": 0.006
+          },
+          "note": "Same off-peak and peak prices as the new '1214' row on both captures."
+        },
+        "estimatedRequests": {
+          "per5Hours": 51300,
+          "perWeek": 128000,
+          "perMonth": 256000
+        },
+        "pricingLimitsPlanBudgetUsd": {
+          "go": 10,
+          "goat": 100,
+          "pro": 110
+        },
+        "pricingLimitsPlanAllowanceUsd": {
+          "go": 10,
+          "goat": 100,
+          "pro": 110
+        },
+        "launchedAt": {
+          "before": "2026-10-17",
+          "after": "2026-12-14"
+        },
+        "releaseDate": {
+          "before": "2026-10-17",
+          "after": "2026-12-14"
+        },
+        "planPageIntelligenceIndex": 32.4,
+        "modelPage": {
+          "url": "https://commandcode.ai/models/deepseek-v4-1-flash",
+          "intelligence": 40.6,
+          "released": "December 14, 2026"
+        },
+        "note": "Both rows point to the same API id and carry the same GOAT allowance and prices. Whether '1214' is a separate model or a dated alias of '(latest)' is not stated on the pages; left to maintainer review."
+      },
+      "paidBudgetUsdRowCount": {
+        "before": 72,
+        "after": 73
+      }
+    },
+    "paidModelChanges": [
+      {
+        "name": "Kimi K3.1 Pro",
+        "slug": "kimi-k3-1-pro",
+        "idVariants": {
+          "planPageId": "moonshotai/Kimi-K3.1-Pro",
+          "apiId": "moonshotai/Kimi-K3.1-Pro",
+          "pricingLimitsId": "kimi-k3.1-pro"
+        },
+        "vendor": "Moonshot AI",
+        "category": "opensource",
+        "blurb": "frontier reasoning & agentic coding with 1M context",
+        "launchedAt": "2026-10-23",
+        "releaseDate": "2026-10-23",
+        "minPlanName": "Go",
+        "contextWindow": 1048576,
+        "intelligenceIndex": 46.6,
+        "deal": {
+          "before": null,
+          "beforeNote": "The plan-page RSC deal object for this model is unpublished ($undefined) on the 2026-12-15 capture.",
+          "after": {
+            "id": "kimi-k3.1-pro-boosted-credits",
+            "source": "pricing-limits deal card",
+            "summary": "DEAL kimi-k3.1-pro boosted usage: $50 GOAT, $60 Pro.",
+            "text": {
+              "headline": "Boosted credits",
+              "goat": "$50 on GOAT",
+              "pro": "$60 on Pro",
+              "ratesNote": "Rates unchanged · auto-applied when you pick kimi-k3.1-pro",
+              "summaryLine": "Kimi K3.1 Pro comes with bigger monthly credits.",
+              "detail": "You get $50 of Kimi K3.1 Pro on the $10 GOAT plan and $60 on the $20 Pro plan . Per-token prices stay the same, so your plan just buys a lot more Kimi K3.1 Pro.",
+              "alreadyOn": "Already on : pick kimi-k3.1-pro from /model in the CLI and the bigger allowance is there. Nothing to turn on.",
+              "goatAndPro": "GOAT and Pro : these are the plans with per-model allowances. Top-up credits bill at Kimi K3.1 Pro's regular rate, as always.",
+              "table": {
+                "goat": "GOAT ($10/mo) $50",
+                "pro": "Pro ($20/mo) $60"
+              }
+            }
+          }
+        },
+        "dealTerm": null,
+        "dealTermNote": "No end date or term is published on the deal card.",
+        "scheduledChange": null,
+        "scheduledChangeNote": "The plan-page RSC scheduledChange object for this model is unpublished ($undefined) on both captures.",
+        "timeOfDay": null,
+        "timeOfDayNote": "The plan-page RSC timeOfDay object for this model is unpublished ($undefined) on both captures.",
+        "threePartPrice": {
+          "unit": "USD / MTok",
+          "before": {
+            "input": 2,
+            "output": 10,
+            "cachedRead": 0.2
+          },
+          "after": {
+            "input": 2,
+            "output": 10,
+            "cachedRead": 0.2
+          },
+          "cacheWritePerMTokUsd": null,
+          "changed": false
+        },
+        "rscExtraCostFields": {
+          "blendedCostPerMTok": {
+            "before": 4,
+            "after": 4
+          },
+          "agentLoopInputPerMTok": {
+            "before": 0.7400000000000001,
+            "after": 0.7400000000000001
+          },
+          "note": "Transcribed from the plan-page RSC payload as published; no blended price is derived here."
+        },
+        "monthlyCredits": {
+          "goatBudgetUsd": {
+            "before": 20,
+            "after": 50
+          },
+          "creditsColumnDisplay": {
+            "before": "$20",
+            "after": "$50"
+          }
+        },
+        "pricingLimitsPlanBudgetUsd": {
+          "before": {
+            "go": 6,
+            "goat": 20,
+            "pro": 30
+          },
+          "after": {
+            "go": 6,
+            "goat": 50,
+            "pro": 60
+          }
+        },
+        "pricingLimitsPlanAllowanceUsd": {
+          "before": {
+            "go": 6,
+            "goat": 20,
+            "pro": 30
+          },
+          "after": {
+            "go": 6,
+            "goat": 50,
+            "pro": 60
+          }
+        },
+        "estimatedRequests": {
+          "before": {
+            "per5Hours": 294,
+            "perWeek": 735,
+            "perMonth": 1470
+          },
+          "after": {
+            "per5Hours": 735,
+            "perWeek": 1840,
+            "perMonth": 3680
+          }
+        }
+      }
+    ]
+  },
+  "notAdopted": {
+    "reason": "Research-only. No adopted.csv change. The new DeepSeek V4.1 Flash 1214 row shares the API id, GOAT allowance and prices of the adopted deepseek-v4.1-flash row, and Kimi K3.1 Pro has no GOAT adopted row yet. Whether and how to adopt is left to maintainer review.",
+    "scriptsChangeRequired": "A new or updated adopted row would need maintainer review; this file does not touch scripts.",
+    "adoptedValueWouldChange": false
+  },
+  "otherObservations": [
+    {
+      "topic": "Free SKU Crux Alpha term and daily cap",
+      "observation": "The free stealth SKU crux-alpha:free changed from 'while the stealth preview lasts', up to 400 requests a day, to term 'until 00:00 UTC on December 22' (expires 2026-12-22T00:00:00Z), up to 500 requests a day. pricing-limits summary 'DEAL crux-alpha:free is free, up to 400 requests a day. while the stealth preview lasts' → 'DEAL crux-alpha:free is free till Dec 22, up to 500 requests a day. until 00:00 UTC on December 22'.",
+      "note": "Crux Alpha was recorded as snapshot-only when it appeared on 2026-12-09; this free stealth change is recorded only."
+    },
+    {
+      "topic": "Free SKU SubQ Savant 1.4 Free",
+      "observation": "Still listed with term 'until 00:00 PST on December 17' (expires 2026-12-17T08:00:00Z), up to 1000 requests a day; /pricing still shows 'Free on SubQ Savant 1.4' and /moat still contains subq-savant-1-4-free. /models/subq-savant-1-4-free returns 200.",
+      "note": "Unchanged; still within its published term at capture time."
+    },
+    {
+      "topic": "Free SKU Muse Ember 1.1 Free removal from prerendered docs",
+      "observation": "Muse Ember 1.1 Free, which expired at 2026-12-15T00:00:00Z and had already left /pricing and /moat on 2026-12-15, is now also removed from the prerendered docs/plans/goat, pricing-limits and docs/moat pages, and its deal card is gone from pricing-limits.",
+      "note": "Delisting; left to upstream and recorded only."
+    },
+    {
+      "topic": "Counters",
+      "observation": "Plan page GOAT plan 86 (unchanged), All plans 118 (unchanged), Deals 7 → 6, Free 6 → 5; pricing-limits 'All 120' unchanged, Deals 7 → 6, Free 6 → 5, '80 on this plan' → '81 on this plan'; docs/moat All 118 → 117, Free 6 → 5; /moat '[show all 115 models]' unchanged. pricing-limits extracted objects stay 144 (deepseek-v4.1-flash-1214 added, muse-ember-1.1:free removed).",
+      "note": "Recorded only."
+    },
+    {
+      "topic": "Other paid rows and shared pool",
+      "observation": "Apart from the new DeepSeek V4.1 Flash 1214 row and Kimi K3.1 Pro, no paid GOAT row changed rates or budgetUsd; the only other difference in the extracted budgetUsd rows is an RSC reference index shift for 'Jev 1.14.0' with unchanged values. DeepSeek V4.1 Flash Fast (latest) stays at $45 GOAT credits. The plan page intro still says 'Your $10 buys up to $100 of credits'. On /pricing the shared-pool phrases 'up to $100' and 'up to $110' are unchanged, and the only visible /pricing change is the Crux Alpha term.",
+      "note": "The script constant for the GOAT shared pool is left to upstream."
+    }
+  ],
+  "computationNote": "This file computes no monthlyYi, no blended per-MTok price, no per-model token allowance and no adopted value. All numbers are transcribed as published. Official request estimates are recorded as published and are not used to derive an adopted allowance.",
+  "relatedFiles": [
+    "goat-qwen38-27b-dsv41-flash-fast-credits-subq-free-round1-2026-12-15.json",
+    "goat-kimi-k31-pro-round1-2026-10-24.json",
+    "goat-muse-ember-1-1-subq-free-round2-2026-12-09.json"
+  ],
+  "confidence": "medium",
+  "confidenceNote": "Official Command Code GOAT plan page, pricing-limits page, /pricing, /moat, docs/moat and model pages captured on 2026-12-16 and compared with the 2026-12-15 captures. The Kimi K3.1 Pro increase is consistent across the plan-page budgetUsd and credits column, the pricing-limits planBudgetUsd / planAllowanceUsd, the official estimated-request rows and the new deal card. The new DeepSeek V4.1 Flash 1214 row is consistent between the plan page and pricing-limits. Medium because the 1214 row shares the API id, allowance and prices of 'DeepSeek V4.1 Flash (latest)' and is not listed on /pricing or /moat, and the Kimi deal publishes no term.",
+  "basis": "official"
+}

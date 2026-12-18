@@ -1,6 +1,6 @@
 # CLI 指令与输出参考
 
-状态：0.2.2 已实现，基于 TypeScript 与 Commander；npm 包名为 `real-api-pricing`，维护者发布后可用 `npm install -g real-api-pricing` 安装，当前可从仓库构建或安装本地 tarball。默认自动联网，失败时依次使用有效缓存、内置快照，正常回退不增加选项或网络警告。
+状态：0.2.3 已实现，基于 TypeScript 与 Commander；npm 包名为 `real-api-pricing`，维护者发布后可用 `npm install -g real-api-pricing` 安装，当前可从仓库构建或安装本地 tarball。默认自动联网，失败时依次使用有效缓存、内置快照，正常回退不增加选项或网络警告。
 
 下列数值与 `Source: bundled` 示例来自 **2026-10-01** 的历史验证；show/compare 的英文证据节选使用 **2026-10-02** 快照已有的译文。表格按字段整理，较长的详情只列节选；帮助采用当前英文输出。
 
@@ -691,7 +691,7 @@ Use query --view table for custom sorting, score filters and configuration expan
 
 ### `rap --version`
 
-当前软件版本为 `0.2.2`；内置数据日期另由 `rap info` 查询。
+当前软件版本为 `0.2.3`；内置数据日期另由 `rap info` 查询。
 
 ```sh
 rap --version
@@ -700,7 +700,7 @@ rap --version
 **stdout**：
 
 ```text
-rap 0.2.2
+rap 0.2.3
 ```
 
 ## 10. 空结果与参数错误

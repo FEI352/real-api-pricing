@@ -1,0 +1,248 @@
+{
+  "collectedAt": "2026-12-17",
+  "collectionMethod": "Manual capture around 10:30 Beijing time / 02:30Z on 2026-12-17 of the official OpenCode Go documentation (https://opencode.ai/docs/console/go), the documentation markdown export (https://opencode.ai/docs/console/go.md), the Go landing page (https://opencode.ai/console/go), the OpenCode console changelog RSS feed (https://opencode.ai/console/changelog/rss.xml) and the model catalog endpoint (https://opencode.ai/inference/go/v1/models). https://opencode.ai/docs/go redirects to /docs/console/go/ and https://opencode.ai/go redirects to /console/go. https://opencode.ai/v1/docs/v2/docs/console/go still returns 404. All surfaces were compared against the 2026-12-16 captures of the same URLs. Every price, limit and sentence is transcribed as published. Research-only — no adopted row generated, no adopted value changed, no script changed, no chart or site change.",
+  "sources": [
+    "https://opencode.ai/console/go",
+    "https://opencode.ai/docs/console/go",
+    "https://opencode.ai/docs/console/go.md",
+    "https://opencode.ai/inference/go/v1/models",
+    "https://opencode.ai/console/changelog/rss.xml"
+  ],
+  "scope": "OpenCode Go official catalog only. The quota-relevant change on 2026-12-17 is that the paid model 'Muse Ember 1.1' (id muse-ember-1.1, name 'Muse Ember 1.1', canonical_id meta/muse-ember-1.1, type chat, family muse-ember, release_date / last_updated 2026-12-16) appears in the models API, on the Go landing page and in the documentation, while the free limited-time entry 'Muse Ember 1.1 Free' (id muse-ember-1.1-free, same canonical_id meta/muse-ember-1.1) is removed from all three. The models API entry publishes cost input $0.07, output $0.35, cache read $0.002 per 1M tokens, and go.monthly_usage go 60, go-plus 240, go-teams 65; go.training false, go.zdr false, go.limited_regions true, go.featured false. The landing-page row (data-model 'muse-ember-1.1', badges 'New' and 'Limited regions') replaces the 'Muse Ember 1.1 Free' row (data-model 'muse-ember-1.1-free', badges 'New', 'Limited regions', 'Limited time', '∞') and shows estimated requests per 5 hours Go 41,200 / Go Plus 165,000 and monthly limits Go $60 / Go Plus $240, consistent with the models API. The landing-page counters stay 'Go · Go Plus · 31 models' / 'View all 31 models'. The models API catalog goes from 38 to 37 entries: added muse-ember-1.1 and gemini-decision-2; removed muse-ember-1.1-free, muse-spark-1.2-contributor and muse-spark-1.3-contributor. The documentation markdown export replaces the Muse Ember 1.1 Free sentences with Muse Ember 1.1 sentences and the retention row 'Muse Ember 1.1 Free | 30 days' with 'Muse Ember 1.1 | 30 days'. Muse Ember 1.1 Free had been recorded research-only since 2026-12-10 (opencode-go-muse-ember-1-1-free-round1-2026-12-10.json) and on the landing page since 2026-12-16 (opencode-go-dsv41-flash-fast-round2-2026-12-16.json). Research-only — not adopted.",
+  "previousCapture": {
+    "capturedAt": "2026-12-16",
+    "file": "opencode-go-dsv41-flash-fast-round2-2026-12-16.json",
+    "note": "The immediately preceding official-page capture used for today's comparison is the 2026-12-16 snapshot. On that capture the models API had 38 entries, including muse-ember-1.1-free and no muse-ember-1.1; the landing page listed 'Muse Ember 1.1 Free' with '∞' and did not list paid 'Muse Ember 1.1'; the landing page had 31 model rows.",
+    "baselineValues": {
+      "museEmber11PaidInModelsApi": false,
+      "museEmber11FreeInModelsApi": true,
+      "modelsApiCatalogCount": 38,
+      "landingPageMuseEmberRow": "muse-ember-1.1-free",
+      "landingPageCounters": [
+        "Go · Go Plus · 31 models",
+        "View all 31 models"
+      ]
+    }
+  },
+  "adoptionStatus": "research-only; not adopted; adopted.csv has no opencode_go × muse-ember-1.1 row and no row for Muse Ember 1.1 Free — adding one would require maintainer review. This file changes no adopted row.",
+  "observed": {
+    "modelsApiEntry": {
+      "id": "muse-ember-1.1",
+      "name": "Muse Ember 1.1",
+      "canonicalId": "meta/muse-ember-1.1",
+      "ownedBy": "opencode",
+      "type": "chat",
+      "family": "muse-ember",
+      "openWeights": false,
+      "description": "Muse Ember 1.1 is Meta's efficient reasoning model for high-volume agent work: tool calls, coding subtasks, routing, extraction, and document and image understanding. It improves agentic task completion over Muse Ember 1.0.",
+      "releaseDate": "2026-12-16",
+      "lastUpdated": "2026-12-16",
+      "created": 1797474636,
+      "createdNote": "Catalog-wide created timestamp shared by every entry in this capture; not a quota or price field.",
+      "modalities": {
+        "input": [
+          "text",
+          "image/jpeg",
+          "image/png",
+          "image/gif",
+          "image/webp",
+          "video/mp4",
+          "application/pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "tools": {
+          "supported": true
+        },
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        },
+        "structured_output": true,
+        "temperature": true,
+        "top_p": true,
+        "top_k": false
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 270000
+      },
+      "recommendedApi": "responses",
+      "threePartPrice": {
+        "unit": "USD / MTok",
+        "inputPerMTokUsd": 0.07,
+        "outputPerMTokUsd": 0.35,
+        "cachedReadPerMTokUsd": 0.002,
+        "note": "Transcribed from the models API cost block; no multipliers entry is published."
+      },
+      "monthlyUsage": {
+        "go": 60,
+        "goPlus": 240,
+        "goTeams": 65
+      },
+      "goFlags": {
+        "training": false,
+        "zdr": false,
+        "limitedRegions": true,
+        "featured": false
+      },
+      "catalogCount": {
+        "before": 38,
+        "after": 37
+      },
+      "catalogChanges": {
+        "added": [
+          "gemini-decision-2",
+          "muse-ember-1.1"
+        ],
+        "removed": [
+          "muse-ember-1.1-free",
+          "muse-spark-1.2-contributor",
+          "muse-spark-1.3-contributor"
+        ]
+      },
+      "listedOn": {
+        "modelsApi": true,
+        "landingPage": true,
+        "documentation": true
+      },
+      "replacedFreeEntry": {
+        "id": "muse-ember-1.1-free",
+        "name": "Muse Ember 1.1 Free",
+        "canonicalId": "meta/muse-ember-1.1",
+        "releaseDate": "2026-12-09",
+        "cost": "0 / 0 / cache read 0",
+        "monthlyUsage": null,
+        "description": "Muse Ember 1.1 is Meta's efficient reasoning model for agent work, free for a limited time",
+        "presentOn20261216": true,
+        "presentOn20261217": false,
+        "previouslyRecordedIn": "opencode-go-muse-ember-1-1-free-round1-2026-12-10.json"
+      }
+    },
+    "landingPagePaidEntry": {
+      "name": "Muse Ember 1.1",
+      "landingRowModelId": "muse-ember-1.1",
+      "badges": [
+        "New",
+        "Limited regions"
+      ],
+      "landingDisplay": {
+        "estimatedRequestsPer5Hours": {
+          "go": 41200,
+          "goPlus": 165000,
+          "display": "41,200 165,000",
+          "aria": "Go: 41,200; Go Plus: 165,000"
+        },
+        "monthlyLimit": {
+          "goUsd": 60,
+          "goPlusUsd": 240,
+          "display": "$60 $240",
+          "aria": "Go: $60; Go Plus: $240"
+        },
+        "columnHeaders": [
+          "Est. requests / 5 hr",
+          "Monthly limit"
+        ]
+      },
+      "presentOnLandingPage": {
+        "before": false,
+        "after": true
+      },
+      "replacedRow": {
+        "name": "Muse Ember 1.1 Free",
+        "landingRowModelId": "muse-ember-1.1-free",
+        "badges": [
+          "New",
+          "Limited regions",
+          "Limited time"
+        ],
+        "display": "∞ for estimated requests and monthly limit on Go and Go Plus",
+        "presentOn20261216": true,
+        "presentOn20261217": false
+      },
+      "landingPageCounters": {
+        "before": [
+          "Go · Go Plus · 31 models",
+          "View all 31 models"
+        ],
+        "after": [
+          "Go · Go Plus · 31 models",
+          "View all 31 models"
+        ]
+      },
+      "landingRowCount": {
+        "before": 31,
+        "after": 31,
+        "note": "The data-model attribute list changes only muse-ember-1.1-free → muse-ember-1.1."
+      },
+      "neighbours": "On the landing page the row sits between 'MiMo-V2.6-Flash' and 'DeepSeek V4.1 Flash 1214'."
+    },
+    "documentation": {
+      "markdownExport": "https://opencode.ai/docs/console/go.md",
+      "limitedRegionsNote": {
+        "before": "Muse Ember 1.1 Free: Free for a limited time. Availability is limited to regions permitted by Meta's Geographic Use Policy.",
+        "after": "Muse Ember 1.1: Availability is limited to regions permitted by Meta's Geographic Use Policy."
+      },
+      "retentionTable": {
+        "before": "Muse Ember 1.1 Free | 30 days",
+        "after": "Muse Ember 1.1 | 30 days"
+      },
+      "privacyNote": {
+        "before": "Muse Ember 1.1 Free: Free for a limited time. No data training: your prompts and completions are not used to train models. Data is retained for 30 days. Availability is limited to regions permitted by Meta's Geographic Use Policy.",
+        "after": "Muse Ember 1.1: No data training: your prompts and completions are not used to train models. Data is retained for 30 days. Availability is limited to regions permitted by Meta's Geographic Use Policy."
+      },
+      "otherDocChanges": [
+        "Region setup note 'DeepSeek V4.1 Flash and V4 Pro: select Global under Regions.' → 'DeepSeek V4.1 Flash 1214 and V4 Pro: select Global under Regions.'",
+        "Removed setup note 'Muse Spark 1.3 Contributor and Muse Spark 1.2 Contributor: turn on Allow paid endpoints that train on request data.'",
+        "Retention table removes 'Muse Spark 1.3 Contributor | Not ZDR' and 'Muse Spark 1.2 Contributor | Not ZDR'; 'DeepSeek V4.1 Flash | 0 days*' → 'DeepSeek V4.1 Flash 1214 | 0 days*'.",
+        "Privacy section removes the two Muse Spark Contributor paragraphs."
+      ]
+    }
+  },
+  "otherObservations": [
+    {
+      "topic": "New decision model Gemini Decision 2",
+      "observation": "The models API adds 'gemini-decision-2' (name 'Gemini Decision 2', type decision, canonical_id google/gemini-decision-2, release_date / last_updated 2026-12-15): input $0.10, output $0, go.monthly_usage go 10 / go-plus 40 / go-teams 15, the same as 'Gemini Decision 1'. It is not listed on the Go landing page.",
+      "note": "Decision and embedding models are not tracked as OpenCode Go quota rows in this repository; recorded only."
+    },
+    {
+      "topic": "Muse Spark Contributor delisting",
+      "observation": "The models API no longer lists muse-spark-1.2-contributor or muse-spark-1.3-contributor, and the documentation removes their notes. The landing page still lists 'Muse Spark 1.2 Contributor' and 'Muse Spark 1.3 Contributor' (Limited regions), each with estimated requests per 5 hours 45,300 / 90,600 and monthly limits $60 / $120.",
+      "note": "Delisting; removing adopted rows is left to upstream and recorded only."
+    },
+    {
+      "topic": "Models API non-price field changes",
+      "observation": "Every existing entry has a new catalog-wide created timestamp (1797388321 → 1797474636). deepseek-v4.1-flash-fast changes family 'deepseek-flash' → 'deepseek-flash-fast'. No cost or go.monthly_usage difference for any existing entry.",
+      "note": "Recorded only."
+    },
+    {
+      "topic": "Changelog RSS",
+      "observation": "The OpenCode console changelog RSS is byte-identical to the 2026-12-16 capture (5743 bytes).",
+      "note": "Recorded only."
+    }
+  ],
+  "notAdopted": {
+    "reason": "Research-only. No adopted.csv change. Muse Ember 1.1 is a new paid OpenCode Go model published in the models API, on the landing page and in the documentation; whether and how to adopt it is left to maintainer review.",
+    "scriptsChangeRequired": "A new adopted row would need maintainer review; this file does not touch scripts.",
+    "adoptedValueWouldChange": false
+  },
+  "computationNote": "This file computes no monthlyYi, no blended per-MTok price, no derived allowance and no adopted value; all numbers are transcribed as published on the Go landing page, the official documentation and the models API.",
+  "relatedFiles": [
+    "opencode-go-dsv41-flash-fast-round2-2026-12-16.json",
+    "opencode-go-muse-ember-1-1-free-round1-2026-12-10.json",
+    "opencode-go-step5-limit-round1-2026-12-08.json"
+  ],
+  "confidence": "medium",
+  "confidenceNote": "Official OpenCode Go models API, landing page and documentation captured on 2026-12-17 and compared with the 2026-12-16 captures. The paid Muse Ember 1.1 monthly limits are consistent between the models API (Go 60 / Go Plus 240 / Go Teams 65) and the landing page (Go $60 / Go Plus $240), and the documentation now describes Muse Ember 1.1 instead of Muse Ember 1.1 Free. Medium because the models API release_date is 2026-12-16 while the entry first appeared in the 2026-12-17 capture, and no end date or term is published for the paid entry.",
+  "basis": "official"
+}
