@@ -509,6 +509,27 @@ fn cmd_cron_run(root: &Path, to: Option<&str>, force: bool) -> i32 {
     0
 }
 
+fn wants_help(rest: &[String]) -> bool {
+    rest.iter().any(|a| a == "-h" || a == "--help")
+}
+
+fn subcommand_usage(cmd: &str) -> Option<&'static str> {
+    match cmd {
+        "update" => Some("usage: real-api-pricing-cli update"),
+        "chart" => Some("usage: real-api-pricing-cli chart"),
+        "report" => Some("usage: real-api-pricing-cli report"),
+        "diff" => Some("usage: real-api-pricing-cli diff [--json-only]"),
+        "send-email" => Some("usage: real-api-pricing-cli send-email [--to <address>]"),
+        "cron-run" => Some("usage: real-api-pricing-cli cron-run [--to <address>] [--force]"),
+        "add-plan" => Some("usage: real-api-pricing-cli add-plan --plan-id <id> --plan-name <name> --price-usd <n> --model <id> --source-zh <text> --note-zh <text> [options]"),
+        "add-score" => Some("usage: real-api-pricing-cli add-score --model <id> [--slug <slug>] [--date <YYYY-MM-DD>] [--round <n>] [--deploy] [--dry-run]"),
+        "sync-aa" => Some("usage: real-api-pricing-cli sync-aa [--date <YYYY-MM-DD>] [--skip-fetch] [--deploy]"),
+        "clone-subscriptions" => Some("usage: real-api-pricing-cli clone-subscriptions --anchor-model <id> --target-model <id> [options]"),
+        "query" => Some("usage: real-api-pricing-cli query <model>"),
+        _ => None,
+    }
+}
+
 pub fn run_cli(args: &[String], repo_global: Option<&str>) -> i32 {
     if args.is_empty() || args[0] == "--help" || args[0] == "-h" {
         println!("Real API Pricing CLI Tool (Rust compat wrapper for legacy cli.py)");
@@ -518,6 +539,15 @@ pub fn run_cli(args: &[String], repo_global: Option<&str>) -> i32 {
     let root = find_root(repo_global);
     let cmd = args[0].as_str();
     let rest = &args[1..];
+    // -h/--help must be handled before dispatch: send-email (and every other
+    // side-effecting subcommand) previously ignored the unknown flag and sent
+    // a real email (2026-12-18 09:21 incident).
+    if wants_help(rest) {
+        if let Some(usage) = subcommand_usage(cmd) {
+            println!("{}", usage);
+            return 0;
+        }
+    }
     match cmd {
         "update" => run_realplan_inherit(&root, &["update".to_string()]),
         "chart" => crate::capture::cmd_cli_chart(Some(&root.to_string_lossy())),
@@ -680,5 +710,37 @@ pub fn run_cli(args: &[String], repo_global: Option<&str>) -> i32 {
             eprintln!("未知子命令：{}", other);
             2
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn help_guard_covers_side_effect_commands() {
+        assert!(wants_help(&["--help".to_string()]));
+        assert!(wants_help(&["-h".to_string()]));
+        assert!(!wants_help(&["--to".to_string(), "a@b.c".to_string()]));
+        for cmd in [
+            "send-email",
+            "update",
+            "chart",
+            "cron-run",
+            "add-plan",
+            "add-score",
+            "sync-aa",
+            "clone-subscriptions",
+        ] {
+            assert!(
+                subcommand_usage(cmd).is_some(),
+                "missing --help guard usage for {}",
+                cmd
+            );
+        }
+        assert_eq!(
+            subcommand_usage("send-email"),
+            Some("usage: real-api-pricing-cli send-email [--to <address>]")
+        );
     }
 }

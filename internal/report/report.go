@@ -40,203 +40,212 @@ func num(v any) (float64, bool) {
 	}
 	return 0, false
 }
+
 func str(v any) string {
 	if s, ok := v.(string); ok {
 		return s
 	}
 	return ""
 }
-func mp(v any) map[string]any {
-	if m, ok := v.(map[string]any); ok {
-		return m
-	}
-	return nil
+
+// roundTo mirrors Python round(v, digits) (round-half-to-even), which is what
+// the authoritative cli.py frontier_state() used before it was removed.
+func roundTo(v float64, digits int) float64 {
+	p := math.Pow10(digits)
+	return math.RoundToEven(v*p) / p
 }
 
-func loadData(root string) ([]map[string]any, string, error) {
-	derived := filepath.Join(root, "derived", "points.json")
-	b, err := os.ReadFile(derived)
+type siteData struct {
+	Date           string
+	Points         []map[string]any
+	Configurations []map[string]any
+	Mappings       []map[string]any
+}
+
+// loadSite reads the published site snapshot. config=all (every effort tier of
+// every AA intelligence-index mapping) only exists here; derived/points.json
+// keeps a single adopted configuration per point and cannot produce the
+// all-effort cost frontier (the 2026-12-18 regression).
+func loadSite(root string) (siteData, error) {
+	path := filepath.Join(root, "web", "public", "data", "site.json")
+	b, err := os.ReadFile(path)
 	if err != nil {
-		return nil, "", err
+		return siteData{}, err
 	}
-	var doc map[string]any
+	var doc struct {
+		GeneratedAt    string           `json:"generatedAt"`
+		Points         []map[string]any `json:"points"`
+		Configurations []map[string]any `json:"configurations"`
+		Mappings       []map[string]any `json:"mappings"`
+	}
 	if err := json.Unmarshal(b, &doc); err != nil {
-		return nil, "", err
+		return siteData{}, fmt.Errorf("%s: %w", path, err)
 	}
-	var out []map[string]any
-	if pts, ok := doc["points"].([]any); ok {
-		for _, pv := range pts {
-			if m := mp(pv); m != nil {
-				out = append(out, m)
-			}
-		}
+	if len(doc.Points) == 0 || len(doc.Configurations) == 0 || len(doc.Mappings) == 0 {
+		return siteData{}, fmt.Errorf("%s: points/configurations/mappings 必须非空", path)
 	}
-	return out, str(doc["generatedAt"]), nil
+	return siteData{
+		Date:           doc.GeneratedAt,
+		Points:         doc.Points,
+		Configurations: doc.Configurations,
+		Mappings:       doc.Mappings,
+	}, nil
 }
 
-type hiddenConfig struct {
-	ModelBilling []map[string]any `json:"modelBilling"`
-	PlanIDs      []map[string]any `json:"planIds"`
-}
-type hiddenFilter struct {
-	deprecated   map[string]bool
-	plans        map[string]bool
-	modelBilling map[string]bool
-}
-
-func loadHidden(root string) hiddenFilter {
-	f := hiddenFilter{deprecated: map[string]bool{}, plans: map[string]bool{}, modelBilling: map[string]bool{}}
-	var dep struct {
-		Models map[string]any `json:"models"`
-	}
-	if b, err := os.ReadFile(filepath.Join(root, "config", "deprecated-models.json")); err == nil && json.Unmarshal(b, &dep) == nil {
-		for m := range dep.Models {
-			f.deprecated[m] = true
-		}
-	}
-	var h hiddenConfig
-	if b, err := os.ReadFile(filepath.Join(root, "config", "hidden-by-default.json")); err == nil && json.Unmarshal(b, &h) == nil {
-		for _, r := range h.ModelBilling {
-			f.modelBilling[str(r["model"])+"|"+str(r["billing"])] = true
-		}
-		for _, r := range h.PlanIDs {
-			f.plans[str(r["plan_id"])] = true
-		}
-	}
-	return f
-}
-func (f hiddenFilter) visible(p map[string]any) bool {
+// visiblePoint is the config=all default view (identical to the removed
+// cli.py::_is_visible_default). site.json already folds plan/model-billing and
+// deprecated filtering into hiddenByDefault/deprecated.
+func visiblePoint(p map[string]any) bool {
 	if d, _ := p["deprecated"].(bool); d {
 		return false
 	}
 	if h, _ := p["hiddenByDefault"].(bool); h {
 		return false
 	}
-	model := str(p["model"])
-	id := str(p["id"])
-	planID := strings.SplitN(id, "::", 2)[0]
-	billing := str(p["billing"])
-	if billing == "" {
-		billing = "subscription"
-	}
-	if f.deprecated[model] || f.plans[planID] || f.modelBilling[model+"|"+billing] {
-		return false
-	}
 	if gen := str(p["plan_gen"]); gen == "v1" || gen == "v2" {
 		return false
 	}
+	model := str(p["model"])
+	id := str(p["id"])
 	if model == "claude-haiku-5.5" && !strings.Contains(id, "over100k") {
 		return false
 	}
+	// Local hardware rows have no AA benchmark board of their own (board=None
+	// in site mappings) and must never enter either frontier.
 	if strings.HasPrefix(id, "hyperqwen_local_") {
 		return false
 	}
 	return true
 }
 
-// Generate builds the AA cost and price frontiers.
+// pointTaskCost reproduces cli.py::_point_task_cost:
+// mean_cost_usd_per_task × (real_usd_per_mtok ÷ benchmark_list_price), with
+// benchmark_list_price falling back to the point's list_blended_usd_per_mtok,
+// and finally the 3.51759 × real fallback when no list price is available.
+func pointTaskCost(p, cfg map[string]any) (float64, bool) {
+	real, ok := num(p["real_usd_per_mtok"])
+	if !ok {
+		return 0, false
+	}
+	lp, hasLP := 0.0, false
+	if v, ok := num(cfg["benchmark_list_price"]); ok && v != 0 {
+		lp, hasLP = v, true
+	} else if v, ok := num(p["list_blended_usd_per_mtok"]); ok && v != 0 {
+		lp, hasLP = v, true
+	}
+	if cv, ok := num(cfg["mean_cost_usd_per_task"]); ok && hasLP && lp > 0 {
+		return cv * real / lp, true
+	}
+	if real > 0 {
+		return 3.51759 * real, true
+	}
+	return 0, false
+}
+
+// Generate builds the AA cost and price frontiers for config=all, using every
+// AA effort configuration mapped to each point (not just the adopted maximum).
 func Generate(root string) (Report, error) {
-	points, date, err := loadData(root)
+	sd, err := loadSite(root)
 	if err != nil {
 		return Report{}, err
 	}
+	date := sd.Date
 	if date == "" {
 		date = "unknown"
 	}
-	type row struct {
-		it                 frontierItem
-		cost, price, score float64
+	configs := map[string]map[string]any{}
+	for _, c := range sd.Configurations {
+		configs[str(c["configuration_id"])] = c
 	}
-	var rows []row
-	hf := loadHidden(root)
-	for _, p := range points {
-		if !hf.visible(p) {
+	// point_id -> every AA intelligence-index configuration mapped to it.
+	byPoint := map[string][]map[string]any{}
+	for _, m := range sd.Mappings {
+		cfg := configs[str(m["configuration_id"])]
+		if cfg == nil || str(cfg["board"]) != "aa_intelligence_index" {
 			continue
 		}
-		score, ok := num(p["aa_intelligence_index__score"])
-		if !ok {
+		merged := make(map[string]any, len(cfg)+len(m))
+		for k, v := range cfg {
+			merged[k] = v
+		}
+		for k, v := range m {
+			if v != nil {
+				merged[k] = v
+			}
+		}
+		pid := str(m["point_id"])
+		byPoint[pid] = append(byPoint[pid], merged)
+	}
+
+	type frow struct {
+		id, variant     string
+		score           float64
+		cost, realPrice float64
+	}
+	var costRows, priceRows []frow
+	for _, p := range sd.Points {
+		if !visiblePoint(p) {
 			continue
 		}
-		real, okR := num(p["real_usd_per_mtok"])
-		if !okR {
+		id := str(p["id"])
+		maps := byPoint[id]
+		if len(maps) == 0 {
 			continue
 		}
-		// cost per task on aa_intelligence_index
-		cost, okCost := num(p["aa_intelligence_index__mean_cost_usd_per_task"])
-		var list float64
-		okList := false
-		if v, ok := num(p["aa_intelligence_index__benchmark_list_price"]); ok && v != 0 {
-			list, okList = v, true
-		} else if v, ok := num(p["list_blended_usd_per_mtok"]); ok && v != 0 {
-			list, okList = v, true
-		}
-		var taskCost float64
-		hasCost := false
-		if okCost && okList && list > 0 {
-			taskCost = cost * real / list
-			hasCost = true
-		} else if real > 0 {
-			taskCost = 3.51759 * real
-			hasCost = true
-		}
-		variant := str(p["aa_intelligence_index__variant"])
-		item := frontierItem{ID: str(p["id"]), Variant: variant, Score: score, RealPrice: real, Cost: taskCost}
-		rows = append(rows, row{it: item, cost: taskCost, price: real, score: score})
-		if !hasCost {
-			_ = taskCost
+		real, hasReal := num(p["real_usd_per_mtok"])
+		for _, cfg := range maps {
+			score, ok := num(cfg["score"])
+			if !ok {
+				continue
+			}
+			variant := str(cfg["variant"])
+			if tc, ok := pointTaskCost(p, cfg); ok {
+				costRows = append(costRows, frow{id: id, variant: variant, score: score, cost: tc})
+			}
+			if hasReal {
+				priceRows = append(priceRows, frow{id: id, variant: variant, score: score, realPrice: real})
+			}
 		}
 	}
-	// cost frontier: sort cost asc, score desc; strictly increasing score
-	sort.SliceStable(rows, func(i, j int) bool {
-		if rows[i].cost != rows[j].cost {
-			return rows[i].cost < rows[j].cost
+
+	sort.SliceStable(costRows, func(i, j int) bool {
+		if costRows[i].cost != costRows[j].cost {
+			return costRows[i].cost < costRows[j].cost
 		}
-		return rows[i].score > rows[j].score
+		return costRows[i].score > costRows[j].score
 	})
 	var costFront []frontierItem
-	best := math.Inf(-1)
-	for _, r := range rows {
+	best := -1.0
+	for _, r := range costRows {
 		if r.score > best {
 			best = r.score
-			it := r.it
-			it.RealPrice = 0
-			costFront = append(costFront, it)
+			costFront = append(costFront, frontierItem{
+				ID: r.id, Variant: r.variant,
+				Score: roundTo(r.score, 4),
+				Cost:  roundTo(r.cost, 6),
+			})
 		}
 	}
-	sort.SliceStable(rows, func(i, j int) bool {
-		if rows[i].price != rows[j].price {
-			return rows[i].price < rows[j].price
+
+	sort.SliceStable(priceRows, func(i, j int) bool {
+		if priceRows[i].realPrice != priceRows[j].realPrice {
+			return priceRows[i].realPrice < priceRows[j].realPrice
 		}
-		return rows[i].score > rows[j].score
+		return priceRows[i].score > priceRows[j].score
 	})
 	var priceFront []frontierItem
-	best = math.Inf(-1)
-	for _, r := range rows {
+	best = -1.0
+	for _, r := range priceRows {
 		if r.score > best {
 			best = r.score
-			it := r.it
-			it.Cost = 0
-			priceFront = append(priceFront, it)
+			priceFront = append(priceFront, frontierItem{
+				ID: r.id, Variant: r.variant,
+				Score:     roundTo(r.score, 4),
+				RealPrice: r.realPrice,
+			})
 		}
 	}
-	// fix the shared fields (cost survives in costFront, price in priceFront)
-	for i := range costFront {
-		for _, r := range rows {
-			if r.it.ID == costFront[i].ID && r.it.Variant == costFront[i].Variant {
-				costFront[i].Cost = r.cost
-				break
-			}
-		}
-	}
-	for i := range priceFront {
-		for _, r := range rows {
-			if r.it.ID == priceFront[i].ID && r.it.Variant == priceFront[i].Variant {
-				priceFront[i].RealPrice = r.price
-				break
-			}
-		}
-	}
-	return Report{Date: date, TotalPoints: len(points), CostFrontier: costFront, PriceFrontier: priceFront}, nil
+	return Report{Date: date, TotalPoints: len(sd.Points), CostFrontier: costFront, PriceFrontier: priceFront}, nil
 }
 
 type Diff struct {

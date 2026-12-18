@@ -56,7 +56,7 @@ pub fn decode_rsc(html: &str) -> String {
 }
 
 pub fn biggest_models_array(text: &str) -> Vec<Value> {
-    let re = Regex::new(r#"\[\{"#).unwrap();
+    let re = Regex::new(r#"\[\s*\{"#).unwrap();
     let mut best: Vec<Value> = Vec::new();
     for m in re.find_iter(text) {
         let Some((v, _)) = raw_decode_value(&text[m.start()..]) else {
@@ -67,8 +67,8 @@ pub fn biggest_models_array(text: &str) -> Vec<Value> {
             continue;
         };
         if !(first.contains_key("name")
-            && first.contains_key("slug")
-            && first.contains_key("intelligenceIndex"))
+            && first.contains_key("intelligenceIndex")
+            && (first.contains_key("slug") || first.contains_key("release")))
         {
             continue;
         }
@@ -76,7 +76,52 @@ pub fn biggest_models_array(text: &str) -> Vec<Value> {
             best = arr.clone();
         }
     }
+    // AA rows carry only release.slug + suffix; derive the flat slug exactly
+    // like Go internal/aa/rsc.go (ParseModelsHTML) so downstream slug lookups
+    // see the same keys on both engines.
+    for row in best.iter_mut() {
+        if !get_str(row, "slug").is_empty() {
+            continue;
+        }
+        let release_slug = row
+            .get("release")
+            .and_then(|v| v.as_object())
+            .and_then(|o| o.get("slug"))
+            .and_then(|v| v.as_str())
+            .unwrap_or("")
+            .to_string();
+        let suffix = clean_suffix(&get_str(row, "suffix"));
+        let slug = match (release_slug.is_empty(), suffix.is_empty()) {
+            (false, false) => format!("{}-{}", release_slug, suffix),
+            (_, false) => suffix,
+            (false, _) => release_slug,
+            _ => String::new(),
+        };
+        if let Some(obj) = row.as_object_mut() {
+            obj.insert("slug".to_string(), Value::String(slug));
+        }
+    }
     best
+}
+
+// clean_suffix mirrors Go internal/aa/rsc.go::cleanSuffix:
+// lowercase, every run of non-alphanumerics -> "-", trim leading/trailing "-".
+pub fn clean_suffix(s: &str) -> String {
+    let lower = s.trim().to_lowercase();
+    let mut out = String::with_capacity(lower.len());
+    let mut pending_dash = false;
+    for ch in lower.chars() {
+        if ch.is_ascii_alphanumeric() {
+            if pending_dash && !out.is_empty() {
+                out.push('-');
+            }
+            out.push(ch);
+            pending_dash = false;
+        } else {
+            pending_dash = true;
+        }
+    }
+    out
 }
 
 pub fn fetch_payload() -> Result<Vec<Value>, String> {
@@ -548,6 +593,10 @@ pub fn cmd_aa_fetch_parse(input: &str, output: &str) -> i32 {
     eprintln!("decoded rsc chars: {}", decoded.chars().count());
     let rows = biggest_models_array(&decoded);
     eprintln!("models rows: {}", rows.len());
+    if rows.is_empty() {
+        eprintln!("ERROR: 未解析到 models 行（页面结构变了？先跑 realplan-rs source-health）");
+        return 1;
+    }
     let mut s = serde_json::to_string(&rows).unwrap_or_else(|_| "[]".to_string());
     s.push('\n');
     if let Err(e) = fs::write(output, s) {
@@ -938,4 +987,52 @@ pub fn cmd_aa_build_snapshot(
         );
     }
     0
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn rsc_push(chunk: &str) -> String {
+        format!(
+            "self.__next_f.push([1,{}])",
+            serde_json::to_string(chunk).unwrap()
+        )
+    }
+
+    #[test]
+    fn biggest_models_array_derives_release_slug() {
+        let payload = r#"[
+            {"name":"Alpha","release":{"slug":"alpha"},"suffix":"High Effort","intelligenceIndex":50.5},
+            {"name":"Beta","release":{"slug":"beta"},"intelligenceIndex":null},
+            {"name":"Gamma","slug":"gamma-1","intelligenceIndex":10}
+        ]"#;
+        let html = format!("<html><script>{}</script></html>", rsc_push(payload));
+        let rows = biggest_models_array(&decode_rsc(&html));
+        assert_eq!(rows.len(), 3);
+        assert_eq!(get_str(&rows[0], "slug"), "alpha-high-effort");
+        assert_eq!(get_str(&rows[1], "slug"), "beta");
+        assert_eq!(get_str(&rows[2], "slug"), "gamma-1");
+    }
+
+    #[test]
+    fn biggest_models_array_rejects_payload_without_name_index() {
+        let payload = r#"[{"name":"NoIndex","release":{"slug":"no-index"}},{"slug":"legacy"}]"#;
+        let html = format!("<html><script>{}</script></html>", rsc_push(payload));
+        assert!(biggest_models_array(&decode_rsc(&html)).is_empty());
+    }
+
+    #[test]
+    fn aa_fetch_parse_fails_loudly_on_zero_rows() {
+        let dir = tempfile::tempdir().unwrap();
+        let input = dir.path().join("aa.html");
+        let output = dir.path().join("out.json");
+        fs::write(&input, "<html><body>no payload here</body></html>").unwrap();
+        let rc = cmd_aa_fetch_parse(
+            &input.to_string_lossy(),
+            &output.to_string_lossy(),
+        );
+        assert_eq!(rc, 1, "zero-row parse must be a non-zero exit");
+        assert!(!output.exists(), "zero-row parse must not write an empty array");
+    }
 }
