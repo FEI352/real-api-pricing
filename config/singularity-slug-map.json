@@ -2,8 +2,14 @@
   "schemaVersion": 1,
   "updatedAt": "2026-12-19",
   "source": "https://singularityindex.xyz/data/index.json",
+  "effortsSource": "https://singularityindex.xyz/data/efforts.json",
   "snapshotDate": "2026-12-18",
-  "note": "Exact Singularity Index model id -> project model id mappings for ranked models (>=5 fits). Snapshot scores use SI (ECI-weighted Singularity Index). Cost per task and task-time/speed fields are temporarily reused from the newest matching AA Intelligence configuration; no better dataset exists yet.",
+  "note": "Exact Singularity Index model id -> project model id mappings for ranked models (>=5 fits). Snapshot scores use SI (ECI-weighted Singularity Index) at each model's highest available reasoning-effort tier from data/efforts.json. Cost per task and task-time/speed fields are temporarily reused from the newest matching AA Intelligence configuration; no better dataset exists yet.",
+  "reasoningEffortRule": {
+    "canonicalOrder": ["none", "minimal", "low", "medium", "high", "xhigh", "max", "persistent"],
+    "labels": {"none": "No reasoning", "minimal": "Minimal", "low": "Low", "medium": "Medium", "high": "High", "xhigh": "Extra high", "max": "Max", "persistent": "Persistent", "standard": "Reported SI"},
+    "selection": "Highest canonical tier present in the model's efforts.json profiles (selected by tier rank, not SI value); standard/Reported SI only when no recognised explicit profile exists. Per-row audit fields: reasoningEffort, availableReasoningEfforts, bestReasoningEffort, reportedSI/reportedSiLo/reportedSiHi, effortObservedCount/effortValueCount/effortEstimated."
+  },
   "modelMap": {
     "claude-fable-5": "claude-fable-5",
     "claude-fable-5.1": "claude-fable-5.1",

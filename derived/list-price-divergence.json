@@ -39,20 +39,20 @@
    "status": "data_quality_suspect"
   },
   {
-   "point": "opendesign_go::deepseek-v4.1-flash-eco",
+   "point": "opendesign_go::deepseek-v4.1-flash-eco-1214",
    "board": "singularity_index",
-   "point_model": "deepseek-v4.1-flash-eco",
-   "configuration_model": "deepseek-v4.1-flash-1017",
+   "point_model": "deepseek-v4.1-flash-eco-1214",
+   "configuration_model": "deepseek-v4.1-flash-1214",
    "benchmark_list_price": 0.01932,
    "point_list_blended": 0.00966,
    "ratio": 2.0,
    "status": "data_quality_suspect"
   },
   {
-   "point": "opendesign_go::deepseek-v4.1-flash-eco",
+   "point": "opendesign_go::deepseek-v4.1-flash-eco-1214",
    "board": "aa_intelligence_index",
-   "point_model": "deepseek-v4.1-flash-eco",
-   "configuration_model": "deepseek-v4.1-flash-1017",
+   "point_model": "deepseek-v4.1-flash-eco-1214",
+   "configuration_model": "deepseek-v4.1-flash-1214",
    "benchmark_list_price": 0.01932,
    "point_list_blended": 0.00966,
    "ratio": 2.0,
@@ -1098,10 +1098,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:ec5eb1b8461469b8",
+   "configuration_id": "singularity_index:47447ce42c0657fa",
    "board": "singularity_index",
    "model": "claude-fable-5",
-   "variant": "Fable 5",
+   "variant": "Fable 5 (Max)",
    "benchmark_list_price": 1.47,
    "curated_list_blended": 1.47,
    "ratio": 1.0,
@@ -1109,10 +1109,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:0abb7c85a1800763",
+   "configuration_id": "singularity_index:167fc73d7ec68e2f",
    "board": "singularity_index",
    "model": "claude-fable-5.1",
-   "variant": "Fable 5.1",
+   "variant": "Fable 5.1 (Max)",
    "benchmark_list_price": 0.7425,
    "curated_list_blended": 0.7425,
    "ratio": 1.0,
@@ -1120,10 +1120,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:0b952f3dd766dd3e",
+   "configuration_id": "singularity_index:b3fc976e0edb8462",
    "board": "singularity_index",
    "model": "claude-fable-5.2",
-   "variant": "Fable 5.2",
+   "variant": "Fable 5.2 (Max)",
    "benchmark_list_price": 0.594,
    "curated_list_blended": 0.594,
    "ratio": 1.0,
@@ -1131,10 +1131,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:6430729d698195bc",
+   "configuration_id": "singularity_index:7c05f0bcfcec08f8",
    "board": "singularity_index",
    "model": "claude-haiku-5.5",
-   "variant": "Haiku 5.5",
+   "variant": "Haiku 5.5 (Max)",
    "benchmark_list_price": 0.0147,
    "curated_list_blended": 0.0147,
    "ratio": 1.0,
@@ -1142,10 +1142,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:001d07bab935f2f5",
+   "configuration_id": "singularity_index:ad91bec94aab321e",
    "board": "singularity_index",
    "model": "claude-opus-4.8",
-   "variant": "Opus 4.8",
+   "variant": "Opus 4.8 (Max)",
    "benchmark_list_price": 0.735,
    "curated_list_blended": 0.735,
    "ratio": 1.0,
@@ -1153,10 +1153,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:6b84ddf9dc76da21",
+   "configuration_id": "singularity_index:fcd1423432b4fc10",
    "board": "singularity_index",
    "model": "claude-opus-5",
-   "variant": "Opus 5",
+   "variant": "Opus 5 (Max)",
    "benchmark_list_price": 0.735,
    "curated_list_blended": 0.735,
    "ratio": 1.0,
@@ -1164,10 +1164,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:60540cc66a616490",
+   "configuration_id": "singularity_index:82191c253067cd7c",
    "board": "singularity_index",
    "model": "claude-opus-5.5",
-   "variant": "Opus 5.5",
+   "variant": "Opus 5.5 (Max)",
    "benchmark_list_price": 0.394,
    "curated_list_blended": 0.394,
    "ratio": 1.0,
@@ -1175,10 +1175,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:785fe1c6905340b3",
+   "configuration_id": "singularity_index:b5127eefc8801911",
    "board": "singularity_index",
    "model": "claude-sonnet-5",
-   "variant": "Sonnet 5",
+   "variant": "Sonnet 5 (Max)",
    "benchmark_list_price": 0.294,
    "curated_list_blended": 0.294,
    "ratio": 1.0,
@@ -1186,10 +1186,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:977d982f7e09c53c",
+   "configuration_id": "singularity_index:95433922b8a7f4c9",
    "board": "singularity_index",
    "model": "claude-sonnet-5.5",
-   "variant": "Sonnet 5.5",
+   "variant": "Sonnet 5.5 (Max)",
    "benchmark_list_price": 0.197,
    "curated_list_blended": 0.197,
    "ratio": 1.0,
@@ -1197,10 +1197,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:9a4e22156ca00cdd",
+   "configuration_id": "singularity_index:4009fa3de2b972b5",
    "board": "singularity_index",
    "model": "deepseek-v4-flash",
-   "variant": "DeepSeek V4 Flash",
+   "variant": "DeepSeek V4 Flash (Max)",
    "benchmark_list_price": 0.03118,
    "curated_list_blended": 0.03118,
    "ratio": 1.0,
@@ -1208,10 +1208,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:6fa7e98ff18231a0",
+   "configuration_id": "singularity_index:c65e3b89c823911c",
    "board": "singularity_index",
    "model": "deepseek-v4-flash-vision-exp",
-   "variant": "DeepSeek V4 Flash Vision",
+   "variant": "DeepSeek V4 Flash Vision (Max)",
    "benchmark_list_price": 0.03118,
    "curated_list_blended": 0.00966,
    "ratio": 3.2277,
@@ -1219,10 +1219,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:cb8de300f5fc57fe",
+   "configuration_id": "singularity_index:2dab693d8fb9b308",
    "board": "singularity_index",
    "model": "deepseek-v4-pro",
-   "variant": "DeepSeek V4 Pro",
+   "variant": "DeepSeek V4 Pro (Max)",
    "benchmark_list_price": 0.09548,
    "curated_list_blended": 0.09548,
    "ratio": 1.0,
@@ -1230,10 +1230,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:c9d1ab11397c5962",
+   "configuration_id": "singularity_index:8ceef7f73c56b596",
    "board": "singularity_index",
    "model": "deepseek-v4.1-flash-1017",
-   "variant": "DeepSeek V4.1 Flash 1017",
+   "variant": "DeepSeek V4.1 Flash 1017 (Max)",
    "benchmark_list_price": 0.01932,
    "curated_list_blended": 0.01932,
    "ratio": 1.0,
@@ -1241,10 +1241,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:3269ba782b3c1c77",
+   "configuration_id": "singularity_index:bcbac002a6628e35",
    "board": "singularity_index",
    "model": "deepseek-v4.1-flash-1214",
-   "variant": "DeepSeek V4.1 Flash 1214",
+   "variant": "DeepSeek V4.1 Flash 1214 (Max)",
    "benchmark_list_price": 0.01932,
    "curated_list_blended": 0.01932,
    "ratio": 1.0,
@@ -1252,10 +1252,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:9dc5efc1b558decd",
+   "configuration_id": "singularity_index:7275aa33034d3a8d",
    "board": "singularity_index",
    "model": "gemini-3.1-pro",
-   "variant": "Gemini 3.1 Pro",
+   "variant": "Gemini 3.1 Pro (High)",
    "benchmark_list_price": 0.304,
    "curated_list_blended": 0.304,
    "ratio": 1.0,
@@ -1263,10 +1263,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:0f2d653e5cc18c46",
+   "configuration_id": "singularity_index:920a1287b7ae7bb0",
    "board": "singularity_index",
    "model": "gemini-3.6-flash",
-   "variant": "Gemini 3.6 Flash",
+   "variant": "Gemini 3.6 Flash (Extra high)",
    "benchmark_list_price": 0.183,
    "curated_list_blended": 0.11025,
    "ratio": 1.6599,
@@ -1274,10 +1274,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:ee423633d0eba359",
+   "configuration_id": "singularity_index:eadd65c63f1d7ae3",
    "board": "singularity_index",
    "model": "gemini-3.7-flash",
-   "variant": "Gemini 3.7 Flash",
+   "variant": "Gemini 3.7 Flash (Max)",
    "benchmark_list_price": 0.11025,
    "curated_list_blended": 0.11025,
    "ratio": 1.0,
@@ -1285,10 +1285,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:415e72011e8f8f1a",
+   "configuration_id": "singularity_index:f3446ec2db669c88",
    "board": "singularity_index",
    "model": "gemini-3.8-flash",
-   "variant": "Gemini 3.8 Flash",
+   "variant": "Gemini 3.8 Flash (Max)",
    "benchmark_list_price": 0.11025,
    "curated_list_blended": 0.2205,
    "ratio": 0.5,
@@ -1296,10 +1296,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:5c6d16b6229d2b25",
+   "configuration_id": "singularity_index:dd1244a9e315b73e",
    "board": "singularity_index",
    "model": "gemini-4-argon",
-   "variant": "Gemini 4 Argon",
+   "variant": "Gemini 4 Argon (Max)",
    "benchmark_list_price": 0.394,
    "curated_list_blended": 0.394,
    "ratio": 1.0,
@@ -1307,10 +1307,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:8d6755b1f7574761",
+   "configuration_id": "singularity_index:a66aad73d8512787",
    "board": "singularity_index",
    "model": "gemini-4-carbon",
-   "variant": "Gemini 4 Carbon",
+   "variant": "Gemini 4 Carbon (Max)",
    "benchmark_list_price": 0.394,
    "curated_list_blended": 0.394,
    "ratio": 1.0,
@@ -1318,10 +1318,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:62368be69a957830",
+   "configuration_id": "singularity_index:490509f7ab2dbf33",
    "board": "singularity_index",
    "model": "gemini-4-hydrogen",
-   "variant": "Gemini 4 Hydrogen",
+   "variant": "Gemini 4 Hydrogen (Max)",
    "benchmark_list_price": 0.14775,
    "curated_list_blended": 0.14775,
    "ratio": 1.0,
@@ -1329,10 +1329,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:6d5de4f9e2ee198b",
+   "configuration_id": "singularity_index:0ea14603fa28188c",
    "board": "singularity_index",
    "model": "gemini-4-neon",
-   "variant": "Gemini 4 Neon",
+   "variant": "Gemini 4 Neon (Max)",
    "benchmark_list_price": 0.2955,
    "curated_list_blended": 0.2955,
    "ratio": 1.0,
@@ -1340,10 +1340,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:7e77d626d714b09b",
+   "configuration_id": "singularity_index:a23d44324105543b",
    "board": "singularity_index",
    "model": "gemini-helium",
-   "variant": "Gemini 4 Helium",
+   "variant": "Gemini 4 Helium (Extra high)",
    "benchmark_list_price": 0.14775,
    "curated_list_blended": 0.14775,
    "ratio": 1.0,
@@ -1351,10 +1351,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:83a57f61247ffa4d",
+   "configuration_id": "singularity_index:beeefbee8ba637b9",
    "board": "singularity_index",
    "model": "glm-5",
-   "variant": "GLM 5",
+   "variant": "GLM 5 (High)",
    "benchmark_list_price": 0.235,
    "curated_list_blended": 0.235,
    "ratio": 1.0,
@@ -1362,10 +1362,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:4656531e8d1da1f1",
+   "configuration_id": "singularity_index:6a939229d7f049fa",
    "board": "singularity_index",
    "model": "glm-5.1",
-   "variant": "GLM 5.1",
+   "variant": "GLM 5.1 (Max)",
    "benchmark_list_price": 0.304675,
    "curated_list_blended": 0.3092,
    "ratio": 0.9854,
@@ -1373,10 +1373,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:7e39ee8ccb4a5a59",
+   "configuration_id": "singularity_index:7c0014d988338f2a",
    "board": "singularity_index",
    "model": "glm-5.2",
-   "variant": "GLM 5.2",
+   "variant": "GLM 5.2 (Max)",
    "benchmark_list_price": 0.3092,
    "curated_list_blended": 0.3092,
    "ratio": 1.0,
@@ -1384,10 +1384,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:0d4af5772b98bc05",
+   "configuration_id": "singularity_index:6335bcf40b8c5de5",
    "board": "singularity_index",
    "model": "glm-5.3",
-   "variant": "GLM 5.3",
+   "variant": "GLM 5.3 (Max)",
    "benchmark_list_price": 0.3092,
    "curated_list_blended": 0.3092,
    "ratio": 1.0,
@@ -1395,10 +1395,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:fabfa029c2dc723f",
+   "configuration_id": "singularity_index:f349655d9d945f55",
    "board": "singularity_index",
    "model": "glm-5.3-flash",
-   "variant": "GLM 5.3 Flash",
+   "variant": "GLM 5.3 Flash (Max)",
    "benchmark_list_price": 0.03535,
    "curated_list_blended": 0.03535,
    "ratio": 1.0,
@@ -1406,10 +1406,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:ff440338904b6e98",
+   "configuration_id": "singularity_index:88315232c8050f37",
    "board": "singularity_index",
    "model": "glm-5.4",
-   "variant": "GLM 5.4",
+   "variant": "GLM 5.4 (Max)",
    "benchmark_list_price": 0.3092,
    "curated_list_blended": 0.3092,
    "ratio": 1.0,
@@ -1417,10 +1417,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:302dc2029e2ac890",
+   "configuration_id": "singularity_index:33c8e83a37b36bec",
    "board": "singularity_index",
    "model": "gpt-5.5",
-   "variant": "GPT-5.5",
+   "variant": "GPT-5.5 (Extra high)",
    "benchmark_list_price": 0.76,
    "curated_list_blended": 0.76,
    "ratio": 1.0,
@@ -1428,10 +1428,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:e9355a31f78abb10",
+   "configuration_id": "singularity_index:3fddfa4994dd92fa",
    "board": "singularity_index",
    "model": "gpt-5.6-luna",
-   "variant": "GPT-5.6 Luna",
+   "variant": "GPT-5.6 Luna (Max)",
    "benchmark_list_price": 0.0304,
    "curated_list_blended": 0.0304,
    "ratio": 1.0,
@@ -1439,10 +1439,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:8fd95c63a26b864c",
+   "configuration_id": "singularity_index:ae37aff7ba7bf571",
    "board": "singularity_index",
    "model": "gpt-5.6-sol",
-   "variant": "GPT-5.6 Sol",
+   "variant": "GPT-5.6 Sol (Max)",
    "benchmark_list_price": 0.588,
    "curated_list_blended": 0.588,
    "ratio": 1.0,
@@ -1450,10 +1450,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:225d2864217b6779",
+   "configuration_id": "singularity_index:3c5eb6d212610ad0",
    "board": "singularity_index",
    "model": "gpt-5.6-terra",
-   "variant": "GPT-5.6 Terra",
+   "variant": "GPT-5.6 Terra (Max)",
    "benchmark_list_price": 0.304,
    "curated_list_blended": 0.304,
    "ratio": 1.0,
@@ -1461,10 +1461,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:594df62d8d87588b",
+   "configuration_id": "singularity_index:957726e5c4963768",
    "board": "singularity_index",
    "model": "gpt-6-astra",
-   "variant": "GPT-6 Astra",
+   "variant": "GPT-6 Astra (Max)",
    "benchmark_list_price": 1.47,
    "curated_list_blended": 1.47,
    "ratio": 1.0,
@@ -1472,10 +1472,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:5a22348f8068fc6d",
+   "configuration_id": "singularity_index:4239638a8aba7afb",
    "board": "singularity_index",
    "model": "gpt-6-luna",
-   "variant": "GPT-6 Luna",
+   "variant": "GPT-6 Luna (Max)",
    "benchmark_list_price": 0.0147,
    "curated_list_blended": 0.0147,
    "ratio": 1.0,
@@ -1483,10 +1483,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:44297d082ac777ac",
+   "configuration_id": "singularity_index:2845ebb27e91f1f0",
    "board": "singularity_index",
    "model": "gpt-6-sol",
-   "variant": "GPT-6 Sol",
+   "variant": "GPT-6 Sol (Max)",
    "benchmark_list_price": 0.294,
    "curated_list_blended": 0.294,
    "ratio": 1.0,
@@ -1494,10 +1494,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:9ed9abc82a9140af",
+   "configuration_id": "singularity_index:c0377aea4a8577be",
    "board": "singularity_index",
    "model": "gpt-6.1-sol",
-   "variant": "GPT-6.1 Sol",
+   "variant": "GPT-6.1 Sol (Max)",
    "benchmark_list_price": 0.197,
    "curated_list_blended": 0.197,
    "ratio": 1.0,
@@ -1505,10 +1505,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:4a797689cff39fc3",
+   "configuration_id": "singularity_index:2ee042a664714af7",
    "board": "singularity_index",
    "model": "gpt-6.1-terra",
-   "variant": "GPT-6.1 Terra",
+   "variant": "GPT-6.1 Terra (Max)",
    "benchmark_list_price": 0.0985,
    "curated_list_blended": 0.0985,
    "ratio": 1.0,
@@ -1516,10 +1516,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:7b158bfa948fc02b",
+   "configuration_id": "singularity_index:c0722dceaa50ea92",
    "board": "singularity_index",
    "model": "gpt-6.2-astra",
-   "variant": "GPT-6.2 Astra",
+   "variant": "GPT-6.2 Astra (Max)",
    "benchmark_list_price": 0.788,
    "curated_list_blended": 0.788,
    "ratio": 1.0,
@@ -1527,10 +1527,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:875a628f2bd80c16",
+   "configuration_id": "singularity_index:a109f48faddcc3a9",
    "board": "singularity_index",
    "model": "gpt-6.2-sol",
-   "variant": "GPT-6.2 Sol",
+   "variant": "GPT-6.2 Sol (Max)",
    "benchmark_list_price": 0.197,
    "curated_list_blended": 0.197,
    "ratio": 1.0,
@@ -1538,10 +1538,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:a0b171bf3ccd0aeb",
+   "configuration_id": "singularity_index:d76c2473cea6431f",
    "board": "singularity_index",
    "model": "gpt-6.3-astra",
-   "variant": "GPT-6.3 Astra",
+   "variant": "GPT-6.3 Astra (Persistent)",
    "benchmark_list_price": 0.788,
    "curated_list_blended": 0.788,
    "ratio": 1.0,
@@ -1549,10 +1549,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:eb07f693360970c6",
+   "configuration_id": "singularity_index:aea8d0e7d507a1d4",
    "board": "singularity_index",
    "model": "grok-4.5",
-   "variant": "Grok 4.5",
+   "variant": "Grok 4.5 (Max)",
    "benchmark_list_price": 0.371,
    "curated_list_blended": 0.371,
    "ratio": 1.0,
@@ -1560,10 +1560,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:ea2af5b9c8b94da1",
+   "configuration_id": "singularity_index:aad06c9c738bae1d",
    "board": "singularity_index",
    "model": "grok-4.6",
-   "variant": "Grok 4.6",
+   "variant": "Grok 4.6 (Max)",
    "benchmark_list_price": 0.565,
    "curated_list_blended": 0.565,
    "ratio": 1.0,
@@ -1571,10 +1571,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:4e71afabd2e0c15b",
+   "configuration_id": "singularity_index:3a3e566b55d86e2e",
    "board": "singularity_index",
    "model": "grok-4.7",
-   "variant": "Grok 4.7",
+   "variant": "Grok 4.7 (Max)",
    "benchmark_list_price": 0.565,
    "curated_list_blended": 0.565,
    "ratio": 1.0,
@@ -1582,10 +1582,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:8a19f399b8325928",
+   "configuration_id": "singularity_index:f3b52e1af3172b0e",
    "board": "singularity_index",
    "model": "hy3",
-   "variant": "Hy3",
+   "variant": "Hy3 (Extra high)",
    "benchmark_list_price": 0.039155,
    "curated_list_blended": 0.01141,
    "ratio": 3.4316,
@@ -1593,10 +1593,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:6551726a6bab076a",
+   "configuration_id": "singularity_index:c59357472389f33e",
    "board": "singularity_index",
    "model": "hy4",
-   "variant": "Hy4",
+   "variant": "Hy4 (Max)",
    "benchmark_list_price": 0.074095,
    "curated_list_blended": 0.074095,
    "ratio": 1.0,
@@ -1604,10 +1604,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:811f5609847d29f6",
+   "configuration_id": "singularity_index:990ff78d12af1620",
    "board": "singularity_index",
    "model": "hy4-flash",
-   "variant": "Hy4 Flash",
+   "variant": "Hy4 Flash (High)",
    "benchmark_list_price": 0.006065,
    "curated_list_blended": 0.006065,
    "ratio": 1.0,
@@ -1615,10 +1615,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:8ca5bc5cdb10640f",
+   "configuration_id": "singularity_index:6ed7413f204abf22",
    "board": "singularity_index",
    "model": "inkling",
-   "variant": "Inkling",
+   "variant": "Inkling (Max)",
    "benchmark_list_price": 0.21015,
    "curated_list_blended": 0.21015,
    "ratio": 1.0,
@@ -1626,10 +1626,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:6d54f015feece09c",
+   "configuration_id": "singularity_index:636994b825e0ff1c",
    "board": "singularity_index",
    "model": "inkling-small",
-   "variant": "Inkling Small",
+   "variant": "Inkling Small (Max)",
    "benchmark_list_price": 0.0717,
    "curated_list_blended": 0.1155,
    "ratio": 0.6208,
@@ -1637,10 +1637,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:81d223ed3ff03fc1",
+   "configuration_id": "singularity_index:08c0363aa6118004",
    "board": "singularity_index",
    "model": "kimi-k2.5",
-   "variant": "Kimi K2.5",
+   "variant": "Kimi K2.5 (Max)",
    "benchmark_list_price": 0.36825,
    "curated_list_blended": 0.127,
    "ratio": 2.8996,
@@ -1648,10 +1648,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:0448e9d45a9e22ed",
+   "configuration_id": "singularity_index:19536915b755c8b5",
    "board": "singularity_index",
    "model": "kimi-k2.6",
-   "variant": "Kimi K2.6",
+   "variant": "Kimi K2.6 (Max)",
    "benchmark_list_price": 0.19895,
    "curated_list_blended": 0.19895,
    "ratio": 1.0,
@@ -1659,10 +1659,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:fdd4b591a588c99e",
+   "configuration_id": "singularity_index:0d8c8d3b515ed6ef",
    "board": "singularity_index",
    "model": "kimi-k2.7-code",
-   "variant": "Kimi K2.7 Code",
+   "variant": "Kimi K2.7 Code (Max)",
    "benchmark_list_price": 0.22805,
    "curated_list_blended": 0.22805,
    "ratio": 1.0,
@@ -1670,10 +1670,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:33009215b1df4634",
+   "configuration_id": "singularity_index:af89e05f670c5c33",
    "board": "singularity_index",
    "model": "kimi-k3.1-pro",
-   "variant": "Kimi K3.1-Pro",
+   "variant": "Kimi K3.1-Pro (Max)",
    "benchmark_list_price": 0.294,
    "curated_list_blended": 0.294,
    "ratio": 1.0,
@@ -1681,10 +1681,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:08b34c4b5d219001",
+   "configuration_id": "singularity_index:2635ba74fa1d441b",
    "board": "singularity_index",
    "model": "mimo-v2.5",
-   "variant": "MiMo V2.5",
+   "variant": "MiMo V2.5 (Extra high)",
    "benchmark_list_price": 0.007616,
    "curated_list_blended": 0.007616,
    "ratio": 1.0,
@@ -1692,10 +1692,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:04025e6e70a05ac6",
+   "configuration_id": "singularity_index:34467c4ebf2a89a6",
    "board": "singularity_index",
    "model": "mimo-v2.5-pro",
-   "variant": "MiMo V2.5 Pro",
+   "variant": "MiMo V2.5 Pro (Extra high)",
    "benchmark_list_price": 0.018717,
    "curated_list_blended": 0.234,
    "ratio": 0.08,
@@ -1703,10 +1703,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:c6ef722311518cbe",
+   "configuration_id": "singularity_index:3979b0bc08630397",
    "board": "singularity_index",
    "model": "mimo-v2.6-flash",
-   "variant": "MiMo V2.6 Flash",
+   "variant": "MiMo V2.6 Flash (High)",
    "benchmark_list_price": 0.007616,
    "curated_list_blended": 0.007616,
    "ratio": 1.0,
@@ -1714,10 +1714,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:6b1ac83167a52667",
+   "configuration_id": "singularity_index:3a3f24019ca4dc34",
    "board": "singularity_index",
    "model": "mimo-v2.6-pro",
-   "variant": "MiMo V2.6 Pro",
+   "variant": "MiMo V2.6 Pro (Max)",
    "benchmark_list_price": 0.018717,
    "curated_list_blended": 0.018717,
    "ratio": 1.0,
@@ -1725,10 +1725,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:e0e97e415b08b650",
+   "configuration_id": "singularity_index:d50985e3019721d2",
    "board": "singularity_index",
    "model": "minimax-m2.5",
-   "variant": "MiniMax M2.5",
+   "variant": "MiniMax M2.5 (High)",
    "benchmark_list_price": 0.0426,
    "curated_list_blended": 0.0426,
    "ratio": 1.0,
@@ -1736,10 +1736,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:f9b0ba9c1b28498d",
+   "configuration_id": "singularity_index:fa41d230cfa9e4d0",
    "board": "singularity_index",
    "model": "minimax-m2.7",
-   "variant": "MiniMax M2.7",
+   "variant": "MiniMax M2.7 (High)",
    "benchmark_list_price": 0.0717,
    "curated_list_blended": 0.0717,
    "ratio": 1.0,
@@ -1747,10 +1747,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:30b9054c52ca60fb",
+   "configuration_id": "singularity_index:dca99838bbfa1c76",
    "board": "singularity_index",
    "model": "minimax-m3",
-   "variant": "MiniMax M3",
+   "variant": "MiniMax M3 (Max)",
    "benchmark_list_price": 0.0717,
    "curated_list_blended": 0.0717,
    "ratio": 1.0,
@@ -1758,10 +1758,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:5579cb5d491bec76",
+   "configuration_id": "singularity_index:7144e54dffded80b",
    "board": "singularity_index",
    "model": "minimax-m4",
-   "variant": "MiniMax M4",
+   "variant": "MiniMax M4 (Max)",
    "benchmark_list_price": 0.084,
    "curated_list_blended": 0.084,
    "ratio": 1.0,
@@ -1769,10 +1769,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:34646528e8516ec6",
+   "configuration_id": "singularity_index:4eefa9a567439550",
    "board": "singularity_index",
    "model": "mistral-5-flash",
-   "variant": "Mistral 5 Flash Preview",
+   "variant": "Mistral 5 Flash Preview (Max)",
    "benchmark_list_price": 0.0325,
    "curated_list_blended": 0.0325,
    "ratio": 1.0,
@@ -1780,10 +1780,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:5e296948e32e6e61",
+   "configuration_id": "singularity_index:6034f3ac24c09634",
    "board": "singularity_index",
    "model": "mistral-5-nano",
-   "variant": "Mistral 5 Nano Preview",
+   "variant": "Mistral 5 Nano Preview (Max)",
    "benchmark_list_price": 0.01625,
    "curated_list_blended": 0.01625,
    "ratio": 1.0,
@@ -1791,10 +1791,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:9074b3ad215754e5",
+   "configuration_id": "singularity_index:c701d071191b4af8",
    "board": "singularity_index",
    "model": "mistral-large-4",
-   "variant": "Mistral Large 4",
+   "variant": "Mistral Large 4 (Max)",
    "benchmark_list_price": 0.0959,
    "curated_list_blended": 0.0959,
    "ratio": 1.0,
@@ -1802,10 +1802,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:a2c5021624d73962",
+   "configuration_id": "singularity_index:68ab29e228a322ca",
    "board": "singularity_index",
    "model": "mistral-medium-3.5",
-   "variant": "Mistral Medium 3.5",
+   "variant": "Mistral Medium 3.5 (High)",
    "benchmark_list_price": 0.2205,
    "curated_list_blended": 0.2205,
    "ratio": 1.0,
@@ -1813,10 +1813,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:b04af9bc61cc0fec",
+   "configuration_id": "singularity_index:26cd8a4462e29c2c",
    "board": "singularity_index",
    "model": "muse-ember-1.1",
-   "variant": "Muse Ember 1.1",
+   "variant": "Muse Ember 1.1 (Max)",
    "benchmark_list_price": 0.00544,
    "curated_list_blended": 0.00544,
    "ratio": 1.0,
@@ -1824,10 +1824,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:a70a033a29d49b3e",
+   "configuration_id": "singularity_index:82349a751571d0ae",
    "board": "singularity_index",
    "model": "muse-spark-1.2",
-   "variant": "Muse Spark 1.2",
+   "variant": "Muse Spark 1.2 (Max)",
    "benchmark_list_price": 0.198,
    "curated_list_blended": 0.198,
    "ratio": 1.0,
@@ -1835,10 +1835,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:037ac64005a9718c",
+   "configuration_id": "singularity_index:ec1a3bc808bf50d8",
    "board": "singularity_index",
    "model": "muse-spark-1.3",
-   "variant": "Muse Spark 1.3",
+   "variant": "Muse Spark 1.3 (Max)",
    "benchmark_list_price": 0.198,
    "curated_list_blended": 0.198,
    "ratio": 1.0,
@@ -1846,10 +1846,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:0e833200cc60d6cb",
+   "configuration_id": "singularity_index:170402ae819ca1d5",
    "board": "singularity_index",
    "model": "muse-wonder",
-   "variant": "Muse Wonder",
+   "variant": "Muse Wonder (Max)",
    "benchmark_list_price": 0.394,
    "curated_list_blended": 0.394,
    "ratio": 1.0,
@@ -1857,10 +1857,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:06f18d7acacff2a5",
+   "configuration_id": "singularity_index:b702d623dcfbfde0",
    "board": "singularity_index",
    "model": "nemotron-3-ultra",
-   "variant": "Nemotron 3 Ultra",
+   "variant": "Nemotron 3 Ultra (Max)",
    "benchmark_list_price": 0.13195,
    "curated_list_blended": 0.1434,
    "ratio": 0.9202,
@@ -1868,10 +1868,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:21781930500e4745",
+   "configuration_id": "singularity_index:32c8608e66e12fac",
    "board": "singularity_index",
    "model": "qwen3.6-plus",
-   "variant": "Qwen 3.6 Plus",
+   "variant": "Qwen 3.6 Plus (Max)",
    "benchmark_list_price": 0.076,
    "curated_list_blended": 0.1245,
    "ratio": 0.6104,
@@ -1879,10 +1879,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:0899909bdd9ab147",
+   "configuration_id": "singularity_index:84ae08ba06dac6db",
    "board": "singularity_index",
    "model": "qwen3.7-max",
-   "variant": "Qwen 3.7 Max",
+   "variant": "Qwen 3.7 Max (Max)",
    "benchmark_list_price": 0.585,
    "curated_list_blended": 0.585,
    "ratio": 1.0,
@@ -1890,10 +1890,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:922525b9cb4306d2",
+   "configuration_id": "singularity_index:886609b935b79cd7",
    "board": "singularity_index",
    "model": "qwen3.7-plus",
-   "variant": "Qwen 3.7 Plus",
+   "variant": "Qwen 3.7 Plus (High)",
    "benchmark_list_price": 0.0956,
    "curated_list_blended": 0.0956,
    "ratio": 1.0,
@@ -1901,10 +1901,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:0c93f1ba1f00c388",
+   "configuration_id": "singularity_index:fd38b19345a91efa",
    "board": "singularity_index",
    "model": "qwen3.8-27b",
-   "variant": "Qwen 3.8 27B",
+   "variant": "Qwen 3.8 27B (Max)",
    "benchmark_list_price": 0.1245,
    "curated_list_blended": 0.0638,
    "ratio": 1.9514,
@@ -1912,10 +1912,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:47adf22b47fe1f72",
+   "configuration_id": "singularity_index:c3fb9f47e91d7ab1",
    "board": "singularity_index",
    "model": "qwen3.8-flash",
-   "variant": "Qwen 3.8 Flash",
+   "variant": "Qwen 3.8 Flash (Max)",
    "benchmark_list_price": 0.02162,
    "curated_list_blended": 0.02162,
    "ratio": 1.0,
@@ -1923,10 +1923,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:ec027054706cf6a6",
+   "configuration_id": "singularity_index:8b7caa093641b404",
    "board": "singularity_index",
    "model": "qwen3.8-max",
-   "variant": "Qwen 3.8 Max",
+   "variant": "Qwen 3.8 Max (Max)",
    "benchmark_list_price": 0.3225,
    "curated_list_blended": 0.3225,
    "ratio": 1.0,
@@ -1934,10 +1934,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:2b684e111c2912af",
+   "configuration_id": "singularity_index:79f793dcfac0cc88",
    "board": "singularity_index",
    "model": "qwen4-max",
-   "variant": "Qwen 4 Max",
+   "variant": "Qwen 4 Max (Max)",
    "benchmark_list_price": 0.13275,
    "curated_list_blended": 0.13275,
    "ratio": 1.0,
@@ -1945,10 +1945,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:646a0ed907c75f62",
+   "configuration_id": "singularity_index:c74f5ecda43f7d74",
    "board": "singularity_index",
    "model": "step-3.7-flash",
-   "variant": "Step 3.7 Flash",
+   "variant": "Step 3.7 Flash (High)",
    "benchmark_list_price": 0.04955,
    "curated_list_blended": 0.049589,
    "ratio": 0.9992,
@@ -1956,10 +1956,10 @@
    "affected_point_board_cells": 0
   },
   {
-   "configuration_id": "singularity_index:3e9921e34d5b4e9b",
+   "configuration_id": "singularity_index:3462a16b748ccc53",
    "board": "singularity_index",
    "model": "step-5-preview",
-   "variant": "Step 5 Preview",
+   "variant": "Step 5 Preview (Max)",
    "benchmark_list_price": 0.1355,
    "curated_list_blended": 0.090652,
    "ratio": 1.4947,

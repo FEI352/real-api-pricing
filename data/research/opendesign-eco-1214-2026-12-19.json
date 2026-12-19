@@ -1,0 +1,68 @@
+{
+  "collectedAt": "2026-12-19",
+  "capturedAt": "2026-12-19 19:55 SGT",
+  "sourceType": "official X announcement + official pricing/model-credits/model pages",
+  "screenshot": "data/research/x-opendesign-eco-1214-2026-12-19.png",
+  "officialAnnouncement": {
+    "platform": "X",
+    "account": "@OpenDesignHQ",
+    "url": "https://x.com/OpenDesignHQ/status/2134253683483578372",
+    "createdAt": "2026-12-19T11:45:05Z",
+    "createdAtLocal": "2026-12-19 19:45:05 SGT",
+    "text": "DeepSeek-V4.1-Flash-Eco-1214 is live on OpenDesign.\n$220 of usage a month on OpenDesign Go.\n\nFull weights, no quantization.\n\nIs $220 enough? Tell us how much you want in the comments, and we'll consider raising it.",
+    "imageText": [
+      "$220 usage",
+      "DeepSeek-V4.1-Flash-Eco-1214",
+      "$8 1st mo, then $10/mo"
+    ]
+  },
+  "officialPages": [
+    {
+      "url": "https://open-design.ai/pricing/",
+      "checkedAt": "2026-12-19",
+      "quotes": [
+        "Go $8/mo first month (~~$10~~), from month 2 $10/mo",
+        "Total monthly credits, up to $220",
+        "Coding Plan Up to $220 per month",
+        "DeepSeek V4.1 Flash Eco listed in the Coding Plan model list"
+      ]
+    },
+    {
+      "url": "https://open-design.ai/model-credits/",
+      "checkedAt": "2026-12-19",
+      "quotes": [
+        "Go | $10 | $220 | $0 | $220 | $55 | $18",
+        "DeepSeek V4.1 Flash Eco | 0.27x",
+        "DeepSeek V4.1 Flash Eco may respond more slowly at times. Recommended for batch processing tasks."
+      ]
+    },
+    {
+      "url": "https://router.open-design.ai/zh/models/deepseek-v4-1-flash-eco/",
+      "checkedAt": "2026-12-19",
+      "quotes": [
+        "DeepSeek V4.1 Flash Eco 模型，按官方原价 $0.3/$1.2（每百万 Token）计费，1.05M 上下文窗口，Prompt 缓存最高省 98%。",
+        "model: deepseek-v4.1-flash-eco"
+      ]
+    }
+  ],
+  "facts": {
+    "plan": "OpenDesign Go",
+    "planRegularPriceUsdPerMonth": 10,
+    "firstMonthPromoUsd": 8,
+    "monthlyUsageUsd": 220,
+    "model": "DeepSeek-V4.1-Flash-Eco-1214",
+    "modelId": "deepseek-v4.1-flash-eco",
+    "version": "1214",
+    "fullWeights": true,
+    "quantization": "none",
+    "effectiveDate": "2026-12-19",
+    "quotaWindow": {
+      "5h": "$18",
+      "7d": "$55",
+      "1m": "$220"
+    },
+    "creditMultiplier": 0.27
+  },
+  "supersedes": "2026-12-15 X community reports stated the $220 Eco tier was not yet the 1214 version; the official 2026-12-19 announcement confirms DeepSeek-V4.1-Flash-Eco-1214 is now live on OpenDesign.",
+  "adoption": "Update the existing opendesign_go Eco row from deepseek-v4.1-flash-eco (1017 alias) to deepseek-v4.1-flash-eco-1214 (alias deepseek-v4.1-flash-1214); price $10/mo and $220 monthly allowance unchanged; OpenKodo Eco rows remain on deepseek-v4.1-flash-eco (1017 alias) because no official OpenKodo version announcement exists."
+}

@@ -22,6 +22,6 @@
       "url": "https://arena.ai/leaderboard/agent"
     }
   ],
-  "note": "Board order and display metadata; snapshots are refreshed from score archives by internal/compute.",
+  "note": "Board order and display metadata; snapshots are refreshed from score archives by internal/compute. Singularity Index scores default to each model's highest reasoning-effort tier (see config/singularity-slug-map.json reasoningEffortRule).",
   "schemaVersion": 1
 }

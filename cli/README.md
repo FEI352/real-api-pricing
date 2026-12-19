@@ -6,7 +6,7 @@ when offline. Model, company, access channel and plan appear in
 separate columns. This TypeScript CLI uses Commander, cli-table3, csv-stringify
 and Zod, with string-width and wrap-ansi for display-width-aware wrapping that
 preserves CJK text. The npm package is named `real-api-pricing`; the executable
-is `rap`. Version 0.2.3 is available from this repository.
+is `rap`. Version 0.2.5 is available from this repository.
 
 ## Install
 
@@ -39,7 +39,7 @@ To create and install a local package:
 ```sh
 cd cli
 npm pack
-npm install -g /absolute/path/to/real-api-pricing-0.2.3.tgz
+npm install -g /absolute/path/to/real-api-pricing-0.2.5.tgz
 rap --version
 rap info
 ```

@@ -82,7 +82,7 @@ function effortTagOf(m: Mapping | null): string | null {
   const match = /\(([^)]+)\)\s*$/.exec(m.variant);
   if (
     match &&
-    /non-reasoning|minimal|low|medium|high|xhigh|max|none|thinking/i.test(match[1])
+    /non-reasoning|minimal|low|medium|high|xhigh|max|persistent|none|thinking/i.test(match[1])
   ) {
     return match[1].toLowerCase();
   }

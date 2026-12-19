@@ -1,16 +1,16 @@
 # 模型 × 榜 可见性矩阵 / Model-by-board visibility
 
 > 由 `realplan-rs visibility-matrix --write-docs` 生成，请勿手改。
-> 生成时间：2026-12-19 09:10 +08:00；数据：`web/public/data/site.json`（generatedAt=2026-12-19）。
+> 生成时间：2026-12-19 15:34 +08:00；数据：`web/public/data/site.json`（generatedAt=2026-12-19）。
 > 口径：mappings 与 configurations 的 join 与 `web/src/loadData.ts` 的 `unpackData()` 完全一致；可见性判据与 `web/src/domain.ts` 一致。
 
 ## 1. 榜覆盖统计
 
 | 榜 | 名称 | 快照 | 配置数 | 映射数 | 有分模型 | 最高分 |
 | --- | --- | --- | ---: | ---: | ---: | --- |
-| `singularity_index` | Singularity Index (ECI-weighted) | 2026-12-18 | 80 | 455 | 80 | 174.15 · `gpt-6.3-astra` |
-| `aa_intelligence_index` | Artificial Analysis Intelligence Index v5.1 | 2026-12-19 | 88 | 585 | 32 | 61.621 · `claude-fable-5.2` |
-| `arena_agent_mode` | Agent Arena · Overall (Ranking / Pareto) | 2026-11-12 | 54 | 350 | 46 | 30.48 · `claude-fable-5.2` |
+| `singularity_index` | Singularity Index (ECI-weighted) | 2026-12-18 | 80 | 467 | 80 | 175.34 · `gpt-6.3-astra` |
+| `aa_intelligence_index` | Artificial Analysis Intelligence Index v5.1 | 2026-12-19 | 88 | 597 | 32 | 61.621 · `claude-fable-5.2` |
+| `arena_agent_mode` | Agent Arena · Overall (Ranking / Pareto) | 2026-11-12 | 54 | 360 | 46 | 30.48 · `claude-fable-5.2` |
 
 ## 2. 全模型 × 榜 可见性总表
 
@@ -18,6 +18,7 @@
 
 | 模型 | `singularity_index` | `aa_intelligence_index` | `arena_agent_mode` | 有分榜数 |
 | --- | :-: | :-: | :-: | ---: |
+| `amazon-ergo` | — | — | — | 0 |
 | `claude-fable-5` | ✓ | — | ✓ | 2 |
 | `claude-fable-5.1` | ✓ | — | ✓ | 2 |
 | `claude-fable-5.2` | ✓ | ✓ | ✓ | 3 |
@@ -153,4 +154,4 @@
 node -e "const d=require('./web/public/data/site.json');const c=Object.fromEntries(d.configurations.map(x=>[x.configuration_id,x]));console.log([...new Set(d.mappings.filter(m=>c[m.configuration_id].model==='claude-haiku-5.5'&&c[m.configuration_id].score!=null).map(m=>c[m.configuration_id].board))].sort())"
 ```
 
-（当前快照：103 个模型 / 3 个榜 / 1390 条映射；其中 18 个模型在所有榜均无分。）
+（当前快照：104 个模型 / 3 个榜 / 1424 条映射；其中 19 个模型在所有榜均无分。）

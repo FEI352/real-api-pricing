@@ -1,0 +1,22 @@
+{
+  "collectedAt": "2026-12-19",
+  "sourceType": "Vercel Token Pass docs list prices (model provider API rates)",
+  "source": "https://vercel.com/docs/ai-gateway/token-pass",
+  "checkedAt": "2026-12-19",
+  "launchAt": null,
+  "scope": "Amazon Ergo 1.0 Vercel Token Pass list prices: input $1.00 / cached input $0.03 / output $3.00 per 1M tokens; standard-workload blended 0.0691 USD/MTok. Other featured models already have curated list-price entries; DeepSeek Vercel list ($0.15/$0.003/$0.60) is deliberately not registered here so the project peak tier ($0.30/$0.006/$1.20) is not overridden - see vercel-token-pass-round1-2026-12-19.json.",
+  "models": [
+    {
+      "model": "amazon-ergo",
+      "vendor": "Amazon",
+      "input": 1,
+      "cachedInput": 0.03,
+      "output": 3,
+      "currency": "USD",
+      "source": "https://vercel.com/docs/ai-gateway/token-pass",
+      "checkedAt": "2026-12-19",
+      "confidence": "high",
+      "note": "Vercel Token Pass docs (last updated 2026-12-17) list price table: Amazon Ergo 1.0 input $1.00, cached input $0.03, output $3.00 per 1M tokens. Standard blended 0.97*0.03+0.025*1+0.005*3=0.0691 USD/MTok."
+    }
+  ]
+}

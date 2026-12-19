@@ -198,6 +198,22 @@ func checkBenchmarkConfigs(root string) ([]string, string, error) {
 		if est, ok := sec["intelligenceIndexIsEstimated"]; ok {
 			if c["score_is_estimated"] != est { probs = append(probs, "estimate flag mismatch "+sj(c["configuration_id"])) }
 		}
+		if sj(c["board"]) == "singularity_index" {
+			// Highest-effort default (2026-12-19): every singularity
+			// configuration must carry the snapshot's recorded
+			// reasoningEffort tier ("standard" only for models with
+			// no explicit effort profile), and explicit-tier rows
+			// must not present the Reported-SI interval as their own.
+			want := sj(sec["reasoningEffort"])
+			if want == "" {
+				probs = append(probs, "singularity config missing secondary.reasoningEffort "+sj(c["configuration_id"]))
+			} else if sj(c["reasoning_effort"]) != want {
+				probs = append(probs, "singularity reasoning_effort mismatch "+sj(c["configuration_id"])+": derived="+sj(c["reasoning_effort"])+" snapshot="+want)
+			}
+			if want != "" && want != "standard" && (c["score_low"] != nil || c["score_high"] != nil) {
+				probs = append(probs, "singularity explicit-effort config carries Reported-SI interval "+sj(c["configuration_id"]))
+			}
+		}
 	}
 	return probs, fmt.Sprintf("PASS: %d configurations preserved, %d explicit mappings", len(configs), len(links)), nil
 }

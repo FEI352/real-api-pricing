@@ -478,6 +478,7 @@
     ]
   ],
   "display": {
+    "amazon-ergo": "Amazon Ergo 1.0",
     "claude-fable-5": "Claude Fable 5",
     "claude-fable-5.1": "Claude Fable 5.1",
     "claude-fable-5.2": "Claude Fable 5.2",
@@ -585,7 +586,8 @@
     "step-3.7-flash": "Step 3.7 Flash",
     "step-5": "Step 5",
     "step-5-preview": "Step 5 Preview",
-    "swe-2": "SWE-2"
+    "swe-2": "SWE-2",
+    "deepseek-v4.1-flash-eco-1214": "DeepSeek V4.1 Flash Eco 1214"
   },
   "note": "Model registry extracted from build_adopted.py/compute.py/benchmark_configs.py; consumed by internal/compute.",
   "openCodeGoModels": [
@@ -820,7 +822,8 @@
     "deepseek-v4.1-flash-eco": "deepseek-v4.1-flash-1017",
     "deepseek-v4.1-flash-fast": "deepseek-v4.1-flash-1017",
     "muse-spark-1.2-contributor": "muse-spark-1.2",
-    "muse-spark-1.3-contributor": "muse-spark-1.3"
+    "muse-spark-1.3-contributor": "muse-spark-1.3",
+    "deepseek-v4.1-flash-eco-1214": "deepseek-v4.1-flash-1214"
   },
   "timeFallbacks": {
     "deepseek-v4-flash-0420": 12.55,
@@ -904,6 +907,10 @@
     [
       "mistral",
       "Mistral"
+    ],
+    [
+      "amazon",
+      "Amazon"
     ]
   ]
 }

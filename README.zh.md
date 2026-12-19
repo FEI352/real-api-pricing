@@ -6,7 +6,7 @@
 
 AI 编程订阅卖的是月费，不是每 token 单价。本项目把每个套餐折算成真实的每百万 token 美元单价——**订阅月费 ÷ 每月实际可用 token**——再与三个独立能力榜单对照。
 
-快照 <!-- stat:snapshot -->2026-12-19<!-- /stat --> · <!-- stat:points_total -->502<!-- /stat --> 个「套餐 × 模型」点 · 3 个榜单。
+快照 <!-- stat:snapshot -->2026-12-19<!-- /stat --> · <!-- stat:points_total -->516<!-- /stat --> 个「套餐 × 模型」点 · 3 个榜单。
 
 ![真实单价 × Singularity Index 帕累托前沿](charts/zh/pareto/帕累托_奇点指数榜.svg)
 
@@ -14,12 +14,12 @@ AI 编程订阅卖的是月费，不是每 token 单价。本项目把每个套�
 
 | 指标 | 数值 |
 |---|---:|
-| 全部「套餐 × 模型」点 | <!-- stat:points_total -->502<!-- /stat --> |
-| 有月额度的订阅点 | <!-- stat:points_allowance -->466<!-- /stat --> |
+| 全部「套餐 × 模型」点 | <!-- stat:points_total -->516<!-- /stat --> |
+| 有月额度的订阅点 | <!-- stat:points_allowance -->480<!-- /stat --> |
 | 永久不计额度（≈$0） | <!-- stat:points_unmetered -->1<!-- /stat --> |
 | 按量 API（标价） | <!-- stat:points_metered -->35<!-- /stat --> |
 | 存档评测配置 | <!-- stat:configs_total -->225<!-- /stat --> |
-| 套餐 ↔ 配置显式映射 | <!-- stat:refs_total -->1390<!-- /stat --> |
+| 套餐 ↔ 配置显式映射 | <!-- stat:refs_total -->1424<!-- /stat --> |
 | 在用榜单 | 3 |
 
 - **真实单价，不是标价。** 这是饱和使用下的价格下限；输入、输出、缓存读写全部计入。
@@ -44,7 +44,7 @@ AI 编程订阅卖的是月费，不是每 token 单价。本项目把每个套�
 - 黑线是当前筛选下的帕累托前沿：线上的每个点，都找不到另一个比它更便宜、分数又更高的点。
 - 单价按用满额度计算；只用一半，真实单价就翻倍。
 - 静态图取每个模型存档里的最高配置；交互看板可切换全部存档配置、harness 与推理强度。
-- Singularity Index 的分数区间取自其公布的 90% bootstrap 区间（`siLo`–`siHi`）；AA 的区间、估计值与厂商自报标记均在悬停详情中保留。
+- Singularity Index 分数取每个模型在该站 `data/efforts.json` 中可用的最高推理强度档（`none < minimal < low < medium < high < xhigh < max < persistent`）；没有显式档位的模型回退到未指定强度的 Reported SI，记录为 `standard`。最高档没有公布 bootstrap 区间——Reported SI 的 90% 区间逐行保留（`reportedSiLo`–`reportedSiHi`）供审计，不冒充最高档分数的区间。AA 的区间、估计值与厂商自报标记均在悬停详情中保留。
 
 ## 命令行查询
 
@@ -97,7 +97,7 @@ CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o bin/realplan ./cmd/realplan
 | Artificial Analysis Intelligence Index v5.1 | Intelligence Index | 2026-12-19 | [SVG](charts/zh/pareto/帕累托_AA智力榜.svg) · [PNG](charts/zh/pareto/帕累托_AA智力榜.png) · [English](charts/en/pareto/pareto-aa-intelligence.svg) |
 | Agent Arena · Overall | Net Improvement % | 2026-11-12 | [SVG](charts/zh/pareto/帕累托_AgentArena榜.svg) · [PNG](charts/zh/pareto/帕累托_AgentArena榜.png) · [English](charts/en/pareto/pareto-agent-arena.svg) |
 
-- **Singularity Index（ECI 加权）** — 来自 [singularityindex.xyz](https://singularityindex.xyz/#models) 的主能力榜。ECI 派生的 IRT 式指数：基准难度与区分度和能力联合拟合，权重按类别/机构平衡，饱和测试自动失去区分权重，不同版本与批次等值到同一尺度。入榜模型至少需要 5 个基准拟合结果，保留 90% bootstrap 区间。官方模型 id → 项目模型 id 的精确映射见 `config/singularity-slug-map.json`；每任务成本与速度暂沿用 AA 智力配置。
+- **Singularity Index（ECI 加权）** — 来自 [singularityindex.xyz](https://singularityindex.xyz/#models) 的主能力榜。ECI 派生的 IRT 式指数：基准难度与区分度和能力联合拟合，权重按类别/机构平衡，饱和测试自动失去区分权重，不同版本与批次等值到同一尺度。入榜模型至少需要 5 个基准拟合结果。分数默认取每个模型的最高推理强度档；Reported SI、其 90% bootstrap 区间与上游 `best` 档逐行保留供审计。官方模型 id → 项目模型 id 的精确映射见 `config/singularity-slug-map.json`；每任务成本与速度暂沿用 AA 智力配置。
 - **Artificial Analysis Intelligence Index v5.1** — 次要能力榜，仅用于最广的模型覆盖，并暂作每任务成本 / 速度来源。不同版本的分数不可比，固定权重具有任意性与偏向性。
 - **Agent Arena · Overall** — 真实 Agent 任务上的排名与净提升，保留作 Agent 工作流校验。
 
@@ -107,7 +107,7 @@ CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o bin/realplan ./cmd/realplan
 
 ### 真实单价
 
-全部 <!-- stat:points_priced -->501<!-- /stat --> 个有价格的订阅和 API 点，放在同一把 $/MTok 尺子上。
+全部 <!-- stat:points_priced -->515<!-- /stat --> 个有价格的订阅和 API 点，放在同一把 $/MTok 尺子上。
 
 [SVG](charts/zh/overview/单价总览.svg) · [PNG](charts/zh/overview/单价总览.png) · [数据表](charts/zh/overview/单价总览表.txt) · [English SVG](charts/en/overview/real-price-overview.svg) · [English PNG](charts/en/overview/real-price-overview.png) · [English table](charts/en/overview/real-price-overview-table.txt)
 
@@ -115,7 +115,7 @@ CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o bin/realplan ./cmd/realplan
 
 ### 月额度
 
-<!-- stat:points_allowance -->466<!-- /stat --> 个有月额度的订阅点，按美元月费分三档，各档单独排序。不分档与混合比例的全量图见[图表目录](charts/README.md)。
+<!-- stat:points_allowance -->480<!-- /stat --> 个有月额度的订阅点，按美元月费分三档，各档单独排序。不分档与混合比例的全量图见[图表目录](charts/README.md)。
 
 **$0–30** · [SVG](charts/zh/overview/额度总览_月费0-30美元.svg) · [PNG](charts/zh/overview/额度总览_月费0-30美元.png) · [数据表](charts/zh/overview/额度总览表_月费0-30美元.txt) · [English SVG](charts/en/overview/monthly-allowance-overview-fee-0-30-usd.svg) · [English PNG](charts/en/overview/monthly-allowance-overview-fee-0-30-usd.png) · [English table](charts/en/overview/monthly-allowance-overview-fee-0-30-usd-table.txt)
 
@@ -133,22 +133,22 @@ CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o bin/realplan ./cmd/realplan
 
 | 点 | 数量 |
 |---|---:|
-| 全部「套餐 × 模型」点 | <!-- stat:points_total -->502<!-- /stat --> |
-| 有月额度的订阅 | <!-- stat:points_allowance -->466<!-- /stat --> |
+| 全部「套餐 × 模型」点 | <!-- stat:points_total -->516<!-- /stat --> |
+| 有月额度的订阅 | <!-- stat:points_allowance -->480<!-- /stat --> |
 | 永久不计额度（≈$0） | <!-- stat:points_unmetered -->1<!-- /stat --> |
 | 按量 API（标价） | <!-- stat:points_metered -->35<!-- /stat --> |
 
 | 榜单 | 有分点 |
 |---|---:|
-| Singularity Index | <!-- stat:scored_singularity_index -->455<!-- /stat --> |
-| AA 智力榜 | <!-- stat:scored_aa_intelligence_index -->217<!-- /stat --> |
-| Agent Arena | <!-- stat:scored_arena_agent_mode -->308<!-- /stat --> |
+| Singularity Index | <!-- stat:scored_singularity_index -->467<!-- /stat --> |
+| AA 智力榜 | <!-- stat:scored_aa_intelligence_index -->225<!-- /stat --> |
+| Agent Arena | <!-- stat:scored_arena_agent_mode -->318<!-- /stat --> |
 
 点数最多的几个套餐家族：Command Code GOAT <!-- stat:plans_command_code_goat -->69<!-- /stat --> 个、MiMo Token Plan <!-- stat:plans_mimo_token -->32<!-- /stat --> 个、OpenCode Go <!-- stat:plans_opencode_go -->30<!-- /stat --> 个、Droid Max <!-- stat:plans_droid_max -->28<!-- /stat --> 个、Ollama <!-- stat:plans_ollama -->22<!-- /stat --> 个、Step Plan <!-- stat:plans_step_plan -->20<!-- /stat --> 个。
 
 **下载：** [采用值 CSV](data/adopted.csv) · [计算结果 CSV](derived/points.csv) / [JSON](derived/points.json) · [数据说明](data/README.md) · [分日期原始证据](data/research/) · [口径文件](data/conventions.json) · [Singularity Index 原始快照](data/research/singularity-index-2026-12-18.json) · [模型映射](config/singularity-slug-map.json)
 
-**全部评测配置**（不只每个模型的最高分）：[评测配置存档](derived/benchmark-configurations.json)（[CSV](derived/benchmark-configurations.csv)）完整保留 <!-- stat:configs_total -->225<!-- /stat --> 条记录，含原始标签、harness、effort、分数区间和任务成本。[套餐与配置的映射](derived/benchmark-points.json)（[CSV](derived/benchmark-points.csv)）有 <!-- stat:refs_total -->1390<!-- /stat --> 条明确对应。不知道的 harness、effort 和区间一律留空，不猜。
+**全部评测配置**（不只每个模型的最高分）：[评测配置存档](derived/benchmark-configurations.json)（[CSV](derived/benchmark-configurations.csv)）完整保留 <!-- stat:configs_total -->225<!-- /stat --> 条记录，含原始标签、harness、effort、分数区间和任务成本。[套餐与配置的映射](derived/benchmark-points.json)（[CSV](derived/benchmark-points.csv)）有 <!-- stat:refs_total -->1424<!-- /stat --> 条明确对应。不知道的 harness、effort 和区间一律留空，不猜。
 
 ## 已知局限
 
@@ -164,7 +164,7 @@ CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o bin/realplan ./cmd/realplan
 
 ## 复现、贡献与致谢
 
-- **每日自动同步。** `realplan sync-singularity --deploy`（别名 `sync-eci`）每日 09:30（Asia/Singapore）由 systemd timer `rap-sync-singularity.timer` 触发：抓取 `data/index.json` 与 `api/v1/rankings.json`，按 `config/singularity-slug-map.json` 映射官方模型 id，暂沿用 AA 成本/速度字段，更新 `manifest.json` / `conventions.json` 并重建部署；AA 同步在 09:00（Asia/Singapore）。
+- **每日自动同步。** `realplan sync-singularity --deploy`（别名 `sync-eci`）每日 09:30（Asia/Singapore）由 systemd timer `rap-sync-singularity.timer` 触发：抓取 `data/index.json`、`api/v1/rankings.json` 与 `data/efforts.json`，按最高推理强度档选分、按 `config/singularity-slug-map.json` 映射官方模型 id，暂沿用 AA 成本/速度字段，更新 `manifest.json` / `conventions.json` 并重建部署；AA 同步在 09:00（Asia/Singapore）。
 - 从头重建：`CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o bin/realplan ./cmd/realplan && ./bin/realplan update`（Go 1.24 + Node 22，Rust 辅助工具可选；详见 [BUILD.md](BUILD.md)）。口径与换算规则：[CONVENTIONS.md](CONVENTIONS.md)。每个值为什么这么取：[DECISIONS.md](DECISIONS.md)。
 - 手上有自己的用量实测（用了多少 token、额度走了百分之几）？欢迎[提交数据 Issue](https://github.com/FEI352/real-api-pricing/issues/new?template=contribute-data.md)。
 - 原创代码采用 [MIT](LICENSE)。数据参考 [Awesome Coding Plan](https://github.com/mahonzhan/awesome-coding-plan)（CC BY 4.0）、[Singularity Index](https://singularityindex.xyz/)（ECI 派生指数数据）及《财经》的《Token经济，中国账本》。署名、改动和第三方许可见 [SOURCES.md](SOURCES.md)，公开版的脱敏范围见 [PUBLICATION.md](PUBLICATION.md)。

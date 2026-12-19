@@ -267,9 +267,9 @@ test("DeepSeek V4.1 Flash 1214 and 1017 are distinct models with explicit displa
   const official = data.points.find((p) => p.id === "opendesign_go::deepseek-v4.1-flash-1214")!;
   assert.equal(official.model_display, "DeepSeek V4.1 Flash 1214");
   assert.equal(best(official.id, "aa_intelligence_index"), 37.6697);
-  const eco = data.points.find((p) => p.id === "opendesign_go::deepseek-v4.1-flash-eco")!;
-  assert.equal(eco.model_display, "DeepSeek V4.1 Flash 1017 Eco");
-  assert.equal(best(eco.id, "aa_intelligence_index"), 31.2286);
+  const eco = data.points.find((p) => p.id === "opendesign_go::deepseek-v4.1-flash-eco-1214")!;
+  assert.equal(eco.model_display, "DeepSeek V4.1 Flash Eco 1214");
+  assert.equal(best(eco.id, "aa_intelligence_index"), 37.6697);
 });
 test("Default selection includes every visible adopted point, including unscored models", () => {
   const s = { ...defaultState(), showHidden: true, hideOld: false };
@@ -1358,7 +1358,7 @@ test("local-hardware points stay off the cost-per-task axis and keep their task 
 
 test("Quota window summary is populated for verified plans and falls back to Chinese", () => {
   const od = data.points.find(
-    (p) => p.id === "opendesign_go::deepseek-v4.1-flash-eco",
+    (p) => p.id === "opendesign_go::deepseek-v4.1-flash-eco-1214",
   );
   assert.ok(od);
   assert.equal(quotaWindowLine(od!, "zh"), "5h $18 · 7d $55 · 1m $220");

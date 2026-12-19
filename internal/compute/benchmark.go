@@ -295,9 +295,10 @@ func (e *engine) getRawRecordWithArchive(archiveName, slug, name, model string, 
 }
 
 var (
-	paramsRe   = regexp.MustCompile(`\((\{.*\})\)\s*$`)
-	effortRe   = regexp.MustCompile(`(?i)(xhigh|high|medium|low|max|none|thinking)`)
-	effortDecl = regexp.MustCompile(`['"]reasoning_effort['"]\s*:\s*['"]([^'"]+)['"]`)
+	effortPhraseRe = regexp.MustCompile(`(?i)\bextra[-\s]high\b`)
+	paramsRe       = regexp.MustCompile(`\((\{.*\})\)\s*$`)
+	effortRe       = regexp.MustCompile(`(?i)(persistent|minimal|xhigh|high|medium|low|max|none|thinking)`)
+	effortDecl     = regexp.MustCompile(`['"]reasoning_effort['"]\s*:\s*['"]([^'"]+)['"]`)
 )
 
 // normaliseLabel strips a trailing Python dict literal and returns its raw body.
@@ -321,6 +322,11 @@ func declaredEffort(params string) string {
 }
 
 func findEffort(label string) (string, bool) {
+	// "Extra high" is the display label for the xhigh tier; without this
+	// phrase check it would be misread as plain "high".
+	if effortPhraseRe.MatchString(label) {
+		return "xhigh", true
+	}
 	locs := effortRe.FindAllStringSubmatchIndex(label, -1)
 	for _, loc := range locs {
 		s, e := loc[2], loc[3]
@@ -423,6 +429,16 @@ func (e *engine) configuration(record map[string]any, archiveName string) OMap {
 	var reasoningEffort any
 	if declared != "" {
 		reasoningEffort = declared
+	} else if board == "singularity_index" {
+		// The singularity snapshot records the selected highest-effort
+		// tier authoritatively in secondary.reasoningEffort; a model
+		// name containing an effort word (e.g. "Qwen 3.8 Max") must not
+		// override it by label parsing.
+		if s, ok := secondary["reasoningEffort"].(string); ok && s != "" {
+			reasoningEffort = strings.ToLower(s)
+		} else if eff, ok := findEffort(label); ok {
+			reasoningEffort = eff
+		}
 	} else if eff, ok := findEffort(label); ok {
 		reasoningEffort = eff
 	}

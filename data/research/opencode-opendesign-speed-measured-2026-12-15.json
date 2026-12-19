@@ -3,9 +3,9 @@
   "communityEstimate": {
     "evidence": "data/research/opendesign-speed-x-2026-12-15.json",
     "kind": "community_estimate",
-    "note": "Self-hosted Eco ($220) is not the 225 tok/s row. X community reports 100-120 tok/s, aligned with the OpenCode Go ~122 tok/s tier. The site override uses the range midpoint 110 tok/s for TPS and OpenCode Go's measured 4.5s TTFT as tier proxy, clearly labelled as a community estimate pending direct telemetry.",
+    "note": "Self-hosted Eco ($220) is not the 225 tok/s row. X community reports 100-120 tok/s, aligned with the OpenCode Go ~122 tok/s tier. The site override uses the range midpoint 110 tok/s for TPS and OpenCode Go's measured 4.5s TTFT as tier proxy, clearly labelled as a community estimate pending direct telemetry. On 2026-12-19 OpenDesign officially announced DeepSeek-V4.1-Flash-Eco-1214 live on OpenDesign Go ($220/month usage); this 2026-12-15 community estimate was observed on the pre-1214 Eco tier and is carried as a provisional estimate for the new point pending fresh telemetry.",
     "planName": "OpenDesign Go (Self-hosted Eco)",
-    "pointId": "opendesign_go::deepseek-v4.1-flash-eco",
+    "pointId": "opendesign_go::deepseek-v4.1-flash-eco-1214",
     "screenshot": "data/research/x-opendesign-speed-2026-12-15.png",
     "servedModel": "deepseek-v4.1-flash-eco",
     "tps": 110,
@@ -14,9 +14,10 @@
       120
     ],
     "ttftBasis": "OpenCode Go tier proxy (maintainer measured 4.5s); Eco has no console telemetry row in the maintainer screenshot.",
-    "ttftSeconds": 4.5
+    "ttftSeconds": 4.5,
+    "currentServedModel": "deepseek-v4.1-flash-eco-1214"
   },
-  "correction": "Earlier X community estimate (opendesign-speed-x-2026-12-15.json) reported the $220 Self-hosted Eco tier at about 100-120 tok/s and the $120 Official API tier at 250-300 tok/s. The maintainer's large-sample console telemetry (1,708 timed samples for Open Design) measures 225 tok/s with TTFT 2.9s; per user correction 2026-12-15 that row belongs to OpenDesign Go (Official API) $120 (opendesign_go::deepseek-v4.1-flash-1214), correcting the community 250-300 tok/s estimate. The Eco $220 tier has no console row here and stays in the community 100-120 tok/s / OpenCode Go ~122 tok/s tier (never 225 tok/s). OpenCode Go measured 122 tok/s with TTFT 4.5s across 2,219 timed samples.",
+  "correction": "Earlier X community estimate (opendesign-speed-x-2026-12-15.json) reported the $220 Self-hosted Eco tier at about 100-120 tok/s and the $120 Official API tier at 250-300 tok/s. The maintainer's large-sample console telemetry (1,708 timed samples for Open Design) measures 225 tok/s with TTFT 2.9s; per user correction 2026-12-15 that row belongs to OpenDesign Go (Official API) $120 (opendesign_go::deepseek-v4.1-flash-1214), correcting the community 250-300 tok/s estimate. The Eco $220 tier has no console row here and stays in the community 100-120 tok/s / OpenCode Go ~122 tok/s tier (never 225 tok/s). OpenCode Go measured 122 tok/s with TTFT 4.5s across 2,219 timed samples. On 2026-12-19 OpenDesign announced DeepSeek-V4.1-Flash-Eco-1214 live on OpenDesign Go; the OpenDesign Eco point moved from opendesign_go::deepseek-v4.1-flash-eco (1017 alias) to opendesign_go::deepseek-v4.1-flash-eco-1214 (1214 alias), and the provisional 110 tok/s community estimate follows that point.",
   "method": "Manual transcription of the two console rows in the maintainer screenshot, verified against the archived PNG. These numbers feed per-point TPS/TTFT overrides in scripts/benchmark_configs.py -> scripts/compute.py. No adopted allowance, price, or score is changed.",
   "rows": [
     {

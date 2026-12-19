@@ -20,9 +20,30 @@ import (
 const (
 	DataURL     = "https://singularityindex.xyz/data/index.json"
 	RankingsURL = "https://singularityindex.xyz/api/v1/rankings.json"
+	EffortsURL  = "https://singularityindex.xyz/data/efforts.json"
 	SourceURL   = "https://singularityindex.xyz/#models"
 	SlugMapRel  = "config/singularity-slug-map.json"
 )
+
+// Canonical reasoning-effort tiers published by singularityindex.xyz
+// (data/efforts.json profiles; labels mirror the site's effortLabel map in
+// pareto.js). "standard" is NOT an effort tier: it is the site's
+// unspecified-effort "Reported SI" row from data/index.json, used only as a
+// fallback when a model has no explicit effort profile.
+var effortOrder = map[string]int{
+	"none": 0, "minimal": 1, "low": 2, "medium": 3,
+	"high": 4, "xhigh": 5, "max": 6, "persistent": 7,
+}
+
+var effortLabels = map[string]string{
+	"none": "No reasoning", "minimal": "Minimal", "low": "Low",
+	"medium": "Medium", "high": "High", "xhigh": "Extra high",
+	"max": "Max", "persistent": "Persistent", "standard": "Reported SI",
+}
+
+var effortCanonicalOrder = []string{
+	"none", "minimal", "low", "medium", "high", "xhigh", "max", "persistent",
+}
 
 type Options struct {
 	Root        string
@@ -33,6 +54,7 @@ type Options struct {
 	Force       bool
 	DataURL     string
 	RankingsURL string
+	EffortsURL  string
 }
 
 type indexModel struct {
@@ -53,6 +75,72 @@ type indexDoc struct {
 	SiOffset  float64      `json:"siOffset"`
 	SiOffsetN int          `json:"siOffsetN"`
 	Models    []indexModel `json:"models"`
+}
+
+type effortProfile struct {
+	SI       *float64           `json:"si"`
+	AECI     *float64           `json:"aeci"`
+	Best     bool               `json:"best"`
+	Delta    *float64           `json:"delta"`
+	Basis    string             `json:"basis"`
+	Observed []string           `json:"observed"`
+	Values   map[string]float64 `json:"values"`
+}
+
+type effortModelInfo struct {
+	Profiles map[string]effortProfile `json:"profiles"`
+}
+
+type effortsDoc struct {
+	Date   string                     `json:"date"`
+	Models map[string]effortModelInfo `json:"models"`
+}
+
+// sortedEffortTiers splits profile tiers into recognised tiers sorted by
+// canonical rank (ascending) and unknown tiers sorted alphabetically.
+// Unknown tiers are never guessed at: they are recorded for audit but are
+// not eligible as the highest tier.
+func sortedEffortTiers(profiles map[string]effortProfile) (known, unknown []string) {
+	known = []string{}
+	unknown = []string{}
+	for tier := range profiles {
+		if _, ok := effortOrder[tier]; ok {
+			known = append(known, tier)
+		} else {
+			unknown = append(unknown, tier)
+		}
+	}
+	sort.Slice(known, func(i, j int) bool { return effortOrder[known[i]] < effortOrder[known[j]] })
+	sort.Strings(unknown)
+	return known, unknown
+}
+
+// pickHighestEffort returns the highest canonical reasoning-effort tier
+// present with a numeric SI. Selection is by tier rank, never by SI value:
+// a sparse higher tier can score slightly below the upstream best=true
+// tier, and that is the documented default-highest-effort rule.
+func pickHighestEffort(profiles map[string]effortProfile) (string, effortProfile, bool) {
+	known, _ := sortedEffortTiers(profiles)
+	for i := len(known) - 1; i >= 0; i-- {
+		if p := profiles[known[i]]; p.SI != nil {
+			return known[i], p, true
+		}
+	}
+	return "", effortProfile{}, false
+}
+
+// bestEffortTier returns the tier the upstream marks best=true (the
+// strongest fitted effort, which receives the ECI anchor). Highest rank
+// wins if several tiers were ever flagged.
+func bestEffortTier(profiles map[string]effortProfile) (string, bool) {
+	known, _ := sortedEffortTiers(profiles)
+	best := ""
+	for _, tier := range known {
+		if profiles[tier].Best {
+			best = tier
+		}
+	}
+	return best, best != ""
 }
 
 type rankingsDoc struct {
@@ -108,20 +196,23 @@ type deployInfo struct {
 }
 
 type Summary struct {
-	OK                bool        `json:"ok"`
-	Command           string      `json:"command"`
-	DryRun            bool        `json:"dryRun"`
-	SyncDate          string      `json:"syncDate"`
-	SnapshotDate      string      `json:"snapshotDate"`
-	SnapshotFile      string      `json:"snapshotFile"`
-	Written           bool        `json:"written"`
-	RankedOfficial    int         `json:"rankedOfficial"`
-	MatchedProject    int         `json:"matchedProjectModels"`
-	UnmappedOfficial  int         `json:"unmappedOfficialModels"`
-	CostSpeedReused   int         `json:"costSpeedReused"`
-	ManifestChanged   bool        `json:"manifestChanged"`
-	ConventionsBumped bool        `json:"conventionsBumped"`
-	Deploy            *deployInfo `json:"deploy,omitempty"`
+	OK                 bool           `json:"ok"`
+	Command            string         `json:"command"`
+	DryRun             bool           `json:"dryRun"`
+	SyncDate           string         `json:"syncDate"`
+	SnapshotDate       string         `json:"snapshotDate"`
+	SnapshotFile       string         `json:"snapshotFile"`
+	Written            bool           `json:"written"`
+	RankedOfficial     int            `json:"rankedOfficial"`
+	MatchedProject     int            `json:"matchedProjectModels"`
+	UnmappedOfficial   int            `json:"unmappedOfficialModels"`
+	CostSpeedReused    int            `json:"costSpeedReused"`
+	WithExplicitEffort int            `json:"withExplicitEffort"`
+	StandardFallback   int            `json:"standardFallback"`
+	EffortTierCounts   map[string]int `json:"effortTierCounts,omitempty"`
+	ManifestChanged    bool           `json:"manifestChanged"`
+	ConventionsBumped  bool           `json:"conventionsBumped"`
+	Deploy             *deployInfo    `json:"deploy,omitempty"`
 }
 
 func todaySG() string {
@@ -151,14 +242,21 @@ func httpGet(url string) ([]byte, error) {
 	return io.ReadAll(resp.Body)
 }
 
-func latestGlob(dir, pattern string, exclude string) (string, error) {
+func latestGlob(dir, pattern string, excludes ...string) (string, error) {
 	matches, err := filepath.Glob(filepath.Join(dir, pattern))
 	if err != nil {
 		return "", err
 	}
 	var keep []string
 	for _, m := range matches {
-		if exclude != "" && strings.Contains(filepath.Base(m), exclude) {
+		excluded := false
+		for _, ex := range excludes {
+			if ex != "" && strings.Contains(filepath.Base(m), ex) {
+				excluded = true
+				break
+			}
+		}
+		if excluded {
 			continue
 		}
 		keep = append(keep, m)
@@ -187,27 +285,35 @@ func RunSync(opts Options) (Summary, error) {
 	if syncDate == "" {
 		syncDate = todaySG()
 	}
-	dataURL, rankingsURL := opts.DataURL, opts.RankingsURL
+	dataURL, rankingsURL, effortsURL := opts.DataURL, opts.RankingsURL, opts.EffortsURL
 	if dataURL == "" {
 		dataURL = DataURL
 	}
 	if rankingsURL == "" {
 		rankingsURL = RankingsURL
 	}
+	if effortsURL == "" {
+		effortsURL = EffortsURL
+	}
 	research := filepath.Join(root, "data", "research")
-	var rawIndex, rawRank []byte
+	var rawIndex, rawRank, rawEfforts []byte
 	var err error
 	if opts.SkipFetch {
-		idxPath, e1 := latestGlob(research, "singularity-index-*.json", "rankings")
-		rankPath, e2 := latestGlob(research, "singularity-index-rankings-*.json", "")
-		if e1 != nil || e2 != nil {
-			return summary, fmt.Errorf("skip-fetch: %v / %v", e1, e2)
+		idxPath, e1 := latestGlob(research, "singularity-index-*.json", "rankings", "efforts")
+		rankPath, e2 := latestGlob(research, "singularity-index-rankings-*.json")
+		effPath, e3 := latestGlob(research, "singularity-index-efforts-*.json")
+		if e1 != nil || e2 != nil || e3 != nil {
+			return summary, fmt.Errorf("skip-fetch: %v / %v / %v", e1, e2, e3)
 		}
 		rawIndex, err = os.ReadFile(idxPath)
 		if err != nil {
 			return summary, err
 		}
 		rawRank, err = os.ReadFile(rankPath)
+		if err != nil {
+			return summary, err
+		}
+		rawEfforts, err = os.ReadFile(effPath)
 		if err != nil {
 			return summary, err
 		}
@@ -220,6 +326,10 @@ func RunSync(opts Options) (Summary, error) {
 		if err != nil {
 			return summary, err
 		}
+		rawEfforts, err = httpGet(effortsURL)
+		if err != nil {
+			return summary, err
+		}
 	}
 	var idx indexDoc
 	if err := json.Unmarshal(rawIndex, &idx); err != nil {
@@ -227,6 +337,19 @@ func RunSync(opts Options) (Summary, error) {
 	}
 	if idx.Date == "" {
 		return summary, fmt.Errorf("index date missing")
+	}
+	var eff effortsDoc
+	if err := json.Unmarshal(rawEfforts, &eff); err != nil {
+		return summary, fmt.Errorf("parse efforts: %w", err)
+	}
+	if eff.Date == "" {
+		return summary, fmt.Errorf("efforts date missing")
+	}
+	if eff.Date != idx.Date {
+		return summary, fmt.Errorf("efforts snapshot date %s != index date %s; refusing to mix snapshots", eff.Date, idx.Date)
+	}
+	if eff.Models == nil {
+		eff.Models = map[string]effortModelInfo{}
 	}
 	var rk rankingsDoc
 	_ = json.Unmarshal(rawRank, &rk)
@@ -334,6 +457,8 @@ func RunSync(opts Options) (Summary, error) {
 	scores := make([]scoreRecord, 0, len(mlist))
 	rawRowsBySlug := map[string]map[string]any{}
 	withCost := 0
+	withEffort, standardFallback := 0, 0
+	tierCounts := map[string]int{}
 	for _, x := range mlist {
 		m := x.model
 		sec := map[string]any{
@@ -348,13 +473,68 @@ func RunSync(opts Options) (Summary, error) {
 		} else {
 			sec["rank"] = nil
 		}
+		// Reported SI (index.json, unspecified effort) is always retained
+		// for audit, whatever tier ends up as the published score.
+		sec["reportedSI"] = *m.SI
 		if m.SiLo != nil {
-			sec["siLo"] = *m.SiLo
-			sec["ciMinus"] = round4(*m.SI - *m.SiLo)
+			sec["reportedSiLo"] = *m.SiLo
 		}
 		if m.SiHi != nil {
-			sec["siHi"] = *m.SiHi
-			sec["ciPlus"] = round4(*m.SiHi - *m.SI)
+			sec["reportedSiHi"] = *m.SiHi
+		}
+		score := *m.SI
+		variantLabel := m.Name
+		info, hasInfo := eff.Models[m.ID]
+		var profiles map[string]effortProfile
+		if hasInfo {
+			profiles = info.Profiles
+		}
+		knownTiers, unknownTiers := sortedEffortTiers(profiles)
+		if len(unknownTiers) > 0 {
+			sec["unknownReasoningEfforts"] = unknownTiers
+		}
+		sec["availableReasoningEfforts"] = knownTiers
+		if tier, prof, ok := pickHighestEffort(profiles); ok {
+			score = *prof.SI
+			variantLabel = fmt.Sprintf("%s (%s)", m.Name, effortLabels[tier])
+			sec["reasoningEffort"] = tier
+			sec["reasoningEffortLabel"] = effortLabels[tier]
+			sec["effortsSource"] = effortsURL
+			if prof.Basis != "" {
+				sec["reasoningEffortBasis"] = prof.Basis
+			}
+			sec["reasoningEffortBest"] = prof.Best
+			if prof.Delta != nil {
+				sec["reasoningEffortDeltaVsBest"] = *prof.Delta
+			}
+			if bt, bok := bestEffortTier(profiles); bok {
+				sec["bestReasoningEffort"] = bt
+			}
+			if prof.AECI != nil {
+				sec["effortAeciEstimate"] = *prof.AECI
+			}
+			sec["effortObservedCount"] = len(prof.Observed)
+			sec["effortValueCount"] = len(prof.Values)
+			sec["effortEstimated"] = len(prof.Observed) < len(prof.Values)
+			// The highest-effort profile publishes no bootstrap CI; the
+			// reported-SI interval above must not be presented as the
+			// interval of this different score, so siLo/siHi/ciMinus/
+			// ciPlus stay unset for explicit-effort rows.
+			sec["ciBasis"] = "not published for the highest-effort profile; reportedSiLo/reportedSiHi describe the standard (Reported SI) row only"
+			withEffort++
+			tierCounts[tier]++
+		} else {
+			sec["reasoningEffort"] = "standard"
+			sec["reasoningEffortLabel"] = effortLabels["standard"]
+			if m.SiLo != nil {
+				sec["siLo"] = *m.SiLo
+				sec["ciMinus"] = round4(*m.SI - *m.SiLo)
+			}
+			if m.SiHi != nil {
+				sec["siHi"] = *m.SiHi
+				sec["ciPlus"] = round4(*m.SiHi - *m.SI)
+			}
+			standardFallback++
 		}
 		if p, ok := aaPicks[x.project]; ok {
 			if s, _ := p.rec.Secondary["slug"].(string); s != "" {
@@ -380,7 +560,7 @@ func RunSync(opts Options) (Summary, error) {
 				withCost++
 			}
 		}
-		scores = append(scores, scoreRecord{BoardID: "singularity_index", Model: x.project, VariantLabel: m.Name, Score: *m.SI, Secondary: sec, Source: dataURL, CheckedAt: syncDate})
+		scores = append(scores, scoreRecord{BoardID: "singularity_index", Model: x.project, VariantLabel: variantLabel, Score: score, Secondary: sec, Source: dataURL, CheckedAt: syncDate})
 	}
 	rawList := make([]map[string]any, 0, len(rawRowsBySlug))
 	slugs := make([]string, 0, len(rawRowsBySlug))
@@ -394,16 +574,24 @@ func RunSync(opts Options) (Summary, error) {
 	board := map[string]any{
 		"boardId": "singularity_index", "name": "Singularity Index (ECI-weighted)", "url": SourceURL,
 		"metric": "Singularity Index", "snapshotDate": idx.Date,
-		"note": "Singularity Index (SI) is an ECI-derived, IRT-style latent-variable capability index with balanced benchmark weights; ranked models require >=5 benchmark fits. Cost per task and task-time/speed fields are temporarily reused per model from the newest matching Artificial Analysis Intelligence configuration; no other cost/speed dataset exists.",
+		"note": "Singularity Index (SI) is an ECI-derived, IRT-style latent-variable capability index with balanced benchmark weights; ranked models require >=5 benchmark fits. Scores use each model's highest available reasoning-effort tier from data/efforts.json (see extraction.reasoningEffortSelection); the unspecified-effort Reported SI is retained per row as reportedSI. Cost per task and task-time/speed fields are temporarily reused per model from the newest matching Artificial Analysis Intelligence configuration; no other cost/speed dataset exists.",
 	}
 	extraction := map[string]any{
-		"method": "HTTP GET singularityindex.xyz data/index.json + api/v1/rankings.json; official id -> project model via config/singularity-slug-map.json; ranked models only (>=5 fits).",
-		"sourceUrl": SourceURL, "dataUrl": dataURL, "rankingsUrl": rankingsURL,
+		"method":    "HTTP GET singularityindex.xyz data/index.json + api/v1/rankings.json + data/efforts.json; official id -> project model via config/singularity-slug-map.json; ranked models only (>=5 fits); score = highest canonical reasoning-effort tier per model (see reasoningEffortSelection).",
+		"sourceUrl": SourceURL, "dataUrl": dataURL, "rankingsUrl": rankingsURL, "effortsUrl": effortsURL, "effortsDate": eff.Date,
+		"reasoningEffortSelection": map[string]any{
+			"rule":               "For each mapped ranked model, use the highest reasoning-effort tier present in data/efforts.json profiles under the canonical order none<minimal<low<medium<high<xhigh<max<persistent (No reasoning<Minimal<Low<Medium<High<Extra high<Max<Persistent). Selection is by tier rank, not by SI value. The index.json SI (standard / Reported SI, unspecified effort) is used only when a model has no explicit profile with a recognised tier, and is recorded as reasoningEffort=standard.",
+			"canonicalOrder":     effortCanonicalOrder,
+			"withExplicitEffort": withEffort,
+			"standardFallback":   standardFallback,
+			"tierCounts":         tierCounts,
+			"note":               "Profile SI values may be partly estimated (observed < values; see per-row effortEstimated/effortObservedCount/effortValueCount). Reported SI, its 90% bootstrap interval (reportedSiLo/reportedSiHi) and the upstream best=true tier (bestReasoningEffort, the strongest fitted effort receiving the ECI anchor) are retained per row for audit; the highest tier can score slightly below best=true when the top tier is sparsely measured. Explicit-effort rows publish no CI (ciBasis).",
+		},
 		"snapshotDate": idx.Date, "siOffset": idx.SiOffset, "siOffsetN": idx.SiOffsetN,
 		"totalObservations": idx.Total, "allModels": len(idx.Models), "rankedModels": officialRanked,
 		"matchedProjectModels": len(mlist), "unmappedOfficialModels": unmappedOfficial,
 		"costSpeedReuse": map[string]any{
-			"rule": "Newest manifest AA Intelligence snapshot containing the model; highest-scoring configuration; raw AA row copied into rawRecords.aa_intelligence_index.",
+			"rule":         "Newest manifest AA Intelligence snapshot containing the model; highest-scoring configuration; raw AA row copied into rawRecords.aa_intelligence_index.",
 			"reusedModels": len(aaPicks), "withCost": withCost,
 			"note": "Cost per task and speed temporarily sourced from Artificial Analysis.",
 		},
@@ -418,12 +606,14 @@ func RunSync(opts Options) (Summary, error) {
 	outBytes = append(outBytes, '\n')
 	summary.SyncDate, summary.SnapshotDate, summary.SnapshotFile = syncDate, idx.Date, snapshotName
 	summary.RankedOfficial, summary.MatchedProject, summary.UnmappedOfficial, summary.CostSpeedReused = officialRanked, len(mlist), unmappedOfficial, withCost
+	summary.WithExplicitEffort, summary.StandardFallback, summary.EffortTierCounts = withEffort, standardFallback, tierCounts
 	if opts.DryRun {
 		summary.OK = true
 		return summary, nil
 	}
 	rawIdxName := fmt.Sprintf("singularity-index-%s.json", idx.Date)
 	rawRankName := fmt.Sprintf("singularity-index-rankings-%s.json", idx.Date)
+	rawEffName := fmt.Sprintf("singularity-index-efforts-%s.json", idx.Date)
 	if len(rawRank) == 0 {
 		rawRank = []byte("{}")
 	}
@@ -437,6 +627,9 @@ func RunSync(opts Options) (Summary, error) {
 		return summary, err
 	}
 	if err := writeIfChanged(filepath.Join(research, rawRankName), rawRank); err != nil {
+		return summary, err
+	}
+	if err := writeIfChanged(filepath.Join(research, rawEffName), rawEfforts); err != nil {
 		return summary, err
 	}
 	old, _ := os.ReadFile(snapshotPath)

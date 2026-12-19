@@ -1,0 +1,181 @@
+{
+  "collectedAt": "2026-12-19",
+  "sourceType": "Vercel official docs: Token Pass overview (incl. Terms) and Credits and Billing",
+  "sources": [
+    {
+      "url": "https://vercel.com/docs/ai-gateway/token-pass",
+      "lastUpdated": "2026-12-17",
+      "sha256Html": "6dbe745da4f5ce215f3678f0fa11da95f9f5fdbfe661987b41f393afffe3270c",
+      "sha256Markdown": "ff0aa4355ff0ef700fb08d07f4907f562055749fb23d533d9c35156e43840236"
+    },
+    {
+      "url": "https://vercel.com/docs/ai-gateway/token-pass/billing",
+      "lastUpdated": "2026-12-17",
+      "sha256Markdown": "61fc437b78221a42948b12dc78c55d182af20937c6d2da722dc1c75b4dde1fb5"
+    },
+    {
+      "url": "https://vercel.com/legal/ai-product-terms",
+      "note": "Referenced by Token Pass Terms sections 10.1/10.2/10.5/14 (changes, credits, upgrade, provider cessation); Token Pass terms override on conflicts."
+    }
+  ],
+  "tiers": [
+    {
+      "name": "Token Pass",
+      "planId": "vercel_token_pass",
+      "feeUsdPerTeamMonth": 5,
+      "fiveHourWindow": "fixed window capped at 20% of monthly allowance, starts on first featured-model request"
+    },
+    {
+      "name": "Token Pass Plus",
+      "planId": "vercel_token_pass_plus",
+      "feeUsdPerTeamMonth": 20,
+      "fiveHourWindow": "none"
+    }
+  ],
+  "billingFacts": {
+    "billedPer": "team (all members, API keys and OIDC tokens share one allowance); Hobby and Pro teams eligible, Enterprise cannot subscribe",
+    "billingPeriod": "team Pro billing period, or own monthly cycle on Hobby; first charge and first allowance prorated for remaining days",
+    "expiry": "unused allowance expires at end of billing period, no rollover",
+    "overage": "none from Token Pass itself; standard credentials fall back to AI Gateway credits at serving provider rates; Token Pass-scoped keys fail 429 (5h window) or 403 (monthly allowance exhausted)",
+    "cancel": "takes effect end of billing period, no refund for current period; upgrade $5->$20 immediate and prorated, downgrade at period end",
+    "taxesAndRefunds": "USD excluding taxes; fees non-refundable except pro-rata refund if Vercel ends Token Pass",
+    "dataHandling": "zero data retention for Token Pass requests, no training; team-wide ZDR fee $0.10/1000 requests waived for featured models while pass active with credit",
+    "provider": "token-pass provider, currently served by Wafer (Non-Vercel Service)",
+    "changes": "Vercel may change featured models, multipliers, allowances and limits effective next billing period per AI Product Terms 10.1"
+  },
+  "featuredModels": [
+    {
+      "gatewayModelId": "moonshotai/kimi-k3",
+      "projectModel": "kimi-k3",
+      "listPriceUsdPerMTok": {
+        "input": 3,
+        "cachedInput": 0.3,
+        "output": 15
+      },
+      "blendedStandardUsdPerMTok": 0.441,
+      "coverageUsd": {
+        "tokenPass5": 25,
+        "tokenPassPlus20": 50
+      },
+      "multiplierInferredFromCoverage": 4,
+      "listPriceBasis": "matches project curated list price"
+    },
+    {
+      "gatewayModelId": "moonshotai/kimi-k3.1-pro",
+      "projectModel": "kimi-k3.1-pro",
+      "listPriceUsdPerMTok": {
+        "input": 2,
+        "cachedInput": 0.2,
+        "output": 10
+      },
+      "blendedStandardUsdPerMTok": 0.294,
+      "coverageUsd": {
+        "tokenPass5": 25,
+        "tokenPassPlus20": 50
+      },
+      "multiplierInferredFromCoverage": 4,
+      "listPriceBasis": "matches project curated list price"
+    },
+    {
+      "gatewayModelId": "zai/glm-5.3",
+      "projectModel": "glm-5.3",
+      "listPriceUsdPerMTok": {
+        "input": 1.4,
+        "cachedInput": 0.26,
+        "output": 4.4
+      },
+      "blendedStandardUsdPerMTok": 0.3092,
+      "coverageUsd": {
+        "tokenPass5": 100,
+        "tokenPassPlus20": 200
+      },
+      "multiplierInferredFromCoverage": 1,
+      "listPriceBasis": "matches project curated list price"
+    },
+    {
+      "gatewayModelId": "zai/glm-5.3-flash",
+      "projectModel": "glm-5.3-flash",
+      "listPriceUsdPerMTok": {
+        "input": 0.15,
+        "cachedInput": 0.03,
+        "output": 0.5
+      },
+      "blendedStandardUsdPerMTok": 0.03535,
+      "coverageUsd": {
+        "tokenPass5": 25,
+        "tokenPassPlus20": 50
+      },
+      "multiplierInferredFromCoverage": 4,
+      "listPriceBasis": "matches project curated list price"
+    },
+    {
+      "gatewayModelId": "deepseek/deepseek-v4.1-flash",
+      "projectModel": "deepseek-v4.1-flash",
+      "listPriceUsdPerMTok": {
+        "input": 0.15,
+        "cachedInput": 0.003,
+        "output": 0.6
+      },
+      "blendedStandardUsdPerMTok": 0.00966,
+      "coverageUsd": {
+        "tokenPass5": 50,
+        "tokenPassPlus20": 100
+      },
+      "multiplierInferredFromCoverage": 2,
+      "listPriceBasis": "Vercel list (provider API rate) is half the project curated peak tier $0.30/$0.006/$1.20; Token Pass conversion uses the Vercel list basis"
+    },
+    {
+      "gatewayModelId": "deepseek/deepseek-v4.1-flash-1017",
+      "projectModel": "deepseek-v4.1-flash-1017",
+      "listPriceUsdPerMTok": {
+        "input": 0.15,
+        "cachedInput": 0.003,
+        "output": 0.6
+      },
+      "blendedStandardUsdPerMTok": 0.00966,
+      "coverageUsd": {
+        "tokenPass5": 50,
+        "tokenPassPlus20": 100
+      },
+      "multiplierInferredFromCoverage": 2,
+      "listPriceBasis": "Vercel list (provider API rate) is half the project curated peak tier $0.30/$0.006/$1.20; Token Pass conversion uses the Vercel list basis"
+    },
+    {
+      "gatewayModelId": "deepseek/deepseek-v4.1-flash-1214",
+      "projectModel": "deepseek-v4.1-flash-1214",
+      "listPriceUsdPerMTok": {
+        "input": 0.15,
+        "cachedInput": 0.003,
+        "output": 0.6
+      },
+      "blendedStandardUsdPerMTok": 0.00966,
+      "coverageUsd": {
+        "tokenPass5": 50,
+        "tokenPassPlus20": 100
+      },
+      "multiplierInferredFromCoverage": 2,
+      "listPriceBasis": "Vercel list (provider API rate) is half the project curated peak tier $0.30/$0.006/$1.20; Token Pass conversion uses the Vercel list basis"
+    },
+    {
+      "gatewayModelId": "amazon/ergo-1.0",
+      "projectModel": "amazon-ergo",
+      "listPriceUsdPerMTok": {
+        "input": 1,
+        "cachedInput": 0.03,
+        "output": 3
+      },
+      "blendedStandardUsdPerMTok": 0.0691,
+      "coverageUsd": {
+        "tokenPass5": 25,
+        "tokenPassPlus20": 50
+      },
+      "multiplierInferredFromCoverage": 4,
+      "listPriceBasis": "matches project curated list price"
+    }
+  ],
+  "modelling": {
+    "planRows": "14 adopted rows: 2 tiers x 7 modelled project models (8 featured gateway ids; generic DeepSeek flash represented by 1214, see genericDeepSeekNote); per-model monthly tokens = coverage USD / Vercel-list blended (standard workload), monthly_yi rounded to 3 decimals; shared-pool allowances are alternatives across models and never summed",
+    "realPriceNote": "Plus tier real price is exactly 2x the $5 tier for the same model (4x fee for 2x coverage), per the official coverage table",
+    "genericDeepSeekNote": "Gateway id deepseek/deepseek-v4.1-flash currently routes to the Dec 14 snapshot per Vercel docs; it is represented by the deepseek-v4.1-flash-1214 adopted rows. No separate generic deepseek-v4.1-flash row is created, following the 2026-12-16 1017/1214 split (no generic-model adopted rows remain in the project)."
+  }
+}

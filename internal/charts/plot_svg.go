@@ -242,6 +242,7 @@ var fullTierLabelOffsets = map[string][3]any{
 	"deepseek-v4.1-flash-1017::arena_agent_mode": {40.0, 60.0, "middle"},
 	"claude-haiku-5.5::arena_agent_mode": { -8.0, -60.0, "middle"},
 	"deepseek-v4.1-flash-eco::aa_intelligence_index": { -20.0, -7.0, "end"},
+	"deepseek-v4.1-flash-eco-1214::aa_intelligence_index": { -20.0, -7.0, "end"},
 }
 
 // labelPosition ports plot_svg.label_position: it only moves labels, never points.
@@ -267,6 +268,8 @@ func (c *svgCtx) labelPosition(model, board string, x, y float64, tier string) (
 		if board == "arena_agent_mode" && tier == "full" { return off(-40, -100, "end") }
 		return off(22, -54, "start")
 	case "deepseek-v4.1-flash-eco":
+		if board == "arena_agent_mode" { return off(-26, -46, "end") }
+	case "deepseek-v4.1-flash-eco-1214":
 		if board == "arena_agent_mode" { return off(-26, -46, "end") }
 	case "claude-sonnet-5.5":
 		if tier == "full" {

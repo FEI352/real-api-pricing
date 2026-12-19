@@ -1109,11 +1109,14 @@ const METRIC_ZH: Record<string, string> = {
 };
 const EFFORT: Record<string, [string, string]> = {
   none: ["None", "无推理"],
+  minimal: ["Minimal", "极低"],
   low: ["Low", "低"],
   medium: ["Medium", "中"],
   high: ["High", "高"],
-  xhigh: ["xhigh", "超高"],
+  xhigh: ["Extra high", "超高"],
   max: ["Max", "最高"],
+  persistent: ["Persistent", "持续推理"],
+  standard: ["Reported SI", "Reported SI"],
   thinking: ["Thinking", "思考"],
 };
 /** Reasoning-effort level in the reader's language; unknown levels stay as published. */

@@ -16,8 +16,8 @@ func TestGoldenParity(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(doc.Rows) != 502 {
-		t.Fatalf("rows = %d, want 502", len(doc.Rows))
+	if len(doc.Rows) != 516 {
+		t.Fatalf("rows = %d, want 516", len(doc.Rows))
 	}
 	got, err := MarshalCSV(doc)
 	if err != nil {
