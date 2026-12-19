@@ -1,0 +1,401 @@
+{
+  "collectedAt": "2026-12-19",
+  "checkedAt": "2026-12-19T09:10:26+08:00",
+  "probeType": "daily-pricing-verification",
+  "scope": "2026-12-19 Stage 2 Worker-Pricing（本机 Jaupuihing 直跑，非跨节点）：1) 独立解析今日 AA 公开载荷（/tmp/aa_models.html sha256 b44d65bb…，走 realplan-rs 0.2.2 aa-fetch-parse，昨日 0 行回归已由 b95d5e2c 修复）得到 309 live 行，并与昨日快照 scores-aa-round7-2026-12-18.json 的 338 rawRecords 逐行对比（价格/分数/新增/消失）；2) 核验今日两份 list-prices 档（gemini-helium、gpt-6-astra）schema、项目模型 id、manifest 登记与生效顺序；3) gemini-helium 采用值（subscriptions.json 7 行是否齐全、混合比推导是否正确、data/models.json 显示名）；4) gpt-6-astra 消失后 list_blended 是否由今日新档兜住（是否落 MEDIAN_AA_TASK_MTOK=3.51759 常数回退）；5) realplan-rs upstream-check 上游判定与逐提交评估；6) 只读核对 derived/points.json、derived/list-price-divergence.json（09:04 由外部流程重算）。本轮零改动：唯一写入产物 = 本 probe 文件。",
+  "summary": "2026-12-19 结论：AA 今日从 Intelligence Index v5.0.2 升到 v5.1（方法改版：FrontierPhysics 10% 替换 CritPt v2（Hard Subset），AutomationBench-AA 1.0.6→1.5，GDP.pdf v1.0→v1.1；载荷自述“Scores are not directly comparable with v5.0.2”）。在役标价变动仅 1 个模型 inkling（Xhigh 档 1/4.05/0.17 → 1.2/5/0.27；High 档三段价清空为 null）。新增 9 个 live 行：gemini-helium ×5（新项目模型，均 scored）、deepseek-v4-1-flash-high、kimi-k3-1-pro-high、muse-glimmer-1-5-xhigh、inkling-interaction。消失 35 行 / 15 个项目模型（gpt-6-astra、gpt-6.2-astra、gpt-6.1-sol、claude-fable-5.1、deepseek-v4.1-flash-1017、gemini-3.8-flash、glm-5.3、gpt-5.6-terra、inkling-small、kimi-k3、ling-3.1-flash、minimax-m3、muse-ember、muse-spark-1.3、qwen3.8-27b），涉及 110 个订阅点失去 AA 配置（其中 gpt-6-astra 5 点）。今日两份 list-prices 档均合规：gemini-helium（1.5/0.075/7.5 USD，新档）与 gpt-6-astra（10/1/50 USD，补档，AA v5.0.2 原价）必填键齐、models[].model 均为项目 id、已登记 manifest 第 51-52 行（在 mistral-5 之后，后者覆盖同名、两模型无更早条目）、无新未映射 scored slug。gemini-helium 采用值已齐：subscriptions.json 7 行（1 条 official metered google_gemini_helium_api real=0.14775 + 6 条 derived 与 gemini-4-hydrogen 逐字段等价克隆）；标价混合比 0.97×0.075+0.025×1.5+0.005×7.5=0.14775，与 hydrogen 标价相同故比值 1.0，派生正确；data/models.json:507 已有显示名 Gemini Helium。gpt-6-astra 的 5 个订阅点 list_blended=1.47（0.97×1+0.025×10+0.005×50），benchmark_list_price=1.47，未落常数回退。上游 verdict=mergeable（559 为 shallow clone 假计数），相对昨日复核基线 69a351b8 实质新增仅 2 提交 / 1 文件（PR #314 GOAT 新增付费 Mistral 5 Flash/Nano，research-only，且本地 ba824f1f 已采纳），NO_INGEST。scripts/build_adopted.py 与 scripts/compute.py 均不存在（Go/Rust 引擎），无需改这两文件。",
+  "upstreamEvaluation": {
+    "script": "/usr/local/bin/realplan-rs upstream-check --json /tmp/upstream.json",
+    "attempts": [
+      {
+        "checkedAt": "2026-12-19T09:08:30+08:00",
+        "verdict": "mergeable",
+        "commitCount": 559,
+        "fetch": {
+          "attempted": true,
+          "ok": true,
+          "elapsedSeconds": 0.77
+        },
+        "reason": "559 个新提交；触及非生成物数据目录；上游改动风险前缀 87 个"
+      }
+    ],
+    "remote": "https://github.com/Fei-Craft/real-api-pricing.git",
+    "head": "ba824f1f2456dce8fb1ed1ee242a3ab0affe834e",
+    "upstreamHead": "09ba880218c357bd6469b446ea08c379f31b3904",
+    "commitCountExplanation": "559 仍是 shallow clone 假计数（.git/shallow，本地历史浅）；不是真实待合并提交数。真实增量以昨日复核过的 upstreamHead 69a351b8 为基线。",
+    "substantiveSinceLastReviewedHead": {
+      "baseline": "69a351b8（2026-12-18 复核过的 upstreamHead）",
+      "commits": 2,
+      "files": [
+        "data/research/goat-mistral-5-flash-nano-round1-2026-12-18.json (PR #314)"
+      ],
+      "commitList": [
+        {
+          "hash": "09ba8802",
+          "date": "2026-12-18",
+          "subject": "Merge pull request #314 from klarkxy/data/goat-mistral-5-flash-nano-2026-12-18"
+        },
+        {
+          "hash": "5601719c",
+          "date": "2026-12-18",
+          "subject": "Research: Command Code GOAT adds paid Mistral 5 Flash and Mistral 5 Nano (2026-12-18, research-only)"
+        }
+      ],
+      "perCommitConclusions": [
+        {
+          "ref": "PR #314 / 5601719c",
+          "file": "data/research/goat-mistral-5-flash-nano-round1-2026-12-18.json",
+          "changed": "Command Code GOAT 付费目录新增 Mistral 5 Flash 与 Mistral 5 Nano：各 $15 monthly GOAT credits（pricing-limits: go $6 / goat $15 / pro $25）；三段价 Flash $0.21/$0.60/c$0.025、Nano 同页另一行（model page fidelity 由 research 文件记录）；adoptionStatus=research-only，自述未改 adopted；既有 71 条 paid budgetUsd 行未动。",
+          "verdict": "NO_INGEST（已落库）：本地 ba824f1f（2026-12-19 02:51）已采纳 GOAT mistral-5-flash（4.615 亿, real $0.021668472, data_date 2026-12-18）与 mistral-5-nano（9.231 亿, real $0.010833063）两行，adopted.csv 502 行同步；本文件已 ingest 到 data/research/。无需再做任何合并或采用动作。",
+          "requiresListPrices": false,
+          "requiresBuildAdopted": false
+        }
+      ]
+    },
+    "flags": {
+      "conflictRiskPrefixes": [],
+      "localOverlap": "无（git status 干净；flags.localOverlap=[]、localOverlapSource=[]、localOverlapGenerated=[]）。",
+      "touchesDataSignificant": "559 假集合为 true（research-only 新文件在 data/research/ 下，属数据目录），无脚本/采用值/配置改动。",
+      "riskTouchedUpstream": "559 假集合列出 87 个上游历史路径（scripts/*、docs/*、web/*），均非本轮新增；本轮唯一新增路径 data/research/goat-mistral-5-flash-nano-round1-2026-12-18.json 不命中任何本地重叠。"
+    },
+    "verdict": "mergeable（实质结论：research-only 1 个新文件，且本地已采纳；无脚本/采用值改动）",
+    "action": "NO_INGEST：不 merge、不 checkout、不改任何文件。"
+  },
+  "aaPayloadCheck": {
+    "html": "/tmp/aa_models.html",
+    "htmlSize": 1351471,
+    "htmlMtime": "2026-12-19 01:18",
+    "htmlSha256": "b44d65bb4e997b95b11ede0a266de782684a597e9d9ea371f9c539aa14d65a0f",
+    "htmlSha256MatchesSnapshot": true,
+    "parser": "realplan-rs 0.2.2 aa-fetch-parse（曾于 2026-12-18 因 09e15560 引入回归输出 0 行，已于 b95d5e2c 2026-12-18 09:27 修复）：今日正常输出 309 行 → /tmp/aa_rows_2026-12-19.json。",
+    "liveRows": 309,
+    "prevLiveRows": 301,
+    "scoredRows": 94,
+    "prevScoredRows": 178,
+    "scoredWithInputAndOutput": 92,
+    "scoredWithAllThree": 90,
+    "scoredMissingOutput": 2,
+    "scoredMissingCacheHit": 4,
+    "deprecatedRowsInLivePayload": 0,
+    "boardVersion": {
+      "today": "Artificial Analysis Intelligence Index v5.1",
+      "prev": "Artificial Analysis Intelligence Index v5.0.2",
+      "codingAgent": "Artificial Analysis Coding Agent Index v2.1（不变）",
+      "terminalBench": "Terminal-Bench 4.1 (AA)（不变）",
+      "methodologyNoteFromPayload": "v5.1: FrontierPhysics replaces CritPt v2 (Hard Subset) at 10% in the Science category, AutomationBench-AA moves from 1.0.6 to 1.5, and GDP.pdf v1.0 becomes GDP.pdf v1.1. Scores are not directly comparable with v5.0.2."
+    },
+    "newLiveRows": 9,
+    "newModelDetail": [
+      {
+        "model": "gemini-helium",
+        "projectModel": "gemini-helium",
+        "aaName": "Gemini Helium",
+        "aaSlugs": [
+          "gemini-helium-minimal",
+          "gemini-helium-low",
+          "gemini-helium-medium",
+          "gemini-helium-high",
+          "gemini-helium-xhigh"
+        ],
+        "intelligenceIndex": {
+          "minimal": 20.878648602724,
+          "low": 25.1091515509855,
+          "medium": 39.9245351842949,
+          "high": 49.8110294411515,
+          "xhigh": 54.7610961734445
+        },
+        "aaPrices": {
+          "input": 1.5,
+          "output": 7.5,
+          "cacheHit": 0.075,
+          "currency": "USD",
+          "blendedStandard": 0.14775
+        },
+        "mappedIn": "config/aa-slug-map.json:57-61（intelligenceSlug 五条）",
+        "listPricesFile": "data/research/list-prices-gemini-helium-round1-2026-12-19.json（今日新档，manifest:51）",
+        "adoptedRows": 7,
+        "action": "已建档：subscriptions.json 1 条 official metered（google_gemini_helium_api, real 0.14775, data_date 2026-12-19, official）+ 6 条 derived（与 gemini-4-hydrogen 同价同额克隆）；data/models.json:507 显示名 Gemini Helium；无需新增。"
+      },
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "newVariant": "deepseek-v4-1-flash-high",
+        "aaName": "DeepSeek V4.1 Flash 1214 (High)",
+        "intelligenceIndex": 35.5895500632918,
+        "aaPrices": {
+          "input": null,
+          "output": null,
+          "cacheHit": null,
+          "currency": "USD"
+        },
+        "mappedIn": "config/aa-slug-map.json（deepseek-v4-1-flash-high → deepseek-v4.1-flash-1214）",
+        "action": "新增 effort 变体，模型本身已在库；AA 该行未公布价，list price 走模型级档，无需新档。"
+      },
+      {
+        "model": "kimi-k3.1-pro",
+        "newVariant": "kimi-k3-1-pro-high",
+        "aaName": "Kimi K3.1 Pro (High)",
+        "intelligenceIndex": null,
+        "aaPrices": {
+          "input": 2,
+          "output": 10,
+          "cacheHit": 0.2,
+          "currency": "USD"
+        },
+        "mappedIn": "config/aa-slug-map.json（kimi-k3-1-pro-high → kimi-k3.1-pro）",
+        "action": "新增 effort 变体（未评分），模型本身已在库；无需新档。"
+      },
+      {
+        "model": "muse-glimmer-1.5",
+        "newVariant": "muse-glimmer-1-5-xhigh",
+        "aaName": "Muse Glimmer 1.5 (Xhigh)",
+        "intelligenceIndex": 30.9563487396769,
+        "aaPrices": {
+          "input": null,
+          "output": null,
+          "cacheHit": null,
+          "currency": "USD"
+        },
+        "mappedIn": "未映射（config/aa-slug-map.json 无 muse-glimmer-1-5 条目）",
+        "action": "项目外模型变体且未进快照（见 anomalies）；未映射 scored slug 不新增（非在役）。"
+      },
+      {
+        "model": "inkling-interaction",
+        "aaName": "Inkling Interaction",
+        "intelligenceIndex": null,
+        "aaPrices": {
+          "input": null,
+          "output": null,
+          "cacheHit": null,
+          "currency": "USD"
+        },
+        "mappedIn": "未映射",
+        "action": "未映射、未评分；不新增映射。"
+      }
+    ],
+    "newModels": 1,
+    "newModelsNote": "新项目模型 1 个：gemini-helium（5 effort 档）；其余 4 个新 live 行为既有模型的新 effort 变体/项目外条目。",
+    "priceChanges": 1,
+    "priceChangeDetail": [
+      {
+        "model": "inkling",
+        "projectModel": "inkling",
+        "tier": "inkling (Xhigh) / inkling-high (High)",
+        "row1": "inkling|Xhigh: price1mInputTokens 1 → 1.2，price1mOutputTokens 4.05 → 5，cacheHitPrice 0.17 → 0.27",
+        "row2": "inkling-high|High: price1mInputTokens 1 → null，price1mOutputTokens 4.05 → null，cacheHitPrice 0.17 → null（该档 AA 不再标价）",
+        "blendedStandard": "旧 0.21015 → 新 0.31690（0.97×0.27+0.025×1.2+0.005×5）",
+        "inService": true,
+        "curatedListPrice": "data/models.json openCodeGoModels 回退档：cached 0.17 / input 1 / output 4.05（blended 0.21015）；无 list-prices 档",
+        "guardImpact": "该模型 Xhigh 行的 intelligenceIndex 同批从 12.5287 清空为 null → 今日 derived/points.json 中 inkling 的 aa_intelligence_index 配置数为 0，AA 新价不进 AA 板配置比较；Singularity 配置 benchmark_list_price=0.21015 与 curated 相等（ratio 1.0，consistent）。故本次 AA 标价变化无守卫触发，也无回退",
+        "action": "记录候选（见 candidatesAndWatchlist）；是否把 models.json 回退档改成新价属跨作用域，交 Lead 裁决，本 Worker 不改。"
+      }
+    ],
+    "scoreChanges": {
+      "mappedScoreCellsChanged": 76,
+      "down": 76,
+      "up": 0,
+      "meanDelta": -3.341,
+      "medianDelta": -3.469,
+      "minDelta": -5.287,
+      "maxDelta": -0.446,
+      "rawSharedScored": 88,
+      "rawSharedChanged": 88,
+      "rawScoreLostToNull": 55,
+      "rawScoreGained": 0,
+      "note": "v5.1 全面重标度：303 个与昨日同键的 raw 行里 88 行仍有分且全部变分（87 降 1 升，唯一上升 qwen4-35b-a3b-non-reasoning +0.322），另 55 行分数被清为 null；映射后进入 scores[] 的 76 个智力榜 cell 全数下降。"
+    },
+    "vanishedFromLiveBoard": 35,
+    "vanishedModels": [
+      "gpt-6-astra (5 行：gpt-6-astra, -high, -low, -medium, -xhigh)",
+      "gpt-6.2-astra (4 行：-high, -low, -medium, -xhigh)",
+      "gpt-6.1-sol (5 行：gpt-6-1-sol, -high, -low, -medium, -xhigh)",
+      "claude-fable-5.1 (5 行：claude-fable-5-1, -high, -low, -medium, -xhigh)",
+      "deepseek-v4.1-flash-1017 (2 行：-high, -non-reasoning)",
+      "gemini-3.8-flash (2 行：-low, -medium)",
+      "glm-5.3 (2 行：glm-5-3, -low)",
+      "qwen3.8-27b (2 行：-low, -medium)",
+      "muse-ember (2 行：muse-ember, -xhigh)",
+      "gpt-5.6-terra (1 行)",
+      "inkling-small (1 行)",
+      "kimi-k3 (1 行：kimi-k3-low)",
+      "ling-3.1-flash (1 行)",
+      "minimax-m3 (1 行)",
+      "muse-spark-1.3 (1 行)"
+    ],
+    "vanishedNote": "昨日快照的 37 个 recoveredDeprecated 行中，今日仅 2 个仍可从详情页补回（deepseek-v4-1-flash-1017、glm-5-3-flash），其余 35 行/15 个模型彻底消失（详情页 404/移除）。受影响订阅点合计 110 个（deepseek-v4.1-flash-1017 23、glm-5.3 27、kimi-k3 12、minimax-m3 11、gemini-3.8-flash 8、claude-fable-5.1 5、gpt-5.6-terra 5、gpt-6.1-sol 1、gpt-6.2-astra 5、gpt-6-astra 5、inkling-small 1、muse-spark-1.3 1、qwen3.8-27b 1；ling-3.1-flash/muse-ember 无订阅行）。",
+    "newUnmappedScoredSlugs": [],
+    "unmappedScoredRemaining": 12,
+    "unmappedScoredNote": "昨日 49 → 今日 12（37 个昨日未映射 scored 因模型消失而消解，无新增未映射 scored slug）。剩余 12 个：ernie-5-5-flash、north-mini-code、command-a-plus、reflection-beam、solar-mini-4-5、amazon-ergo、qwen4-35b-a3b-non-reasoning、inkling-2-mini、qwen4-35b-a3b-xhigh、nemotron-3-5-super-vl、inkling-2-small、muse-wonder-full。",
+    "todaySnapshot": "data/research/scores-aa-round7-2026-12-19.json（5aa7c2b3 02:33 登记 manifest:121）：scores 266（prev 323；+17 / -74 / 78 个同名 cell 变更）、rawRecords.aa_intelligence_index 311（prev 338；308 个 live + 3 个补回）、extraction.payloadSha256 与 /tmp/aa_models.html 一致；aa_coding_agent_index 89 配置（prev 84）。"
+  },
+  "listPricesInventory": {
+    "manifestRegisteredFiles": 30,
+    "manifestIgnoredFiles": 3,
+    "manifestDeltaVs1218": "listPriceFiles 28→30：+list-prices-gemini-helium-round1-2026-12-19.json、+list-prices-gpt-6-astra-round1-2026-12-19.json（两者均在 5aa7c2b3 02:33 加档）；scoreFiles 92→73：12-19 02:33/02:41 的 3 板聚焦提交（5aa7c2b3/c9965ed7）退役 5 个板并清掉其分数档，与今日 AA 同步无关（AA 只 +1 快照，位于 manifest:121）。",
+    "newFilesToday": [
+      {
+        "file": "data/research/list-prices-gemini-helium-round1-2026-12-19.json",
+        "isNewArchive": true,
+        "models": [
+          {
+            "model": "gemini-helium",
+            "input": 1.5,
+            "cachedInput": 0.075,
+            "output": 7.5,
+            "currency": "USD",
+            "blendedStandard": 0.14775
+          }
+        ],
+        "schemaCheck": "必填键 model/input/cachedInput/output/currency 全部存在且为数值/字符串；models[].model = gemini-helium（项目模型 id，非官方 API id）；launchAt=null；scope 标明五档共用价与混合比 0.14775。",
+        "matchesAaPayload": true,
+        "manifestLine": 51,
+        "author": "非本 Worker：今日 01:32 落盘、5aa7c2b3 02:33 提交"
+      },
+      {
+        "file": "data/research/list-prices-gpt-6-astra-round1-2026-12-19.json",
+        "isNewArchive": true,
+        "models": [
+          {
+            "model": "gpt-6-astra",
+            "input": 10,
+            "cachedInput": 1,
+            "output": 50,
+            "currency": "USD",
+            "blendedStandard": 1.47
+          }
+        ],
+        "schemaCheck": "必填键齐；models[].model = gpt-6-astra（项目模型 id）；scope 记录为“AA v5.1 剔除后保住 list_blended 的补档”，价格取自 v5.0.2 快照 rawRecords（10/1/50）与 openai 文档互证。",
+        "matchesAaPayload": "不适用（AA v5.1 已无该模型条目）；与昨日快照价格一致",
+        "manifestLine": 52,
+        "author": "非本 Worker：今日 01:39 落盘、5aa7c2b3 02:33 提交"
+      }
+    ],
+    "effectiveOrder": "manifest.listPriceFiles 顺序即 compute.loadListPrices 的加载顺序（internal/compute/compute.go:106-138），后出现同名 model 覆盖前者。两份新档位于第 51-52 行（末尾）：gemini-helium 无更早条目；gpt-6-astra 仅在 list-prices-subscription-gaps-round1-2026-10-08.json 的 notFound 出现、无更早 models 条目，故两者均实效生效、无被旧档覆盖风险。",
+    "newFileNeededByThisWorker": false,
+    "newFileReason": "今日无未建档新模型（gemini-helium 已建档）、在役模型无需要改档的调价（inkling 走 models.json 回退档且有界内，交 Lead 裁决是否更新）；本轮不新建 round2+ 档。",
+    "threePartCompleteness": "94 条有分，92 条有 input+output，其中 90 条 cacheHit 也齐（缺 output 2 / 缺 cache 4，均为非在役模型，比昨日覆盖面对应的 122/117 更小是 v5.1 缩表所致）。"
+  },
+  "priceReconciliation": {
+    "priorSnapshot": "data/research/scores-aa-round7-2026-12-18.json（raw 338 / scores 323）",
+    "todaySnapshot": "data/research/scores-aa-round7-2026-12-19.json（raw 311 / scores 266）",
+    "scoresDiff": "+17 added / -74 gone / 78 changed（按 boardId+model+variantLabel；新增为 gemini-helium ×5 的 Intel/TB4 与 deepseek-v4.1-flash-1214(high) 等；消失主要来自 v5.1 剔除 15 模型）。",
+    "rawPriceDiff": "在役模型 AA 标价变动仅 1 模型（inkling：Xhigh 1/4.05/0.17 → 1.2/5/0.27；High 清空为 null）；其余共享 303 行价格字段逐行相等。",
+    "rawIntelDiff": "88 个仍保留分数的共享行全部变分（平均 -3.341，中位 -3.469）；55 行分数清为 null；35 行整行移除。",
+    "gpt6AstraCheck": {
+      "inSubscriptions": true,
+      "subscriptionPoints": 5,
+      "listBlendedUsdPerMtok": 1.47,
+      "benchmarkListPrice": 1.47,
+      "aaConfigurationCount": 0,
+      "fallbackToMedianConstant": false,
+      "note": "五个点（chatgpt_plus / chatgpt_pro_10x / chatgpt_pro_20x / devin_max / droid_max）list_blended 均为 1.47，且 Singularity 配置的 benchmark_list_price 也为 1.47；AA Intelligence 配置数 0（模型已不在 v5.1 载荷），非常数回退（常数回退只在 list_blended 为空时发生；全库仅 4 个点为 null：3 个本机 qwen3.8 hyperqwen 点 + swe-2，均既存）。"
+    },
+    "geminiHeliumCheck": {
+      "subscriptionRows": 7,
+      "officialMeteredRow": "google_gemini_helium_api（billing=metered, real_usd_per_mtok=0.14775, data_date 2026-12-19, data_date_kind=official, confidence=high, chart_tier=main）",
+      "derivedRows": [
+        "google_ai_pro_us 25.81 亿 → 0.0077450601",
+        "google_ai_ultra_5x_us 129.05 亿 → 0.0077481596",
+        "google_ai_ultra_20x_us 516.2 亿 → 0.0038742735",
+        "google_ai_ultra_5x_tr 129.05 亿 → 0.0023037582",
+        "google_ai_pro_student 25.81 亿 → 0.0019372336",
+        "google_ai_ultra_5x_in 129.05 亿 → 0.0053359163"
+      ],
+      "derivation": "基准模型 = gemini-4-hydrogen（同池同额，data/models.json/技能口径）。标价混合比 = blended(helium)/blended(hydrogen) = 0.14775/0.14775 = 1.0（两者 AA 标价同为 1.5/0.075/7.5），故六条 derived 行与 hydrogen 逐字段等价（monthly_tokens/monthly_yi/real_usd_per_mtok/data_date 全等），官方 metered 行 real=0.14775 与混合比公式一致。",
+      "pendingForLeadApproval": [],
+      "note": "无缺口，待 Lead 批准清单为空。"
+    },
+    "divergenceGuard": "derived/list-price-divergence.json generatedAt=2026-12-19（09:04 重算）：counts consistent 159 / data_quality_suspect 4 / no_curated_baseline 3 / cross_model_suspect 10（昨日 117/0/18/5）。4 个 data_quality_suspect 全在 Singularity 板（deepseek-v4-flash-vision-exp 3.23×、hy3 3.43×、kimi-k2.5 2.90×、mimo-v2.5-pro 0.08×），无 helium/astra 配置涉入；gemini-helium 全部配置 ratio=1.0 consistent，inkling ratio=1.51 仍 consistent。cross_model_cells 12 条仍为 muse-spark-1.3/1.2 contributor（36.40×）、deepseek-v4.1-flash-eco（2.00×）、command_code_goat deepseek-v4.1-flash-fast（0.8617×）等既存项。"
+  },
+  "gateRegistration": {
+    "computePyExists": false,
+    "buildAdoptedPyExists": false,
+    "note": "仓库已迁移到 Go/Rust 引擎（48c4e062 起 scripts/compute.py 与 scripts/build_adopted.py 均删除，仓库无 .py 脚本）；标价/分数注册由 data/research/manifest.json 驱动（internal/manifest），采用值由 data/subscriptions.json 驱动（internal/adopted），显示名在 data/models.json::display，日期在各行 data_date / data_date_kind / data_date_from。故「Lead 在 compute.py 里加的行」本轮无对应文件、无需添加。",
+    "scoreFilesInsertion": {
+      "needed": false,
+      "alreadyDoneBy": "5aa7c2b3 / realplan sync-aa",
+      "file": "data/research/manifest.json",
+      "line": 121,
+      "position": "紧跟 scores-aa-round7-2026-12-18.json（第 120 行）之后，符合新快照追加规则。"
+    },
+    "listPriceFilesInsertion": {
+      "needed": false,
+      "lines": [
+        51,
+        52
+      ],
+      "detail": "48 行开始为 listPriceFiles 数组；末尾三条：list-prices-mistral-5-round1-2026-12-18.json（50）、list-prices-gemini-helium-round1-2026-12-19.json（51）、list-prices-gpt-6-astra-round1-2026-12-19.json（52）。"
+    },
+    "displayName": {
+      "needed": false,
+      "geminiHelium": "data/models.json:507 → \"gemini-helium\": \"Gemini Helium\"",
+      "gpt6Astra": "data/models.json:520 → \"gpt-6-astra\": \"GPT-6 Astra\""
+    },
+    "dataDates": {
+      "subscriptionsRows": 502,
+      "emptyDataDate": 0,
+      "geminiHeliumOfficial": "google_gemini_helium_api data_date=2026-12-19 data_date_kind=official",
+      "geminiHeliumDerived": "6 行 data_date=2026-09-12~2026-09-27 data_date_kind=derived data_date_from=Google AI Pro（与 hydrogen 同源克隆）",
+      "gpt6Astra": "5 行（chatgpt_plus/pro_10x/pro_20x/devin_max/droid_max）既有 data_date 未变"
+    },
+    "i18n": "data/i18n/adopted.en.json 已有 helium 官方行 source/decision_note 的英文条目（4 处命中 Gemini Helium，第 2414-2419 行等），无待补空条目。"
+  },
+  "candidatesAndWatchlist": [
+    {
+      "model": "inkling（Command Code GOAT / Droid Max）",
+      "source": "AA v5.1 载荷 2026-12-19（scores-aa-round7-2026-12-19.json rawRecords）",
+      "price": "AA Xhigh 档 input 1 → 1.2 / output 4.05 → 5 / cacheHit 0.17 → 0.27（blended 0.21015 → 0.31690）；High 档三段价变 null",
+      "hasAaScore": true,
+      "suggestAdopt": false,
+      "reason": "项目 curated 档来自 data/models.json openCodeGoModels 回退（1/4.05/0.17，无 list-prices 文件），该模型在 v5.1 同时失去 AA 智力分（Xhigh 行 intelligenceIndex 12.5287 → null），AA 配置数归零，故新价暂不影响守卫与前沿；是否把 curated inkling 改到新价（或建 list-prices 档）属跨作用域（models.json / 新 list-prices 档），交 Lead 裁决，本轮只记录。"
+    },
+    {
+      "model": "Command Code GOAT × Mistral 5 Flash / Mistral 5 Nano（付费 $15 credits 各）",
+      "source": "upstream PR #314 / data/research/goat-mistral-5-flash-nano-round1-2026-12-18.json（已 ingest）",
+      "price": "GOAT 月额度 $15 each；三段价 Flash 0.21/0.60/c0.025、Nano 同源记录；pricing-limits go $6 / goat $15 / pro $25",
+      "hasAaScore": true,
+      "suggestAdopt": false,
+      "reason": "本地 ba824f1f 已采纳两行（real 0.021668472 / 0.010833063，data_date 2026-12-18），本轮无需动作；仅备案。"
+    },
+    {
+      "model": "AA Intelligence Index v5.1 全量换尺",
+      "source": "AA 公开载荷方法说明（/tmp/aa_models.html）",
+      "price": "非价格项：FrontierPhysics 10% 替换 CritPt v2（Hard Subset）、AutomationBench-AA 1.0.6→1.5、GDP.pdf v1.0→v1.1（载荷原文：Scores are not directly comparable with v5.0.2）",
+      "hasAaScore": true,
+      "suggestAdopt": false,
+      "reason": "Worker-AA 已全量迁移今日快照（88 共享 scored 行全部变分，平均 -3.34）；非定价作用域，交 Lead/Verify 知悉。"
+    }
+  ],
+  "observations": [
+    "【AA 载荷可复现】/tmp/aa_models.html sha256 b44d65bb4e997b95b11ede0a266de782684a597e9d9ea371f9c539aa14d65a0f 与 scores-aa-round7-2026-12-19.json extraction.payloadSha256 完全一致；realplan-rs aa-fetch-parse 今日正常输出 309 行（昨日回归已由 b95d5e2c 修复，0→309）。",
+    "【AA v5.1 换尺】载荷自述与 v5.0.2 不可直比；实见共享 scored 88 行全部变分（87 降 1 升），均值 -3.341、中位 -3.469、极值 -5.287（gemini-4-neon-low）/ +0.322（qwen4-35b-a3b-non-reasoning）；映射后的 76 个智力榜 cell 全数下降。",
+    "【v5.1 缩表】live 行 309（prev 301）但 scored 94（prev 178）：新增 9 行中 5 个 helium scored + deepseek-v4-1-flash-high scored；移除 35 行/15 个模型（含全部昨日靠详情页补回的 37 个 deprecated 中的 35 个，仅 deepseek-v4-1-flash-1017、glm-5-3-flash 仍可补回）。",
+    "【订阅面影响】被移除的 15 个模型对应 110 个订阅点（deepseek-v4.1-flash-1017 23、glm-5.3 27、kimi-k3 12、minimax-m3 11、gemini-3.8-flash 8、claude-fable-5.1 5、gpt-5.6-terra 5、gpt-6-astra 5、gpt-6.2-astra 5、gpt-6.1-sol 1、inkling-small 1、muse-spark-1.3 1、qwen3.8-27b 1；ling-3.1-flash/muse-ember 0）。这些点 AA 配置数归零，仅剩 Singularity / 场景口径，请 Lead/Verify 确认图表与守卫预期。",
+    "【gpt-6-astra 兜底验证通过】AA 剔除后 5 个点 list_blended=1.47（今晨补档 10/1/50 → 0.97×1+0.025×10+0.005×50），Singularity benchmark_list_price=1.47；全库 list_blended 为空的点仅 4 个（3 个本机 qwen3.8 hyperqwen 点 + swe-2），均为既存，非 gpt-6-astra。",
+    "【gemini-helium 采用齐全】subscriptions 7 行：google_gemini_helium_api（metered，real 0.14775）+ 6 条 derived 与 hydrogen 逐字段等价；标价混合比 0.14775/0.14775=1.0；i18n 英文条目已补（adopted.en.json:2414-2419 等）。",
+    "【manifest 漂移】scoreFiles 92→73 来自 12-19 02:33/02:41 的 3 板聚焦提交（退役 5 板），非本 Worker；AA 今日只 +1 快照（第 121 行）。listPriceFiles 28→30（第 51-52 行）。",
+    "【派生产物时间】derived/points.json 与 derived/list-price-divergence.json 于 09:04 重算（外部流程），points 502 条；已含今日 helium/astra 数据（helium xhigh 54.7611 / benchmark_list_price 0.14775；astra singularity 167.9）。",
+    "【工作区】本 Worker 只写 data/research/probe-pricing-2026-12-19.json（未跟踪 ??）；会话中段（09:06-09:10）出现外部进程改动的 charts/**/*.png（约 21 个）与 docs/VISIBILITY.md，非本 Worker 产生，未触碰 data/ 下任何已跟踪文件。"
+  ],
+  "recommendationsForLead": {
+    "listPrices": "零改动：两份今日档（gemini-helium、gpt-6-astra）schema/项目 id/manifest 登记/生效顺序均合规。",
+    "adopted": "零改动：gemini-helium 7 行已齐（1 official + 6 derived）；gpt-6-astra 5 行 list_blended 1.47 兜底成功；本轮无需新增行。",
+    "computePy": "不适用：scripts/compute.py 已随 Go 引擎迁移删除（48c4e062）；等价注册均已就位——SCORE_FILES → manifest.scoreFiles:121，LIST_PRICE_FILES → manifest.listPriceFiles:51-52，DISPLAY → data/models.json:507（gemini-helium）/ :520（gpt-6-astra）。",
+    "buildAdoptedPy": "不适用：scripts/build_adopted.py 已删除；data/adopted.csv 502 行（含 helium 7 行）为生成物，禁手改，已由 build-adopted 产出。",
+    "i18n": "无待补空条目（helium 行英文已在 adopted.en.json）。",
+    "upstream": "verdict=mergeable 但实质增量仅 PR #314（research-only，且本地 ba824f1f 已采纳），NO_INGEST；不 merge。",
+    "blocker": "无 pricing 阻塞。需 Lead/Verify 用工单跟进两项 Worker-AA 侧快照异常（见 anomalies）：(1) live scored 行 muse-glimmer-1-5-xhigh 未进入今日快照；(2) raw 中多出 muse-glimmer（High，未评分）行不在今日 live 载荷。",
+    "watch": "inkling AA 新价（1.2/5/0.27）是否改 curated；AA v5.1 移除 15 模型 / 110 订阅点的图表口径；4 个 Singularity data_quality_suspect 与 10 个 cross_model_suspect。"
+  },
+  "changeList": {
+    "result": "本轮零改动（仅写本 probe 文件）",
+    "listPrices": [],
+    "buildAdopted": "不适用（scripts/build_adopted.py 已于 48c4e062 删除）；data/subscriptions.json 未改（含 gemini-helium 7 行、gpt-6-astra 5 行均为既存）",
+    "notes": "唯一写入产物 = data/research/probe-pricing-2026-12-19.json。"
+  },
+  "anomalies": [
+    "【Worker-AA 快照缺行】今日快照 rawRecords/scores 缺 live 已评分行 muse-glimmer-1-5-xhigh（Muse Glimmer 1.5 (Xhigh)，idx 30.9563487396769，快照内 grep 0 命中）；同时快照 raw 含一行 muse-glimmer（Muse Glimmer (High)，idx null，prices 0.3/1.2/c0.04）不在今日 live 载荷、也不在 recoveryNote 的 2 个补回 slug 里（补回仅 deepseek-v4-1-flash-1017、glm-5-3-flash）。两行很可能在归一化 slug 上被混淆；该行 slug muse-glimmer-1-5 未在 aa-slug-map（即便收录也不计分），影响面小，但属快照侧需修。",
+    "【AA v5.1 大幅缩表】今日 raw 311（308 live + 3 补回）vs 昨日 338（301 live + 37 补回）：昨日 37 个 deprecated 补回行今日仅 2 个可补回，其余 35 行/15 模型彻底消失（详情页 404/移除），影响 110 个订阅点的 AA 配置；属 AA 行为，非本地回归，需 Lead 确认下游预期。",
+    "【Singularity data_quality_suspect ×4】derived/list-price-divergence.json 从 0 → 4（全在 Singularity 板：deepseek-v4-flash-vision-exp 3.23×、hy3 3.43×、kimi-k2.5 2.90×、mimo-v2.5-pro 0.08×），疑似 Singularity 配置沿用 AA 价与 curated 档失配，非本 Worker 作用域。",
+    "【shallow clone】upstream-check 的 559 提交为假计数（.git/shallow），真实增量 2 提交 / 1 文件。"
+  ]
+}

@@ -1,0 +1,630 @@
+{
+  "date": "2026-12-19",
+  "probeDate": "2026-12-19",
+  "checkedDate": "2026-12-19",
+  "checkedAt": "2026-12-19T09:05:00+08:00",
+  "collectedAt": "2026-12-19T09:05:00+08:00",
+  "scannedAt": "2026-12-19T09:05:00+08:00",
+  "collector": "Worker-Search (real-api-pricing automated daily sync agent team)",
+  "scope": "evidence-only; no adopted values modified",
+  "inheritFrom": "probe-search-2026-12-18.json",
+  "notes": "只收集证据，未改动任何 adopted/derived/采用值。本文件只写 12-18 之后的增量；延续项标注「延续自 12-18」。AA 侧今日已有 v5.1 换版（见 data/research/scores-aa-round7-2026-12-19.json 与同轮 probe-pricing-2026-12-19.json），本条只补一手出处与外部价格证据。",
+  "summary": "AA 侧今日换版：Intelligence Index v5.0.2 → v5.1（12-18 官方文章：FrontierPhysics 10% 替换 CritPt v2、AutomationBench 1.5、GDP.pdf v1.1，平均分约 -3，前三名次序不变；Coding Agent Index 仍 v2.1，89 配置）。新模型：Google Gemini Helium（12-18，$1.50/$7.50/cache $0.075，1M，免费层，AA xhigh 54.76）、Meta Muse Glimmer 1.5（30B 开放权重，AA 31，API 价 unknown）、OpenAI GPT-Live-1.2（语音/全双工视频，无文本价目）、Thinking Machines Inkling Interaction。价格：OpenAI 12-18 起 GPT-6 系列加 Short(≤272K)/Long(>272K) 双档（Long 2× 输入 / 1.5× 输出，OpenRouter overrides 与 OpenKodo API 交叉证实）；Google 官方价目页写明 Gemini 3.6/3.7/3.8 Flash 促销价 2026-12-31 截止、2027-01-01 翻倍，另 2027-01-12 起 Gemini 4 系 cache write 收 1.25× 基础输入价。渠道：OpenCode Go/OpenDesign 与 12-18 一致无变化；Command Code 由 118→120 模型（新增 Gemini Helium、GPT-6 Astra），Team Pro $40（改名）与 MOAT $10 新档；OpenKodo 官方 API updated_at 仍 12-16T08:22:07Z，repo 32 行 quota_window 仍为第三组数字（P0 未修）。Copilot 12-18 退役 Kimi K3 与 MAI-Code-1.1-Flash（仓库无 copilot 行）。P0/P1：AA v5.1 移除 qwen3.8-27b 使 web/src/domain.ts:252 能力门槛静默退化为常量 20.1069（v5.1 分数整体更低，门槛可能偏高）。",
+  "items": [
+    {
+      "id": "AA_V51_VERSION_BUMP",
+      "claim": "Artificial Analysis 于 2026-12-18 发布 Intelligence Index v5.1（官方文章日期 12-18，changelog 归入 18 Dec）：以 FrontierPhysics（BenchFlow，54 个物理私有任务，权重 10%）替换 CritPt v2 (Hard Subset)；AutomationBench-AA 1.0.6→1.5（Zapier 100 任务，每任务跑 3 次）；GDP.pdf v1.0→v1.1（agentic 生成 + agentic 判分，Surge AI 更新标准）；类别与评测权重与 v5.0.2 相同。结果：全模型平均分下降约 3 分，前三名次序不变 —— Claude Fable 5.2 (max) 62、GPT-6.3 Astra (max) 61、Gemini 4 Neon (xhigh) 59；Kimi K3.1 Pro 43 仍为最强开放权重（领先差距 19 分，v5.0.2 为 18 分）。Coding Agent Index 仍为 v2.1（89 configurations）。仓库今日快照 data/research/scores-aa-round7-2026-12-19.json 的 boards 已写 'Artificial Analysis Intelligence Index v5.1'，即仓库侧已跟上。",
+      "sourceUrl": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1",
+      "sourceUrls": [
+        "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1",
+        "https://artificialanalysis.ai/changelog",
+        "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
+        "data/research/scores-aa-round7-2026-12-19.json"
+      ],
+      "sourceType": "一手（AA 官方文章 + changelog + 评测页）+ repo 快照",
+      "date": "2026-12-18",
+      "hasAaScore": true,
+      "aaScoreNote": "换版本身；今日快照已为 v5.1（aa_intelligence_index 82 行，aa_terminal_bench_4 105 行，aa_coding_agent_index 79 行）。",
+      "adoptionSuggestion": "无需改采用值（快照已 v5.1）；但换版后所有模型分约 -3，前沿/门槛/每任务成本需按 v5.1 重算，禁止与 v5.0.2 直接混比。"
+    },
+    {
+      "id": "AA_V51_MODEL_DROPOUT_AND_FLOOR",
+      "claim": "今日 v5.1 快照的 aa_intelligence_index 只有 82 行（昨日 129）；对比 12-18，28 个 aa_intelligence_index 模型 id 消失：qwen3.8-27b、gpt-6-astra、gpt-6.2-astra、gpt-6.1-sol、claude-fable-5.1（5 个 effort）、glm-5.3、deepseek-v4-pro、minimax-m3、minimax-m3.1-flash-preview、ling-3.1-flash、muse-ember、muse-ember-xhigh、muse-spark-1.3、kimi-k3-low、inkling、inkling-small、mistral-medium-3.5、nemotron-3-ultra、qwen3.8-flash、gemini-4-argon、gemini-3.8-flash-low、gemini-3.8-flash-medium、gpt-5.6-terra、mimo-v2.6-flash；新增仅 gemini-helium（5 档）。仓库 web/src/domain.ts:252 的能力门槛实现为 `maxByModel.get(\"qwen3.8-27b\") ?? 20.1069` —— qwen3.8-27b 今日缺席，门槛将静默退化为常量 20.1069；而 v5.1 分数整体比 v5.0.2 低约 3 分，该常量相对 v5.1 可能偏高，会把一批模型错误排除在 3D/Task Time 前沿与汇报之外。",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "sourceUrls": [
+        "https://artificialanalysis.ai/leaderboards/models",
+        "data/research/scores-aa-round7-2026-12-19.json",
+        "data/research/scores-aa-round7-2026-12-18.json",
+        "web/src/domain.ts",
+        "data/research/probe-pricing-2026-12-19.json"
+      ],
+      "sourceType": "repo 快照对账 + 仓库源码",
+      "date": "2026-12-19",
+      "hasAaScore": true,
+      "aaScoreNote": "v5.1 缩表：intelligence 板 129→82 行。同轮 Worker-Pricing 已记录 35 行/15 模型消失、110 个订阅点失去 AA 配置。",
+      "adoptionSuggestion": "需 Lead 裁决（P0/P1）：(1) 门槛基准模型在 v5.1 下重算，或把回退常量改为 v5.1 等值；(2) 确认 gpt-6-astra 等被 AA 移除模型的订阅点降级策略。本 Worker 不改任何采用值。"
+    },
+    {
+      "id": "GEMINI_HELIUM_LAUNCH",
+      "claim": "Google 于 2026-12-18 发布 Gemini Helium（官方 blog + Gemini API 价目页）：标准价 输入 $1.50/M、输出 $7.50/M、上下文缓存 $0.075/M（仅隐式缓存），1M 上下文，5 个思考档（minimal/low/medium/high/xhigh），并开放免费层（免费层输入/输出/缓存均 free of charge，但内容会被用于改进产品）；Batch 与 Flex $0.75/$3.75/cache $0.0375；Priority $2.70/$13.50/cache $0.135。AA v5.1 分数：xhigh 54.76、high 49.81、medium 39.92、low 25.11、minimal 20.88；AA 文章称 Helium (xhigh) 55 与 Claude Opus 5.5 (max) 55 持平，成本约为后者 32%（xhigh cost/task $3.80）。OpenRouter 12-18 同步上架 google/gemini-helium（$1.50/$7.50，input_cache_read $0.075，batch $0.75/$3.75），与官方一致。仓库：gemini-helium 已有 7 条订阅行（含 google_ai_pro_student 等），google_gemini_helium_api 行 2026-12-19 新建，list-prices-gemini-helium-round1-2026-12-19.json 今日登记。",
+      "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
+      "sourceUrls": [
+        "https://ai.google.dev/gemini-api/docs/pricing",
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+        "https://artificialanalysis.ai/articles/gemini-helium",
+        "https://openrouter.ai/api/v1/models",
+        "data/research/list-prices-gemini-helium-round1-2026-12-19.json"
+      ],
+      "sourceType": "一手（Google 官方价目页 + 官方 blog）+ AA + OpenRouter",
+      "date": "2026-12-18",
+      "hasAaScore": true,
+      "aaScoreNote": "AA v5.1：xhigh 54.76 / high 49.81 / medium 39.92 / low 25.11 / minimal 20.88；TB4.1 xhigh 61.62。",
+      "adoptionSuggestion": "已在仓库（7 订阅行 + 1 API 行 + 新 list-price 档），无需新增。前沿判断：xhigh 54.76 高于 GPT-6.2 Sol (max) 54 且 cost/task $3.80，可能成为 AA 前沿新点，建议 Verify 侧确认前沿/帕累托是否更新。"
+    },
+    {
+      "id": "OPENAI_LONG_CONTEXT_TIER",
+      "claim": "OpenAI 于 2026-12-18 在 GPT-6 API 价目表新增 Short（≤272,000 输入 tokens）/ Long（>272,000）双档：Long 按 2× 输入、2× 缓存输入、1.5× 输出计费。Standard 档：GPT-6.3 Astra $8/$40 → Long $16/$60（cache $0.40→$0.80）；GPT-6.2 Sol $2/$10 → $4/$15；GPT-6.1 Terra $1/$5 → $2/$7.50；GPT-6 Luna $0.10/$0.50 → $0.20/$0.75；Batch/Priority/Ultrafast 同乘数。交叉证实：OpenRouter openai/gpt-6.3-astra 的 pricing.overrides 含 min_prompt_tokens=272000 → prompt $16、completion $60、input_cache_read $0.80；OpenKodo 官方 API 中 gpt-6.3-astra 带 high_rate_threshold_tokens=272000、high_input=16、high_output=60、high_cached=0.8；Command Code 模型表同（8/40 短、16/60 长）。",
+      "sourceUrl": "https://platform.openai.com/docs/pricing",
+      "sourceUrls": [
+        "https://platform.openai.com/docs/pricing",
+        "https://rendercost.com/news/openai-publishes-long-context-rates-above-272k-tokens-december-2026/",
+        "https://openrouter.ai/api/v1/models",
+        "https://openkodo.ai/api/public/plans",
+        "https://commandcode.ai/docs/resources/pricing-limits"
+      ],
+      "sourceType": "一手（OpenAI 价目表，本机直取 403 经第三方转述）+ 三个渠道官方目录交叉",
+      "date": "2026-12-18",
+      "hasAaScore": false,
+      "aaScoreNote": "定价口径变更，不涉及 AA 分。",
+      "adoptionSuggestion": "观察/候选：若仓库 cost-per-task 取 AA 标准档（短上下文）价，长上下文任务成本会被低估。是否引入 Long 档或加注口径由 Lead/Pricing 裁决。"
+    },
+    {
+      "id": "OPENAI_ULTRAFAST_2027",
+      "claim": "OpenAI 价目表同时写明：GPT-6.2 Astra 与 GPT-6.2 Sol 的 Ultrafast 档在 2027-02-28 前为 Standard 的 3×，自 2027-03-01（太平洋时间）起改为 6×（Astra $24/$120 → $48/$240；Sol $6/$30 → $12/$60）。",
+      "sourceUrl": "https://broadrouter.com/llm-api-pricing/changes/",
+      "sourceUrls": [
+        "https://broadrouter.com/llm-api-pricing/changes/",
+        "https://platform.openai.com/docs/pricing"
+      ],
+      "sourceType": "二手（BroadRouter 引用 OpenAI 价目表原文）",
+      "date": "2026-12-19",
+      "hasAaScore": false,
+      "aaScoreNote": "未来生效的档位倍率。",
+      "adoptionSuggestion": "观察（未来生效，倒计时 T-71 天）。"
+    },
+    {
+      "id": "GOOGLE_FLASH_PROMO_ENDS_JAN1",
+      "claim": "Google 官方 Gemini API 价目页写明 Gemini 3.6/3.7/3.8 Flash 现价为促销价、2027-01-01 起翻倍。以 Gemini 3.8 Flash Standard 为例：输入 $0.75 through December 31, 2026 → $1.50 starting January 1, 2027；输出 $3.75 → $7.50；上下文缓存 $0.075 → $0.15；缓存存储 $0.50 → $1.00 / 1M tokens/hour。Batch/Flex 与 Priority 同比例（$0.375/$1.875 → $0.75/$3.75；$1.35/$6.75 → $2.70/$13.50）。3.6 Flash 与 3.7 Flash 同文；Vertex AI 价目页（cloud.google.com/model-garden/pricing）亦对 3.6/3.7/3.8 写明 '*through December 31, 2026' 与 'starting January 1, 2027'。",
+      "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
+      "sourceUrls": [
+        "https://ai.google.dev/gemini-api/docs/pricing",
+        "https://cloud.google.com/model-garden/pricing",
+        "https://broadrouter.com/llm-api-pricing/changes/"
+      ],
+      "sourceType": "一手（Google 官方价目页原文，本机直取确认）",
+      "date": "2026-12-19",
+      "hasAaScore": false,
+      "aaScoreNote": "官方标价变更（未来生效）。",
+      "adoptionSuggestion": "观察（P1，倒计时 T-13 天）：仓库 11 条订阅行使用 gemini-3.8/3.7/3.6-flash（google_ai_pro_us、google_ai_pro_student、google_ai_ultra_5x_us、google_ai_ultra_20x_us、google_ai_ultra_5x_tr/in、command_code_goat、droid_max），其 monthly_yi 由混合价折算；若 API 标价翻倍，同额度能换的 token 约减半。需在 2027-01-01 前确认订阅额度是否随标价重算。"
+    },
+    {
+      "id": "GOOGLE_CACHE_WRITE_JAN12",
+      "claim": "Google Gemini API 价目页顶部 Warning：自 2027-01-12 起，所有 Gemini 4 模型的 cache write 按服务层基础输入价的 1.25× 计费；同时提示缓存改为默认最小 5 分钟 TTL 享 95% 读取折扣（0.05×），可提前选择退出 cache write。",
+      "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
+      "sourceUrls": [
+        "https://ai.google.dev/gemini-api/docs/pricing"
+      ],
+      "sourceType": "一手（Google 官方价目页）",
+      "date": "2026-12-19",
+      "hasAaScore": false,
+      "aaScoreNote": "计费口径变更（未来生效）。",
+      "adoptionSuggestion": "观察（倒计时 T-24 天）：会影响 Gemini 4 系列（Neon/Carbon/Hydrogen/Argon）以及是否包含 Helium（官方称 'all Gemini 4 models'，Helium 归属待确认）的 cost-per-task 中 cache write 项；如 AA 成本模型假设 cache write 免费，需复核。"
+    },
+    {
+      "id": "COPILOT_DEPRECATIONS_DEC18",
+      "claim": "GitHub 2026-12-18 退役两款 Copilot 模型（Chat、inline edits、ask/agent 模式、code completions 全线）：Kimi K3（替代 Kimi K3.1 Pro）与 MAI-Code-1.1-Flash（替代 MAI Code 2 Flash）；两条退役原定 11-13/11-17 公告，Kimi K3 日期在 12-15 被推迟到 12-18。同日 GitHub 在 Copilot 上架 Gemini Helium（changelog 'Gemini Helium in GitHub Copilot'，12-18）。仓库 grep 无 copilot 计划行，故无采用影响。",
+      "sourceUrl": "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/",
+      "sourceUrls": [
+        "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/",
+        "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/"
+      ],
+      "sourceType": "一手（GitHub Changelog）",
+      "date": "2026-12-18",
+      "hasAaScore": false,
+      "aaScoreNote": "渠道模型退役，不涉及 AA 分。",
+      "adoptionSuggestion": "无需改动（仓库无 copilot 行）；如需跟踪 Copilot 目录，这是 12-14 那批退役之后的第二批。"
+    },
+    {
+      "id": "OPENCODE_GO_UNCHANGED",
+      "claim": "OpenCode Go 控制台今日与 12-18 一致：Go $10/mo、Go Plus $40/mo、Go Teams $20/成员；31 个模型，Go 与 Go Plus 共享 5h/weekly/monthly 限额。∞ 免费仍为 Beam Contributor（New/Limited regions/Limited time）、Iceman Contributor Free（Limited time）、SubQ Savant 1.4 Free（New/Limited regions/Limited time）。Step 5 仍标 New/Limited time（Go $60 / Plus $180）；DeepSeek V4.1 Flash 1214 仍 $100/$200；GLM-5.3 $200/$400；Hy4 $60/$240；Kimi K3.1 Pro $60/$120。仓库仍为 opencode_go 30 行：缺 beam/iceman/subq 三行，多 hy4-preview、hy3。延续自 12-18，无新变化。",
+      "sourceUrl": "https://opencode.ai/console/go",
+      "sourceUrls": [
+        "https://opencode.ai/console/go",
+        "data/subscriptions.json",
+        "data/research/probe-search-2026-12-18.json"
+      ],
+      "sourceType": "一手（官方控制台）+ repo",
+      "date": "2026-12-19",
+      "hasAaScore": false,
+      "aaScoreNote": "套餐额度证据。",
+      "adoptionSuggestion": "沿用 12-18 候选，无新变化：Go Plus/Teams 未建模；三个免费模型未建模；hy4-preview/hy3 待确认是否下线。"
+    },
+    {
+      "id": "OPENKODO_QUOTA_WINDOWS_STILL_STALE",
+      "claim": "OpenKodo 官方公开 API 今日 updated_at 仍为 2026-12-16T08:22:07Z，窗口值未变：Lite 月池 $60 / 5h $9 / 7d $18；Go $120 / $18 / $36；Pro $250 / $37.5 / $75（credits_per_5h/7d 字段 9,000,000 / 18,000,000；18,000,000 / 36,000,000；37,500,000 / 75,000,000 微美元）。公告列表仍只有 12-15 的 plan-upgrade-2026-12 一条，无新公告。仓库 32 行（Lite 6 + Go 10 + Pro 16）quota_window 仍是 Lite '5h $10 · 7d $15 · 1m $60'、Go '$20/$30'、Pro '$40/$60'，data_date 2026-12-15 —— 延续自 12-18 的确定性 stale，今日仍未修。",
+      "sourceUrl": "https://openkodo.ai/api/public/plans",
+      "sourceUrls": [
+        "https://openkodo.ai/api/public/plans",
+        "https://openkodo.ai/announcements",
+        "data/subscriptions.json",
+        "data/research/probe-search-2026-12-18.json"
+      ],
+      "sourceType": "一手（官方 API + 公告页）+ repo",
+      "date": "2026-12-19",
+      "hasAaScore": false,
+      "aaScoreNote": "订阅额度类证据。",
+      "adoptionSuggestion": "P0 未修（延续自 12-18）：把 32 行 quota_window 改为 Lite「5h $9 · 7d $18 · 1m $60」、Go「5h $18 · 7d $36 · 1m $120」、Pro「5h $37.5 · 7d $75 · 1m $250」；monthly_yi 不变。"
+    },
+    {
+      "id": "OPENDESIGN_TODAY",
+      "claim": "Open Design 定价页今日：Go $7/$10（年付首年 $84、续费 $120；含 ≤$220 credits；DS 1214 $140/mo、Eco $220/mo）；Go Plus $14/$20（$168/$240；≤$310；DS 1214 $190、Eco $290；含 $20 credits）；Go Pro $60/$100（$720/$1,200；≤$780；含 $120、$300 bonus/月；14 天不限量）；Go Max $100/$200（$1,200/$2,400；≤$1,410；含 $300；30 天不限量）；Ultra 卡 $400/mo（列表 $1,000，年付首年 $4,800；滑块 $200/$300/$400；Coding credits 最高 $6,000/月，含 $2,000，Total monthly credits 最高 $8,000；365 天不限量）。横幅：'Up to 60% Off … Go $8 for $140, Ultra up to $3,805/mo + 10 flagships unlimited'，倒计时 08:55:11（抓取时，疑似每日重置）。12-17 探针记录的 Ultra $500/$750/$1000 今日未复现。",
+      "sourceUrl": "https://open-design.ai/pricing/",
+      "sourceUrls": [
+        "https://open-design.ai/pricing/",
+        "data/research/probe-search-2026-12-18.json",
+        "data/subscriptions.json"
+      ],
+      "sourceType": "一手（官方定价页，cloak 渲染）",
+      "date": "2026-12-19",
+      "hasAaScore": false,
+      "aaScoreNote": "套餐定价证据。",
+      "adoptionSuggestion": "观察：今日与 12-18 一致（Go $7/$10、DS 1214 $140、Eco $220），12-17 的 $500/$750/$1000 无来源，建议以今日 $400（60% off，列表 $1,000）为准并截图留证。仓库仍只有 opendesign_go 两行。"
+    },
+    {
+      "id": "COMMANDCODE_TODAY",
+      "claim": "Command Code 官方 pricing-limits 今日：模型 120 个（昨日 118），新增 Gemini Helium（$1.50/$7.50/cache $0.075，1M，GOAT 及以上）、GPT-6 Astra（$10/$50/cache $1.00，1.1M）等。个人计划 Go $1 / GOAT $10 / Pro $20 / Max 10× $100 / Max 20× $200；团队档为 Team Pro $40（昨日文档称 Teams $40）；滚动窗（5h/weekly）：Go $3/$6、GOAT $20/$50、Pro $22/$55、Max 10× $45/$90、Max 20× $90/$180、Team Pro $12/$24。新增 MOAT $10/月（按量折扣会员，宣称最高 70% off，无使用窗口，Provider API 走 credits）。免费名单不变：glyph-cluster:free、crux-alpha:free（至 12-22 00:00 UTC，500 req/day）、flint-v1.1:free、beam-contributor:free。Deals 与 12-18 相同（deepseek-v4.1-flash、glm-5.3-flash、ling-3.1-flash(-1019)、glm-5.3、kimi-k3.1-pro、minimax-m3 2×）。",
+      "sourceUrl": "https://commandcode.ai/docs/resources/pricing-limits",
+      "sourceUrls": [
+        "https://commandcode.ai/docs/resources/pricing-limits",
+        "https://commandcode.ai/models",
+        "data/subscriptions.json"
+      ],
+      "sourceType": "一手（官方文档 + 模型表）",
+      "date": "2026-12-19",
+      "hasAaScore": false,
+      "aaScoreNote": "套餐与促销证据。",
+      "adoptionSuggestion": "候选：command_code_go $1 / pro $20 / max_20x $200 / team_pro $40 / MOAT $10 是否跟踪；Gemini Helium 已进其目录可交叉验证价格。"
+    },
+    {
+      "id": "OPENAI_SHARED_POOL_STATUS",
+      "claim": "OpenAI Help Center「Understanding ChatGPT and Codex shared usage limits」（页面显示 Updated 11 minutes ago）确认共享额度已生效：自 12 月起 Plus / Pro / Business 的用量在 ChatGPT 与 Codex 间共享，按 token 计；Plus 与 Business Standard 有 5 小时 + 周双窗；Pro 100/200/500 与 Business Premium 仅周窗；Instant 文本聊天不限且不计入（搜索、上传文件、Python 均不计）；超限后仍可用 Instant，Plus/Pro 可升级或买 personal credits，Business 用 workspace credits（受 spending limit 约束）。无回退或延期声明。延续自 12-17/12-18。",
+      "sourceUrl": "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits",
+      "sourceUrls": [
+        "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits"
+      ],
+      "sourceType": "一手（OpenAI Help Center）",
+      "date": "2026-12-19",
+      "hasAaScore": false,
+      "aaScoreNote": "额度口径。",
+      "adoptionSuggestion": "观察：如仓库 chatgpt_plus/pro 行按独立池建模，需按共享池口径复核；今日无新变更。"
+    },
+    {
+      "id": "GOOGLE_STUDENT_OFFER_STATUS",
+      "claim": "Google 学生优惠领取窗仍到 2026-12-31，今日无延期/收窄公告：美国在读高校学生（18+，SheerID 验证）可领 12 个月 Google AI Pro（$19.99/月档）；140+ 国家/地区学生领 12 个月 Google AI Plus。官方页 gemini.google/students 仍写 'eligible U.S. college students ages 18+'。延续自 12-18。",
+      "sourceUrl": "https://gemini.google/students/",
+      "sourceUrls": [
+        "https://gemini.google/students/",
+        "https://blog.google/innovation-and-ai/products/gemini-app/student-offer-google-ai/"
+      ],
+      "sourceType": "一手（Google 官方页）+ 二手汇总",
+      "date": "2026-12-19",
+      "hasAaScore": false,
+      "aaScoreNote": "促销窗口。",
+      "adoptionSuggestion": "观察，T-12 天；仓库 google_ai_pro_student 行按 12-31 后的价格/续期口径复核。"
+    },
+    {
+      "id": "SUBQ_STATUS_SPLIT",
+      "claim": "SubQ Savant 1.4 在 OpenCode Go 今日仍为 ∞ 免费（New/Limited regions/Limited time）；在 Command Code 今日为付费模型：$0.10/M 输入、$0.50/M 输出、cache $0.01、4.2M 上下文，不在免费名单。延续自 12-18，两个渠道状态仍分叉。",
+      "sourceUrl": "https://commandcode.ai/docs/resources/pricing-limits",
+      "sourceUrls": [
+        "https://commandcode.ai/docs/resources/pricing-limits",
+        "https://opencode.ai/console/go"
+      ],
+      "sourceType": "一手（两个官方页面）",
+      "date": "2026-12-19",
+      "hasAaScore": false,
+      "aaScoreNote": "未抓到 AA 分。",
+      "adoptionSuggestion": "观察，未采用。"
+    },
+    {
+      "id": "DEEPSEEK_OFFICIAL_UNCHANGED",
+      "claim": "DeepSeek 官方 pricing 页今日无新增公告（仍为 off-peak/peak 半价规则与 retired models 说明）；OpenRouter 上 deepseek/deepseek-v4.1-flash-1214 为 $0.034/M 输入、$0.60/M 输出、cache read $0.0165（12-14 上架）。即 12-17 infkey 传闻里的 $0.034 是 OpenRouter 渠道价，不是 DeepSeek 官方价；官方页未见 $0.46 输出价。延续自 12-18。",
+      "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing",
+      "sourceUrls": [
+        "https://api-docs.deepseek.com/quick_start/pricing",
+        "https://openrouter.ai/api/v1/models"
+      ],
+      "sourceType": "一手（DeepSeek 官方文档）+ OpenRouter",
+      "date": "2026-12-19",
+      "hasAaScore": false,
+      "aaScoreNote": "官方价证据。",
+      "adoptionSuggestion": "不改 adopted；渠道价与官方价分列记录。"
+    },
+    {
+      "id": "MUSE_GLIMMER_15",
+      "claim": "Meta 于 2026-12-18 发布 Muse Glimmer 1.5：30B 参数，开放权重（标准版 + 两个量化版），配套开源 muse-inference 推理引擎与 DFlash-2 drafters；AA v5.1 给 31 分，AA 文章称其为 40B 以下开放权重最高分。官方 API/托管价格未找到（unknown）。仓库无 muse-glimmer 行；同轮 Worker-Pricing 报今日快照缺 'muse-glimmer-1-5-xhigh' 的 live scored 行，属快照侧问题。",
+      "sourceUrl": "https://research.meta.ai/blog/muse-glimmer-1-5",
+      "sourceUrls": [
+        "https://research.meta.ai/blog/muse-glimmer-1-5",
+        "https://artificialanalysis.ai/articles/meta-muse-glimmer-1-5",
+        "https://siliconangle.com/2026/12/18/foundation-friday-google-openai-and-meta-release-new-ai-models/"
+      ],
+      "sourceType": "一手（Meta 官方 blog）+ AA + 二手媒体",
+      "date": "2026-12-18",
+      "hasAaScore": true,
+      "aaScoreNote": "AA v5.1 31 分（Xhigh）；官方 API 价格 unknown。",
+      "adoptionSuggestion": "观察，未采用：无官方定价，且 AA slug 映射未收录。"
+    },
+    {
+      "id": "GPT_LIVE_1_2",
+      "claim": "OpenAI 于 2026-12-18 将 ChatGPT 语音模式切到 GPT-Live-1.2，卖点为全双工视频（边看视频边生成语音），已开放 API；属于语音/实时模型，文本 token 价目未在文本价目表中出现（unknown）。仓库无 gpt-live 行。",
+      "sourceUrl": "https://openai.com/index/introducing-gpt-live-1-2/",
+      "sourceUrls": [
+        "https://openai.com/index/introducing-gpt-live-1-2/",
+        "https://siliconangle.com/2026/12/18/foundation-friday-google-openai-and-meta-release-new-ai-models/"
+      ],
+      "sourceType": "一手（OpenAI 官方）+ 二手媒体",
+      "date": "2026-12-18",
+      "hasAaScore": false,
+      "aaScoreNote": "非文本榜单模型。",
+      "adoptionSuggestion": "不纳入文本榜单；仅登记。"
+    },
+    {
+      "id": "INKLING_INTERACTION",
+      "claim": "Thinking Machines 于 2026-12-18 发布多模态模型 Inkling Interaction（媒体 SiliconANGLE 12-18 报道）；AA changelog 12-17 已列 'Inkling Interaction' 的 New language model evaluation results，但今日快照无对应分数行（grep 0 命中）。价格 unknown。",
+      "sourceUrl": "https://siliconangle.com/2026/12/18/thinking-machines-debuts-multimodal-inkling-interaction-model/",
+      "sourceUrls": [
+        "https://siliconangle.com/2026/12/18/thinking-machines-debuts-multimodal-inkling-interaction-model/",
+        "https://artificialanalysis.ai/changelog"
+      ],
+      "sourceType": "二手媒体 + AA changelog",
+      "date": "2026-12-18",
+      "hasAaScore": false,
+      "aaScoreNote": "今日快照无分数行；AA changelog 12-17 有条目。",
+      "adoptionSuggestion": "观察。"
+    },
+    {
+      "id": "AA_CODING_AGENT_NEW_CONFIGS",
+      "claim": "Coding Agent Index 仍 v2.1（89 configurations，快照 79 行）。对比 12-18 新增 5 个配置：Antigravity CLI - Gemini 4 Neon (Xhigh) 58.6（今日第 1，超过 Claude Code - Claude Fable 5.2 Xhigh 58.5）、Devin Fusion CLI - Claude Opus 5.5 Max + GPT-6 Luna High 58.4、Antigravity CLI - Gemini 4 Neon (High) 55.2、Devin Fusion CLI - Gemini 4 Neon Medium + GPT-6.2 Sol High 52.1、Kimi Code CLI - Kimi K3.1 Pro (High) 39.1。DeepSeek Harness（DSH）今日在榜：DSH - DeepSeek V4.1 Flash 1214 (Max) 49.0 / (High) 46.5、DSH - GLM-5.3-Flash (Max) 37.4、DSH - DeepSeek V4.1 Flash 1017 (Max) 36.8、DSH - GPT-6 Luna (Max) 21.9。",
+      "sourceUrl": "https://artificialanalysis.ai/agents/coding-agents",
+      "sourceUrls": [
+        "https://artificialanalysis.ai/agents/coding-agents",
+        "data/research/scores-aa-round7-2026-12-19.json"
+      ],
+      "sourceType": "一手（AA 官方页）+ repo 快照",
+      "date": "2026-12-19",
+      "hasAaScore": true,
+      "aaScoreNote": "Coding Agent Index v2.1，今日新增 5 配置，第 1 易主为 Antigravity CLI - Gemini 4 Neon (Xhigh) 58.6。",
+      "adoptionSuggestion": "证据：若仓库图表使用 coding-agent 板，需确认是否随新配置更新；本 Worker 不改值。"
+    }
+  ],
+  "sourcesChecked": [
+    {
+      "id": "AA_v51_article_changelog",
+      "url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1 + https://artificialanalysis.ai/changelog + https://artificialanalysis.ai/agents/coding-agents",
+      "fetched": "2026-12-19 fetchweb live",
+      "findings": [
+        "v5.1 文章日期 2026-12-18；FrontierPhysics 替换 CritPt v2（10% 权重），AutomationBench 1.5、GDP.pdf v1.1。",
+        "平均分约 -3，前三名次序不变：Fable 5.2 (max) 62、GPT-6.3 Astra (max) 61、Gemini 4 Neon (xhigh) 59。",
+        "changelog 18 Dec 新增 Gemini Helium 五档分与 Muse Glimmer 1.5 (Xhigh) 31；17 Dec 的 Mistral 5 Flash 37 / Nano 33 等已在昨日记录。",
+        "Coding Agent Index 仍 v2.1；89 configurations。"
+      ]
+    },
+    {
+      "id": "AA_models_snapshot_diff",
+      "url": "data/research/scores-aa-round7-2026-12-19.json vs -12-18.json",
+      "fetched": "2026-12-19 本地只读对账",
+      "findings": [
+        "boards 名称已是 v5.1；intelligence 82 行（昨 129）、TB4 105（昨 120）、coding agent 79（昨 74）。",
+        "28 个 intelligence 模型 id 消失（含 qwen3.8-27b、gpt-6-astra、glm-5.3、deepseek-v4-pro、minimax-m3、ling-3.1-flash）。",
+        "web/src/domain.ts:252 门槛回退常量 20.1069 因 qwen3.8-27b 缺席而被启用。"
+      ]
+    },
+    {
+      "id": "Google_gemini_pricing",
+      "url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "fetched": "2026-12-19 curl + fetch_page live",
+      "findings": [
+        "Gemini Helium：$1.50 / $7.50 / cache $0.075（1M，5 思考档，免费层可用）；Batch $0.75/$3.75；Priority $2.70/$13.50。",
+        "Gemini 3.8 Flash 等 3.6/3.7/3.8 Flash：$0.75/$3.75/$0.075 through Dec 31 2026 → $1.50/$7.50/$0.15 starting Jan 1 2027。",
+        "顶部 Warning：2027-01-12 起 Gemini 4 模型 cache write 1.25× 基础输入价，默认 5 分钟 TTL 享 0.05× 读取价。"
+      ]
+    },
+    {
+      "id": "Google_blog_helium",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "fetched": "2026-12-19 经搜索/二手转述核对（VentureBeat、9to5google 12-18）",
+      "findings": [
+        "Helium 定位中端高吞吐，支持 1M 上下文与 minimal 思考档。",
+        "官方 blog 与 API 价目页口径一致（$1.50/$7.50）。"
+      ]
+    },
+    {
+      "id": "OpenRouter_models",
+      "url": "https://openrouter.ai/api/v1/models",
+      "fetched": "2026-12-19 curl live（478 模型）",
+      "findings": [
+        "12-18 新增 google/gemini-helium、-latest、:batch，价 1.5/7.5，cache read 0.075。",
+        "openai/gpt-6.3-astra 带 overrides min_prompt_tokens=272000 → 16/60（cache 0.8）。",
+        "12-17 新增 mistral-5-flash（0.084/0.24）、mistral-5-nano（0.042/0.12）、nex-agi/nex-ic。",
+        "deepseek/deepseek-v4.1-flash-1214：0.034/0.60/cache 0.0165（12-14 上架）。"
+      ]
+    },
+    {
+      "id": "OpenCode_Go_console",
+      "url": "https://opencode.ai/console/go",
+      "fetched": "2026-12-19 fetchweb live",
+      "findings": [
+        "Go $10 / Go Plus $40；31 模型，共享限额。",
+        "Step 5 仍 New/Limited time，$60/$180；DS 1214 $100/$200。",
+        "Beam / Iceman / SubQ 仍 ∞ 免费（limited regions/time）。"
+      ]
+    },
+    {
+      "id": "OpenKodo_api",
+      "url": "https://openkodo.ai/api/public/plans + https://openkodo.ai/announcements",
+      "fetched": "2026-12-19 curl live",
+      "findings": [
+        "plans updated_at 仍 2026-12-16T08:22:07Z；Lite $4.99/$60（5h $9 / 7d $18）、Go $9.9/$120（$18/$36）、Pro $19.9/$250（$37.5/$75）。",
+        "公告列表仅 12-15 一条 plan-upgrade-2026-12。",
+        "gpt-6.3-astra 等带 high_rate_threshold_tokens=272000（Long 档 16/60）。"
+      ]
+    },
+    {
+      "id": "OpenDesign_pricing",
+      "url": "https://open-design.ai/pricing/",
+      "fetched": "2026-12-19 cloak live",
+      "findings": [
+        "Go $7/$10（DS 1214 $140、Eco $220）；Plus $14/$20（$190/$290）；Pro $60/$100；Max $100/$200；Ultra $400（列表 $1,000，滑块 $200/$300/$400）。",
+        "Ultra 含 $2,000 credits、Coding credits 最高 $6,000/月、Total monthly credits 最高 $8,000。",
+        "Year-End Sale 横幅 'Go $8 for $140, Ultra up to $3,805/mo'，倒计时每日重置。"
+      ]
+    },
+    {
+      "id": "CommandCode_pricinglimits",
+      "url": "https://commandcode.ai/docs/resources/pricing-limits",
+      "fetched": "2026-12-19 fetchweb live",
+      "findings": [
+        "120 模型（昨 118）；新增 Gemini Helium、GPT-6 Astra。",
+        "Go $1 / GOAT $10 / Pro $20 / Max10 $100 / Max20 $200 / Team Pro $40；MOAT $10 新档。",
+        "免费：glyph-cluster、crux-alpha（至 12-22 00:00 UTC）、flint-v1.1、beam-contributor。"
+      ]
+    },
+    {
+      "id": "OpenAI_help_shared_pool",
+      "url": "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits",
+      "fetched": "2026-12-19 cloak live",
+      "findings": [
+        "共享额度已生效；Plus / Business Standard 5h+weekly，Pro 100/200/500 与 Business Premium 仅 weekly。",
+        "Instant 文本不限且不计入；超限可用 personal/workspace credits。",
+        "无回退或延期声明。"
+      ]
+    },
+    {
+      "id": "GitHub_changelog",
+      "url": "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/",
+      "fetched": "2026-12-19 fetchweb live",
+      "findings": [
+        "12-18 退役 Kimi K3 与 MAI-Code-1.1-Flash（替代 Kimi K3.1 Pro / MAI Code 2 Flash）。",
+        "同日 Copilot 上架 Gemini Helium。"
+      ]
+    },
+    {
+      "id": "BroadRouter_price_changes",
+      "url": "https://broadrouter.com/llm-api-pricing/changes/",
+      "fetched": "2026-12-19 fetchweb live",
+      "findings": [
+        "Announced：Google 3.6/3.7/3.8 Flash 2027-01-01 起翻倍（Gemini API 与 Vertex AI 各层）。",
+        "OpenAI GPT-6.2 Astra/Sol Ultrafast 2027-03-01 起 3×→6×。",
+        "本周（W51）仅 1 家 provider 3 次降价：BroadNet 的 deepseek-v4.1-flash（渠道价，非官方）。"
+      ]
+    },
+    {
+      "id": "DeepSeek_pricing",
+      "url": "https://api-docs.deepseek.com/quick_start/pricing",
+      "fetched": "2026-12-19 curl live",
+      "findings": [
+        "无新增公告；off-peak/peak 规则与 retired models 说明未变。",
+        "Search/Fetch API 各 $0.75 / 1,000 次请求（既有条目）。"
+      ]
+    },
+    {
+      "id": "Google_student_offer",
+      "url": "https://gemini.google/students/",
+      "fetched": "2026-12-19 搜索核对",
+      "findings": [
+        "仍为 12-31 截止；美国学生 AI Pro、140+ 国家 AI Plus，各 12 个月。",
+        "无延期公告。"
+      ]
+    },
+    {
+      "id": "SiliconANGLE_foundation_friday",
+      "url": "https://siliconangle.com/2026/12/18/foundation-friday-google-openai-and-meta-release-new-ai-models/",
+      "fetched": "2026-12-19 fetchweb live",
+      "findings": [
+        "12-18 三家同日发布：Gemini Helium、GPT-Live-1.2、Muse Glimmer 1.5。",
+        "Helium 在 AutomationBench v1.5 得 52%，高于 GPT-6.1 Terra、Claude Sonnet 5.5 等。"
+      ]
+    }
+  ],
+  "candidateModels": [
+    {
+      "model": "Gemini Helium",
+      "aaScore": 54.7611,
+      "aaDisplayScore": 55,
+      "aaIndexVersion": "v5.1",
+      "officialPrice": "$1.50/M 输入 · $7.50/M 输出 · $0.075/M 缓存（USD，1M ctx；Batch $0.75/$3.75）",
+      "availability": "Google Gemini API / AI Studio / Vertex / OpenRouter / Command Code（GOAT+）/ GitHub Copilot（12-18）",
+      "status": "已在仓库（7 订阅行 + google_gemini_helium_api 行 + 今日 list-price 档）",
+      "action": "已采用；观察前沿点是否更新"
+    },
+    {
+      "model": "Muse Glimmer 1.5",
+      "aaScore": 31,
+      "aaDisplayScore": 31,
+      "aaIndexVersion": "v5.1",
+      "officialPrice": "unknown（开放权重，未找到官方托管 API 价）",
+      "availability": "Meta 开放权重（30B，标准 + 2 量化版）；AA v5.1 31（Xhigh）",
+      "status": "未映射；repo 无 muse-glimmer 行",
+      "action": "观察；无价格"
+    },
+    {
+      "model": "GPT-Live-1.2",
+      "aaScore": null,
+      "aaDisplayScore": null,
+      "aaIndexVersion": "v5.1",
+      "officialPrice": "unknown（语音/实时模型，非文本价目）",
+      "availability": "OpenAI ChatGPT 语音 + API（12-18）",
+      "status": "repo 无行",
+      "action": "不纳入文本榜单"
+    },
+    {
+      "model": "Inkling Interaction",
+      "aaScore": null,
+      "aaDisplayScore": null,
+      "aaIndexVersion": "v5.1",
+      "officialPrice": "unknown",
+      "availability": "Thinking Machines（12-18）；AA changelog 12-17 有评测条目，今日快照无分数行",
+      "status": "未映射；repo 无行",
+      "action": "观察"
+    },
+    {
+      "model": "gemini-3.8-flash（促销价倒计时）",
+      "aaScore": null,
+      "aaDisplayScore": null,
+      "aaIndexVersion": "v5.1",
+      "officialPrice": "现 $0.75/$3.75/$0.075 → 2027-01-01 起 $1.50/$7.50/$0.15",
+      "availability": "Google Gemini API / Vertex",
+      "status": "仓库 11 条订阅行以此为 served_model（无独立 list-price 档）",
+      "action": "P1 观察：2027-01-01 标价翻倍对订阅折算的影响"
+    }
+  ],
+  "channelPricingSnapshot": {
+    "OpenCodeGo": "与 12-18 一致：Go $10 / Go Plus $40 / Go Teams $20 per member；31 模型；Beam/Iceman/SubQ 为 ∞ 免费；Step 5 限时 $60/$180；repo 仍 30 行（缺 3 个免费模型，多 hy4-preview/hy3）。",
+    "OpenDesignGo": "Go $7/$10（DS 1214 $140、Eco $220）；Plus $14/$20（$190/$290）；Pro $60/$100（≤$780，含 $120）；Max $100/$200（≤$1,410，含 $300）；Ultra $400（列表 $1,000，滑块 $200/$300/$400，含 $2,000，Total ≤$8,000）。Year-End Sale 倒计时每日重置。",
+    "CommandCode": "120 模型（新增 Gemini Helium、GPT-6 Astra）；Go $1 / GOAT $10 / Pro $20 / Max10 $100 / Max20 $200 / Team Pro $40 / MOAT $10；滚动窗 Go $3/$6、GOAT $20/$50、Pro $22/$55、Max10 $45/$90、Max20 $90/$180、Team Pro $12/$24；免费 4 个（crux-alpha 至 12-22）。",
+    "OpenKodo": "官方 API updated_at 2026-12-16T08:22:07Z：Lite $4.99/$60（5h $9/7d $18）、Go $9.9/$120（$18/$36）、Pro $19.9/$250（$37.5/$75）；repo 32 行 quota_window 仍为 $10/$15、$20/$30、$40/$60（P0 未修）。",
+    "DeepSeek": "官方页无变化；OpenRouter 渠道价 $0.034/$0.60/cache $0.0165（12-14 上架）。",
+    "SubQ": "OpenCode Go 仍 ∞ 免费（limited）；Command Code 为付费 $0.10/$0.50/cache $0.01，4.2M ctx。",
+    "AA": "Intelligence Index v5.1（12-18 发布）；Coding Agent Index v2.1；intelligence 板 82 行（昨 129），28 模型 id 消失（含 qwen3.8-27b 门槛模型）；新增 gemini-helium 5 档。",
+    "GoogleGeminiAPI": "Helium $1.50/$7.50/cache $0.075（免费层可用）；3.6/3.7/3.8 Flash 促销至 2026-12-31，2027-01-01 翻倍；2027-01-12 起 Gemini 4 cache write 1.25×。",
+    "OpenAI": "GPT-6 系列 12-18 起分 Short(≤272K)/Long(>272K)：Long 2× 输入 / 1.5× 输出（Astra 16/60、Sol 4/15、Terra 2/7.50、Luna 0.20/0.75）；Ultrafast 2027-03-01 起 3×→6×；共享池已生效。",
+    "GitHubCopilot": "12-18 退役 Kimi K3、MAI-Code-1.1-Flash；同日上架 Gemini Helium。"
+  },
+  "countdownAndRiskStatus": [
+    {
+      "item": "AA v5.1 门槛基准模型 qwen3.8-27b 缺席",
+      "deadline": "2026-12-19（今日已发生）",
+      "status": "P0 待裁决：web/src/domain.ts:252 门槛回退为常量 20.1069；v5.1 分数整体约 -3，门槛可能偏高",
+      "evidence": "今日快照 intelligence 板 82 行、qwen3.8-27b 0 命中；12-18 为 129 行且有该模型。"
+    },
+    {
+      "item": "OpenKodo 32 行 quota_window 未修",
+      "deadline": "2026-12-15 已生效（官方 API 12-16 同步）",
+      "status": "P0 延续自 12-18，今日仍未修",
+      "evidence": "openkodo.ai/api/public/plans updated_at 2026-12-16T08:22:07Z：Lite $9/$18、Go $18/$36、Pro $37.5/$75；repo 仍 $10/$15、$20/$30、$40/$60。"
+    },
+    {
+      "item": "Command Code Crux Alpha 免费窗",
+      "deadline": "2026-12-22 00:00 UTC（08:00 SGT）",
+      "status": "T-3 天，仍免费（500 req/day）",
+      "evidence": "pricing-limits 今日仍列 crux-alpha:free，写 until 00:00 UTC on December 22。"
+    },
+    {
+      "item": "Google AI Pro Student 领取窗",
+      "deadline": "2026-12-31",
+      "status": "T-12 天，开放中，无延期/收窄",
+      "evidence": "gemini.google/students 仍写 12-31 前兑换；美国 AI Pro、140+ 国家 AI Plus。"
+    },
+    {
+      "item": "Gemini 3.6/3.7/3.8 Flash 促销价结束",
+      "deadline": "2027-01-01",
+      "status": "T-13 天：$0.75/$3.75/$0.075 → $1.50/$7.50/$0.15",
+      "evidence": "Google 官方价目页 'through December 31, 2026 … starting January 1, 2027'；BroadRouter 同步收录。"
+    },
+    {
+      "item": "Gemini 4 cache write 计费变更",
+      "deadline": "2027-01-12",
+      "status": "T-24 天：cache write 1.25× 基础输入价，默认 5 分钟 TTL 享 0.05× 读取",
+      "evidence": "ai.google.dev/gemini-api/docs/pricing 顶部 Warning。"
+    },
+    {
+      "item": "OpenAI GPT-6 Ultrafast 倍率上调",
+      "deadline": "2027-03-01（太平洋时间）",
+      "status": "T-71 天：GPT-6.2 Astra/Sol Ultrafast 3×→6×",
+      "evidence": "BroadRouter 引用 OpenAI 价目表原文。"
+    },
+    {
+      "item": "OpenAI ChatGPT/Codex 共享用量池",
+      "deadline": "自 2026-12-14 起",
+      "status": "已生效，无回退；Help Center 页面今日仍更新",
+      "evidence": "help.openai.com 20001625：Plus/Business Standard 5h+weekly；Pro 100/200/500 与 Business Premium 仅 weekly；Instant 不计入。"
+    },
+    {
+      "item": "GitHub Copilot 12-18 模型退役",
+      "deadline": "2026-12-18",
+      "status": "已落地（Kimi K3、MAI-Code-1.1-Flash）",
+      "evidence": "GitHub Changelog 2026-12-18；仓库无 copilot 行，无采用影响。"
+    },
+    {
+      "item": "SubQ Savant 1.4 免费状态",
+      "deadline": "未公布",
+      "status": "OpenCode Go 仍 ∞ 免费；Command Code 为付费（$0.10/$0.50）",
+      "evidence": "两处官方页面今日。"
+    },
+    {
+      "item": "OpenCode Go Step 5 限时高额度",
+      "deadline": "未公布（Limited time）",
+      "status": "生效中；repo 未反映（仍 $15 口径）",
+      "evidence": "Console 标 Step 5 New/Limited time，Go $60 / Plus $180。"
+    },
+    {
+      "item": "OpenCode Go Plus $40 / Go Teams $20 未入 repo",
+      "deadline": "-",
+      "status": "延续自 12-18；repo 仅 opencode_go 30 行",
+      "evidence": "Console 今日两档价格不变。"
+    },
+    {
+      "item": "OpenDesign Year-End Sale 倒计时",
+      "deadline": "抓取时约 8h55m（疑似每日重置）",
+      "status": "进行中；Go $7/$10、Plus $14/$20 等促销价与列表价并存",
+      "evidence": "open-design.ai/pricing 横幅 'Up to 60% Off … Ultra up to $3,805/mo'。"
+    },
+    {
+      "item": "OpenDesign Ultra 价格口径",
+      "deadline": "-",
+      "status": "今日 $400（列表 $1,000）+ 滑块 $200/$300/$400；12-17 的 $500/$750/$1000 未复现",
+      "evidence": "今日页面卡片与滑块；昨日记录见 probe-search-2026-12-18.json。"
+    },
+    {
+      "item": "Gemini Helium 免费层",
+      "deadline": "未公布",
+      "status": "免费层可用（输入/输出/缓存 free，但内容用于改进产品）",
+      "evidence": "ai.google.dev/gemini-api/docs/pricing Gemini Helium 表。"
+    }
+  ],
+  "pendingWatch": [
+    "AA v5.1 缩表后门槛口径（qwen3.8-27b 缺席 → domain.ts:252 常量回退 20.1069）需 Lead 裁决；同时确认被 AA 移除模型（gpt-6-astra 5 行、deepseek-v4-pro 9 行、glm-5.3 27 行等）的订阅点降级策略。",
+    "OpenKodo 32 行 quota_window 修正（P0，证据已足，今日官方 API 仍未变）。",
+    "Gemini 3.6/3.7/3.8 Flash 2027-01-01 标价翻倍对 11 条订阅行 monthly_yi 的影响口径。",
+    "Gemini 4 cache write 2027-01-12 起 1.25× 是否影响 cost-per-task（Helium 是否属 Gemini 4 家族待确认）。",
+    "OpenAI GPT-6 Long 档（>272K）是否需要在仓库单独建模；Ultrafast 2027-03-01 倍率。",
+    "Command Code 新增 Team Pro $40 与 MOAT $10 是否跟踪；120 模型新增 Gemini Helium / GPT-6 Astra 的 cross-check。",
+    "OpenCode Go Go Plus/Teams 与三个 ∞ 免费模型仍未建模；hy4-preview/hy3 是否已下线。",
+    "OpenDesign Go Plus/Pro/Max/Ultra 四档是否入行；Ultra $400 口径留证。",
+    "Muse Glimmer 1.5 官方 API 价格 unknown；AA 快照缺 muse-glimmer-1-5-xhigh live 行（Worker-Pricing 已报）。",
+    "Copilot 是否要跟踪（今日又退役 2 款，仓库当前无 copilot 行）。",
+    "AA Coding Agent Index v2.1 第 1 易主为 Antigravity CLI - Gemini 4 Neon (Xhigh) 58.6；DSH 多档在榜。",
+    "DeepSeek 官方价不变；infkey 传闻中的 $0.034 已定位为 OpenRouter 渠道价。"
+  ]
+}
