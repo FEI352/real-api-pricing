@@ -30,6 +30,10 @@
     {
       "plan_id": "google_ai_ultra_5x_tr_std",
       "reason": "2026-12-04 用户裁定从默认榜下架：同 google_ai_ultra_5x_tr（标准价情景档），目前仅可尝试靠 SKU 方式开通但不稳定；降为 full 档并在站点默认隐藏，数据保留供参考。"
+    },
+    {
+      "plan_id": "devin_pro",
+      "reason": "2026-12-19 用户裁定从默认榜隐藏：Devin Pro 20 美元档为上游投放广告推广的套餐，默认视图不再展示；降为 full 档并在站点默认隐藏，数据保留供参考。"
     }
   ],
   "notes": "已弃用模型走 config/deprecated-models.json（同一份数据同时驱动站点的 deprecated 标记），不在此重复登记。"
