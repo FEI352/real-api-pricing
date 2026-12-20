@@ -1,0 +1,22 @@
+{
+  "collectedAt": "2026-12-20",
+  "sourceType": "Artificial Analysis model detail page (deprecated model, provider-median API list price) + OpenRouter same-model provider rows",
+  "source": "https://artificialanalysis.ai/models/muse-glimmer",
+  "checkedAt": "2026-12-20",
+  "launchAt": "2026-08-10",
+  "scope": "Muse Glimmer 30B (project model id muse-glimmer) API list price per 1M tokens: input $0.30 / cached input $0.04 / output $1.20 (provider median; Meta has no first-party paid API for this open-weight model). Standard project workload 97/2.5/0.5 blend = 0.0523 USD/MTok. The deprecated model was recovered into the 2026-12-20 AA snapshot (AA v5.1, 6.0619); OpenRouter DeepInfra row confirms $0.30/$1.20/c$0.04, Together rows list $0.35/$1.50/c$0.04 and $0.4375/$1.875/c$0.05.",
+  "models": [
+    {
+      "model": "muse-glimmer",
+      "vendor": "Meta",
+      "input": 0.3,
+      "cachedInput": 0.04,
+      "output": 1.2,
+      "currency": "USD",
+      "source": "https://artificialanalysis.ai/models/muse-glimmer",
+      "checkedAt": "2026-12-20",
+      "confidence": "medium",
+      "note": "AA model detail page (2026-12-20, deprecated Muse Glimmer (High), 30B, released 2026-08-10): In $0.30 / Out $1.20 / cache hit $0.04, based on the median across providers. OpenRouter 2026-12-20 DeepInfra row $0.30/$1.20/c$0.04; Together rows $0.35/$1.50/c$0.04 and $0.4375/$1.875/c$0.05. Meta has no first-party paid API for Muse Glimmer (open weights); this is a provider-median API list price, not a Meta-published price. No adopted subscription point currently serves muse-glimmer. Standard blend 0.97*0.04+0.025*0.30+0.005*1.20 = 0.0523 USD/MTok."
+    }
+  ]
+}

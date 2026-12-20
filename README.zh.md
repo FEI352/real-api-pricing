@@ -6,7 +6,7 @@
 
 AI 编程订阅卖的是月费，不是每 token 单价。本项目把每个套餐折算成真实的每百万 token 美元单价——**订阅月费 ÷ 每月实际可用 token**——再与三个独立能力榜单对照。
 
-快照 <!-- stat:snapshot -->2026-12-19<!-- /stat --> · <!-- stat:points_total -->516<!-- /stat --> 个「套餐 × 模型」点 · 3 个榜单。
+快照 <!-- stat:snapshot -->2026-12-20<!-- /stat --> · <!-- stat:points_total -->516<!-- /stat --> 个「套餐 × 模型」点 · 3 个榜单。
 
 ![真实单价 × Singularity Index 帕累托前沿](charts/zh/pareto/帕累托_奇点指数榜.svg)
 
@@ -18,7 +18,7 @@ AI 编程订阅卖的是月费，不是每 token 单价。本项目把每个套�
 | 有月额度的订阅点 | <!-- stat:points_allowance -->480<!-- /stat --> |
 | 永久不计额度（≈$0） | <!-- stat:points_unmetered -->1<!-- /stat --> |
 | 按量 API（标价） | <!-- stat:points_metered -->35<!-- /stat --> |
-| 存档评测配置 | <!-- stat:configs_total -->225<!-- /stat --> |
+| 存档评测配置 | <!-- stat:configs_total -->226<!-- /stat --> |
 | 套餐 ↔ 配置显式映射 | <!-- stat:refs_total -->1424<!-- /stat --> |
 | 在用榜单 | 3 |
 
@@ -142,13 +142,13 @@ CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o bin/realplan ./cmd/realplan
 |---|---:|
 | Singularity Index | <!-- stat:scored_singularity_index -->467<!-- /stat --> |
 | AA 智力榜 | <!-- stat:scored_aa_intelligence_index -->225<!-- /stat --> |
-| Agent Arena | <!-- stat:scored_arena_agent_mode -->318<!-- /stat --> |
+| Agent Arena | <!-- stat:scored_arena_agent_mode -->317<!-- /stat --> |
 
 点数最多的几个套餐家族：Command Code GOAT <!-- stat:plans_command_code_goat -->69<!-- /stat --> 个、MiMo Token Plan <!-- stat:plans_mimo_token -->32<!-- /stat --> 个、OpenCode Go <!-- stat:plans_opencode_go -->30<!-- /stat --> 个、Droid Max <!-- stat:plans_droid_max -->28<!-- /stat --> 个、Ollama <!-- stat:plans_ollama -->22<!-- /stat --> 个、Step Plan <!-- stat:plans_step_plan -->20<!-- /stat --> 个。
 
 **下载：** [采用值 CSV](data/adopted.csv) · [计算结果 CSV](derived/points.csv) / [JSON](derived/points.json) · [数据说明](data/README.md) · [分日期原始证据](data/research/) · [口径文件](data/conventions.json) · [Singularity Index 原始快照](data/research/singularity-index-2026-12-18.json) · [模型映射](config/singularity-slug-map.json)
 
-**全部评测配置**（不只每个模型的最高分）：[评测配置存档](derived/benchmark-configurations.json)（[CSV](derived/benchmark-configurations.csv)）完整保留 <!-- stat:configs_total -->225<!-- /stat --> 条记录，含原始标签、harness、effort、分数区间和任务成本。[套餐与配置的映射](derived/benchmark-points.json)（[CSV](derived/benchmark-points.csv)）有 <!-- stat:refs_total -->1424<!-- /stat --> 条明确对应。不知道的 harness、effort 和区间一律留空，不猜。
+**全部评测配置**（不只每个模型的最高分）：[评测配置存档](derived/benchmark-configurations.json)（[CSV](derived/benchmark-configurations.csv)）完整保留 <!-- stat:configs_total -->226<!-- /stat --> 条记录，含原始标签、harness、effort、分数区间和任务成本。[套餐与配置的映射](derived/benchmark-points.json)（[CSV](derived/benchmark-points.csv)）有 <!-- stat:refs_total -->1424<!-- /stat --> 条明确对应。不知道的 harness、effort 和区间一律留空，不猜。
 
 ## 已知局限
 

@@ -1,7 +1,7 @@
 {
-  "collectedAt": "2026-12-19",
+  "collectedAt": "2026-12-20",
   "extraction": {
-    "allModels": 822,
+    "allModels": 779,
     "costSpeedReuse": {
       "note": "Cost per task and speed temporarily sourced from Artificial Analysis.",
       "reusedModels": 80,
@@ -37,11 +37,11 @@
       },
       "withExplicitEffort": 82
     },
-    "siOffset": 1.0429545,
+    "siOffset": 1.0155682,
     "siOffsetN": 176,
     "snapshotDate": "2026-12-18",
     "sourceUrl": "https://singularityindex.xyz/#models",
-    "totalObservations": 49895,
+    "totalObservations": 49921,
     "unmappedOfficialModels": 132
   },
   "boards": [
@@ -59,7 +59,7 @@
       "boardId": "singularity_index",
       "model": "claude-fable-5",
       "variantLabel": "Fable 5 (Max)",
-      "score": 162.29,
+      "score": 162.31,
       "secondary": {
         "availableReasoningEfforts": [
           "low",
@@ -80,7 +80,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Claude Fable 5 (with fallback)"
         },
-        "effortAeciEstimate": 166.46,
+        "effortAeciEstimate": 166.47,
         "effortEstimated": true,
         "effortObservedCount": 45,
         "effortValueCount": 53,
@@ -98,20 +98,20 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-06-09",
-        "reportedSI": 162.69,
+        "reportedSI": 162.71,
         "reportedSiHi": 163.5,
         "reportedSiLo": 161.75,
         "results": 53,
         "slug": "claude-fable-5"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "claude-fable-5.1",
       "variantLabel": "Fable 5.1 (Max)",
-      "score": 165.6,
+      "score": 165.61,
       "secondary": {
         "availableReasoningEfforts": [
           "low",
@@ -132,7 +132,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Claude Fable 5.1 (max)"
         },
-        "effortAeciEstimate": 169.83,
+        "effortAeciEstimate": 169.85,
         "effortEstimated": true,
         "effortObservedCount": 76,
         "effortValueCount": 99,
@@ -150,20 +150,20 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-09-01",
-        "reportedSI": 165.96,
-        "reportedSiHi": 166.55,
-        "reportedSiLo": 165.3,
+        "reportedSI": 165.97,
+        "reportedSiHi": 166.6,
+        "reportedSiLo": 165.35,
         "results": 99,
         "slug": "claude-fable-5-1"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "claude-fable-5.2",
       "variantLabel": "Fable 5.2 (Max)",
-      "score": 171.75,
+      "score": 171.73,
       "secondary": {
         "availableReasoningEfforts": [
           "low",
@@ -202,20 +202,20 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-11-09",
-        "reportedSI": 172.14,
+        "reportedSI": 172.13,
         "reportedSiHi": 172.8,
-        "reportedSiLo": 171.35,
+        "reportedSiLo": 171.3,
         "results": 119,
         "slug": "claude-fable-5-2"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "claude-haiku-5.5",
       "variantLabel": "Haiku 5.5 (Max)",
-      "score": 159.55,
+      "score": 159.58,
       "secondary": {
         "availableReasoningEfforts": [
           "none",
@@ -237,7 +237,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Claude Haiku 5.5 (max)"
         },
-        "effortAeciEstimate": 163.77,
+        "effortAeciEstimate": 163.79,
         "effortEstimated": true,
         "effortObservedCount": 81,
         "effortValueCount": 97,
@@ -247,7 +247,7 @@
         "officialName": "Haiku 5.5",
         "price1mInputTokens": 0.1,
         "price1mOutputTokens": 0.5,
-        "rank": 34,
+        "rank": 33,
         "ranked": true,
         "reasoningEffort": "max",
         "reasoningEffortBasis": "Measured",
@@ -255,20 +255,20 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-10-07",
-        "reportedSI": 159.78,
+        "reportedSI": 159.81,
         "reportedSiHi": 160.6,
         "reportedSiLo": 158.95,
         "results": 97,
         "slug": "claude-haiku-5-5"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "claude-opus-4.8",
       "variantLabel": "Opus 4.8 (Max)",
-      "score": 158.85,
+      "score": 158.87,
       "secondary": {
         "availableReasoningEfforts": [
           "none",
@@ -290,7 +290,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Claude Opus 4.8 (max)"
         },
-        "effortAeciEstimate": 163.06,
+        "effortAeciEstimate": 163.08,
         "effortEstimated": true,
         "effortObservedCount": 44,
         "effortValueCount": 73,
@@ -300,7 +300,7 @@
         "officialName": "Opus 4.8",
         "price1mInputTokens": 5,
         "price1mOutputTokens": 25,
-        "rank": 38,
+        "rank": 37,
         "ranked": true,
         "reasoningEffort": "max",
         "reasoningEffortBasis": "Estimate",
@@ -308,20 +308,20 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-05-28",
-        "reportedSI": 159.25,
+        "reportedSI": 159.27,
         "reportedSiHi": 160.15,
         "reportedSiLo": 158.2,
         "results": 73,
         "slug": "claude-opus-4-8"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "claude-opus-5",
       "variantLabel": "Opus 5 (Max)",
-      "score": 163,
+      "score": 163.02,
       "secondary": {
         "availableReasoningEfforts": [
           "low",
@@ -342,7 +342,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Claude Opus 5 (max)"
         },
-        "effortAeciEstimate": 167.2,
+        "effortAeciEstimate": 167.22,
         "effortEstimated": true,
         "effortObservedCount": 60,
         "effortValueCount": 97,
@@ -360,20 +360,20 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-07-24",
-        "reportedSI": 163.37,
+        "reportedSI": 163.38,
         "reportedSiHi": 164,
-        "reportedSiLo": 162.8,
+        "reportedSiLo": 162.85,
         "results": 97,
         "slug": "claude-opus-5"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "claude-opus-5.5",
       "variantLabel": "Opus 5.5 (Max)",
-      "score": 168.05,
+      "score": 168.03,
       "secondary": {
         "availableReasoningEfforts": [
           "low",
@@ -394,7 +394,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Claude Opus 5.5 (max)"
         },
-        "effortAeciEstimate": 172.33,
+        "effortAeciEstimate": 172.32,
         "effortEstimated": true,
         "effortObservedCount": 105,
         "effortValueCount": 156,
@@ -412,20 +412,20 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-09-22",
-        "reportedSI": 168.43,
+        "reportedSI": 168.42,
         "reportedSiHi": 169.05,
-        "reportedSiLo": 167.75,
+        "reportedSiLo": 167.7,
         "results": 156,
         "slug": "claude-opus-5-5"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "claude-sonnet-5",
       "variantLabel": "Sonnet 5 (Max)",
-      "score": 156.53,
+      "score": 156.55,
       "secondary": {
         "availableReasoningEfforts": [
           "none",
@@ -447,7 +447,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Claude Sonnet 5 (max)"
         },
-        "effortAeciEstimate": 160.73,
+        "effortAeciEstimate": 160.75,
         "effortEstimated": true,
         "effortObservedCount": 39,
         "effortValueCount": 70,
@@ -457,7 +457,7 @@
         "officialName": "Sonnet 5",
         "price1mInputTokens": 2,
         "price1mOutputTokens": 10,
-        "rank": 54,
+        "rank": 55,
         "ranked": true,
         "reasoningEffort": "max",
         "reasoningEffortBasis": "Estimate",
@@ -465,20 +465,20 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-06-30",
-        "reportedSI": 156.94,
-        "reportedSiHi": 158.15,
-        "reportedSiLo": 155.55,
+        "reportedSI": 156.97,
+        "reportedSiHi": 158.2,
+        "reportedSiLo": 155.6,
         "results": 70,
         "slug": "claude-sonnet-5"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "claude-sonnet-5.5",
       "variantLabel": "Sonnet 5.5 (Max)",
-      "score": 165.96,
+      "score": 165.93,
       "secondary": {
         "availableReasoningEfforts": [
           "low",
@@ -499,7 +499,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Claude Sonnet 5.5 (max)"
         },
-        "effortAeciEstimate": 170.22,
+        "effortAeciEstimate": 170.18,
         "effortEstimated": true,
         "effortObservedCount": 89,
         "effortValueCount": 130,
@@ -517,20 +517,20 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-09-28",
-        "reportedSI": 166.3,
-        "reportedSiHi": 166.95,
-        "reportedSiLo": 165.55,
+        "reportedSI": 166.27,
+        "reportedSiHi": 166.9,
+        "reportedSiLo": 165.5,
         "results": 130,
         "slug": "claude-sonnet-5-5"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "deepseek-v4-flash",
       "variantLabel": "DeepSeek V4 Flash (Max)",
-      "score": 151.29,
+      "score": 151.3,
       "secondary": {
         "availableReasoningEfforts": [
           "none",
@@ -550,7 +550,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "DeepSeek V4 Flash 0731 (max)"
         },
-        "effortAeciEstimate": 155.57,
+        "effortAeciEstimate": 155.58,
         "effortEstimated": true,
         "effortObservedCount": 7,
         "effortValueCount": 13,
@@ -560,7 +560,7 @@
         "officialName": "DeepSeek V4 Flash",
         "price1mInputTokens": 0.44,
         "price1mOutputTokens": 1.32,
-        "rank": 99,
+        "rank": 100,
         "ranked": true,
         "reasoningEffort": "max",
         "reasoningEffortBasis": "Estimate",
@@ -575,13 +575,13 @@
         "slug": "deepseek-v4-flash"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "deepseek-v4-flash-vision-exp",
       "variantLabel": "DeepSeek V4 Flash Vision (Max)",
-      "score": 154.13,
+      "score": 154.15,
       "secondary": {
         "availableReasoningEfforts": [
           "max"
@@ -598,7 +598,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "DeepSeek V4 Flash Vision (max)"
         },
-        "effortAeciEstimate": 158.34,
+        "effortAeciEstimate": 158.43,
         "effortEstimated": false,
         "effortObservedCount": 6,
         "effortValueCount": 6,
@@ -608,7 +608,7 @@
         "officialName": "DeepSeek V4 Flash Vision",
         "price1mInputTokens": 0.44,
         "price1mOutputTokens": 1.32,
-        "rank": 83,
+        "rank": 84,
         "ranked": true,
         "reasoningEffort": "max",
         "reasoningEffortBasis": "Estimate",
@@ -616,20 +616,20 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-08-21",
-        "reportedSI": 154.13,
-        "reportedSiHi": 155.7,
-        "reportedSiLo": 151.25,
+        "reportedSI": 154.15,
+        "reportedSiHi": 155.75,
+        "reportedSiLo": 151.3,
         "results": 6,
         "slug": "deepseek-v4-flash-vision"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "deepseek-v4-pro",
       "variantLabel": "DeepSeek V4 Pro (Max)",
-      "score": 149.69,
+      "score": 149.72,
       "secondary": {
         "availableReasoningEfforts": [
           "none",
@@ -649,7 +649,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "DeepSeek V4 Pro 0813 (max)"
         },
-        "effortAeciEstimate": 153.91,
+        "effortAeciEstimate": 153.92,
         "effortEstimated": true,
         "effortObservedCount": 14,
         "effortValueCount": 24,
@@ -659,7 +659,7 @@
         "officialName": "DeepSeek V4 Pro",
         "price1mInputTokens": 1.32,
         "price1mOutputTokens": 3.96,
-        "rank": 101,
+        "rank": 102,
         "ranked": true,
         "reasoningEffort": "max",
         "reasoningEffortBasis": "Estimate",
@@ -667,20 +667,20 @@
         "reasoningEffortDeltaVsBest": -0.04,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-04-24",
-        "reportedSI": 151.26,
-        "reportedSiHi": 153.25,
-        "reportedSiLo": 148.2,
+        "reportedSI": 151.3,
+        "reportedSiHi": 153.3,
+        "reportedSiLo": 148.25,
         "results": 24,
         "slug": "deepseek-v4-pro"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "deepseek-v4.1-flash-1017",
       "variantLabel": "DeepSeek V4.1 Flash 1017 (Max)",
-      "score": 159.41,
+      "score": 159.44,
       "secondary": {
         "availableReasoningEfforts": [
           "none",
@@ -700,10 +700,10 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "DeepSeek V4.1 Flash 1017 (max)"
         },
-        "effortAeciEstimate": 163.6,
+        "effortAeciEstimate": 163.63,
         "effortEstimated": true,
-        "effortObservedCount": 71,
-        "effortValueCount": 90,
+        "effortObservedCount": 72,
+        "effortValueCount": 91,
         "effortsSource": "https://singularityindex.xyz/data/efforts.json",
         "lab": "deepseek",
         "officialId": "deepseek-v4.1-flash-1017",
@@ -713,25 +713,25 @@
         "rank": 31,
         "ranked": true,
         "reasoningEffort": "max",
-        "reasoningEffortBasis": "Estimate",
+        "reasoningEffortBasis": "Measured",
         "reasoningEffortBest": true,
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-10-17",
-        "reportedSI": 159.93,
+        "reportedSI": 159.97,
         "reportedSiHi": 160.9,
-        "reportedSiLo": 159.15,
-        "results": 90,
+        "reportedSiLo": 159.2,
+        "results": 91,
         "slug": "deepseek-v4-1-flash-1017"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "deepseek-v4.1-flash-1214",
       "variantLabel": "DeepSeek V4.1 Flash 1214 (Max)",
-      "score": 163.52,
+      "score": 163.56,
       "secondary": {
         "availableReasoningEfforts": [
           "low",
@@ -750,10 +750,10 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "DeepSeek V4.1 Flash 1214 (max)"
         },
-        "effortAeciEstimate": 167.72,
+        "effortAeciEstimate": 167.77,
         "effortEstimated": true,
-        "effortObservedCount": 30,
-        "effortValueCount": 41,
+        "effortObservedCount": 42,
+        "effortValueCount": 53,
         "effortsSource": "https://singularityindex.xyz/data/efforts.json",
         "lab": "deepseek",
         "officialId": "deepseek-v4.1-flash-1214",
@@ -768,20 +768,20 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-12-14",
-        "reportedSI": 163.77,
+        "reportedSI": 163.79,
         "reportedSiHi": 164.95,
-        "reportedSiLo": 162.35,
-        "results": 41,
+        "reportedSiLo": 162.5,
+        "results": 53,
         "slug": "deepseek-v4-1-flash-max"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "gemini-3.1-pro",
       "variantLabel": "Gemini 3.1 Pro (High)",
-      "score": 154.74,
+      "score": 154.75,
       "secondary": {
         "availableReasoningEfforts": [
           "low",
@@ -800,7 +800,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Gemini 3.1 Pro Preview"
         },
-        "effortAeciEstimate": 158.97,
+        "effortAeciEstimate": 158.98,
         "effortEstimated": true,
         "effortObservedCount": 36,
         "effortValueCount": 50,
@@ -810,7 +810,7 @@
         "officialName": "Gemini 3.1 Pro",
         "price1mInputTokens": 2,
         "price1mOutputTokens": 12,
-        "rank": 69,
+        "rank": 70,
         "ranked": true,
         "reasoningEffort": "high",
         "reasoningEffortBasis": "Estimate",
@@ -818,20 +818,20 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "High",
         "releaseDate": "2026-02-19",
-        "reportedSI": 155.29,
+        "reportedSI": 155.3,
         "reportedSiHi": 156.4,
-        "reportedSiLo": 153.85,
+        "reportedSiLo": 153.9,
         "results": 50,
         "slug": "gemini-3-1-pro-preview"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "gemini-3.6-flash",
       "variantLabel": "Gemini 3.6 Flash (Extra high)",
-      "score": 153.3,
+      "score": 153.32,
       "secondary": {
         "availableReasoningEfforts": [
           "minimal",
@@ -852,7 +852,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Gemini 3.6 Flash (high)"
         },
-        "effortAeciEstimate": 157.5,
+        "effortAeciEstimate": 157.51,
         "effortEstimated": true,
         "effortObservedCount": 3,
         "effortValueCount": 30,
@@ -862,27 +862,27 @@
         "officialName": "Gemini 3.6 Flash",
         "price1mInputTokens": 0.75,
         "price1mOutputTokens": 3.75,
-        "rank": 81,
+        "rank": 82,
         "ranked": true,
         "reasoningEffort": "xhigh",
         "reasoningEffortBest": false,
         "reasoningEffortDeltaVsBest": -0.52,
         "reasoningEffortLabel": "Extra high",
         "releaseDate": "2026-07-21",
-        "reportedSI": 154.48,
+        "reportedSI": 154.5,
         "reportedSiHi": 155.5,
         "reportedSiLo": 153.8,
         "results": 30,
         "slug": "gemini-3-6-flash"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "gemini-3.7-flash",
       "variantLabel": "Gemini 3.7 Flash (Max)",
-      "score": 156.88,
+      "score": 156.91,
       "secondary": {
         "availableReasoningEfforts": [
           "minimal",
@@ -902,7 +902,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Gemini 3.7 Flash (medium)"
         },
-        "effortAeciEstimate": 161.06,
+        "effortAeciEstimate": 161.08,
         "effortEstimated": true,
         "effortObservedCount": 5,
         "effortValueCount": 65,
@@ -912,28 +912,28 @@
         "officialName": "Gemini 3.7 Flash",
         "price1mInputTokens": 0.75,
         "price1mOutputTokens": 3.75,
-        "rank": 45,
+        "rank": 46,
         "ranked": true,
         "reasoningEffort": "max",
         "reasoningEffortBasis": "Estimate",
         "reasoningEffortBest": false,
-        "reasoningEffortDeltaVsBest": -0.53,
+        "reasoningEffortDeltaVsBest": -0.52,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-08-13",
-        "reportedSI": 158,
+        "reportedSI": 158.03,
         "reportedSiHi": 159.15,
-        "reportedSiLo": 156.9,
+        "reportedSiLo": 156.95,
         "results": 65,
         "slug": "gemini-3-7-flash-medium"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "gemini-3.8-flash",
       "variantLabel": "Gemini 3.8 Flash (Max)",
-      "score": 157.68,
+      "score": 157.72,
       "secondary": {
         "availableReasoningEfforts": [
           "low",
@@ -953,7 +953,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Gemini 3.8 Flash (high)"
         },
-        "effortAeciEstimate": 161.88,
+        "effortAeciEstimate": 161.91,
         "effortEstimated": true,
         "effortObservedCount": 18,
         "effortValueCount": 111,
@@ -963,28 +963,28 @@
         "officialName": "Gemini 3.8 Flash",
         "price1mInputTokens": 0.75,
         "price1mOutputTokens": 3.75,
-        "rank": 41,
+        "rank": 42,
         "ranked": true,
         "reasoningEffort": "max",
         "reasoningEffortBasis": "Estimate",
         "reasoningEffortBest": false,
-        "reasoningEffortDeltaVsBest": -0.31,
+        "reasoningEffortDeltaVsBest": -0.3,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-09-02",
-        "reportedSI": 158.68,
+        "reportedSI": 158.71,
         "reportedSiHi": 160,
-        "reportedSiLo": 157.45,
+        "reportedSiLo": 157.5,
         "results": 111,
         "slug": "gemini-3-8-flash"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "gemini-4-argon",
       "variantLabel": "Gemini 4 Argon (Max)",
-      "score": 165.96,
+      "score": 165.98,
       "secondary": {
         "availableReasoningEfforts": [
           "low",
@@ -1004,7 +1004,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Gemini 4 Argon (high)"
         },
-        "effortAeciEstimate": 170.24,
+        "effortAeciEstimate": 170.27,
         "effortEstimated": true,
         "effortObservedCount": 6,
         "effortValueCount": 144,
@@ -1022,20 +1022,20 @@
         "reasoningEffortDeltaVsBest": -0.57,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-09-30",
-        "reportedSI": 167.16,
-        "reportedSiHi": 167.9,
+        "reportedSI": 167.18,
+        "reportedSiHi": 167.95,
         "reportedSiLo": 166.4,
         "results": 144,
         "slug": "gemini-4-argon"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "gemini-4-carbon",
       "variantLabel": "Gemini 4 Carbon (Max)",
-      "score": 168.77,
+      "score": 168.79,
       "secondary": {
         "availableReasoningEfforts": [
           "low",
@@ -1055,7 +1055,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Gemini 4 Carbon (high)"
         },
-        "effortAeciEstimate": 173.09,
+        "effortAeciEstimate": 173.12,
         "effortEstimated": true,
         "effortObservedCount": 12,
         "effortValueCount": 124,
@@ -1073,20 +1073,20 @@
         "reasoningEffortDeltaVsBest": -0.3,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-10-28",
-        "reportedSI": 169.69,
-        "reportedSiHi": 170.2,
-        "reportedSiLo": 169.15,
+        "reportedSI": 169.72,
+        "reportedSiHi": 170.25,
+        "reportedSiLo": 169.2,
         "results": 124,
         "slug": "gemini-4-carbon"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "gemini-4-hydrogen",
       "variantLabel": "Gemini 4 Hydrogen (Max)",
-      "score": 166.71,
+      "score": 166.72,
       "secondary": {
         "availableReasoningEfforts": [
           "low",
@@ -1107,7 +1107,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Gemini 4 Hydrogen (xhigh)"
         },
-        "effortAeciEstimate": 170.96,
+        "effortAeciEstimate": 170.97,
         "effortEstimated": true,
         "effortObservedCount": 7,
         "effortValueCount": 84,
@@ -1122,23 +1122,23 @@
         "reasoningEffort": "max",
         "reasoningEffortBasis": "Estimate",
         "reasoningEffortBest": false,
-        "reasoningEffortDeltaVsBest": -0.03,
+        "reasoningEffortDeltaVsBest": -0.02,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-11-12",
-        "reportedSI": 167.62,
+        "reportedSI": 167.63,
         "reportedSiHi": 168.7,
         "reportedSiLo": 166.7,
         "results": 84,
         "slug": "gemini-4-hydrogen"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "gemini-4-neon",
       "variantLabel": "Gemini 4 Neon (Max)",
-      "score": 170.43,
+      "score": 170.44,
       "secondary": {
         "availableReasoningEfforts": [
           "low",
@@ -1159,7 +1159,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Gemini 4 Neon (xhigh)"
         },
-        "effortAeciEstimate": 174.76,
+        "effortAeciEstimate": 174.78,
         "effortEstimated": true,
         "effortObservedCount": 7,
         "effortValueCount": 108,
@@ -1174,23 +1174,23 @@
         "reasoningEffort": "max",
         "reasoningEffortBasis": "Estimate",
         "reasoningEffortBest": false,
-        "reasoningEffortDeltaVsBest": -0.1,
+        "reasoningEffortDeltaVsBest": -0.12,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-11-18",
-        "reportedSI": 171.44,
-        "reportedSiHi": 172.45,
+        "reportedSI": 171.46,
+        "reportedSiHi": 172.5,
         "reportedSiLo": 170.6,
         "results": 108,
         "slug": "gemini-4-neon-xhigh"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "gemini-helium",
       "variantLabel": "Gemini 4 Helium (Extra high)",
-      "score": 171.1,
+      "score": 171.09,
       "secondary": {
         "availableReasoningEfforts": [
           "low",
@@ -1210,7 +1210,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Gemini Helium (xhigh)"
         },
-        "effortAeciEstimate": 175.51,
+        "effortAeciEstimate": 175.54,
         "effortEstimated": false,
         "effortObservedCount": 10,
         "effortValueCount": 10,
@@ -1227,15 +1227,15 @@
         "reasoningEffortBest": true,
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Extra high",
-        "releaseDate": "",
-        "reportedSI": 171.1,
+        "releaseDate": "2026-12-18",
+        "reportedSI": 171.09,
         "reportedSiHi": 172.75,
         "reportedSiLo": 168.65,
         "results": 10,
         "slug": "gemini-helium-xhigh"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
@@ -1268,7 +1268,7 @@
         "officialName": "GLM 5",
         "price1mInputTokens": 1,
         "price1mOutputTokens": 3.2,
-        "rank": 142,
+        "rank": 143,
         "ranked": true,
         "reasoningEffort": "high",
         "reasoningEffortBasis": "Estimate",
@@ -1283,7 +1283,7 @@
         "slug": "glm-5"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
@@ -1308,7 +1308,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "GLM-5.1"
         },
-        "effortAeciEstimate": 152.22,
+        "effortAeciEstimate": 152.21,
         "effortEstimated": true,
         "effortObservedCount": 14,
         "effortValueCount": 19,
@@ -1318,7 +1318,7 @@
         "officialName": "GLM 5.1",
         "price1mInputTokens": 1.285,
         "price1mOutputTokens": 4.07,
-        "rank": 126,
+        "rank": 127,
         "ranked": true,
         "reasoningEffort": "max",
         "reasoningEffortBasis": "Estimate",
@@ -1333,13 +1333,13 @@
         "slug": "glm-5-1"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "glm-5.2",
       "variantLabel": "GLM 5.2 (Max)",
-      "score": 152.95,
+      "score": 152.96,
       "secondary": {
         "availableReasoningEfforts": [
           "none",
@@ -1362,7 +1362,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "GLM-5.2 (max)"
         },
-        "effortAeciEstimate": 157.18,
+        "effortAeciEstimate": 157.19,
         "effortEstimated": true,
         "effortObservedCount": 30,
         "effortValueCount": 36,
@@ -1372,7 +1372,7 @@
         "officialName": "GLM 5.2",
         "price1mInputTokens": 1.4,
         "price1mOutputTokens": 4.4,
-        "rank": 88,
+        "rank": 89,
         "ranked": true,
         "reasoningEffort": "max",
         "reasoningEffortBasis": "Estimate",
@@ -1380,20 +1380,20 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-06-16",
-        "reportedSI": 153.55,
-        "reportedSiHi": 154.35,
+        "reportedSI": 153.56,
+        "reportedSiHi": 154.4,
         "reportedSiLo": 152.55,
         "results": 36,
         "slug": "glm-5-2"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "glm-5.3",
       "variantLabel": "GLM 5.3 (Max)",
-      "score": 157.17,
+      "score": 157.2,
       "secondary": {
         "availableReasoningEfforts": [
           "minimal",
@@ -1413,7 +1413,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "GLM-5.3 (max)"
         },
-        "effortAeciEstimate": 161.4,
+        "effortAeciEstimate": 161.42,
         "effortEstimated": true,
         "effortObservedCount": 77,
         "effortValueCount": 126,
@@ -1423,7 +1423,7 @@
         "officialName": "GLM 5.3",
         "price1mInputTokens": 1.4,
         "price1mOutputTokens": 4.4,
-        "rank": 52,
+        "rank": 53,
         "ranked": true,
         "reasoningEffort": "max",
         "reasoningEffortBasis": "Estimate",
@@ -1431,20 +1431,20 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-08-18",
-        "reportedSI": 157.58,
+        "reportedSI": 157.61,
         "reportedSiHi": 158.55,
-        "reportedSiLo": 156.8,
+        "reportedSiLo": 156.85,
         "results": 126,
         "slug": "glm-5-3"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "glm-5.3-flash",
       "variantLabel": "GLM 5.3 Flash (Max)",
-      "score": 153.77,
+      "score": 153.8,
       "secondary": {
         "availableReasoningEfforts": [
           "none",
@@ -1464,7 +1464,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "GLM-5.3-Flash (max)"
         },
-        "effortAeciEstimate": 157.99,
+        "effortAeciEstimate": 158.01,
         "effortEstimated": true,
         "effortObservedCount": 68,
         "effortValueCount": 77,
@@ -1474,7 +1474,7 @@
         "officialName": "GLM 5.3 Flash",
         "price1mInputTokens": 0.15,
         "price1mOutputTokens": 0.5,
-        "rank": 84,
+        "rank": 85,
         "ranked": true,
         "reasoningEffort": "max",
         "reasoningEffortBasis": "Measured",
@@ -1482,20 +1482,20 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-08-26",
-        "reportedSI": 154.05,
+        "reportedSI": 154.09,
         "reportedSiHi": 154.95,
-        "reportedSiLo": 153.2,
+        "reportedSiLo": 153.25,
         "results": 77,
         "slug": "glm-5-3-flash-max"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "glm-5.4",
       "variantLabel": "GLM 5.4 (Max)",
-      "score": 159.56,
+      "score": 159.61,
       "secondary": {
         "availableReasoningEfforts": [
           "low",
@@ -1514,7 +1514,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "GLM-5.4 (max)"
         },
-        "effortAeciEstimate": 163.75,
+        "effortAeciEstimate": 163.79,
         "effortEstimated": true,
         "effortObservedCount": 35,
         "effortValueCount": 49,
@@ -1532,20 +1532,20 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-12-02",
-        "reportedSI": 159.84,
-        "reportedSiHi": 161.1,
-        "reportedSiLo": 158.8,
+        "reportedSI": 159.88,
+        "reportedSiHi": 161.15,
+        "reportedSiLo": 158.85,
         "results": 49,
         "slug": "glm-5-4-max"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "gpt-5.5",
       "variantLabel": "GPT-5.5 (Extra high)",
-      "score": 159.56,
+      "score": 159.57,
       "secondary": {
         "availableReasoningEfforts": [
           "none",
@@ -1566,7 +1566,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "GPT-5.5 (xhigh)"
         },
-        "effortAeciEstimate": 163.77,
+        "effortAeciEstimate": 163.78,
         "effortEstimated": true,
         "effortObservedCount": 42,
         "effortValueCount": 70,
@@ -1584,20 +1584,20 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Extra high",
         "releaseDate": "2026-04-23",
-        "reportedSI": 160.1,
-        "reportedSiHi": 160.8,
+        "reportedSI": 160.12,
+        "reportedSiHi": 160.85,
         "reportedSiLo": 159.15,
         "results": 70,
         "slug": "gpt-5-5"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "gpt-5.6-luna",
       "variantLabel": "GPT-5.6 Luna (Max)",
-      "score": 155.6,
+      "score": 155.63,
       "secondary": {
         "availableReasoningEfforts": [
           "none",
@@ -1619,7 +1619,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "GPT-5.6 Luna (max)"
         },
-        "effortAeciEstimate": 159.82,
+        "effortAeciEstimate": 159.85,
         "effortEstimated": true,
         "effortObservedCount": 43,
         "effortValueCount": 82,
@@ -1629,7 +1629,7 @@
         "officialName": "GPT-5.6 Luna",
         "price1mInputTokens": 0.2,
         "price1mOutputTokens": 1.2,
-        "rank": 62,
+        "rank": 63,
         "ranked": true,
         "reasoningEffort": "max",
         "reasoningEffortBasis": "Estimate",
@@ -1637,20 +1637,20 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-07-09",
-        "reportedSI": 155.95,
+        "reportedSI": 155.97,
         "reportedSiHi": 157.35,
         "reportedSiLo": 154,
         "results": 82,
         "slug": "gpt-5-6-luna"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "gpt-5.6-sol",
       "variantLabel": "GPT-5.6 Sol (Max)",
-      "score": 162.01,
+      "score": 162.04,
       "secondary": {
         "availableReasoningEfforts": [
           "none",
@@ -1672,7 +1672,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "GPT-5.6 Sol (max)"
         },
-        "effortAeciEstimate": 166.23,
+        "effortAeciEstimate": 166.25,
         "effortEstimated": true,
         "effortObservedCount": 51,
         "effortValueCount": 93,
@@ -1690,20 +1690,20 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-07-09",
-        "reportedSI": 162.35,
-        "reportedSiHi": 163,
-        "reportedSiLo": 161.5,
+        "reportedSI": 162.37,
+        "reportedSiHi": 163.05,
+        "reportedSiLo": 161.55,
         "results": 93,
         "slug": "gpt-5-6-sol"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "gpt-5.6-terra",
       "variantLabel": "GPT-5.6 Terra (Max)",
-      "score": 158.78,
+      "score": 158.83,
       "secondary": {
         "availableReasoningEfforts": [
           "none",
@@ -1725,7 +1725,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "GPT-5.6 Terra (max)"
         },
-        "effortAeciEstimate": 162.98,
+        "effortAeciEstimate": 163.03,
         "effortEstimated": true,
         "effortObservedCount": 41,
         "effortValueCount": 59,
@@ -1735,7 +1735,7 @@
         "officialName": "GPT-5.6 Terra",
         "price1mInputTokens": 2,
         "price1mOutputTokens": 12,
-        "rank": 39,
+        "rank": 38,
         "ranked": true,
         "reasoningEffort": "max",
         "reasoningEffortBasis": "Estimate",
@@ -1743,14 +1743,14 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-07-09",
-        "reportedSI": 158.96,
-        "reportedSiHi": 160.05,
-        "reportedSiLo": 157.3,
+        "reportedSI": 159,
+        "reportedSiHi": 160.1,
+        "reportedSiLo": 157.35,
         "results": 59,
         "slug": "gpt-5-6-terra"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
@@ -1803,13 +1803,13 @@
         "slug": "gpt-6-astra"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "gpt-6-luna",
       "variantLabel": "GPT-6 Luna (Max)",
-      "score": 156.45,
+      "score": 156.49,
       "secondary": {
         "availableReasoningEfforts": [
           "none",
@@ -1831,7 +1831,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "GPT-6 Luna (max)"
         },
-        "effortAeciEstimate": 160.68,
+        "effortAeciEstimate": 160.71,
         "effortEstimated": true,
         "effortObservedCount": 74,
         "effortValueCount": 125,
@@ -1849,20 +1849,20 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-09-22",
-        "reportedSI": 156.75,
-        "reportedSiHi": 157.65,
+        "reportedSI": 156.79,
+        "reportedSiHi": 157.7,
         "reportedSiLo": 155.65,
         "results": 125,
         "slug": "gpt-6-luna"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "gpt-6-sol",
       "variantLabel": "GPT-6 Sol (Max)",
-      "score": 163.2,
+      "score": 163.22,
       "secondary": {
         "availableReasoningEfforts": [
           "none",
@@ -1884,7 +1884,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "GPT-6 Sol (max)"
         },
-        "effortAeciEstimate": 167.42,
+        "effortAeciEstimate": 167.44,
         "effortEstimated": true,
         "effortObservedCount": 53,
         "effortValueCount": 81,
@@ -1902,20 +1902,20 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-09-22",
-        "reportedSI": 163.52,
+        "reportedSI": 163.54,
         "reportedSiHi": 164.25,
-        "reportedSiLo": 162.6,
+        "reportedSiLo": 162.65,
         "results": 81,
         "slug": "gpt-6-sol"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "gpt-6.1-sol",
       "variantLabel": "GPT-6.1 Sol (Max)",
-      "score": 166.11,
+      "score": 166.12,
       "secondary": {
         "availableReasoningEfforts": [
           "low",
@@ -1961,13 +1961,13 @@
         "slug": "gpt-6-1-sol"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "gpt-6.1-terra",
       "variantLabel": "GPT-6.1 Terra (Max)",
-      "score": 164.62,
+      "score": 164.63,
       "secondary": {
         "availableReasoningEfforts": [
           "none",
@@ -2007,20 +2007,20 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-10-26",
-        "reportedSI": 165.07,
+        "reportedSI": 165.08,
         "reportedSiHi": 165.95,
         "reportedSiLo": 164.1,
         "results": 110,
         "slug": "gpt-6-1-terra"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "gpt-6.2-astra",
       "variantLabel": "GPT-6.2 Astra (Max)",
-      "score": 171.04,
+      "score": 171.05,
       "secondary": {
         "availableReasoningEfforts": [
           "low",
@@ -2041,7 +2041,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "GPT-6.2 Astra (xhigh)"
         },
-        "effortAeciEstimate": 175.41,
+        "effortAeciEstimate": 175.42,
         "effortEstimated": true,
         "effortObservedCount": 83,
         "effortValueCount": 118,
@@ -2059,20 +2059,20 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-11-17",
-        "reportedSI": 171.35,
+        "reportedSI": 171.36,
         "reportedSiHi": 172.1,
         "reportedSiLo": 170.6,
         "results": 118,
         "slug": "gpt-6-2-astra-xhigh"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "gpt-6.2-sol",
       "variantLabel": "GPT-6.2 Sol (Max)",
-      "score": 167.59,
+      "score": 167.57,
       "secondary": {
         "availableReasoningEfforts": [
           "low",
@@ -2093,7 +2093,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "GPT-6.2 Sol (max)"
         },
-        "effortAeciEstimate": 171.86,
+        "effortAeciEstimate": 171.85,
         "effortEstimated": true,
         "effortObservedCount": 73,
         "effortValueCount": 110,
@@ -2111,20 +2111,20 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-11-17",
-        "reportedSI": 167.96,
+        "reportedSI": 167.94,
         "reportedSiHi": 168.85,
         "reportedSiLo": 166.8,
         "results": 110,
         "slug": "gpt-6-2-sol-max"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "gpt-6.3-astra",
       "variantLabel": "GPT-6.3 Astra (Persistent)",
-      "score": 175.34,
+      "score": 175.35,
       "secondary": {
         "availableReasoningEfforts": [
           "low",
@@ -2146,7 +2146,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "GPT-6.3 Astra (max)"
         },
-        "effortAeciEstimate": 179.85,
+        "effortAeciEstimate": 179.92,
         "effortEstimated": false,
         "effortObservedCount": 19,
         "effortValueCount": 19,
@@ -2171,13 +2171,13 @@
         "slug": "gpt-6-3-astra-max"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "grok-4.5",
       "variantLabel": "Grok 4.5 (Max)",
-      "score": 153.87,
+      "score": 153.89,
       "secondary": {
         "availableReasoningEfforts": [
           "low",
@@ -2197,7 +2197,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Grok 4.5 (high)"
         },
-        "effortAeciEstimate": 158.07,
+        "effortAeciEstimate": 158.09,
         "effortEstimated": true,
         "effortObservedCount": 5,
         "effortValueCount": 44,
@@ -2207,27 +2207,27 @@
         "officialName": "Grok 4.5",
         "price1mInputTokens": 2,
         "price1mOutputTokens": 6,
-        "rank": 73,
+        "rank": 74,
         "ranked": true,
         "reasoningEffort": "max",
         "reasoningEffortBest": false,
-        "reasoningEffortDeltaVsBest": -0.83,
+        "reasoningEffortDeltaVsBest": -0.84,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-07-08",
-        "reportedSI": 155.08,
-        "reportedSiHi": 155.8,
+        "reportedSI": 155.11,
+        "reportedSiHi": 155.85,
         "reportedSiLo": 154.55,
         "results": 44,
         "slug": "grok-4-5"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "grok-4.6",
       "variantLabel": "Grok 4.6 (Max)",
-      "score": 157.59,
+      "score": 157.62,
       "secondary": {
         "availableReasoningEfforts": [
           "minimal",
@@ -2249,7 +2249,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Grok 4.6 (high)"
         },
-        "effortAeciEstimate": 161.78,
+        "effortAeciEstimate": 161.8,
         "effortEstimated": true,
         "effortObservedCount": 11,
         "effortValueCount": 92,
@@ -2259,7 +2259,7 @@
         "officialName": "Grok 4.6",
         "price1mInputTokens": 2,
         "price1mOutputTokens": 6,
-        "rank": 42,
+        "rank": 43,
         "ranked": true,
         "reasoningEffort": "max",
         "reasoningEffortBasis": "Estimate",
@@ -2267,20 +2267,20 @@
         "reasoningEffortDeltaVsBest": -0.09,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-08-12",
-        "reportedSI": 158.66,
+        "reportedSI": 158.68,
         "reportedSiHi": 159.75,
-        "reportedSiLo": 157.85,
+        "reportedSiLo": 157.9,
         "results": 92,
         "slug": "grok-4-6"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "grok-4.7",
       "variantLabel": "Grok 4.7 (Max)",
-      "score": 158.45,
+      "score": 158.47,
       "secondary": {
         "availableReasoningEfforts": [
           "low",
@@ -2301,7 +2301,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Grok 4.7 (xhigh)"
         },
-        "effortAeciEstimate": 162.66,
+        "effortAeciEstimate": 162.68,
         "effortEstimated": true,
         "effortObservedCount": 8,
         "effortValueCount": 127,
@@ -2311,7 +2311,7 @@
         "officialName": "Grok 4.7",
         "price1mInputTokens": 2,
         "price1mOutputTokens": 6,
-        "rank": 36,
+        "rank": 35,
         "ranked": true,
         "reasoningEffort": "max",
         "reasoningEffortBasis": "Estimate",
@@ -2319,14 +2319,14 @@
         "reasoningEffortDeltaVsBest": -0.15,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-09-21",
-        "reportedSI": 159.55,
+        "reportedSI": 159.57,
         "reportedSiHi": 161.15,
         "reportedSiLo": 158.1,
         "results": 127,
         "slug": "grok-4-7"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
@@ -2352,7 +2352,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Hy3"
         },
-        "effortAeciEstimate": 143.89,
+        "effortAeciEstimate": 143.87,
         "effortEstimated": true,
         "effortObservedCount": 1,
         "effortValueCount": 7,
@@ -2362,7 +2362,7 @@
         "officialName": "Hy3",
         "price1mInputTokens": 0.136,
         "price1mOutputTokens": 0.5549999999999999,
-        "rank": 171,
+        "rank": 170,
         "ranked": true,
         "reasoningEffort": "xhigh",
         "reasoningEffortBest": false,
@@ -2370,19 +2370,19 @@
         "reasoningEffortLabel": "Extra high",
         "releaseDate": "2026-07-06",
         "reportedSI": 142.97,
-        "reportedSiHi": 149.45,
+        "reportedSiHi": 149.5,
         "reportedSiLo": 131.3,
         "results": 7,
         "slug": "hy3"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "hy4",
       "variantLabel": "Hy4 (Max)",
-      "score": 159.66,
+      "score": 159.7,
       "secondary": {
         "availableReasoningEfforts": [
           "none",
@@ -2402,7 +2402,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Tencent Hy4"
         },
-        "effortAeciEstimate": 163.83,
+        "effortAeciEstimate": 163.86,
         "effortEstimated": true,
         "effortObservedCount": 12,
         "effortValueCount": 44,
@@ -2420,20 +2420,20 @@
         "reasoningEffortDeltaVsBest": -0.09,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-11-03",
-        "reportedSI": 160.74,
-        "reportedSiHi": 161.7,
-        "reportedSiLo": 159.75,
+        "reportedSI": 160.78,
+        "reportedSiHi": 161.75,
+        "reportedSiLo": 159.8,
         "results": 44,
         "slug": "d274918e-ea82-4951-8b37-8ed9ab898dbc"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "hy4-flash",
       "variantLabel": "Hy4 Flash (High)",
-      "score": 154.6,
+      "score": 154.65,
       "secondary": {
         "availableReasoningEfforts": [
           "none",
@@ -2451,7 +2451,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Tencent Hy4 Flash"
         },
-        "effortAeciEstimate": 158.84,
+        "effortAeciEstimate": 158.88,
         "effortEstimated": true,
         "effortObservedCount": 18,
         "effortValueCount": 24,
@@ -2461,7 +2461,7 @@
         "officialName": "Hy4 Flash",
         "price1mInputTokens": 0.07,
         "price1mOutputTokens": 0.281,
-        "rank": 72,
+        "rank": 73,
         "ranked": true,
         "reasoningEffort": "high",
         "reasoningEffortBasis": "Estimate",
@@ -2469,20 +2469,20 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "High",
         "releaseDate": "2026-11-16",
-        "reportedSI": 155.09,
-        "reportedSiHi": 156.75,
-        "reportedSiLo": 153,
+        "reportedSI": 155.13,
+        "reportedSiHi": 156.8,
+        "reportedSiLo": 153.05,
         "results": 24,
         "slug": "tencent-hy4-flash"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "hy4-preview",
       "variantLabel": "Hy4 preview (Max)",
-      "score": 157.19,
+      "score": 157.21,
       "secondary": {
         "availableReasoningEfforts": [
           "none",
@@ -2492,7 +2492,7 @@
         ],
         "bestReasoningEffort": "max",
         "ciBasis": "not published for the highest-effort profile; reportedSiLo/reportedSiHi describe the standard (Reported SI) row only",
-        "effortAeciEstimate": 161.48,
+        "effortAeciEstimate": 161.5,
         "effortEstimated": true,
         "effortObservedCount": 16,
         "effortValueCount": 28,
@@ -2500,7 +2500,7 @@
         "lab": "tencent",
         "officialId": "hy-4-preview",
         "officialName": "Hy4 preview",
-        "rank": 51,
+        "rank": 52,
         "ranked": true,
         "reasoningEffort": "max",
         "reasoningEffortBasis": "Estimate",
@@ -2508,19 +2508,19 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-08-28",
-        "reportedSI": 157.61,
-        "reportedSiHi": 158.75,
+        "reportedSI": 157.63,
+        "reportedSiHi": 158.8,
         "reportedSiLo": 155.8,
         "results": 28
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "inkling",
       "variantLabel": "Inkling (Max)",
-      "score": 146.74,
+      "score": 146.76,
       "secondary": {
         "availableReasoningEfforts": [
           "none",
@@ -2541,7 +2541,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Inkling (xhigh)"
         },
-        "effortAeciEstimate": 150.96,
+        "effortAeciEstimate": 150.98,
         "effortEstimated": true,
         "effortObservedCount": 38,
         "effortValueCount": 62,
@@ -2551,7 +2551,7 @@
         "officialName": "Inkling",
         "price1mInputTokens": 1,
         "price1mOutputTokens": 4.05,
-        "rank": 140,
+        "rank": 141,
         "ranked": true,
         "reasoningEffort": "max",
         "reasoningEffortBasis": "Estimate",
@@ -2559,20 +2559,20 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-07-15",
-        "reportedSI": 147.12,
+        "reportedSI": 147.14,
         "reportedSiHi": 148.35,
-        "reportedSiLo": 145.8,
+        "reportedSiLo": 145.85,
         "results": 62,
         "slug": "inkling"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "inkling-small",
       "variantLabel": "Inkling Small (Max)",
-      "score": 147.21,
+      "score": 147.24,
       "secondary": {
         "availableReasoningEfforts": [
           "none",
@@ -2593,7 +2593,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Inkling Small"
         },
-        "effortAeciEstimate": 151.47,
+        "effortAeciEstimate": 151.49,
         "effortEstimated": true,
         "effortObservedCount": 23,
         "effortValueCount": 41,
@@ -2603,7 +2603,7 @@
         "officialName": "Inkling Small",
         "price1mInputTokens": 0.3,
         "price1mOutputTokens": 1.2,
-        "rank": 136,
+        "rank": 137,
         "ranked": true,
         "reasoningEffort": "max",
         "reasoningEffortBasis": "Estimate",
@@ -2611,14 +2611,14 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-07-30",
-        "reportedSI": 147.65,
+        "reportedSI": 147.67,
         "reportedSiHi": 149.2,
-        "reportedSiLo": 145.8,
+        "reportedSiLo": 145.85,
         "results": 41,
         "slug": "inkling-small"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
@@ -2652,7 +2652,7 @@
         "officialName": "Kimi K2.5",
         "price1mInputTokens": 0.6,
         "price1mOutputTokens": 2.75,
-        "rank": 124,
+        "rank": 125,
         "ranked": true,
         "reasoningEffort": "max",
         "reasoningEffortBasis": "Estimate",
@@ -2667,13 +2667,13 @@
         "slug": "kimi-k2-5"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "kimi-k2.6",
       "variantLabel": "Kimi K2.6 (Max)",
-      "score": 151.83,
+      "score": 151.84,
       "secondary": {
         "availableReasoningEfforts": [
           "none",
@@ -2693,7 +2693,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Kimi K2.6"
         },
-        "effortAeciEstimate": 156.04,
+        "effortAeciEstimate": 156.05,
         "effortEstimated": true,
         "effortObservedCount": 23,
         "effortValueCount": 31,
@@ -2703,7 +2703,7 @@
         "officialName": "Kimi K2.6",
         "price1mInputTokens": 0.95,
         "price1mOutputTokens": 4,
-        "rank": 93,
+        "rank": 94,
         "ranked": true,
         "reasoningEffort": "max",
         "reasoningEffortBasis": "Estimate",
@@ -2711,20 +2711,20 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-04-20",
-        "reportedSI": 152.57,
-        "reportedSiHi": 153.35,
+        "reportedSI": 152.58,
+        "reportedSiHi": 153.4,
         "reportedSiLo": 151.05,
         "results": 31,
         "slug": "kimi-k2-6"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "kimi-k2.7-code",
       "variantLabel": "Kimi K2.7 Code (Max)",
-      "score": 150.32,
+      "score": 150.34,
       "secondary": {
         "availableReasoningEfforts": [
           "max"
@@ -2741,7 +2741,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Kimi K2.7 Code"
         },
-        "effortAeciEstimate": 154.52,
+        "effortAeciEstimate": 154.54,
         "effortEstimated": true,
         "effortObservedCount": 12,
         "effortValueCount": 22,
@@ -2751,7 +2751,7 @@
         "officialName": "Kimi K2.7 Code",
         "price1mInputTokens": 0.95,
         "price1mOutputTokens": 4,
-        "rank": 107,
+        "rank": 108,
         "ranked": true,
         "reasoningEffort": "max",
         "reasoningEffortBasis": "Estimate",
@@ -2759,20 +2759,20 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-06-12",
-        "reportedSI": 150.9,
+        "reportedSI": 150.92,
         "reportedSiHi": 151.9,
         "reportedSiLo": 149.3,
         "results": 22,
         "slug": "kimi-k2-7-code"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "kimi-k3",
       "variantLabel": "Kimi K3 (Max)",
-      "score": 157.53,
+      "score": 157.56,
       "secondary": {
         "availableReasoningEfforts": [
           "minimal",
@@ -2791,7 +2791,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Kimi K3 (max)"
         },
-        "effortAeciEstimate": 161.76,
+        "effortAeciEstimate": 161.79,
         "effortEstimated": true,
         "effortObservedCount": 73,
         "effortValueCount": 126,
@@ -2799,7 +2799,7 @@
         "lab": "moonshot",
         "officialId": "kimi-k3",
         "officialName": "Kimi K3",
-        "rank": 49,
+        "rank": 50,
         "ranked": true,
         "reasoningEffort": "max",
         "reasoningEffortBasis": "Estimate",
@@ -2807,20 +2807,20 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-07-16",
-        "reportedSI": 157.83,
-        "reportedSiHi": 158.4,
+        "reportedSI": 157.86,
+        "reportedSiHi": 158.45,
         "reportedSiLo": 157.15,
         "results": 126,
         "slug": "kimi-k3"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "kimi-k3.1-pro",
       "variantLabel": "Kimi K3.1-Pro (Max)",
-      "score": 161.43,
+      "score": 161.46,
       "secondary": {
         "availableReasoningEfforts": [
           "none",
@@ -2840,7 +2840,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Kimi K3.1 Pro"
         },
-        "effortAeciEstimate": 165.65,
+        "effortAeciEstimate": 165.68,
         "effortEstimated": true,
         "effortObservedCount": 90,
         "effortValueCount": 120,
@@ -2858,20 +2858,20 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-10-23",
-        "reportedSI": 161.67,
+        "reportedSI": 161.7,
         "reportedSiHi": 162.45,
-        "reportedSiLo": 161,
+        "reportedSiLo": 161.05,
         "results": 120,
         "slug": "kimi-k3-1-pro"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "mimo-v2.5",
       "variantLabel": "MiMo V2.5 (Extra high)",
-      "score": 145.64,
+      "score": 145.65,
       "secondary": {
         "availableReasoningEfforts": [
           "none",
@@ -2888,7 +2888,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "MiMo-V2.5"
         },
-        "effortAeciEstimate": 150.02,
+        "effortAeciEstimate": 150.03,
         "effortEstimated": true,
         "effortObservedCount": 9,
         "effortValueCount": 11,
@@ -2913,7 +2913,7 @@
         "slug": "mimo-v2-5-0424"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
@@ -2938,7 +2938,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "MiMo-V2.5-Pro"
         },
-        "effortAeciEstimate": 155.49,
+        "effortAeciEstimate": 155.5,
         "effortEstimated": true,
         "effortObservedCount": 9,
         "effortValueCount": 14,
@@ -2948,7 +2948,7 @@
         "officialName": "MiMo V2.5 Pro",
         "price1mInputTokens": 0.435,
         "price1mOutputTokens": 0.87,
-        "rank": 102,
+        "rank": 103,
         "ranked": true,
         "reasoningEffort": "xhigh",
         "reasoningEffortBasis": "Estimate",
@@ -2956,20 +2956,20 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Extra high",
         "releaseDate": "2026-04-22",
-        "reportedSI": 151.25,
+        "reportedSI": 151.26,
         "reportedSiHi": 153.65,
         "reportedSiLo": 148.1,
         "results": 14,
         "slug": "mimo-v2-5-pro"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "mimo-v2.6-flash",
       "variantLabel": "MiMo V2.6 Flash (High)",
-      "score": 155.75,
+      "score": 155.77,
       "secondary": {
         "availableReasoningEfforts": [
           "none",
@@ -2987,7 +2987,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "MiMo-V2.6-Flash"
         },
-        "effortAeciEstimate": 160,
+        "effortAeciEstimate": 160.02,
         "effortEstimated": true,
         "effortObservedCount": 19,
         "effortValueCount": 33,
@@ -2997,7 +2997,7 @@
         "officialName": "MiMo V2.6 Flash",
         "price1mInputTokens": 0.14,
         "price1mOutputTokens": 0.28,
-        "rank": 58,
+        "rank": 59,
         "ranked": true,
         "reasoningEffort": "high",
         "reasoningEffortBasis": "Estimate",
@@ -3005,20 +3005,20 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "High",
         "releaseDate": "2026-09-21",
-        "reportedSI": 156.44,
+        "reportedSI": 156.46,
         "reportedSiHi": 157.35,
-        "reportedSiLo": 155.25,
+        "reportedSiLo": 155.3,
         "results": 33,
         "slug": "mimo-v2-6-flash"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "mimo-v2.6-pro",
       "variantLabel": "MiMo V2.6 Pro (Max)",
-      "score": 157.58,
+      "score": 157.61,
       "secondary": {
         "availableReasoningEfforts": [
           "none",
@@ -3037,7 +3037,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "MiMo-V2.6-Pro"
         },
-        "effortAeciEstimate": 161.82,
+        "effortAeciEstimate": 161.85,
         "effortEstimated": true,
         "effortObservedCount": 36,
         "effortValueCount": 57,
@@ -3047,7 +3047,7 @@
         "officialName": "MiMo V2.6 Pro",
         "price1mInputTokens": 0.435,
         "price1mOutputTokens": 0.87,
-        "rank": 46,
+        "rank": 47,
         "ranked": true,
         "reasoningEffort": "max",
         "reasoningEffortBasis": "Estimate",
@@ -3055,14 +3055,14 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-09-21",
-        "reportedSI": 157.95,
+        "reportedSI": 157.98,
         "reportedSiHi": 158.8,
         "reportedSiLo": 157.05,
         "results": 57,
         "slug": "mimo-v2-6-pro"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
@@ -3110,13 +3110,13 @@
         "slug": "minimax-m2-5"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "minimax-m2.7",
       "variantLabel": "MiniMax M2.7 (High)",
-      "score": 133.68,
+      "score": 133.67,
       "secondary": {
         "availableReasoningEfforts": [
           "low",
@@ -3158,13 +3158,13 @@
         "slug": "minimax-m2-7"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "minimax-m3",
       "variantLabel": "MiniMax M3 (Max)",
-      "score": 149.93,
+      "score": 149.97,
       "secondary": {
         "availableReasoningEfforts": [
           "none",
@@ -3184,7 +3184,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "MiniMax-M3"
         },
-        "effortAeciEstimate": 154.17,
+        "effortAeciEstimate": 154.2,
         "effortEstimated": true,
         "effortObservedCount": 16,
         "effortValueCount": 34,
@@ -3194,7 +3194,7 @@
         "officialName": "MiniMax M3",
         "price1mInputTokens": 0.3,
         "price1mOutputTokens": 1.2,
-        "rank": 109,
+        "rank": 110,
         "ranked": true,
         "reasoningEffort": "max",
         "reasoningEffortBasis": "Estimate",
@@ -3202,20 +3202,20 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-06-01",
-        "reportedSI": 150.62,
-        "reportedSiHi": 152.3,
+        "reportedSI": 150.65,
+        "reportedSiHi": 152.35,
         "reportedSiLo": 148.1,
         "results": 34,
         "slug": "minimax-m3"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "minimax-m3.1-flash",
       "variantLabel": "MiniMax M3.1 (Max)",
-      "score": 154.04,
+      "score": 154.08,
       "secondary": {
         "availableReasoningEfforts": [
           "low",
@@ -3226,7 +3226,7 @@
         ],
         "bestReasoningEffort": "max",
         "ciBasis": "not published for the highest-effort profile; reportedSiLo/reportedSiHi describe the standard (Reported SI) row only",
-        "effortAeciEstimate": 158.27,
+        "effortAeciEstimate": 158.3,
         "effortEstimated": true,
         "effortObservedCount": 47,
         "effortValueCount": 62,
@@ -3234,7 +3234,7 @@
         "lab": "minimax",
         "officialId": "minimax-m3.1",
         "officialName": "MiniMax M3.1",
-        "rank": 77,
+        "rank": 78,
         "ranked": true,
         "reasoningEffort": "max",
         "reasoningEffortBasis": "Estimate",
@@ -3242,19 +3242,19 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-10-19",
-        "reportedSI": 154.69,
+        "reportedSI": 154.73,
         "reportedSiHi": 156.15,
-        "reportedSiLo": 152.95,
+        "reportedSiLo": 153,
         "results": 62
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "minimax-m4",
       "variantLabel": "MiniMax M4 (Max)",
-      "score": 162.45,
+      "score": 162.47,
       "secondary": {
         "availableReasoningEfforts": [
           "low",
@@ -3275,7 +3275,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "MiniMax-M4 (max)"
         },
-        "effortAeciEstimate": 166.71,
+        "effortAeciEstimate": 166.73,
         "effortEstimated": true,
         "effortObservedCount": 52,
         "effortValueCount": 59,
@@ -3293,20 +3293,20 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-12-03",
-        "reportedSI": 162.68,
+        "reportedSI": 162.7,
         "reportedSiHi": 164.05,
         "reportedSiLo": 161.4,
         "results": 59,
         "slug": "minimax-m4-max"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "mistral-5-flash",
       "variantLabel": "Mistral 5 Flash Preview (Max)",
-      "score": 160.73,
+      "score": 160.78,
       "secondary": {
         "availableReasoningEfforts": [
           "max"
@@ -3323,7 +3323,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Mistral 5 Flash (max)"
         },
-        "effortAeciEstimate": 165,
+        "effortAeciEstimate": 165.02,
         "effortEstimated": true,
         "effortObservedCount": 14,
         "effortValueCount": 18,
@@ -3340,21 +3340,21 @@
         "reasoningEffortBest": true,
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
-        "releaseDate": "",
-        "reportedSI": 160.91,
-        "reportedSiHi": 162.4,
-        "reportedSiLo": 159.15,
+        "releaseDate": "2026-12-17",
+        "reportedSI": 160.95,
+        "reportedSiHi": 162.45,
+        "reportedSiLo": 159.2,
         "results": 18,
         "slug": "mistral-5-0-flash-max"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "mistral-5-nano",
       "variantLabel": "Mistral 5 Nano Preview (Max)",
-      "score": 159.71,
+      "score": 159.73,
       "secondary": {
         "availableReasoningEfforts": [
           "max"
@@ -3371,7 +3371,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Mistral 5 Nano (max)"
         },
-        "effortAeciEstimate": 163.99,
+        "effortAeciEstimate": 163.98,
         "effortEstimated": true,
         "effortObservedCount": 12,
         "effortValueCount": 14,
@@ -3381,28 +3381,28 @@
         "officialName": "Mistral 5 Nano Preview",
         "price1mInputTokens": 0.105,
         "price1mOutputTokens": 0.3,
-        "rank": 33,
+        "rank": 34,
         "ranked": true,
         "reasoningEffort": "max",
         "reasoningEffortBasis": "Estimate",
         "reasoningEffortBest": true,
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
-        "releaseDate": "",
-        "reportedSI": 159.79,
+        "releaseDate": "2026-12-17",
+        "reportedSI": 159.8,
         "reportedSiHi": 161.7,
-        "reportedSiLo": 156.6,
+        "reportedSiLo": 156.7,
         "results": 14,
         "slug": "mistral-5-0-nano-max"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "mistral-large-4",
       "variantLabel": "Mistral Large 4 (Max)",
-      "score": 153.86,
+      "score": 153.89,
       "secondary": {
         "availableReasoningEfforts": [
           "none",
@@ -3423,7 +3423,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Mistral Large 4 (high)"
         },
-        "effortAeciEstimate": 158.09,
+        "effortAeciEstimate": 158.11,
         "effortEstimated": true,
         "effortObservedCount": 4,
         "effortValueCount": 97,
@@ -3433,28 +3433,28 @@
         "officialName": "Mistral Large 4",
         "price1mInputTokens": 0.7,
         "price1mOutputTokens": 2.1,
-        "rank": 75,
+        "rank": 76,
         "ranked": true,
         "reasoningEffort": "max",
         "reasoningEffortBasis": "Estimate",
         "reasoningEffortBest": false,
-        "reasoningEffortDeltaVsBest": -0.52,
+        "reasoningEffortDeltaVsBest": -0.51,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-10-06",
-        "reportedSI": 154.94,
-        "reportedSiHi": 155.9,
+        "reportedSI": 154.96,
+        "reportedSiHi": 155.95,
         "reportedSiLo": 154.05,
         "results": 97,
         "slug": "mistral-large-4"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "mistral-medium-3.5",
       "variantLabel": "Mistral Medium 3.5 (High)",
-      "score": 140.97,
+      "score": 140.92,
       "secondary": {
         "availableReasoningEfforts": [
           "none",
@@ -3472,7 +3472,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Mistral Medium 3.5"
         },
-        "effortAeciEstimate": 145.2,
+        "effortAeciEstimate": 145.15,
         "effortEstimated": false,
         "effortObservedCount": 19,
         "effortValueCount": 19,
@@ -3490,20 +3490,20 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "High",
         "releaseDate": "2026-04-29",
-        "reportedSI": 140.97,
+        "reportedSI": 140.92,
         "reportedSiHi": 143.8,
-        "reportedSiLo": 137.85,
+        "reportedSiLo": 137.8,
         "results": 19,
         "slug": "mistral-medium-3-5"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "muse-ember-1.1",
       "variantLabel": "Muse Ember 1.1 (Max)",
-      "score": 161.05,
+      "score": 161.1,
       "secondary": {
         "availableReasoningEfforts": [
           "minimal",
@@ -3525,7 +3525,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Muse Ember 1.1 (max)"
         },
-        "effortAeciEstimate": 165.24,
+        "effortAeciEstimate": 165.28,
         "effortEstimated": true,
         "effortObservedCount": 26,
         "effortValueCount": 31,
@@ -3543,14 +3543,14 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-12-08",
-        "reportedSI": 161.17,
-        "reportedSiHi": 162.1,
+        "reportedSI": 161.22,
+        "reportedSiHi": 162.15,
         "reportedSiLo": 160.25,
         "results": 31,
         "slug": "muse-ember-1-1-max"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
@@ -3586,7 +3586,7 @@
         "officialName": "Muse Spark 1.2",
         "price1mInputTokens": 1.25,
         "price1mOutputTokens": 4.25,
-        "rank": 64,
+        "rank": 66,
         "ranked": true,
         "reasoningEffort": "max",
         "reasoningEffortBasis": "Estimate",
@@ -3601,13 +3601,13 @@
         "slug": "muse-spark-1-2"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "muse-spark-1.3",
       "variantLabel": "Muse Spark 1.3 (Max)",
-      "score": 158.47,
+      "score": 158.51,
       "secondary": {
         "availableReasoningEfforts": [
           "minimal",
@@ -3629,7 +3629,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Muse Spark 1.3 (max)"
         },
-        "effortAeciEstimate": 162.65,
+        "effortAeciEstimate": 162.68,
         "effortEstimated": true,
         "effortObservedCount": 51,
         "effortValueCount": 75,
@@ -3647,20 +3647,20 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-09-02",
-        "reportedSI": 158.72,
+        "reportedSI": 158.75,
         "reportedSiHi": 159.5,
-        "reportedSiLo": 158.05,
+        "reportedSiLo": 158.1,
         "results": 75,
         "slug": "muse-spark-1-3"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "muse-wonder",
       "variantLabel": "Muse Wonder (Max)",
-      "score": 161.79,
+      "score": 161.81,
       "secondary": {
         "availableReasoningEfforts": [
           "minimal",
@@ -3682,7 +3682,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Muse Wonder (max)"
         },
-        "effortAeciEstimate": 166,
+        "effortAeciEstimate": 166.01,
         "effortEstimated": true,
         "effortObservedCount": 80,
         "effortValueCount": 109,
@@ -3700,20 +3700,20 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-10-12",
-        "reportedSI": 162.05,
-        "reportedSiHi": 162.75,
+        "reportedSI": 162.06,
+        "reportedSiHi": 162.8,
         "reportedSiLo": 161.45,
         "results": 109,
         "slug": "ff2f3f3d-783f-4e27-8a39-47237501a313"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "nemotron-3-ultra",
       "variantLabel": "Nemotron 3 Ultra (Max)",
-      "score": 147.86,
+      "score": 147.87,
       "secondary": {
         "availableReasoningEfforts": [
           "none",
@@ -3734,7 +3734,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Nemotron 3 Ultra"
         },
-        "effortAeciEstimate": 152.13,
+        "effortAeciEstimate": 152.14,
         "effortEstimated": true,
         "effortObservedCount": 16,
         "effortValueCount": 20,
@@ -3744,12 +3744,12 @@
         "officialName": "Nemotron 3 Ultra",
         "price1mInputTokens": 0.55,
         "price1mOutputTokens": 2.3,
-        "rank": 116,
+        "rank": 117,
         "ranked": true,
         "reasoningEffort": "max",
         "reasoningEffortBasis": "Estimate",
         "reasoningEffortBest": false,
-        "reasoningEffortDeltaVsBest": -0.68,
+        "reasoningEffortDeltaVsBest": -0.67,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-06-04",
         "reportedSI": 149.77,
@@ -3759,7 +3759,7 @@
         "slug": "nvidia-nemotron-3-ultra-550b-a55b"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
@@ -3794,7 +3794,7 @@
         "officialName": "Qwen 3.6 Plus",
         "price1mInputTokens": 0.5,
         "price1mOutputTokens": 3,
-        "rank": 108,
+        "rank": 109,
         "ranked": true,
         "reasoningEffort": "max",
         "reasoningEffortBasis": "Estimate",
@@ -3809,13 +3809,13 @@
         "slug": "qwen3-6-plus"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "qwen3.7-max",
       "variantLabel": "Qwen 3.7 Max (Max)",
-      "score": 154.09,
+      "score": 154.11,
       "secondary": {
         "availableReasoningEfforts": [
           "none",
@@ -3834,7 +3834,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Qwen3.7 Max"
         },
-        "effortAeciEstimate": 158.3,
+        "effortAeciEstimate": 158.31,
         "effortEstimated": true,
         "effortObservedCount": 20,
         "effortValueCount": 22,
@@ -3844,7 +3844,7 @@
         "officialName": "Qwen 3.7 Max",
         "price1mInputTokens": 2.5,
         "price1mOutputTokens": 7.5,
-        "rank": 74,
+        "rank": 75,
         "ranked": true,
         "reasoningEffort": "max",
         "reasoningEffortBasis": "Estimate",
@@ -3852,20 +3852,20 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-05-19",
-        "reportedSI": 155.04,
+        "reportedSI": 155.06,
         "reportedSiHi": 156,
-        "reportedSiLo": 153.25,
+        "reportedSiLo": 153.3,
         "results": 22,
         "slug": "qwen3-7-max"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "qwen3.7-plus",
       "variantLabel": "Qwen 3.7 Plus (High)",
-      "score": 149.29,
+      "score": 149.31,
       "secondary": {
         "availableReasoningEfforts": [
           "none",
@@ -3884,7 +3884,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Qwen3.7 Plus"
         },
-        "effortAeciEstimate": 153.53,
+        "effortAeciEstimate": 153.56,
         "effortEstimated": true,
         "effortObservedCount": 9,
         "effortValueCount": 25,
@@ -3894,7 +3894,7 @@
         "officialName": "Qwen 3.7 Plus",
         "price1mInputTokens": 0.4,
         "price1mOutputTokens": 1.6,
-        "rank": 114,
+        "rank": 115,
         "ranked": true,
         "reasoningEffort": "high",
         "reasoningEffortBasis": "Estimate",
@@ -3902,14 +3902,14 @@
         "reasoningEffortDeltaVsBest": 0,
         "reasoningEffortLabel": "High",
         "releaseDate": "2026-06-01",
-        "reportedSI": 150.29,
+        "reportedSI": 150.31,
         "reportedSiHi": 152,
         "reportedSiLo": 148.5,
         "results": 25,
         "slug": "qwen3-7-plus"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
@@ -3936,7 +3936,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Qwen3.8 27B (medium)"
         },
-        "effortAeciEstimate": 153.72,
+        "effortAeciEstimate": 153.73,
         "effortEstimated": true,
         "effortObservedCount": 2,
         "effortValueCount": 38,
@@ -3946,12 +3946,12 @@
         "officialName": "Qwen 3.8 27B",
         "price1mInputTokens": 0.5,
         "price1mOutputTokens": 3,
-        "rank": 100,
+        "rank": 101,
         "ranked": true,
         "reasoningEffort": "max",
         "reasoningEffortBasis": "Estimate",
         "reasoningEffortBest": false,
-        "reasoningEffortDeltaVsBest": -1.02,
+        "reasoningEffortDeltaVsBest": -0.99,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-08-14",
         "reportedSI": 151.89,
@@ -3961,13 +3961,13 @@
         "slug": "qwen3-8-27b-medium"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "qwen3.8-flash",
       "variantLabel": "Qwen 3.8 Flash (Max)",
-      "score": 155.13,
+      "score": 155.16,
       "secondary": {
         "availableReasoningEfforts": [
           "none",
@@ -3987,7 +3987,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Qwen3.8-Flash-Next"
         },
-        "effortAeciEstimate": 159.37,
+        "effortAeciEstimate": 159.4,
         "effortEstimated": true,
         "effortObservedCount": 11,
         "effortValueCount": 33,
@@ -3997,28 +3997,28 @@
         "officialName": "Qwen 3.8 Flash",
         "price1mInputTokens": 0.15,
         "price1mOutputTokens": 0.47,
-        "rank": 56,
+        "rank": 58,
         "ranked": true,
         "reasoningEffort": "max",
         "reasoningEffortBasis": "Estimate",
         "reasoningEffortBest": false,
-        "reasoningEffortDeltaVsBest": -0.35,
+        "reasoningEffortDeltaVsBest": -0.33,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-08-26",
-        "reportedSI": 156.76,
-        "reportedSiHi": 158.35,
+        "reportedSI": 156.77,
+        "reportedSiHi": 158.4,
         "reportedSiLo": 155.35,
         "results": 33,
         "slug": "qwen3-8-flash-next"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "qwen3.8-max",
       "variantLabel": "Qwen 3.8 Max (Max)",
-      "score": 156.65,
+      "score": 156.68,
       "secondary": {
         "availableReasoningEfforts": [
           "minimal",
@@ -4040,7 +4040,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Qwen3.8 Max"
         },
-        "effortAeciEstimate": 160.84,
+        "effortAeciEstimate": 160.86,
         "effortEstimated": true,
         "effortObservedCount": 43,
         "effortValueCount": 83,
@@ -4050,7 +4050,7 @@
         "officialName": "Qwen 3.8 Max",
         "price1mInputTokens": 2,
         "price1mOutputTokens": 6,
-        "rank": 48,
+        "rank": 49,
         "ranked": true,
         "reasoningEffort": "max",
         "reasoningEffortBasis": "Estimate",
@@ -4058,20 +4058,20 @@
         "reasoningEffortDeltaVsBest": -0.32,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-08-03",
-        "reportedSI": 157.86,
-        "reportedSiHi": 158.75,
-        "reportedSiLo": 157.1,
+        "reportedSI": 157.89,
+        "reportedSiHi": 158.8,
+        "reportedSiLo": 157.15,
         "results": 83,
         "slug": "qwen3-8-max-0803"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "qwen4-max",
       "variantLabel": "Qwen 4 Max (Max)",
-      "score": 161.16,
+      "score": 161.2,
       "secondary": {
         "availableReasoningEfforts": [
           "none",
@@ -4091,7 +4091,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Qwen4 Max"
         },
-        "effortAeciEstimate": 165.34,
+        "effortAeciEstimate": 165.37,
         "effortEstimated": true,
         "effortObservedCount": 4,
         "effortValueCount": 63,
@@ -4109,14 +4109,14 @@
         "reasoningEffortDeltaVsBest": -0.28,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-11-16",
-        "reportedSI": 162.22,
-        "reportedSiHi": 163.65,
-        "reportedSiLo": 160.9,
+        "reportedSI": 162.25,
+        "reportedSiHi": 163.7,
+        "reportedSiLo": 160.95,
         "results": 63,
         "slug": "fef6625d-9097-45f6-95c0-bcaa06e3d8e1"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
@@ -4150,7 +4150,7 @@
         "officialName": "Step 3.7 Flash",
         "price1mInputTokens": 0.2,
         "price1mOutputTokens": 1.15,
-        "rank": 138,
+        "rank": 139,
         "ranked": true,
         "reasoningEffort": "high",
         "reasoningEffortBasis": "Estimate",
@@ -4165,13 +4165,13 @@
         "slug": "step-3-7-flash"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "boardId": "singularity_index",
       "model": "step-5-preview",
       "variantLabel": "Step 5 Preview (Max)",
-      "score": 156.97,
+      "score": 157,
       "secondary": {
         "availableReasoningEfforts": [
           "low",
@@ -4191,7 +4191,7 @@
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Step 5 Preview"
         },
-        "effortAeciEstimate": 161.21,
+        "effortAeciEstimate": 161.24,
         "effortEstimated": true,
         "effortObservedCount": 3,
         "effortValueCount": 41,
@@ -4201,7 +4201,7 @@
         "officialName": "Step 5 Preview",
         "price1mInputTokens": 1,
         "price1mOutputTokens": 2.7,
-        "rank": 43,
+        "rank": 44,
         "ranked": true,
         "reasoningEffort": "max",
         "reasoningEffortBasis": "Estimate",
@@ -4209,14 +4209,14 @@
         "reasoningEffortDeltaVsBest": -0.37,
         "reasoningEffortLabel": "Max",
         "releaseDate": "2026-09-18",
-        "reportedSI": 158.29,
-        "reportedSiHi": 159.8,
+        "reportedSI": 158.32,
+        "reportedSiHi": 159.85,
         "reportedSiLo": 157,
         "results": 41,
         "slug": "step-5"
       },
       "source": "https://singularityindex.xyz/data/index.json",
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     }
   ],
   "rawRecords": {

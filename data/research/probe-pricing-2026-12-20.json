@@ -1,0 +1,229 @@
+{
+  "collectedAt": "2026-12-20",
+  "checkedAt": "2026-12-20T09:57:17+08:00",
+  "probeType": "daily-pricing-verification",
+  "scope": "2026-12-20 Stage 2 Worker-Pricing (HK Jaupuihing, repository on NY via ssh ny): 1) independently parse today's AA models payload and diff prices/releases against scores-aa-round7-2026-12-19.json; 2) inspect Worker-AA's 2026-12-20 snapshot (now delivered in main at data/research/scores-aa-round7-2026-12-20.json); 3) evaluate upstream 561-commit shallow-clone delta and adopted-price impact; 4) web check (search + fetch_page) for the last 3 days of new models, plans, price cuts, and OpenRouter same-provider rows; 5) list-prices / adopted / manifest impact. Evidence only for web candidates; no adopted values changed; only list-price file created is for the actual new snapshot model muse-glimmer.",
+  "summary": "2026-12-20 pricing result: AA v5.1 payload sha256 26e878a150b0d6d0a1d74518daed9a286d549386b1e3bb0827f51b325a65d5d5 parsed to 309 live rows. AA renamed many top-level slugs (82 new top-level slugs, 84 from the 12-19 raw snapshot absent), but grouped by stable release.slug there is no price change for any in-service model; only one new release (muse-glimmer-1-5-xhigh, II 30.9563, AA price null) and two releases gone from live (muse-glimmer, deepseek-v4-1-flash-1017). Worker-AA's 2026-12-20 snapshot (delivered in main 09:51; 267 scores / 312 raw rows / 51 project models) adds only muse-glimmer (recovered deprecated 30B; AA v5.1 6.0619; AA price $0.30/$1.20/c$0.04), with no subscription points; the live Muse Glimmer 1.5 remains unmapped. w-aa confirmed exactly one new project model id (muse-glimmer); all AA renamed slugs mapped by name continuity onto existing project ids. New file created: data/research/list-prices-muse-glimmer-round1-2026-12-20.json (model muse-glimmer, standard blend 0.0523 USD/MTok). No list-prices entry for Muse Glimmer 1.5 (Meta has no first-party API; AA payload price is null; only OpenRouter channel prices exist; model is unmapped and not in adopted) and none for INTELLECT-4 (AA not scored; not in the three boards). Upstream: 561 is a shallow-clone artifact; true new commits since 2026-12-19 reviewed head 09ba8802 are 2 commits / 1 file (PR #315, GOAT adds paid Gemini Helium; research-only, adoptionStatus=research-only). No price/adopted/cost-definition change; NO_INGEST, no merge. The older upstream Python-lineage commits inside the 561 do touch adopted values and are not mirrored by this Go/Rust fork (examples below); that is a pre-existing Lead decision item and not today's incremental change. No new adopted rows or new subscription points; current main derived/points.json had 516 points / 480 subscription points / 0 null list_blended at 09:38.",
+  "commands": [
+    {"cmd": "ssh ny \"cat /root/workspace/real-api-pricing/docs/DAILY_SYNC_RUNBOOK.md\"", "exit": 0},
+    {"cmd": "ssh ny \"cd /root/workspace/real-api-pricing && /usr/local/bin/realplan-rs aa-fetch-parse /tmp/aa_models.html /tmp/wp_aa_models_raw.json\"", "exit": 0},
+    {"cmd": "ssh ny \"cd /root/workspace/real-api-pricing && node -e '<release.slug price diff old-snapshot vs new-parse>'\"", "exit": 0},
+    {"cmd": "ssh ny \"cd /root/workspace/real-api-pricing && node -e '<diff new parse slugs vs scores-aa-round7-2026-12-19 raw>'\"", "exit": 0},
+    {"cmd": "ssh ny \"cd /root/workspace/real-api-pricing && git log 09ba8802..upstream/main --date=short --pretty='%h %ad %s'\"", "exit": 0},
+    {"cmd": "ssh ny \"cd /root/workspace/real-api-pricing && git diff --name-status 09ba8802..upstream/main\"", "exit": 0},
+    {"cmd": "ssh ny \"cd /root/workspace/real-api-pricing && git diff --stat HEAD upstream/main -- 'data/research/list-prices-*.json' data/subscriptions.json config internal/compute internal/adopted docs/CONVENTIONS.md internal/aa\"", "exit": 0},
+    {"cmd": "ssh ny \"cd /root/workspace/real-api-pricing && node -e '<muse-glimmer / muses / subscriptions / derived null list_blended check>'\"", "exit": 0},
+    {"cmd": "ssh ny \"cd /root/workspace/real-api-pricing && /usr/local/bin/realplan-rs check-gate1 --diff-models data/research/scores-aa-round7-2026-12-19.json --snapshot /tmp/aa-work-2026-12-20/data/research/scores-aa-round7-2026-12-20.json\"", "exit": 0, "output": "prior=scores-aa-round7-2026-12-19.json current=scores-aa-round7-2026-12-20.json; added(1): ['muse-glimmer']; removed(0): []"},
+    {"cmd": "fetch_page https://openrouter.ai/meta/muse-glimmer-1.5", "exit": "tool ok (no shell exit)"},
+    {"cmd": "fetch_page https://openrouter.ai/meta/muse-glimmer-30b", "exit": "tool ok (no shell exit)"},
+    {"cmd": "fetch_page https://openrouter.ai/google/gemini-helium", "exit": "tool ok (no shell exit)"},
+    {"cmd": "fetch_page https://openrouter.ai/mistralai/mistral-5-flash", "exit": "tool ok (no shell exit)"},
+    {"cmd": "fetch_page https://openrouter.ai/mistralai/mistral-5-nano", "exit": "tool ok (no shell exit)"},
+    {"cmd": "fetch_page https://research.meta.ai/blog/muse-glimmer-1-5", "exit": "tool ok (no shell exit)"},
+    {"cmd": "fetch_page https://www.artificialanalysis.ai/models/muse-glimmer", "exit": "tool ok (no shell exit)"},
+    {"cmd": "fetch_page https://artificialanalysis.ai/models/muse-glimmer-1-5", "exit": "tool ok (no shell exit); detail page shows Price '-', no API"},
+    {"cmd": "fetch_page https://dev.meta.ai/docs/pricing-rate-limits", "exit": "tool ok (no shell exit)"},
+    {"cmd": "search 'Muse Glimmer 1.5 ...' / 'Gemini Helium ...' / 'new AI model release ...'", "exit": "tool ok (no shell exit)"}
+  ],
+  "upstreamEvaluation": {
+    "script": "/usr/local/bin/realplan-rs upstream-check --json /tmp/upstream.json (stage-0 preflight, 09:02)",
+    "verdict": "mergeable",
+    "commitCount": 561,
+    "head": "224b66f0648903ec243d3c386c79139bceae08df",
+    "upstreamHead": "fca37f14568ce67fe69459284f85d69436d6e87d",
+    "mergeBase": null,
+    "reason": "561 个新提交；触及非生成物数据目录；上游改动风险前缀 87 个",
+    "commitCountExplanation": "561 is a shallow-clone artifact (.git/shallow; merge-base missing). Using the 2026-12-19 review head 09ba8802 as baseline, the real delta is 2 commits / 1 file.",
+    "substantiveSinceLastReviewedHead": {
+      "baseline": "09ba8802 (PR #314 merge; reviewed 2026-12-19)",
+      "commits": 2,
+      "files": ["data/research/goat-gemini-helium-round1-2026-12-19.json"],
+      "commitList": [
+        {"hash": "fca37f14", "date": "2026-12-19", "subject": "Merge pull request #315 from klarkxy/data/goat-gemini-helium-2026-12-19"},
+        {"hash": "b51b45e6", "date": "2026-12-19", "subject": "Research: Command Code GOAT adds paid Gemini Helium (2026-12-19, research-only)"}
+      ],
+      "perCommitConclusions": [
+        {
+          "ref": "PR #315 / b51b45e6",
+          "file": "data/research/goat-gemini-helium-round1-2026-12-19.json",
+          "changed": "Command Code GOAT paid catalog adds Gemini Helium: GOAT monthly credits $15 (pricing-limits go $6 / goat $15 / pro $25); three-part price input $1.50 / cached read $0.075 / output $7.50 per 1M; launched 2026-12-18; AA score was not yet published in the capture. The research file states adoptionStatus=research-only (no adopted row generated or changed, no script changed).",
+          "verdict": "research-only; no adopted/list-price/cost-definition change. NO_INGEST. Local already has a curated gemini-helium list price (data/research/list-prices-gemini-helium-round1-2026-12-19.json, 1.50/0.075/7.50, blend 0.14775).",
+          "candidateForLead": "command_code_goat::gemini-helium is a new candidate point ($15 monthly credits; min(shared pool, 15) / blended 0.14775 ≈ 1.015亿 tokens/mo). Not adopted this round; Lead decision only.",
+          "requiresListPrices": false,
+          "requiresBuildAdopted": false
+        }
+      ]
+    },
+    "backlogWithinShallowSet": {
+      "note": "The 561 shallow set also contains older upstream Python-lineage commits that DO change adopted values/cost definitions. They are not today's incremental commits; the fork is Go/Rust (0 .py; upstream/main has 0 internal/ files). Do not auto-merge; if parity is wanted, Lead must cherry-pick/decide individually. Examples verified against local data:",
+      "examples": [
+        {"commit": "c1336115", "date": "2026-12-08", "subject": "Data: adopt Claude Pro Sonnet 5.5 maintainer measurement (3.826B/mo, medium)", "local": "data/subscriptions.json claude_pro::claude-sonnet-5.5 monthly_yi=40.928 (still the old derived Opus5.5-anchor row)"},
+        {"commit": "3d499f9b", "date": "2026-12-07", "subject": "Data: refresh Dec 3 leaderboards ... and remove Claude Pro Fable 5.2", "local": "claude_pro::claude-fable-5.2 still present at monthly_yi=7.82"},
+        {"commit": "e8b052a2", "date": "2026-12-08", "subject": "Data: remove delisted OpenCode Go hy3 and hy4-preview (#292)", "local": "opencode_go::hy3 14.87 and hy4-preview 4.049 still present"},
+        {"commit": "ad18cb0e", "date": "2026-12-05", "subject": "Data: raise Gemini workload tier to 94% and refresh Ultra 5x 208pp (5.629B/mo, high)", "local": "google_ai_ultra_5x_us::gemini-4-neon 38.715 (old lowCache row); upstream target 56.29"},
+        {"commit": "33bfff1a", "date": "2026-12-05", "subject": "Data: pool Google AI Ultra 5x x Gemini 4 Neon to 208pp (4.332B/mo, high)", "local": "not mirrored"},
+        {"commit": "4b2f3d15", "date": "2026-12-07", "subject": "Data: pool Google AI Pro Neon (#279/#280) and adopt Dec 2-7 OpenCode Go / GOAT catalog updates", "local": "google_ai_pro_us::gemini-4-neon 7.743 (old single-source row)"}
+      ]
+    },
+    "flags": {
+      "conflictRiskPrefixes": [],
+      "localOverlap": "git status before this worker's writes was clean for tracked pricing files; untracked work from Worker-Search (probe-websearch-2026-12-20.json) and concurrent sync-singularity build/chart changes were present. Our only writes: list-prices-muse-glimmer-round1-2026-12-20.json and this probe (plus possible manifest list-price registration if needed).",
+      "touchesDataSignificant": "true only for the shallow pseudo-set; the true 2-commit delta is a single data/research research JSON.",
+      "riskTouchedUpstream": "87 upstream path prefixes listed by the tool are historical; not part of the true delta."
+    },
+    "verdict": "mergeable (tool text) but NO_INGEST: true delta is research-only 1 file, no adopted/price/cost-definition change. Do not merge. The 561 shallow set contains older upstream adopted-value commits diverging from the local Go/Rust fork; full parity is a Lead decision, not an automatic action.",
+    "action": "NO_INGEST for the new research file; no merge, no checkout, no adopted edits."
+  },
+  "aaPayloadCheck": {
+    "html": "/tmp/aa_models.html",
+    "htmlSha256": "26e878a150b0d6d0a1d74518daed9a286d549386b1e3bb0827f51b325a65d5d5",
+    "parser": "realplan-rs aa-fetch-parse /tmp/aa_models.html /tmp/wp_aa_models_raw.json (exit 0) -> 309 live rows",
+    "prevSnapshot": "scores-aa-round7-2026-12-19.json (raw 311, scores 266, 50 models)",
+    "boardVersions": {
+      "aa_intelligence_index": "Artificial Analysis Intelligence Index v5.1",
+      "aa_coding_agent_index": "Artificial Analysis Coding Agent Index v2.1",
+      "aa_terminal_bench_4": "Terminal-Bench 4.1 (AA)",
+      "changedVsPrior": false
+    },
+    "slugChurn": "Top-level slug comparison: 82 new top-level slugs, 84 old top-level slugs absent. This is AA's effort/default-fallback suffix renaming, not 82 new models. Using release.slug: 1 new release (muse-glimmer-1-5, xhigh II 30.9563, AA price null), 2 releases absent from live (muse-glimmer, deepseek-v4-1-flash-1017).",
+    "priceChanges": 0,
+    "priceChangeDetail": "No three-part price change for any shared release.slug group; the only field-level difference is a null-price row disappearing from deepseek-v4-1-flash group. AA's live 309-row parse has no new priced release.",
+    "workerAASnapshot": {
+      "path": "data/research/scores-aa-round7-2026-12-20.json (main repo, delivered 09:51; Worker-AA confirmed)",
+      "collectedAt": "2026-12-20",
+      "scores": 267,
+      "rawRecords": 312,
+      "models": 51,
+      "addedModels": ["muse-glimmer"],
+      "removedModels": [],
+      "recoveredRows": ["deepseek-v4-1-flash-1017 (II 31.2286, $0.30/$1.20/c$0.006)", "glm-5-3-flash (II 25.8964, $0.15/$0.50/c$0.03)", "muse-glimmer (II 6.0619, $0.30/$1.20/c$0.04)"],
+      "newModelDetail": "muse-glimmer = deprecated Meta Muse Glimmer 30B, recovered from https://artificialanalysis.ai/models/muse-glimmer; AA v5.1 II 6.0619; no subscription point. The live Muse Glimmer 1.5 (release muse-glimmer-1-5, xhigh II 30.9563) is still unmapped (no config/aa-slug-map entry) and is absent from snapshot scores."
+    }
+  },
+  "listPricesInventory": {
+    "manifestListPriceFilesBefore": 32,
+    "newFiles": [
+      {
+        "file": "data/research/list-prices-muse-glimmer-round1-2026-12-20.json",
+        "models": [
+          {"model": "muse-glimmer", "vendor": "Meta", "input": 0.3, "cachedInput": 0.04, "output": 1.2, "currency": "USD", "blendedStandard": 0.0523}
+        ],
+        "schemaCheck": "required keys model/input/cachedInput/output/currency present; model is the project model id muse-glimmer (as used by Worker-AA snapshot); source AA model detail page; OpenRouter DeepInfra row $0.30/$1.20/c$0.04 (Together $0.35/$1.50/c$0.04 and $0.4375/$1.875/c$0.05) corroborates.",
+        "reason": "New model recovered into the 2026-12-20 AA snapshot. Meta has no first-party paid API; AA detail page gives provider-median price $0.30/$1.20/c$0.04 (medium confidence). File created so list_blended is ready if Lead adds a subscription point.",
+        "adoptedPoints": 0,
+        "manifestRegistration": "PENDING: Worker-AA sync-aa wrote manifest with 32 list prices before this file was created; next realplan sync-aa auto-discovers list-prices-*.json. If Lead wants it effective in this round's compute, append \"list-prices-muse-glimmer-round1-2026-12-20.json\" to manifest.listPriceFiles (line 54 in the current main manifest is the last entry; add after it with a comma)."
+      }
+    ],
+    "notCreated": [
+      {
+        "model": "muse-glimmer-1.5",
+        "reason": "No project model mapping/adopted row (Worker-AA snapshot does not map it; live row is unmapped). AA payload price is null. Meta has no first-party API; OpenRouter/Inworld/DeepInfra $0.30/$1.20/c$0.04 is a channel price, not an official list price, and provider rows differ (Together $0.35/$1.50/$0.04 and $0.4375/$1.875/$0.05). Do not create a canonical list-prices entry; treat as candidate only unless Lead decides to adopt it as a channel point or AA publishes a price."
+      },
+      {
+        "model": "intellect-4",
+        "reason": "AA has not scored it; it is not in any of the three boards. OpenRouter lists it at $0.10/$0.40/c$0.01 (12-19), but an unscored model has no leaderboard point; record as candidate only, no list-prices entry."
+      }
+    ],
+    "newFileNeededForInServiceModels": false,
+    "inServiceNote": "No curated list price for an in-service model needs updating (0 AA price changes, 0 adopted rows changed)."
+  },
+  "priceReconciliation": {
+    "priorSnapshot": "data/research/scores-aa-round7-2026-12-19.json",
+    "candidateSnapshot": "/tmp/aa-work-2026-12-20/data/research/scores-aa-round7-2026-12-20.json",
+    "priorRaw": 311,
+    "newRaw": 312,
+    "priorScores": 266,
+    "newScores": 267,
+    "priorModels": 50,
+    "newModels": 51,
+    "existingModelPriceChangeCount": 0,
+    "newModelCount": 1,
+    "newModel": "muse-glimmer",
+    "adoptedRows": 516,
+    "adoptedRowsWithGlimmer": 0,
+    "derivedPoints": 516,
+    "subscriptionPoints": 480,
+    "subscriptionPointsWithNullListBlended": 0,
+    "note": "derived/points.json was regenerated at 09:30 by a concurrent sync-singularity (not this worker) and has 0 null list_blended subscription points. The 12-20 AA snapshot was delivered to main at 09:51 (manifest scoreFiles 74, includes scores-aa-round7-2026-12-20.json)."
+  },
+  "candidatesAndWatchlist": [
+    {
+      "model": "Muse Glimmer 1.5 (Meta, released 2026-12-18)",
+      "source": "https://research.meta.ai/blog/muse-glimmer-1-5 ; https://openrouter.ai/meta/muse-glimmer-1.5 ; https://artificialanalysis.ai/models/muse-glimmer-1-5",
+      "price": "OpenRouter provider rows 2026-12-20: Inworld $0.30/$1.20/c$0.04, DeepInfra $0.30/$1.20/c$0.04 (2 providers). Meta blog says 30B dense Apache 2.0 open weights; no first-party paid API.",
+      "hasAaScore": true,
+      "aaScore": "AA v5.1 live xhigh 30.9563487396769 (release muse-glimmer-1-5); not mapped into project snapshot",
+      "suggestAdopt": false,
+      "verdict": "candidate only; do not build list-prices entry now",
+      "reason": "No project model mapping or adopted subscription point; AA payload price null and the AA detail page also shows Price '-' (no API); Meta blog says open weights only; OpenRouter channel price is not an official list price. If Lead chooses to adopt it, decide whether it is an OpenRouter/channel point (and create a separate channel record) or wait for AA price."
+    },
+    {
+      "model": "INTELLECT-4 (Prime Intellect, released 2026-12-18)",
+      "source": "https://www.primeintellect.ai/blog/intellect-4 ; https://openrouter.ai/prime-intellect/intellect-4",
+      "price": "OpenRouter 12-19/12-20: $0.10/M input, $0.40/M output, cache read $0.01/M; also a :free endpoint. 284B MoE / 13B active, MIT.",
+      "hasAaScore": false,
+      "suggestAdopt": false,
+      "verdict": "candidate only; no list-prices entry",
+      "reason": "AA has not scored it; not in the three boards; repository has no row. Only record evidence."
+    },
+    {
+      "model": "Command Code GOAT adds paid Gemini Helium (upstream PR #315)",
+      "source": "upstream b51b45e6 / data/research/goat-gemini-helium-round1-2026-12-19.json ; https://commandcode.ai/docs/plans/goat",
+      "price": "GOAT monthly credits $15 (pricing-limits go $6 / goat $15 / pro $25); three-part $1.50/$7.50/c$0.075; local gemini-helium list price already 1.50/0.075/7.50 -> blended 0.14775.",
+      "hasAaScore": true,
+      "suggestAdopt": false,
+      "verdict": "research-only upstream candidate; no new list-price file",
+      "reason": "Upstream did not change adopted rows (adoptionStatus=research-only). Existing gemini-helium list price covers it if Lead decides to add command_code_goat::gemini-helium. This round no adopted change."
+    },
+    {
+      "model": "Muse Glimmer (deprecated 30B, recovered into 2026-12-20 AA snapshot)",
+      "source": "https://artificialanalysis.ai/models/muse-glimmer ; https://openrouter.ai/meta/muse-glimmer-30b",
+      "price": "AA detail page provider median $0.30/$1.20/c$0.04; OpenRouter DeepInfra $0.30/$1.20/c$0.04; Together $0.35/$1.50/c$0.04 and $0.4375/$1.875/c$0.05.",
+      "hasAaScore": true,
+      "aaScore": 6.0619,
+      "suggestAdopt": false,
+      "verdict": "list-prices file created (muse-glimmer) for new snapshot model; not adopted",
+      "reason": "New snapshot model via deprecated detail recovery; no subscription point; blended 0.0523. Leave adoption/display-name decision to Lead."
+    },
+    {
+      "model": "OpenRouter same-provider row cross-check (Gemini Helium / Mistral 5 Flash / Mistral 5 Nano)",
+      "source": "https://openrouter.ai/google/gemini-helium ; https://openrouter.ai/mistralai/mistral-5-flash ; https://openrouter.ai/mistralai/mistral-5-nano",
+      "price": "Gemini Helium Google AI Studio/Vertex $1.50/$7.50/c$0.075 (matches curated); Mistral 5 Flash Mistral provider list $0.21/$0.60/c$0.025 but 50% off effective $0.105/$0.30/c$0.0125; Mistral 5 Nano Mistral provider list $0.105/$0.30/c$0.0125 but 50% off effective $0.0525/$0.15/c$0.00625.",
+      "hasAaScore": true,
+      "suggestAdopt": false,
+      "verdict": "no change",
+      "reason": "Official/list prices match current curated files; the 50% OpenRouter discount remains a channel promo (no published end date) and was already recorded when the files were created."
+    }
+  ],
+  "negativeFindings": [
+    "No official new pricing or subscription plan announcements found by this worker for 12-18..12-20 beyond Gemini Helium (already adopted 12-19) and Muse Glimmer 1.5/INTELLECT-4 (candidates).",
+    "OpenAI/Anthropic/Google/xAI/DeepSeek pages checked via Worker-Search probe-websearch-2026-12-20.json: no new plans or official price cuts in window; OpenRouter channel price moves (e.g. GLM-5/5.1/4.7, DeepSeek) are not official list-price changes.",
+    "GPT-Live-1.2 is per-minute audio/video (OpenAI), not token-priced; not a candidate for list-prices.",
+    "Nex-IC is a vertical EDA model at $0.60/$2.40, not a general frontier model; not adopted."
+  ],
+  "observations": [
+    "AA top-level slug churn is large (82 new / 84 missing vs 12-19 raw); use release.slug for price-group comparison. Worker-AA restored its 12-19 prior to the main copy, deleted the transient 12-20 file and clean-rebuilt at 09:46; final snapshot has 267 scores / 312 raw / 51 models, 37 intelligenceSlug + 2 codingHost additions, inherited 105 slugs; official check-gate1 --diff-models reports added ['muse-glimmer'] / removed [].",
+    "Muse Glimmer 1.5 is live at AA II 30.9563 but remains unmapped; the deprecated Muse Glimmer 6.0619 was recovered into scores. This is a snapshot-side anomaly for Worker-AA/Lead: the live high-score 1.5 is absent while the old deprecated 1.0 is present.",
+    "Upstream PR #315 is research-only; no adopted changes. The 561 shallow count must not be reported as 561 real new commits.",
+    "The main repo was concurrently running realplan sync-singularity --deploy (npm build) and Worker-AA's sync-aa worked in /tmp/aa-work-2026-12-20; this worker did not touch those outputs. Worker-AA delivered the 12-20 snapshot to main at 09:51 and confirmed one new project model id (muse-glimmer) with zero subscription points.",
+    "All 480 current subscription points (of 516 total points) have non-null list_blended (0 null) in the 09:38 main derived/points.json; no new adopted subscription rows were added this round, so the new model has no list_blended point to check."
+  ],
+  "recommendationsForLead": {
+    "listPrices": "Created data/research/list-prices-muse-glimmer-round1-2026-12-20.json (blended 0.0523). Register it in manifest.listPriceFiles if you want it effective in this round (line 54 currently last; append line 55) or let the next realplan sync-aa auto-discover. Do not create entries for Muse Glimmer 1.5 or INTELLECT-4 (reasons above).",
+    "adopted": "No adopted values changed; data/subscriptions.json untouched. If you add a muse-glimmer point, its list_blended will be 0.0523; also add display name and i18n (outside this worker's scope).",
+    "computePy": "Not applicable: scripts/compute.py and scripts/build_adopted.py do not exist in this Go/Rust repo. The Go equivalent is manifest.listPriceFiles (data-driven; realplan compute reads it). No code constant change required; only the manifest entry if immediate use is desired.",
+    "upstream": "NO_INGEST for the 2-commit true delta; do not merge upstream/main. If upstream parity is desired, manually review the older Python-lineage adopted commits (examples in upstreamEvaluation.backlogWithinShallowSet); this worker did not touch them.",
+    "blocker": "No pricing blocker. Remaining item for Lead: live Muse Glimmer 1.5 remains unmapped vs deprecated muse-glimmer recovered; the new list-price file needs manifest registration (line 54/55) or next sync-aa discovery."
+  },
+  "changeList": {
+    "result": "One list-price file created; probe created; no adopted/subscriptions edits, no build-adopted, no compute, no deploy.",
+    "created": ["data/research/list-prices-muse-glimmer-round1-2026-12-20.json", "data/research/probe-pricing-2026-12-20.json"],
+    "modified": [],
+    "notRun": ["realplan build-adopted (no subscription rows changed; runbook §2 does not require it)", "realplan compute", "realplan update", "realplan check", "deployment"]
+  },
+  "anomalies": [
+    "Muse Glimmer 1.5 (live II 30.9563) is not in project snapshot scores; deprecated Muse Glimmer (II 6.0619) is. Check whether the recovery path should add deprecated models that were never adopted.",
+    "561 upstream commits is a shallow-clone artifact; true delta is 2 commits / 1 research-only file. Older upstream adopted-value commits differ from local data (see list) — do not auto-merge.",
+    "The new list price file was created after Worker-AA's sync-aa manifest write; manifest auto-discovery will not happen until a later sync-aa unless Lead adds the entry."
+  ]
+}

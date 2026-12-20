@@ -1,6 +1,6 @@
 # Data / 数据
 
-Current snapshot: <!-- stat:snapshot -->2026-12-19<!-- /stat -->. The adopted dataset contains <!-- stat:points_total -->516<!-- /stat --> plan × model rows: <!-- stat:points_subscription -->481<!-- /stat --> subscription rows (<!-- stat:points_allowance -->480<!-- /stat --> with a monthly allowance plus one permanent unmetered row, Devin Pro × SWE-2 at ≈$0/MTok) and <!-- stat:points_metered -->35<!-- /stat --> metered API rows. This covers the project's adopted sample, not every plan or model on the market.
+Current snapshot: <!-- stat:snapshot -->2026-12-20<!-- /stat -->. The adopted dataset contains <!-- stat:points_total -->516<!-- /stat --> plan × model rows: <!-- stat:points_subscription -->481<!-- /stat --> subscription rows (<!-- stat:points_allowance -->480<!-- /stat --> with a monthly allowance plus one permanent unmetered row, Devin Pro × SWE-2 at ≈$0/MTok) and <!-- stat:points_metered -->35<!-- /stat --> metered API rows. This covers the project's adopted sample, not every plan or model on the market.
 
 These files are the public redacted edition. Original local evidence is backed up outside Git; see [PUBLICATION.md](../PUBLICATION.md). 本目录为公开脱敏版，保留数值、来源与取舍记录，原件仅存于 Git 忽略的本地备份。
 
@@ -12,7 +12,7 @@ These files are the public redacted edition. Original local evidence is backed u
 |---|---:|---:|
 | Singularity Index | <!-- stat:scored_singularity_index -->467<!-- /stat --> / <!-- stat:points_total -->516<!-- /stat --> | <!-- stat:unscored_singularity_index -->49<!-- /stat --> |
 | AA Intelligence | <!-- stat:scored_aa_intelligence_index -->225<!-- /stat --> / <!-- stat:points_total -->516<!-- /stat --> | <!-- stat:unscored_aa_intelligence_index -->291<!-- /stat --> |
-| Agent Arena | <!-- stat:scored_arena_agent_mode -->318<!-- /stat --> / <!-- stat:points_total -->516<!-- /stat --> | <!-- stat:unscored_arena_agent_mode -->198<!-- /stat --> |
+| Agent Arena | <!-- stat:scored_arena_agent_mode -->317<!-- /stat --> / <!-- stat:points_total -->516<!-- /stat --> | <!-- stat:unscored_arena_agent_mode -->199<!-- /stat --> |
 
 具体缺分模型以 [`points.csv`](../derived/points.csv) / [`points.json`](../derived/points.json) 的空分数字段为准；不为缺失模型补造分数。
 

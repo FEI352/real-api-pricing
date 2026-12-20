@@ -6,7 +6,7 @@
 
 AI coding plans sell a monthly subscription, not a per-token price. This project converts every plan into a real USD-per-million-token price — **monthly fee ÷ usable monthly tokens** — and plots it against three independent capability boards.
 
-Snapshot <!-- stat:snapshot -->2026-12-19<!-- /stat --> · <!-- stat:points_total -->516<!-- /stat --> plan × model points · 3 leaderboards.
+Snapshot <!-- stat:snapshot -->2026-12-20<!-- /stat --> · <!-- stat:points_total -->516<!-- /stat --> plan × model points · 3 leaderboards.
 
 ![Real price vs. Singularity Index Pareto frontier](charts/en/pareto/pareto-singularity-index.svg)
 
@@ -18,7 +18,7 @@ Snapshot <!-- stat:snapshot -->2026-12-19<!-- /stat --> · <!-- stat:points_tota
 | Subscriptions with a monthly allowance | <!-- stat:points_allowance -->480<!-- /stat --> |
 | Permanent unmetered (≈$0) | <!-- stat:points_unmetered -->1<!-- /stat --> |
 | Metered APIs at list price | <!-- stat:points_metered -->35<!-- /stat --> |
-| Archived benchmark configurations | <!-- stat:configs_total -->225<!-- /stat --> |
+| Archived benchmark configurations | <!-- stat:configs_total -->226<!-- /stat --> |
 | Explicit plan ↔ configuration mappings | <!-- stat:refs_total -->1424<!-- /stat --> |
 | Active leaderboards | 3 |
 
@@ -142,13 +142,13 @@ Chinese charts count tokens in 亿 (100 million): 77.37 亿 = 7.737 billion.
 |---|---:|
 | Singularity Index | <!-- stat:scored_singularity_index -->467<!-- /stat --> |
 | AA Intelligence | <!-- stat:scored_aa_intelligence_index -->225<!-- /stat --> |
-| Agent Arena | <!-- stat:scored_arena_agent_mode -->318<!-- /stat --> |
+| Agent Arena | <!-- stat:scored_arena_agent_mode -->317<!-- /stat --> |
 
 Largest plan families: Command Code GOAT (<!-- stat:plans_command_code_goat -->69<!-- /stat --> points), MiMo Token Plan (<!-- stat:plans_mimo_token -->32<!-- /stat -->), OpenCode Go (<!-- stat:plans_opencode_go -->30<!-- /stat -->), Droid Max (<!-- stat:plans_droid_max -->28<!-- /stat -->), Ollama (<!-- stat:plans_ollama -->22<!-- /stat -->) and Step Plan (<!-- stat:plans_step_plan -->20<!-- /stat -->).
 
 **Downloads:** [adopted values (CSV)](data/adopted.csv) · [computed points (CSV)](derived/points.csv) / [JSON](derived/points.json) · [data notes](data/README.md) · [dated evidence](data/research/) · [conventions](data/conventions.json) · [Singularity Index raw snapshot](data/research/singularity-index-2026-12-18.json) · [model id map](config/singularity-slug-map.json)
 
-**Every benchmark configuration**, not just the highest per model: the [configuration archive](derived/benchmark-configurations.json) ([CSV](derived/benchmark-configurations.csv)) keeps all <!-- stat:configs_total -->225<!-- /stat --> records with original labels, harness, effort, score intervals and task costs. The [plan-to-configuration mappings](derived/benchmark-points.json) ([CSV](derived/benchmark-points.csv)) hold <!-- stat:refs_total -->1424<!-- /stat --> explicit references. Unknown harnesses, efforts and intervals stay empty instead of being guessed.
+**Every benchmark configuration**, not just the highest per model: the [configuration archive](derived/benchmark-configurations.json) ([CSV](derived/benchmark-configurations.csv)) keeps all <!-- stat:configs_total -->226<!-- /stat --> records with original labels, harness, effort, score intervals and task costs. The [plan-to-configuration mappings](derived/benchmark-points.json) ([CSV](derived/benchmark-points.csv)) hold <!-- stat:refs_total -->1424<!-- /stat --> explicit references. Unknown harnesses, efforts and intervals stay empty instead of being guessed.
 
 ## Known limitations
 
