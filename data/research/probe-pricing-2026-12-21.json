@@ -1,0 +1,262 @@
+{
+  "probeType": "daily-pricing-verification",
+  "scope": "2026-12-21 Stage 2 Worker-Pricing. Repository is on NY (moved 2026-12-19; the brief's HK location is stale). Work done via ssh ny: independently re-parse today's AA models HTML and diff every field against the 2026-12-20 parse; verify Worker-AA's 2026-12-21 snapshot; evaluate the upstream delta for adopted-price impact; review Worker-Search's probe plus independent third-party fetches; reconcile list-prices, subscriptions, manifest and derived outputs. Evidence only; no adopted values modified by this worker.",
+  "checkedAt": "2026-12-21T09:52:00+08:00",
+  "collectedAt": "2026-12-21",
+  "summary": "No list-price artifact, no subscriptions.json edit, no manifest edit, no adopted rebuild. Independent re-parse of the AA models HTML (309 rows) against 2026-12-20: 0 diffs on price1mInputTokens/price1mOutputTokens/cacheHitPrice/intelligenceIndex/deprecated/name/slug/id; 646 diffs confined to latency (outputSpeed/TTFT/TTAT 184 rows each), intelligenceIndexTimePerTask (91) and 3 sub-scores (minimax-m4-max only). The 2026-12-21 snapshot has IA raw 312, coding raw 94 (+1 unmapped Muse Code - Muse Glimmer 1.5 Xhigh record), scores 267 with 0 value changes (3 floating-point secondary noise), and 51 project models. Upstream is 574 commits with mergeBase null (unrelated histories); upstream tree is 0 Go / 0 Rust / 28 Python vs local 43 Go / 14 Rust / 0 Python, so do not merge. Nine upstream-only research commits are manual cherry-pick candidates only; none changes an adopted value already represented locally. 33 list-price files, none added today; the 12-20 muse-glimmer file still has zero consumers. Self-search found no official release, price or subscription change 2026-12-19 to 2026-12-21; Muse Glimmer 1.5 and INTELLECT-4 remain adoption decisions. The Monday sync script is still broken because its Python entrypoint is gone.",
+  "commands": [
+    "ssh ny 'cd /root/workspace/real-api-pricing && realplan-rs aa-fetch-parse /tmp/aa_models.html /tmp/aa_models_raw.json' (parse at 2026-12-21 09:07:47, exit 0, 309 rows)",
+    "ssh ny: node full-field diff /tmp/wp_aa_models_raw.json (2026-12-20) vs /tmp/aa_models_raw.json (2026-12-21): 309/309 rows, 0 only-sides, 646 field diffs in 184 slugs",
+    "ssh ny: node snapshot diff scores-aa-round7-2026-12-20.json vs scores-aa-round7-2026-12-21.json on rawRecords.aa_intelligence_index, rawRecords.aa_coding_agent_index and scores[]",
+    "ssh ny 'cd /root/workspace/real-api-pricing && realplan-rs upstream-check --json /tmp/upstream.json' (verdict mergeable, commitCount 574, mergeBase null)",
+    "ssh ny: git ls-tree -r --name-only HEAD and upstream/main | count .go/.rs/.py (local 43/14/0, upstream 0/0/28)",
+    "ssh ny: jq data/research/manifest.json (97 scoreFiles, 33 listPriceFiles), data/subscriptions.json (516 rows), derived/points.json (516 points), derived/list-price-divergence.json",
+    "ssh ny: jq -e . data/research/probe-websearch-2026-12-21.json (Worker-Search, 10707B, generatedAt 09:14:38)",
+    "ssh ny: jq config/aa-slug-map.json, data/models.json, data/research/scores-aa-round7-2026-12-21.json extraction/mappingAdditions"
+  ],
+  "upstreamEvaluation": {
+    "script": "realplan-rs upstream-check --json /tmp/upstream.json (NY repo, stage-0 preflight)",
+    "verdict": "mergeable (tool text) but NO_INGEST: mergeBase is null and upstream is the legacy Python lineage. Do not merge, checkout or auto-adopt.",
+    "commitCount": 574,
+    "head": "bca8f3b3298975445635a775b49364be7b4e4c61",
+    "upstreamHead": "cffebc52c377a88e2835403408c3fa66bb878e30",
+    "mergeBase": null,
+    "reason": "574 个新提交；触及非生成物数据目录；上游改动风险前缀 90 个",
+    "commitCountExplanation": "574 is not a usable delta: mergeBase is null (unrelated histories) and the clone is shallow. The upstream tree contains 28 .py files, 0 Go and 0 Rust, while local HEAD contains 43 .go, 14 .rs and 0 .py. A merge or checkout would revert the Go/Rust rewrite.",
+    "substantiveSinceLastReviewedHead": {
+      "baseline": "2026-12-20 probe upstreamHead fca37f14 / last reviewed local head 09ba8802 (2026-12-19)",
+      "note": "No common ancestor prevents a trustworthy commit range. Manual review of upstream-only objects identified nine research/data commits (2026-12-08 to 2026-12-20); the only upstream list-price file is not registered locally and has no subscription consumer.",
+      "commits": 9,
+      "files": [
+        "data/research/goat-gemini-helium-round1-2026-12-19.json",
+        "data/research/list-prices-dec2026-helium-2026-12-19.json",
+        "data/research/local-samples-round7-2026-12-19.json",
+        "data/research/local-samples-round8-2026-12-20.json",
+        "data/research/scores-aa-round10-2026-12-20.json",
+        "data/research/scores-agent-arena-round5-2026-12-20.json",
+        "data/research/scores-code-arena-round5-2026-12-20.json",
+        "data/research/scores-frontier-cs2-round2-2026-12-20.json",
+        "data/research/scores-terminal-bench41-round2-2026-12-20.json"
+      ]
+    },
+    "backlogWithinShallowSet": {
+      "note": "The nine commits exist only in the upstream object store (git cat-file resolves them; they are not in local history). All are research-only. Cherry-pick the data/research JSON manually if desired; never merge. Subjects:",
+      "examples": [
+        {
+          "commit": "c2c624ea",
+          "date": "2026-12-17",
+          "subject": "OpenCode Go adds paid Muse Ember 1.1 in place of Muse Ember 1.1 Free"
+        },
+        {
+          "commit": "a2271a0f",
+          "date": "2026-12-17",
+          "subject": "GOAT GLM-5.3 credits down / Kimi K3.1 Pro up"
+        },
+        {
+          "commit": "a576dd79",
+          "date": "2026-12-15",
+          "subject": "GOAT cuts Qwen 3.8 27B and DeepSeek V4.1 Flash Fast; relists SubQ Savant 1.4 free"
+        },
+        {
+          "commit": "60be48e8",
+          "date": "2026-12-16",
+          "subject": "GOAT adds DeepSeek V4.1 Flash 1214, raises Kimi K3.1 Pro"
+        },
+        {
+          "commit": "ce19e50b",
+          "date": "2026-12-16",
+          "subject": "OpenCode Go lists DeepSeek V4.1 Flash Fast and Muse Ember 1.1 Free"
+        },
+        {
+          "commit": "b364bd5d",
+          "date": "2026-12-11",
+          "subject": "Remove Muse Ember 1.1 free daily limit"
+        },
+        {
+          "commit": "23c333e5",
+          "date": "2026-12-10",
+          "subject": "GOAT halves DeepSeek V4.1 Flash Ultrafast"
+        },
+        {
+          "commit": "e8b052a2",
+          "date": "2026-12-08",
+          "subject": "Remove delisted hy3 and hy4-preview (#292)"
+        },
+        {
+          "commit": "31f9bf3e",
+          "date": "2026-12-20",
+          "subject": "Extract AA Coding Agent task costs and component scores"
+        }
+      ]
+    },
+    "flags": {
+      "conflictRiskPrefixes": [],
+      "localOverlap": [],
+      "touchesData": true,
+      "touchesDataSignificant": true,
+      "touchesGeneratedOutputs": true,
+      "riskTouchedUpstream": "about 90 historical path prefixes (docs, scripts/*.py, web/src/*); not part of a true incremental delta"
+    },
+    "action": "NO_INGEST. No merge, no checkout, no adopted edits. Optional manual cherry-pick of the nine research files only."
+  },
+  "aaPayloadCheck": {
+    "html": "/tmp/aa_models.html",
+    "htmlSha256": "d39a6f86205080369298322b9e960f354d998d562586594c09fe23caca49d8fb",
+    "parser": "realplan-rs aa-fetch-parse /tmp/aa_models.html /tmp/aa_models_raw.json (09:07:47, exit 0) -> 309 live rows",
+    "prevSnapshot": "data/research/scores-aa-round7-2026-12-20.json (IA raw 312, coding raw 93, scores 267, 51 models)",
+    "boardVersions": {
+      "aa_intelligence_index": "Artificial Analysis Intelligence Index v5.1",
+      "aa_coding_agent_index": "Artificial Analysis Coding Agent Index v2.1",
+      "aa_terminal_bench_4": "Terminal-Bench 4.1 (AA)",
+      "changedVsPrior": false
+    },
+    "slugChurn": "309/309 rows, 0 only-sides. 646 field diffs across 184 slugs, confined to outputSpeed (184), timeToFirstToken (184), timeToFirstAnswerToken (184), intelligenceIndexTimePerTask (91), scores (3; minimax-m4-max sub-scores only). 0 diffs on price1mInputTokens, price1mOutputTokens, cacheHitPrice, intelligenceIndex, deprecated, name, slug and id.",
+    "priceChanges": 0,
+    "priceChangeDetail": "No price field changed for any of the 309 rows. The payload hash changed (26e878a1... -> d39a6f86...) only because telemetry fields are embedded in the payload; the field diff proves prices and Intelligence Index are unchanged. The top-level .[].slug array must not be used for drift: it carries effort/default-fallback suffixes (171 of 309 differ from release.slug). rawRecords slugs are name-normalized and stable.",
+    "workerAASnapshot": {
+      "path": "data/research/scores-aa-round7-2026-12-21.json (main repo, 09:20, untracked)",
+      "collectedAt": "2026-12-21",
+      "scores": 267,
+      "rawRecords": 312,
+      "codingRawRecords": 94,
+      "models": 51,
+      "addedModels": [],
+      "removedModels": [],
+      "recoveredRows": [
+        "deepseek-v4-1-flash-1017 (II 31.2286, $0.30/$1.20/c$0.006)",
+        "glm-5-3-flash (II 25.8964, $0.15/$0.50/c$0.03)",
+        "muse-glimmer (II 6.0619, $0.30/$1.20/c$0.04)"
+      ],
+      "newCodingRecordDetail": "One new coding-agent configuration appeared on 2026-12-21: id 0c70e3c51d322e52abf51babf61600ed, Muse Code - Muse Glimmer 1.5 (Xhigh), provider meta, indexScore 0.357851900727707, costUsd null, 3 evals. It is unmapped and has no score row. The live IA row muse-glimmer-1-5-xhigh (II 30.9563487396769) has null AA prices; the mapped/recovered muse-glimmer row is the older deprecated 6.0619 model."
+    }
+  },
+  "listPricesInventory": {
+    "manifestListPriceFilesBefore": 33,
+    "newFiles": [],
+    "notCreated": [
+      {
+        "model": "muse-glimmer-1.5",
+        "reason": "No project model mapping or adopted row; the live IA row has null AA prices. The 2026-12-20 list-prices file covers the deprecated muse-glimmer row, not the live 1.5 release. OpenRouter/Inworld/DeepInfra $0.30/$1.20/c$0.04 is a channel price with provider disagreement (Together $0.35/$1.50). Candidate only."
+      },
+      {
+        "model": "intellect-4",
+        "reason": "Unscored and unmapped; OpenRouter $0.10/$0.40/c$0.01 (free endpoint exists) is not an official list price and has no leaderboard point. Candidate only."
+      }
+    ],
+    "newFileNeededForInServiceModels": false,
+    "inServiceNote": "No curated list price for an in-service model needs updating: 0 AA price changes and 0 adopted rows changed. 33 files; newest is list-prices-muse-glimmer-round1-2026-12-20.json (12-20 09:37). That file still has 0 subscription rows, 0 derived points and 0 data/models.json display entries, so it is inert until Lead registers a consumer."
+  },
+  "priceReconciliation": {
+    "priorSnapshot": "data/research/scores-aa-round7-2026-12-20.json",
+    "candidateSnapshot": "data/research/scores-aa-round7-2026-12-21.json",
+    "priorRaw": 312,
+    "newRaw": 312,
+    "priorScores": 267,
+    "newScores": 267,
+    "priorModels": 51,
+    "newModels": 51,
+    "existingModelPriceChangeCount": 0,
+    "newModelCount": 0,
+    "newModels": [],
+    "newCodingRawRecords": 1,
+    "newCodingRecord": "Muse Code - Muse Glimmer 1.5 (Xhigh), id 0c70e3c5..., indexScore 0.3578519; unmapped, no score row",
+    "codingRawPrior": 93,
+    "codingRawNew": 94,
+    "scoreValueChanges": 0,
+    "scoreSecondaryNoise": 3,
+    "adoptedRows": 516,
+    "derivedPoints": 516,
+    "subscriptionPoints": 481,
+    "subscriptionPointsWithNullListBlended": 1,
+    "note": "IA raw rows are 312/312 with 0 add/remove and 0 diffs on id/slug/price/II/deprecated. Coding raw gained one unmapped record; its 184 field diffs are evaluation evidence churn (evals 93, sums 39, model 25, safety 14, mean 8, isDefault 2, percentiles 2, toolCalls 1), not price. Scores are 267/267 with 0 add/remove and 0 value changes; excluding checkedAt (bumped for all 267), only three secondary floating-point noise diffs remain (kimi-k3.1-pro cacheHitRate, gpt-6.2-astra agentWallTimeSec, gpt-6-luna meanCostUsdPerTask at 1e-17). derived/points.json was regenerated at 09:30 by a concurrent worker, not by this probe: 516 points = 481 subscription + 35 metered; the single null subscription list_blended is devin_pro::swe-2, legitimately unmetered (real 0.0). The other three nulls are the local-GPU qwen3.8-27b points."
+  },
+  "candidatesAndWatchlist": [
+    {
+      "model": "Muse Glimmer 1.5 (Meta, released 2026-12-18)",
+      "source": "https://research.meta.ai/blog/muse-glimmer-1-5 ; https://artificialanalysis.ai/models/muse-glimmer-1-5",
+      "price": "Channel only: Inworld/DeepInfra $0.30/$1.20/c$0.04; Together $0.35/$1.50/c$0.04. AA live row price is null.",
+      "hasAaScore": true,
+      "aaScore": "AA v5.1 xhigh 30.9563487396769 (raw slug muse-glimmer-1-5-xhigh); new 2026-12-21 coding-agent record Muse Code - Muse Glimmer 1.5 (Xhigh), reward 0.3578519",
+      "suggestAdopt": false,
+      "verdict": "candidate only; no list-prices entry until Lead adopts and a project model is mapped"
+    },
+    {
+      "model": "INTELLECT-4 (Prime Intellect, released 2026-12-18)",
+      "source": "https://www.primeintellect.ai/blog/intellect-4 ; https://openrouter.ai/prime-intellect/intellect-4",
+      "price": "$0.10/$0.40/c$0.01 per Mtok; free endpoint exists",
+      "hasAaScore": false,
+      "aaScore": null,
+      "suggestAdopt": false,
+      "verdict": "candidate only; unscored, no subscription row, no list-prices entry"
+    },
+    {
+      "model": "Third-party price moves (watchlist, not written)",
+      "source": "benchleader.com/blog/digest-2026-12-20 ; modelbank.ai/news/daily-2026-12-20",
+      "price": "Gemma 3 4B 0.05->0.04 input / 0.10->0.08 output (benchleader) vs 0.04/0.05 (modelbank); Ling 3.0 Flash VL 0.06->0.075 / 0.18->0.22, cached 0.012->0.015; Amazon Ergo 0.78/2.34->1.00/3.00; Gemma 3 27B output 0.16->0.45; DeepSeek V4.1 Flash 1017 unchanged vs -27%",
+      "hasAaScore": null,
+      "suggestAdopt": false,
+      "verdict": "aggregators disagree; none of gemma-3-4b, gemma-3-27b, ling-3, amazon-ergo or deepseek-v4.1-flash-1017 has a subscription row to change. Watchlist only."
+    },
+    {
+      "model": "Pending announcements (not in effect)",
+      "source": "platform.kimi.ai ; Tencent Cloud ; aggregator single-source",
+      "price": "Kimi K2 series retirement end-2026 (official); Tencent Hy4 discount ends 2026-12-31; Gemini 3.8/3.6 Flash x2 on 2027-01-01 (single-source)",
+      "hasAaScore": null,
+      "suggestAdopt": false,
+      "verdict": "no action before effective date; Gemini date is not corroborated"
+    },
+    {
+      "model": "Noise / non-token pricing",
+      "source": "Worker-Search probe + modelbank",
+      "price": "GPT-Live-1.2 is per-minute; Nex-IC; ChatGPT/Codex quota reset; SubQ Savant free window ended; OpenRouter 12-19/20 channel swings (GLM 5/5.1/4.7, DeepSeek Flash/Pro, Qwen4 35B A3B, Kimi K2.5, gpt-oss-120b)",
+      "hasAaScore": null,
+      "suggestAdopt": false,
+      "verdict": "no action; ModelBank also lists GLM 5 Turbo / 4.5V / 4.5 deprecations, unverified against first-party sources"
+    }
+  ],
+  "negativeFindings": [
+    "No AA price change: 0 of 309 rows changed price1mInputTokens, price1mOutputTokens or cacheHitPrice; no new priced model.",
+    "No adopted-value change: 0 subscription edits, 0 existing model price/II changes, 0 new project models.",
+    "No new list-price file needed: 33 files, none added today, no in-service model missing a curated price.",
+    "No upstream adopted-value commit: the 574-commit set is the Python lineage; nine research-only commits, no merge.",
+    "No official subscription/plan change 2026-12-19 to 2026-12-21; OpenRouter moves are channel prices.",
+    "No board-version change: Intelligence v5.1, Coding Agent v2.1, Terminal-Bench 4.1."
+  ],
+  "observations": [
+    "AA payload is live telemetry, not a static price sheet: 184/309 rows changed on outputSpeed/TTFT/TTAT, 91 on time-per-task and 3 on sub-scores. Do not treat latency jitter as a price event.",
+    "The only structural AA change is one new coding-agent configuration for the unmapped Muse Glimmer 1.5. It produces no project score because raw slug muse-glimmer-1-5-xhigh has no config/aa-slug-map entry.",
+    "Snapshot extraction.mappingAdditions has 37 intelligenceSlug entries and 2 codingHost IDs, identical to 2026-12-20, with 79 hosts / 106 slugs inherited. It is a diff against config/aa-slug-map.json, not new discoveries; the map file has not changed since 5aa7c2b3 (2026-12-19 02:33).",
+    "derived/points.json at 09:30: 516 points = 481 subscription + 35 metered. Exactly one subscription point has null list_blended: devin_pro::swe-2 (unmetered, real_usd_per_mtok 0.0). Three local-GPU qwen3.8-27b metered points are also null by design.",
+    "The divergence guard reports 161 consistent, 4 data_quality_suspect (deepseek-v4-flash-vision-exp, hy3, kimi-k2.5, mimo-v2.5-pro), 3 no_curated_baseline and 10 cross_model_suspect cells. These are pre-existing and not caused by today's no-op.",
+    "Worker-Search's independent fetches agree on no official 12-19 to 12-21 change; AA changelog's latest entry is 18 Dec and infkey.com/new has no entry after 12-20."
+  ],
+  "anomalies": [
+    "upstream-check reports mergeBase=null (unrelated histories), and upstream-weekly-review --fetch --checkout-research exits 1 with 'merge-base HEAD upstream/main empty'. The Monday /usr/local/bin/sync-real-api-pricing.sh exits 2 because .venv/bin/python cannot open scripts/upstream_weekly_review.py; the Python script no longer exists. Use realplan-rs upstream-check/upstream-weekly-review and handle the null merge base instead of failing.",
+    "data/research/list-prices-muse-glimmer-round1-2026-12-20.json is inert: 0 subscription rows, 0 derived points, 0 data/models.json entries for muse-glimmer. Either register a consumer or mark the file display-only.",
+    "Topology drift: the brief says the repository is on HK, but preflight and the checkout are on NY (moved 2026-12-19). All commands ran via ssh ny.",
+    "Runbook constants SCORE_FILES / LIST_PRICE_FILES / DISPLAY / DATA_DATES are gone. The maintained sources are data/research/manifest.json (97 scoreFiles, 33 listPriceFiles), data/models.json display map, and per-row data_date/data_date_kind/data_date_from in data/subscriptions.json.",
+    "Aggregators disagree on Gemma 3 4B output (0.04/0.05 vs 0.08), Amazon Ergo direction and DeepSeek V4.1 Flash 1017 (unchanged vs -27%). None has a subscription consumer; no writes were made.",
+    "Self-correction: the 2026-12-20 probe's '82 new top-level slugs / 84 absent' is a comparison artifact of .[].slug effort/default-fallback suffixes, not model churn. Today's rawRecords comparison is 309/309 with 0 only-sides; release.slug must not be used for drift either."
+  ],
+  "recommendationsForLead": {
+    "adopted": "No change today. Keep scores-aa-round7-2026-12-21.json (IA raw 312, coding raw 94, scores 267, 51 models) as the baseline; 0 price/II changes and 0 new project models.",
+    "listPrices": "Do not create list prices for Muse Glimmer 1.5 or INTELLECT-4 until adopted and mapped. Decide whether list-prices-muse-glimmer-round1-2026-12-20.json gets a consumer or is retired; it currently has none.",
+    "upstream": "Do not merge. If wanted, manually cherry-pick the nine research-only files; none changes an adopted value already in local data.",
+    "tooling": "Repair /usr/local/bin/sync-real-api-pricing.sh to call realplan-rs upstream-check/upstream-weekly-review; make the null merge-base path non-fatal.",
+    "blocker": "This worker has no write access to config/ or data/models.json, so it cannot add slug mappings/display names or fix the Monday script. Lead must handle those."
+  },
+  "changeList": {
+    "result": "No list-price file, no subscriptions.json edit, no manifest edit, no build-adopted, no compute, no deploy. Only this probe is created.",
+    "created": [
+      "data/research/probe-pricing-2026-12-21.json"
+    ],
+    "modified": [],
+    "notRun": [
+      "realplan build-adopted (no subscription rows changed)",
+      "realplan compute",
+      "realplan update",
+      "realplan check",
+      "deployment"
+    ]
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "generatedAt": "2026-12-21T09:14:38+08:00",
+  "date": "2026-12-21",
+  "collector": "Worker-Search (real-api-pricing daily sync agent team)",
+  "scope": "evidence-only; no adopted values modified",
+  "window": {
+    "from": "2026-12-19",
+    "to": "2026-12-21"
+  },
+  "inheritFrom": "probe-websearch-2026-12-20.json",
+  "queries": [
+    "Kimi K3.1 Pro release price per million tokens December 2026",
+    "Mistral 5 Flash Artificial Analysis Intelligence Index 40 open weights",
+    "SubQ Savant pricing December 20 2026",
+    "OpenRouter new model December 20 2026 pricing",
+    "AI API price cut December 19 2026 official",
+    "ChatGPT plan change December 19 2026 credits Codex",
+    "Claude Max quota change December 20 2026",
+    "Gemini subscription plan change December 20 2026",
+    "OpenAI ChatGPT outage quota reset December 19 2026",
+    "Z.ai GLM-5 price cut 40% December 19 2026 official pricing",
+    "Qwen4 35B A3B price cut $0.02 December 2026 Alibaba Model Studio",
+    "DeepSeek V4.1 Flash 1214 output price $0.60 official",
+    "Artificial Analysis Intelligence Index version new models December 2026",
+    "xAI news December 19 2026",
+    "OpenAI news December 19 2026",
+    "Anthropic news December 19 2026",
+    "Gemini API changelog December 2026",
+    "Kimi K2 series retirement December 2026",
+    "Tencent Hunyuan Hy4 discount end December 2026",
+    "Gemini 3.8 Flash price increase January 2027"
+  ],
+  "sources_checked": [
+    "https://artificialanalysis.ai/changelog",
+    "https://artificialanalysis.ai/articles/mistral-5-flash-and-nano",
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+    "https://ai.google.dev/gemini-api/docs/changelog",
+    "https://ai.google.dev/gemini-api/docs/pricing",
+    "https://openai.com/news/",
+    "https://developers.openai.com/api/docs/pricing",
+    "https://www.anthropic.com/news",
+    "https://x.ai/news",
+    "https://api-docs.deepseek.com/quick_start/pricing",
+    "https://platform.kimi.ai/docs/pricing/chat",
+    "https://platform.kimi.ai/docs/pricing/chat.md",
+    "https://docs.z.ai/guides/overview/pricing",
+    "https://openrouter.ai/announcements",
+    "https://openrouter.ai/api/v1/models",
+    "https://openrouter.ai/z-ai/glm-5",
+    "https://llmprices.today/changes/",
+    "https://aitokencost.dev/price-alerts/",
+    "https://www.mistral.ai/news/mistral-5",
+    "https://www.primeintellect.ai/blog/intellect-4",
+    "https://research.meta.ai/blog/muse-glimmer-1-5",
+    "https://docs.qwencloud.com/models/qwen4-35b-a3b.md",
+    "https://github.com/anomalyco/models.dev/pull/15542",
+    "https://github.com/anthropics/rattle",
+    "https://linux.do",
+    "https://www.nodeseek.com",
+    "https://sovyron.com/models/subq-savant-1-4/",
+    "https://x.com/thsottiaux/status/2134162240869916889",
+    "https://huggingnews.com/ai/openai-resets-chatgpt-and-codex-quotas-after-users-report-52percent-capa-3b558e1a"
+  ],
+  "candidates": [
+    {
+      "name": "Artificial Analysis Intelligence Index v5.1",
+      "vendor": "Artificial Analysis",
+      "type": "榜单版本变化",
+      "date": "2026-12-18",
+      "source_url": "https://artificialanalysis.ai/changelog",
+      "verdict": "维持（已在库）",
+      "evidence": "AA changelog 12-21 复核：最新条目仍为 12-18 的 Intelligence Index v5.1（CritPt→FrontierPhysics、AutomationBench-AA 1.5、GDP.pdf v1.1），12-19→12-21 无新版本或口径条目；v5.1 已采用，本窗口无需变更。"
+    },
+    {
+      "name": "Gemini Helium",
+      "vendor": "Google / Google DeepMind",
+      "type": "新增模型",
+      "date": "2026-12-18",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "verdict": "维持（已在库）",
+      "evidence": "官方 12-18 GA：$1.50/$7.50 per M、缓存输入 $0.075、Batch/Flex $0.75/$3.75、1M ctx、5 档思考（默认 high）、AA xhigh=55、GPT-Async Helium Xhigh=55；仓库 subscriptions.json 已有 gemini-helium 行；Gemini API changelog 最新条目仍为 12-18，12-19→12-21 无新增。"
+    },
+    {
+      "name": "Muse Glimmer 1.5",
+      "vendor": "Meta / Meta Superintelligence Labs",
+      "type": "新增模型",
+      "date": "2026-12-18",
+      "source_url": "https://research.meta.ai/blog/muse-glimmer-1-5",
+      "verdict": "值得采用（待入库）",
+      "evidence": "12-18 发布，AA Xhigh=31；llmprices.today 12-19/12-20 记录 OpenRouter 目录 Muse Glimmer 30B 更名/并入 Muse Glimmer 1.5，渠道价 $0.30/$1.20（Inworld/DeepInfra 等）；grep data/subscriptions.json 仍无 muse-glimmer 行。"
+    },
+    {
+      "name": "INTELLECT-4",
+      "vendor": "Prime Intellect",
+      "type": "新增模型",
+      "date": "2026-12-18",
+      "source_url": "https://www.primeintellect.ai/blog/intellect-4",
+      "verdict": "值得采用（待入库）",
+      "evidence": "12-18 官方发布、12-19T02:07Z OpenRouter 上架（窗口前已收录于 12-20 probe）；$0.10/$0.40 per M、1M ctx、含 :free 变体；AA 尚未给出评分条目；grep data/subscriptions.json 仍无 intellect-4 行。"
+    },
+    {
+      "name": "Nex-IC",
+      "vendor": "Nex AGI",
+      "type": "新增模型",
+      "date": "2026-12-17",
+      "source_url": "https://openrouter.ai/nex-agi/nex-ic",
+      "verdict": "噪声",
+      "evidence": "12-17 发布（窗口前），OpenRouter $0.60/$2.40 per M、262K ctx，面向半导体 EDA 的垂直 agentic 模型（基于 DeepSeek-V4.1-Flash-1017），非通用前沿模型；不在仓库跟踪范围。"
+    },
+    {
+      "name": "GPT-Live-1.2（按分钟计价）",
+      "vendor": "OpenAI",
+      "type": "新增模型",
+      "date": "2026-12-18",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "verdict": "存疑",
+      "evidence": "12-18 发布，按分钟计费（音频/音视频/待机），非 token 单价模型；aitokencost 记录 $0.05/min 音频、$0.07/min 音视频、$0.02/min 待机（聚合站转述）；仓库按 token 定价体系暂无对应口径，待官方 pricing 页原表复核。"
+    },
+    {
+      "name": "ChatGPT/Codex 共享额度重置",
+      "vendor": "OpenAI",
+      "type": "套餐额度调整",
+      "date": "2026-12-19",
+      "source_url": "https://x.com/thsottiaux/status/2134162240869916889",
+      "verdict": "噪声",
+      "evidence": "12-19 X 帖及社区讨论称 ChatGPT/Codex 用户额度被重置/容量告警缓和，属账号/额度运维动作；未涉及订阅价格或官方套餐条款；OpenAI 新闻页最新条目仍为 12-18，仓库不动。"
+    },
+    {
+      "name": "OpenRouter 渠道价波动（GLM 5/5.1/4.7、DeepSeek Flash/Pro、Qwen4 35B A3B、Kimi K2.5、gpt-oss-120b 等）",
+      "vendor": "OpenRouter 第三方 provider",
+      "type": "降价/涨价",
+      "date": "2026-12-20",
+      "source_url": "https://llmprices.today/changes/",
+      "verdict": "噪声",
+      "evidence": "12-19/12-20 连续两日 OpenRouter 比价变动：12-19 GLM-5 $1→$0.60、GLM-5.1 $1.4→$0.94、GLM-4.7 $0.60→$0.40、Qwen4 35B A3B $0.06/$0.36→$0.02/$0.15、gpt-oss-120b $0.09/$0.36→$0.037/$0.17、DeepSeek V4 Pro 0813 $1.32/$3.96→$0.66/$1.98；12-20 DeepSeek V4.1 Flash 1214 输出 $0.75→$0.60、V4.1 Flash 1017 $0.10/$0.40→$0.098/$0.294、Kimi K2.5 $0.50/$2.50→$0.60/$3.00（+20%）、Qwen3.5-35B-A3B $0.065/$0.75→$0.15/$1.00。官方复核：Z.AI 定价页 GLM-5 $1/$3.2、GLM-5.1/5.3/5.4 $1.4/$4.4、GLM-4.7 $0.6/$2.2 未变；DeepSeek 官方页 V4.1 Flash off-peak $0.15/$0.60、peak $0.30/$1.20，V4 Pro off-peak $0.66/$1.98、peak $1.32/$3.96 未变；Qwen4 35B A3B 官方 $0.06/$0.36 未变（models.dev PR #15542 引 docs.qwencloud.com）。属渠道促销/主机比价，不是厂商官方调价。"
+    },
+    {
+      "name": "SubQ Savant 假日免费期结束",
+      "vendor": "Subquadratic",
+      "type": "降价/涨价",
+      "date": "2026-12-20",
+      "source_url": "https://aitokencost.dev/price-alerts/",
+      "verdict": "噪声",
+      "evidence": "aitokencost 12-16 更新记录：SubQ Savant 列表价 $0.10/$0.50 不变，假日免费期至 12-20 23:59 PST，之后 50% 折扣（无截止日）；单一聚合站来源、未直接打点 docs.subq.ai；第三方模型，非三榜/仓库跟踪对象。"
+    },
+    {
+      "name": "未生效预告：Kimi K2 系列年底退役 / 腾讯 Hy4 折扣 12-31 结束 / Gemini 3.8、3.6 Flash 2027-01-01 翻倍",
+      "vendor": "Moonshot AI / Tencent / Google",
+      "type": "价格变动预告",
+      "date": "2026-12-31",
+      "source_url": "https://platform.kimi.ai/docs/pricing/chat",
+      "verdict": "存疑（未生效）",
+      "evidence": "官方 platform.kimi.ai 定价页确认：K2 系列（含 K2.6、K2.7 Code，$0.95/$4.00，HighSpeed $1.90/$8.00）计划 2026 年底前全部退役，无确切日期，K3.1 Pro/K3 为迁移目标；aitokencost 另列：腾讯 Hy4 上市 50% 折扣 $0.417/$1.2505 → $0.834/$2.501 于 2026-12-31 结束（引 tencentcloud 官方页），Gemini 3.8 Flash 与 3.6 Flash 于 2027-01-01 价格翻倍（仅聚合站转述，未直接打点官方 pricing 原表）；均为未生效预告，12-21 前无需改库。"
+    }
+  ],
+  "candidate_count": 10,
+  "new_today": [
+    "OpenRouter 12-20 渠道价再变：DeepSeek V4.1 Flash 1214 输出 $0.75→$0.60、Kimi K2.5 +20% 至 $0.60/$3.00、Qwen3.5-35B-A3B 上调；官方页复核均为渠道价（噪声）",
+    "SubQ Savant 假日免费期 12-20 23:59 PST 结束（第三方模型，非跟踪对象）",
+    "未生效预告核实：Kimi K2 系列「2026 年底」退役（platform.kimi.ai 官方页确认）；腾讯 Hy4 折扣 12-31 结束、Gemini 3.8/3.6 Flash 2027-01-01 翻倍仅聚合站来源"
+  ],
+  "conclusion": "窗口 2026-12-19→12-21 内无值得采用的官方模型发布、官方调价或订阅套餐变更：AA Intelligence Index 仍为 v5.1（最新条目 12-18），OpenAI/Anthropic/Gemini API changelog 最新均为 12-18 或更早，xAI 无新条目，Moonshot 无新发布；OpenRouter 12-19/20 渠道价大幅波动（GLM 5/5.1/4.7、DeepSeek Flash/Pro、Qwen4 35B A3B、gpt-oss-120b、Kimi K2.5）经 Z.AI/DeepSeek/Qwen 官方定价页复核均未调价。12-20/21 无新模型上架（最新仍为 12-19 上架、12-20 已收录的 prime-intellect/intellect-4）。前日提示的 Muse Glimmer 1.5 与 INTELLECT-4 仍未入仓（subscriptions.json 无行），请 lead 明确补入或弃用。其余仅未生效预告（Kimi K2 年底退役官方确认；腾讯 Hy4 折扣 12-31 结束、Gemini 3.8/3.6 Flash 2027-01-01 翻倍为聚合站单一来源）。建议今日不采用任何新行。"
+}

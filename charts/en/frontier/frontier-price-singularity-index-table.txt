@@ -1,4 +1,4 @@
-Singularity Index (ECI-weighted) | Singularity Index | 2026-12-18
+Singularity Index (ECI-weighted) | Singularity Index | 2026-12-20
 Selected by price and score across all subscriptions/APIs (including unmetered ≈$0 promo points, as in the Pareto charts), not by allowance. Equivalent plans retained; unscored models excluded; uncertainty not modeled.
 Effective token price | Subscriptions and APIs compared
 Dollar/credit and API rates use 97% cache / 2.5% input / 0.5% output; direct total-token measurements are not normalized
@@ -10,6 +10,7 @@ FX source: https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c
 No.  Plan                             Monthly fee  Served model                  Monthly tokens (B)  USD/MTok  Confidence  Singularity Index  Score variant                   Harness  Reasoning effort  Mapping
 ---  -------------------------------  -----------  ----------------------------  ------------------  --------  ----------  -----------------  ------------------------------  -------  ----------------  -----------------------------
 1    Claude Max 20x (9/14+)           USD 200      claude-haiku-5.5              845.3041999999999   0.00024   medium      159.58             Haiku 5.5 (Max)                 —        max               model_configuration_reference
-2    OpenDesign Go (Self-hosted Eco)  USD 10       deepseek-v4.1-flash-eco-1214  22.7743             0.00044   medium      163.56             DeepSeek V4.1 Flash 1214 (Max)  —        max               model_configuration_reference
-3    Google AI Pro (Student)          USD 5.0      gemini-helium                 2.581               0.00194   medium      171.09             Gemini 4 Helium (Extra high)    —        xhigh             model_configuration_reference
-4    ChatGPT Pro 20x                  USD 200.0    gpt-6.3-astra                 16.6751             0.01199   medium      175.35             GPT-6.3 Astra (Persistent)      —        persistent        model_configuration_reference
+2    OpenDesign Go (Self-hosted Eco)  USD 10       deepseek-v4.1-flash-eco-1214  22.7743             0.00044   medium      163.58             DeepSeek V4.1 Flash 1214 (Max)  —        max               model_configuration_reference
+3    Google AI Pro (Student)          USD 5.0      gemini-helium                 2.581               0.00194   medium      168.45             Gemini 4 Helium (Extra high)    —        xhigh             model_configuration_reference
+4    Google AI Pro (Student)          USD 5.0      gemini-4-neon                 0.7743              0.00646   medium      170.6              Gemini 4 Neon (Extra high)      —        xhigh             model_configuration_reference
+5    ChatGPT Pro 20x                  USD 200.0    gpt-6.3-astra                 16.6751             0.01199   medium      175.35             GPT-6.3 Astra (Persistent)      —        persistent        model_configuration_reference
