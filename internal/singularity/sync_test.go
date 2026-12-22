@@ -2,10 +2,12 @@ package singularity
 
 import (
 	"encoding/json"
+	"math"
 	"net/http"
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"runtime"
 	"testing"
 )
 
@@ -85,6 +87,126 @@ func TestBestEffortTier(t *testing.T) {
 	}
 	if _, ok := bestEffortTier(map[string]effortProfile{"low": {SI: f64(1)}}); ok {
 		t.Fatal("expected no best tier")
+	}
+}
+
+func TestCatalogMappingWarnings(t *testing.T) {
+	models := []indexModel{
+		{ID: "claude-opus-5.6", Name: "Opus 5.6", Ranked: true, SI: f64(176.32)},
+		{ID: "aa-amazon-ergo", Name: "Amazon Ergo", Ranked: true, SI: f64(159.42)},
+		{ID: "mapped-model", Name: "Mapped", Ranked: true, SI: f64(100)},
+		{ID: "unranked-model", Name: "Unranked", Ranked: false, SI: f64(99)},
+		{ID: "not-in-catalog", Name: "Other", Ranked: true, SI: f64(80)},
+	}
+	active := map[string]bool{
+		"claude-opus-5.6": true,
+		"amazon-ergo":     true,
+		"mapped-model":    true,
+		"unranked-model":  true,
+	}
+	modelMap := map[string]string{"mapped-model": "mapped-model"}
+	ranks := map[string]int{"claude-opus-5.6": 2, "aa-amazon-ergo": 40}
+	got := catalogMappingWarnings(models, modelMap, active, ranks)
+	if len(got) != 2 {
+		t.Fatalf("warnings=%+v want 2", got)
+	}
+	if got[0].OfficialID != "claude-opus-5.6" || got[0].ProjectModel != "claude-opus-5.6" || got[0].Rank != 2 || got[0].SI != 176.32 {
+		t.Fatalf("warning[0]=%+v", got[0])
+	}
+	if got[1].OfficialID != "aa-amazon-ergo" || got[1].ProjectModel != "amazon-ergo" || got[1].Rank != 40 || got[1].SI != 159.42 {
+		t.Fatalf("warning[1]=%+v", got[1])
+	}
+	if n := normalizeModelIdentity("AA-Amazon-Ergo"); n != "amazonergo" {
+		t.Fatalf("normalize=%q", n)
+	}
+}
+
+func TestRepoActiveCatalogSingularityMapping(t *testing.T) {
+	_, file, _, ok := runtime.Caller(0)
+	if !ok {
+		t.Fatal("runtime.Caller failed")
+	}
+	root := filepath.Join(filepath.Dir(file), "..", "..")
+	research := filepath.Join(root, "data", "research")
+	idxPath, err := latestGlob(research, "singularity-index-*.json", "rankings", "efforts")
+	if err != nil {
+		t.Fatalf("locate raw SI index: %v", err)
+	}
+	raw, err := os.ReadFile(idxPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var idx indexDoc
+	if err := json.Unmarshal(raw, &idx); err != nil {
+		t.Fatalf("parse %s: %v", idxPath, err)
+	}
+	rankPath, err := latestGlob(research, "singularity-index-rankings-*.json")
+	if err != nil {
+		t.Fatalf("locate SI rankings: %v", err)
+	}
+	rawRank, err := os.ReadFile(rankPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var rk rankingsDoc
+	if err := json.Unmarshal(rawRank, &rk); err != nil {
+		t.Fatalf("parse %s: %v", rankPath, err)
+	}
+	ranks := map[string]int{}
+	for _, it := range rk.Items {
+		if it.ID != "" {
+			ranks[it.ID] = it.Rank
+		}
+	}
+	var slugDoc slugMapDoc
+	mapBytes, err := os.ReadFile(filepath.Join(root, SlugMapRel))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(mapBytes, &slugDoc); err != nil {
+		t.Fatal(err)
+	}
+	active := loadActiveCatalogModels(root)
+	if len(active) == 0 {
+		t.Fatal("active catalog is empty")
+	}
+	warnings := catalogMappingWarnings(idx.Models, slugDoc.ModelMap, active, ranks)
+	if len(warnings) > 0 {
+		b, _ := json.Marshal(warnings)
+		t.Fatalf("active models missing from singularity-slug-map: %s", b)
+	}
+	expected := []struct {
+		officialID, projectID string
+		reportedSI            float64
+		rank                  int
+	}{
+		{"claude-opus-5.6", "claude-opus-5.6", 176.32, 2},
+		{"claude-sonnet-5.6", "claude-sonnet-5.6", 172.14, 5},
+		{"aa-amazon-ergo", "amazon-ergo", 159.42, 40},
+	}
+	byID := map[string]indexModel{}
+	for _, m := range idx.Models {
+		byID[m.ID] = m
+	}
+	for _, e := range expected {
+		if got := slugDoc.ModelMap[e.officialID]; got != e.projectID {
+			t.Errorf("modelMap[%s]=%q want %q", e.officialID, got, e.projectID)
+		}
+		m, ok := byID[e.officialID]
+		if !ok {
+			t.Errorf("official SI id %s not found in %s", e.officialID, idxPath)
+			continue
+		}
+		if !m.Ranked || m.SI == nil || math.Abs(*m.SI-e.reportedSI) > 0.0001 {
+			t.Errorf("%s ranked=%v si=%v want ranked=true si=%v", e.officialID, m.Ranked, m.SI, e.reportedSI)
+		}
+		if got := ranks[e.officialID]; got != e.rank {
+			t.Errorf("%s rank=%d want %d", e.officialID, got, e.rank)
+		}
+	}
+	if t.Failed() {
+		// keep failure output explicit without hiding which expectation failed
+		t.Logf("repo root=%s map=%s", root, SlugMapRel)
 	}
 }
 

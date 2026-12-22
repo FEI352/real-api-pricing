@@ -156,6 +156,118 @@ type slugMapDoc struct {
 	ModelMap map[string]string `json:"modelMap"`
 }
 
+type CatalogMappingWarning struct {
+	OfficialID   string  `json:"officialId"`
+	ProjectModel string  `json:"projectModel"`
+	OfficialName string  `json:"officialName,omitempty"`
+	Rank         int     `json:"rank,omitempty"`
+	SI           float64 `json:"si,omitempty"`
+}
+
+func normalizeModelIdentity(s string) string {
+	s = strings.ToLower(strings.TrimSpace(s))
+	s = strings.TrimPrefix(s, "aa-")
+	var b strings.Builder
+	for _, r := range s {
+		if (r >= 'a' && r <= 'z') || (r >= '0' && r <= '9') {
+			b.WriteRune(r)
+		}
+	}
+	return b.String()
+}
+
+// loadActiveCatalogModels returns the project model ids that are currently
+// represented by derived points (or, when points are unavailable, by the
+// subscription catalog), excluding deprecated models. Used only for the
+// mapping warning check; it never changes the synced score set.
+func loadActiveCatalogModels(root string) map[string]bool {
+	out := map[string]bool{}
+	var points struct {
+		Points []struct {
+			Model string `json:"model"`
+		} `json:"points"`
+	}
+	if b, err := os.ReadFile(filepath.Join(root, "derived", "points.json")); err == nil {
+		if json.Unmarshal(b, &points) == nil {
+			for _, p := range points.Points {
+				if p.Model != "" {
+					out[p.Model] = true
+				}
+			}
+		}
+	}
+	if len(out) == 0 {
+		var subs struct {
+			Rows []struct {
+				ServedModel string `json:"served_model"`
+				Model       string `json:"model"`
+			} `json:"rows"`
+		}
+		for _, rel := range []string{"data/subscriptions.json", "data/extra_subscriptions.json"} {
+			b, err := os.ReadFile(filepath.Join(root, rel))
+			if err != nil {
+				continue
+			}
+			if json.Unmarshal(b, &subs) != nil {
+				continue
+			}
+			for _, r := range subs.Rows {
+				if r.ServedModel != "" {
+					out[r.ServedModel] = true
+				} else if r.Model != "" {
+					out[r.Model] = true
+				}
+			}
+		}
+	}
+	var dep struct {
+		Models map[string]string `json:"models"`
+	}
+	if b, err := os.ReadFile(filepath.Join(root, "config", "deprecated-models.json")); err == nil {
+		if json.Unmarshal(b, &dep) == nil {
+			for m := range dep.Models {
+				delete(out, m)
+			}
+		}
+	}
+	return out
+}
+
+// catalogMappingWarnings lists ranked official SI models whose normalized id
+// matches an active project catalog model but which are absent from the slug
+// map. Without this check those models silently miss the Singularity Index
+// board while sync-singularity still reports ok:true.
+func catalogMappingWarnings(models []indexModel, modelMap map[string]string, active map[string]bool, rankByID map[string]int) []CatalogMappingWarning {
+	byNorm := map[string]string{}
+	for m := range active {
+		if n := normalizeModelIdentity(m); n != "" {
+			byNorm[n] = m
+		}
+	}
+	var warnings []CatalogMappingWarning
+	for _, m := range models {
+		if m.SI == nil || !m.Ranked {
+			continue
+		}
+		if proj := modelMap[m.ID]; proj != "" {
+			continue
+		}
+		if proj, ok := byNorm[normalizeModelIdentity(m.ID)]; ok {
+			warnings = append(warnings, CatalogMappingWarning{
+				OfficialID: m.ID, ProjectModel: proj, OfficialName: m.Name,
+				Rank: rankByID[m.ID], SI: *m.SI,
+			})
+		}
+	}
+	sort.Slice(warnings, func(i, j int) bool {
+		if warnings[i].Rank != warnings[j].Rank {
+			return warnings[i].Rank < warnings[j].Rank
+		}
+		return warnings[i].OfficialID < warnings[j].OfficialID
+	})
+	return warnings
+}
+
 type aaScore struct {
 	BoardID      string         `json:"boardId"`
 	Model        string         `json:"model"`
@@ -196,23 +308,24 @@ type deployInfo struct {
 }
 
 type Summary struct {
-	OK                 bool           `json:"ok"`
-	Command            string         `json:"command"`
-	DryRun             bool           `json:"dryRun"`
-	SyncDate           string         `json:"syncDate"`
-	SnapshotDate       string         `json:"snapshotDate"`
-	SnapshotFile       string         `json:"snapshotFile"`
-	Written            bool           `json:"written"`
-	RankedOfficial     int            `json:"rankedOfficial"`
-	MatchedProject     int            `json:"matchedProjectModels"`
-	UnmappedOfficial   int            `json:"unmappedOfficialModels"`
-	CostSpeedReused    int            `json:"costSpeedReused"`
-	WithExplicitEffort int            `json:"withExplicitEffort"`
-	StandardFallback   int            `json:"standardFallback"`
-	EffortTierCounts   map[string]int `json:"effortTierCounts,omitempty"`
-	ManifestChanged    bool           `json:"manifestChanged"`
-	ConventionsBumped  bool           `json:"conventionsBumped"`
-	Deploy             *deployInfo    `json:"deploy,omitempty"`
+	OK                     bool                    `json:"ok"`
+	Command                string                  `json:"command"`
+	DryRun                 bool                    `json:"dryRun"`
+	SyncDate               string                  `json:"syncDate"`
+	SnapshotDate           string                  `json:"snapshotDate"`
+	SnapshotFile           string                  `json:"snapshotFile"`
+	Written                bool                    `json:"written"`
+	RankedOfficial         int                     `json:"rankedOfficial"`
+	MatchedProject         int                     `json:"matchedProjectModels"`
+	UnmappedOfficial       int                     `json:"unmappedOfficialModels"`
+	CostSpeedReused        int                     `json:"costSpeedReused"`
+	WithExplicitEffort     int                     `json:"withExplicitEffort"`
+	StandardFallback       int                     `json:"standardFallback"`
+	EffortTierCounts       map[string]int          `json:"effortTierCounts,omitempty"`
+	ManifestChanged        bool                    `json:"manifestChanged"`
+	ConventionsBumped      bool                    `json:"conventionsBumped"`
+	CatalogMappingWarnings []CatalogMappingWarning `json:"catalogMappingWarnings,omitempty"`
+	Deploy                 *deployInfo             `json:"deploy,omitempty"`
 }
 
 func todaySG() string {
@@ -368,6 +481,7 @@ func RunSync(opts Options) (Summary, error) {
 	if slugDoc.ModelMap == nil {
 		slugDoc.ModelMap = map[string]string{}
 	}
+	catalogWarnings := catalogMappingWarnings(idx.Models, slugDoc.ModelMap, loadActiveCatalogModels(root), rankByID)
 	type matched struct {
 		project string
 		model   indexModel
@@ -596,6 +710,9 @@ func RunSync(opts Options) (Summary, error) {
 			"note": "Cost per task and speed temporarily sourced from Artificial Analysis.",
 		},
 	}
+	if len(catalogWarnings) > 0 {
+		extraction["catalogMappingWarnings"] = catalogWarnings
+	}
 	snap := snapshotDoc{CollectedAt: syncDate, Extraction: extraction, Boards: []map[string]any{board}, Scores: scores, RawRecords: map[string][]map[string]any{"aa_intelligence_index": rawList}}
 	snapshotName := fmt.Sprintf("scores-singularity-index-%s.json", idx.Date)
 	snapshotPath := filepath.Join(research, snapshotName)
@@ -607,6 +724,7 @@ func RunSync(opts Options) (Summary, error) {
 	summary.SyncDate, summary.SnapshotDate, summary.SnapshotFile = syncDate, idx.Date, snapshotName
 	summary.RankedOfficial, summary.MatchedProject, summary.UnmappedOfficial, summary.CostSpeedReused = officialRanked, len(mlist), unmappedOfficial, withCost
 	summary.WithExplicitEffort, summary.StandardFallback, summary.EffortTierCounts = withEffort, standardFallback, tierCounts
+	summary.CatalogMappingWarnings = catalogWarnings
 	if opts.DryRun {
 		summary.OK = true
 		return summary, nil
