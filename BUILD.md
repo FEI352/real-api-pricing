@@ -15,7 +15,7 @@ Run from the repository root:
 
 ```sh
 CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o bin/realplan ./cmd/realplan
-./bin/realplan update
+./bin/realplan update [--no-charts] [--fast-checks]
 ```
 
 `realplan update` runs the complete atomic pipeline:
@@ -34,11 +34,17 @@ CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o bin/realplan ./cmd/realplan
    `sharp`.
 5. `publish` — copies the full-data charts with bilingual filenames and writes
    `charts/README.md` + `_build/published-charts.json`.
-6. Web build — `npm run data && npm run build` under `web/` (data verified
-   against `data/adopted.csv`).
+6. Web build — `npm run build` under `web/` (it already runs `npm run data`,
+   verified against `data/adopted.csv`).
 7. Atomic deploy — mirrors `web/dist/` into `/var/www/real-plan` via a staging
    directory + rename swap (no stale hashed assets).
 8. `check` — runs all 22 native guards and prints one compact JSON summary.
+
+`realplan update` takes an exclusive lock at `/tmp/realplan-update.lock` and
+emits JSON stage events (`stage`/`event`/`duration_ms`) on stderr. Flags:
+`--no-charts` skips chart plot/render/publish and implies fast checks;
+`--fast-checks` runs the 14 data/config checks and skips chart/HTML guards plus
+`verify_deploy_assets.py`.
 
 Step-by-step equivalents:
 

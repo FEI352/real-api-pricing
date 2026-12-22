@@ -59,7 +59,7 @@ Usage:
   realplan plot
   realplan build-html
   realplan publish
-  realplan update
+  realplan update [--no-charts] [--fast-checks]
   realplan check
   realplan query <model> [--limit N]
   realplan diff
@@ -297,8 +297,12 @@ func main() {
 		printJSON(map[string]any{"ok": true, "files": n}, true)
 
 	case "update":
+		fs := flag.NewFlagSet("update", flag.ExitOnError)
+		noCharts := fs.Bool("no-charts", false, "skip chart plot/render/publish stages (implies fast checks)")
+		fastChecks := fs.Bool("fast-checks", false, "run only data/config checks (skip chart/HTML/deploy guards)")
+		_ = fs.Parse(rest)
 		r := resolveRoot()
-		res, err := pipeline.Update(r)
+		res, err := pipeline.UpdateWithOptions(r, pipeline.Options{NoCharts: *noCharts, FastChecks: *fastChecks})
 		if err != nil { fmt.Fprintln(os.Stderr, "realplan update:", err); os.Exit(1) }
 		printJSON(res, true)
 		if ok, _ := res["ok"].(bool); !ok { os.Exit(1) }

@@ -43,36 +43,56 @@ type Summary struct {
 	Notes            []string  `json:"notes,omitempty"`
 }
 
+// Options controls the check profile.
+type Options struct {
+	Fast bool
+}
+
 type checkFn func(root string) ([]string, string, error)
 
 type checkEntry struct {
-	name string
-	fn   checkFn
+	name     string
+	fn       checkFn
+	skipFast bool
 }
 
 var checkChain = []checkEntry{
-	{"scripts/checks/verify_i18n.py", checkI18n},
-	{"scripts/checks/verify_benchmark_configs.py", checkBenchmarkConfigs},
-	{"scripts/checks/verify_aa_snapshot.py", checkAASnapshot},
-	{"scripts/checks/verify_retired_boards.py", checkRetiredBoards},
-	{"scripts/checks/verify_aa_payload_fields.py", checkAAPayloadFields},
-	{"scripts/checks/verify_haiku55_tiers.py", checkHaiku55Tiers},
-	{"scripts/checks/verify_list_blended.py", checkListBlended},
-	{"scripts/checks/verify_scenario_points.py", checkScenarioPoints},
-	{"scripts/checks/verify_price_basis.py", checkPriceBasis},
-	{"scripts/checks/verify_configuration_html.cjs", checkConfigurationHTML},
-	{"scripts/checks/verify_fee_bands.py", checkFeeBands},
-	{"scripts/checks/verify_chart_labels.py", checkChartLabels},
-	{"scripts/checks/verify_svg.py", checkSVG},
-	{"scripts/checks/verify_label_overlap.py", checkLabelOverlap},
-	{"scripts/checks/verify_front_label_overlap.py", checkLabelOverlap},
-	{"scripts/checks/verify_boards.py", checkBoards},
-	{"scripts/checks/verify_publication.py", checkPublication},
-	{"scripts/checks/verify_hidden_defaults.py", checkHiddenDefaults},
-	{"scripts/checks/verify_deploy_assets.py", checkDeployAssets},
-	{"scripts/checks/verify_palette.py", checkPalette},
-	{"scripts/checks/verify_channel_vendor.py", checkChannelVendor},
-	{"scripts/checks/verify_docs_refs.py", checkDocsRefs},
+	{"scripts/checks/verify_i18n.py", checkI18n, false},
+	{"scripts/checks/verify_benchmark_configs.py", checkBenchmarkConfigs, false},
+	{"scripts/checks/verify_aa_snapshot.py", checkAASnapshot, false},
+	{"scripts/checks/verify_retired_boards.py", checkRetiredBoards, false},
+	{"scripts/checks/verify_aa_payload_fields.py", checkAAPayloadFields, false},
+	{"scripts/checks/verify_haiku55_tiers.py", checkHaiku55Tiers, false},
+	{"scripts/checks/verify_list_blended.py", checkListBlended, false},
+	{"scripts/checks/verify_scenario_points.py", checkScenarioPoints, false},
+	{"scripts/checks/verify_price_basis.py", checkPriceBasis, false},
+	{"scripts/checks/verify_configuration_html.cjs", checkConfigurationHTML, true},
+	{"scripts/checks/verify_fee_bands.py", checkFeeBands, false},
+	{"scripts/checks/verify_chart_labels.py", checkChartLabels, true},
+	{"scripts/checks/verify_svg.py", checkSVG, true},
+	{"scripts/checks/verify_label_overlap.py", checkLabelOverlap, true},
+	{"scripts/checks/verify_front_label_overlap.py", checkLabelOverlap, true},
+	{"scripts/checks/verify_boards.py", checkBoards, true},
+	{"scripts/checks/verify_publication.py", checkPublication, true},
+	{"scripts/checks/verify_hidden_defaults.py", checkHiddenDefaults, false},
+	{"scripts/checks/verify_deploy_assets.py", checkDeployAssets, true},
+	{"scripts/checks/verify_palette.py", checkPalette, false},
+	{"scripts/checks/verify_channel_vendor.py", checkChannelVendor, false},
+	{"scripts/checks/verify_docs_refs.py", checkDocsRefs, false},
+}
+
+func selectedChecks(opts Options) []checkEntry {
+	if !opts.Fast {
+		return checkChain
+	}
+	out := make([]checkEntry, 0, len(checkChain))
+	for _, c := range checkChain {
+		if c.skipFast {
+			continue
+		}
+		out = append(out, c)
+	}
+	return out
 }
 
 func jsonRead(path string, out any) error {
@@ -105,9 +125,15 @@ func sl(v any) []any { if s, ok := v.([]any); ok { return s }; return nil }
 
 // Run executes all native checks.
 func Run(root string) (Summary, error) {
+	return RunWithOptions(root, Options{})
+}
+
+// RunWithOptions executes the native checks selected by opts.
+func RunWithOptions(root string, opts Options) (Summary, error) {
 	started := time.Now()
-	sum := Summary{Total: len(checkChain)}
-	for _, c := range checkChain {
+	chain := selectedChecks(opts)
+	sum := Summary{Total: len(chain)}
+	for _, c := range chain {
 		startedC := time.Now()
 		var probs []string
 		var note string
