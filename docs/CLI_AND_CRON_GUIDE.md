@@ -44,13 +44,13 @@ $$\text{Cost per Task}_{\text{sub}} = \text{Cost per Task}_{\text{AA}} \times \f
 
 ## 3. 定时任务 (Cron Agent) 配置
 
-### 3.1 主任务：Antigravity 计划任务 `real-plan-daily-sync`（2026-10-08 起）
+### 3.1 主任务：HK Harness 每日同步 `schedule-50b081b4-c7e8-4545-b385-812065e478a5`（2026-12-22 v4 起）
 
-* **任务名**：`Real API Pricing 每日同步（Agent Team）`（sidecar，Antigravity Web UI → Scheduled Tasks 可见）
+* **任务名**：`Real API Pricing 每日同步（Agent Team）`（HK Harness 定时任务）
 * **执行时间**：每天 09:00 SGT（`0 9 * * *`）
-* **Task Prompt**：`docs/daily-sync-task-prompt.md`（仓库内版本化；sidecar 里存的是它的副本，改完需重新 `agy-schedule create` 覆盖）
+* **Task Prompt**：`docs/daily-sync-task-prompt.md`（v4，NY 仓库版本化；HK schedule 里存的是同哈希副本，经 `ssh ny` 执行所有仓库命令）
 * **机械口径**：`docs/DAILY_SYNC_RUNBOOK.md`（唯一权威，含陷阱速查）
-* **编排**：Lead + 5 个 Worker（AA 快照 / 标价与采用值 / 自搜 / 校验与部署 / 前沿比对），写作用域互斥，两道门禁在 Lead 手里
+* **编排**：Lead + 6 个 Worker（SI 主榜 / AA 快照 / 标价与采用值 / 自搜 / 校验与部署 / 前沿比对；并发上限 4），写作用域互斥，两道门禁在 Lead 手里；三榜为 Singularity Index / AA Intelligence / Agent Arena
 * **发信策略**：**有前沿变动才发**；无变动只写 `data/research/daily-log-YYYY-MM.md`
 * **状态基线**：`data/research/frontier-state.json`
 
@@ -94,7 +94,7 @@ $$\text{Cost per Task}_{\text{sub}} = \text{Cost per Task}_{\text{AA}} \times \f
 
 ### 3.3 历史任务：DSH 每周周报（`0 9 * * 3`）
 
-* 任务名：`Real API Pricing 每周性价比周报`，prompt 为「执行 `real-api-pricing-cli cron-run`」。
+* 任务名：`Real API Pricing 每周性价比周报`（HK Harness `schedule-313c8250-0f81-4ea7-8f9d-423779888f53`），v4 prompt 经 `ssh ny` 读取 NY docs 并在 NY 仓库执行 `real-api-pricing-cli cron-run`；仍只做每周兜底巡检。
 * 自 2026-10-08 起 `cron-run` 已改为**有变动才发信**，因此该周任务退化为「每周一次兜底巡检」：正常情况不发信，不会与每日任务重复打扰。
 * 它的 prompt 未含 AA/上游同步能力，已被每日任务取代；如需彻底停用，在 DSH Web UI → Settings → Cron Jobs 里关闭即可。
 
