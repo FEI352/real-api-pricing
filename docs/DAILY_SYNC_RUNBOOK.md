@@ -1,6 +1,6 @@
 # Real API Pricing · 每日同步 Runbook
 
-本文件是每日自动化（Antigravity 计划任务 `real-plan-daily-sync`）的**唯一机械口径来源**。
+本文件是每日自动化（HK Harness 任务 `schedule-50b081b4-c7e8-4545-b385-812065e478a5` 每日 09:00 Asia/Singapore + NY `rap-sync-singularity.timer` 每日 09:30 Asia/Singapore）的**唯一机械口径来源**；Task Prompt v4 与本文件配套，所有仓库命令都在 NY（`ssh ny`）执行。
 Task Prompt 只写编排与门禁，所有"具体怎么做"都在这里；改口径只改本文件，不用动任务。
 
 仓库：`/root/workspace/real-api-pricing`（下称 `$R`）。
@@ -269,8 +269,23 @@ nginx 对 `/data/` 与 `/index.html` 发 `no-cache, must-revalidate`，部署后
 
 - 命令：`realplan sync-singularity [--date YYYY-MM-DD] [--skip-fetch] [--dry-run] [--deploy] [--force]`（别名 `sync-eci`）。
 - 输入：`https://singularityindex.xyz/data/index.json` + `https://singularityindex.xyz/api/v1/rankings.json` + `https://singularityindex.xyz/data/efforts.json`（三者快照日期必须一致，不一致直接报错、不混合快照）；`config/singularity-slug-map.json::modelMap` 做官方 id → 项目 id 精确映射；仅 `ranked=true`（≥5 基准拟合）入榜，未映射官方模型在摘要 `unmappedOfficialModels` 报告。
+- 映射告警门禁（2026-12-22 v4 起）：摘要字段 `catalogMappingWarnings`（以及快照 `extraction.catalogMappingWarnings`）列出「active catalog（`derived/points.json` 中出现的项目 model）与官方 `ranked=true` 模型可规范化匹配、但 `modelMap` 未收录」的条目。非空时**停止部署**，按官方原始 id 精确补 `config/singularity-slug-map.json::modelMap`（如 `claude-opus-5.6`、`claude-sonnet-5.6`、`aa-amazon-ergo -> amazon-ergo`），更新 `updatedAt`/`snapshotDate`，复跑 `sync-singularity --skip-fetch --dry-run` 直到 warning 为空；不得把非空 warning 的 `ok:true` 当成功。`deepseek-v4.1-flash` 等 catalog 旧名若无 active point，不盲映射。
+- 并发控制：HK 每日 cron 09:00 SGT 与 NY `rap-sync-singularity.timer` 09:30 SGT 不可并发 deploy。执行任何 `sync-singularity --deploy` 前先 `systemctl status rap-sync-singularity.service --no-pager` / `systemctl is-active` / `systemctl list-timers rap-sync-singularity.timer --no-pager`；如存在锁文件先用 `flock -n <lock> true` 探测；service 仍 active 时等待或复用其结果。只有确认陈旧卡死且记录证据时才允许 stop 该次运行，绝不 disable timer。
 - 推理强度默认最高档：逐模型在 `efforts.json` profiles 中按规范序 `none<minimal<low<medium<high<xhigh<max<persistent` 取最高在场档（按档位排序选，不按 SI 值选；未知档位只记录不参与选取）。无显式档位的模型回退 Reported SI（`reasoningEffort=standard`）。每行保留审计字段：`reportedSI/reportedSiLo/reportedSiHi`、`bestReasoningEffort`（上游 `best=true` 档）、`availableReasoningEfforts`、`effortObservedCount/effortValueCount/effortEstimated`；显式档位行不带 Reported SI 的 CI（最高档未公布区间）。摘要输出 `withExplicitEffort/standardFallback/effortTierCounts`。
 - 成本/速度：逐模型取 manifest 中最新含该模型的 AA Intelligence 快照最高分配置，复制 `costPerTaskUsd`/中位数与三段价字段，并把 AA raw row 复制到快照 `rawRecords.aa_intelligence_index`；每行 `secondary.costSpeedReuse` 注明来源。
 - 输出：`data/research/scores-singularity-index-<snapshotDate>.json`（登记 manifest `scoreFiles`）、原始归档 `singularity-index-<date>.json` / `singularity-index-rankings-<date>.json` / `singularity-index-efforts-<date>.json`，更新 `manifest.json::updatedAt` 与 `conventions.json::updatedAt`。`--skip-fetch` 复用这三份原始归档（缺 efforts 归档时报错）。
 - 定时：systemd timer `rap-sync-singularity.timer` 每日 09:30 Asia/Singapore（`OnCalendar=*-*-* 01:30:00 UTC`，在 AA 09:00 同步之后），`/usr/local/bin/rap-sync-singularity` 调用 `realplan sync-singularity --deploy`；失败保留旧快照，不静默降级。
 - 验证：`systemctl list-timers rap-sync-singularity.timer --no-pager`；手动演练 `/usr/local/bin/rap-sync-singularity --dry-run` 或 `./bin/realplan sync-singularity --deploy`（须 22/22 PASS）。
+
+## 9. Agent Arena 第三榜检查（只读，无自动同步）
+
+- 当前没有 `realplan sync-arena` 命令、脚本或 timer；唯一数据来源是 `data/research/scores-agent-arena-round*.json` 本地快照。
+- 每日同步只读检查最新快照的 `boards[].snapshotDate`；超过 7 天在汇报与 `daily-log-<YYYY-MM>.md` 标 `[需人工介入]` 陈旧告警，保留旧快照，不得把旧值当新数据。
+- 上游 `https://arena.ai/leaderboard/agent` 受 Cloudflare 保护，`curl` 会返回 403 与 `cf-mitigated: challenge`；**严禁尝试绕过/破解挑战或反复重试**，遇到即停止并保留旧快照。
+- 人工更新时：用合规浏览器渲染抓取 Overall 表，按现有 schema（`boardId=arena_agent_mode`、Net Improvement %、Cost/Task P50）写入新的 `scores-agent-arena-round<N>-<date>.json`，登记 `data/research/manifest.json`，再跑 `realplan check` 与 `realplan update`。
+
+## 10. 每周兜底巡检（HK 周报任务）
+
+- HK Harness 任务 `schedule-313c8250-0f81-4ea7-8f9d-423779888f53`（`0 9 * * 3` Asia/Singapore）只做每周兜底：经 `ssh ny` 在 NY repo 执行 `/usr/local/bin/real-api-pricing-cli cron-run`（`update` → `diff` → 有变动才 `chart` + `send-email`；无变动只写 daily-log）。
+- 执行前按 §8 检查 `rap-sync-singularity.service` / timer / `flock`，按 §9 只读检查 Agent Arena；`diff` 无法判定或退出码非 0 记 `[需人工介入]`，不得当无变动。
+- 禁止在 HK 本地执行仓库命令，禁止创建/修改/禁用计划任务。
