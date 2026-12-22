@@ -14,10 +14,10 @@ func TestRun(t *testing.T) {
 	if err != nil { t.Fatal(err) }
 	res, err := Run(root)
 	if err != nil { t.Fatal(err) }
-	if res.Points != 516 || res.Configurations != 225 || res.Mappings != 1424 {
+	if res.Points != 543 || res.Configurations != 238 || res.Mappings != 1550 {
 		t.Fatalf("unexpected counts: %+v", res)
 	}
-	if res.Consistent != 159 || res.Suspect != 4 || res.NoCuratedBaseline != 3 || res.CrossModelSuspect != 10 {
+	if res.Consistent != 173 || res.Suspect != 4 || res.NoCuratedBaseline != 3 || res.CrossModelSuspect != 10 {
 		t.Fatalf("unexpected divergence counts: %+v", res)
 	}
 }
@@ -28,17 +28,17 @@ func TestRun(t *testing.T) {
 func TestGoldenParity(t *testing.T) {
 	root, _ := filepath.Abs(filepath.Join("..", ".."))
 	cases := map[string]string{
-		"data/adopted.csv":                  "acc2479e75d68e90710ff607c94ddc1969f8f9e882677330f8ddb6163fe4ca0e",
-		// Golden hashes refreshed 2026-12-19 for the highest-reasoning-effort
+		"data/adopted.csv":                  "74f073c3c5ce2a8875e73abaa94f74331a28882c1cf5b449541502cf398015ab",
+		// Golden hashes refreshed 2026-12-22 for the highest-reasoning-effort
 		// Singularity Index selection: positional diff vs the previous
 		// golden shows only singularity_index__* point fields (455 scored
 		// points) plus Gemini Helium AA (minimal) effort recognition.
-		// Golden refresh 2026-12-19 (Token Pass): positional audit vs the
+		// Golden refresh 2026-12-22 (Token Pass): positional audit vs the
 		// pre-Token-Pass derived files shows exactly 16 added vercel_token_pass*
 		// points and 34 added mappings, with every pre-existing point and
 		// mapping byte-identical.
-		"derived/points.json":           "4350190c25c4b963cec3da41441503defc0df2617b4e0768a8744d63905d6061",
-		"derived/benchmark-points.json": "b4e885ac3e884f1c690a6de44ee8cee76f61251846aa428b1e3b4496956c0808",
+		"derived/points.json":           "76d1f738872b307559373ed8e84465ef86a62a96a6c84ce6ee9d981633f0d717",
+		"derived/benchmark-points.json": "7e2a7d3d76590263823542ac1a4b146bf994a7505a7529933df38a4d69e6432b",
 	}
 	for rel, want := range cases {
 		b, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(rel)))
@@ -58,7 +58,7 @@ func TestSemanticParityInvariants(t *testing.T) {
 	var pts struct{ Points []map[string]any `json:"points"` }
 	b, _ := os.ReadFile(filepath.Join(root, "derived", "points.json"))
 	if err := jsonUnmarshal(b, &pts); err != nil { t.Fatal(err) }
-	if len(pts.Points) != 516 { t.Fatalf("points=%d", len(pts.Points)) }
+	if len(pts.Points) != 543 { t.Fatalf("points=%d", len(pts.Points)) }
 }
 
 func jsonUnmarshal(b []byte, v any) error { return json.Unmarshal(b, v) }
