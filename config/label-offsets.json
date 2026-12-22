@@ -1,21 +1,21 @@
 {
   "schema": 1,
   "generatedBy": "realplan fix-labels",
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-22",
   "offsets": {
-    "aa_intelligence_index::claude-fable-5.2": {
-      "dx": -20,
-      "dy": -52,
-      "anchor": "end"
-    },
     "aa_intelligence_index::claude-haiku-5.5": {
       "dx": -8,
       "dy": -60,
       "anchor": "middle"
     },
-    "aa_intelligence_index::claude-opus-5.5": {
-      "dx": -28,
-      "dy": -18,
+    "aa_intelligence_index::claude-opus-5.6": {
+      "dx": -20,
+      "dy": -76,
+      "anchor": "end"
+    },
+    "aa_intelligence_index::claude-sonnet-5.6": {
+      "dx": -20,
+      "dy": -52,
       "anchor": "end"
     },
     "aa_intelligence_index::deepseek-v4.1-flash-eco-1214": {
@@ -23,20 +23,20 @@
       "dy": -52,
       "anchor": "end"
     },
-    "aa_intelligence_index::gemini-4-neon": {
-      "dx": 24,
-      "dy": -64,
-      "anchor": "start"
-    },
     "aa_intelligence_index::gemini-helium": {
       "dx": -20,
-      "dy": -52,
+      "dy": -40,
       "anchor": "end"
+    },
+    "aa_intelligence_index::gpt-6.1-terra": {
+      "dx": 16,
+      "dy": -45,
+      "anchor": "start"
     },
     "aa_intelligence_index::gpt-6.3-astra": {
       "dx": 63,
       "dy": -57,
-      "anchor": "end"
+      "anchor": "start"
     },
     "arena_agent_mode::claude-fable-5.2": {
       "dx": -20,
@@ -58,19 +58,24 @@
       "dy": 20,
       "anchor": "end"
     },
-    "arena_agent_mode::deepseek-v4.1-flash-1017": {
-      "dx": 40,
-      "dy": 60,
+    "arena_agent_mode::gemini-4-hydrogen": {
+      "dx": 28,
+      "dy": -68,
+      "anchor": "end"
+    },
+    "arena_agent_mode::gpt-6-luna": {
+      "dx": 0,
+      "dy": -140,
       "anchor": "middle"
     },
-    "arena_agent_mode::gemini-4-hydrogen": {
+    "arena_agent_mode::gpt-6.1-terra": {
       "dx": -20,
       "dy": -52,
       "anchor": "end"
     },
     "arena_agent_mode::muse-spark-1.2-contributor": {
       "dx": -20,
-      "dy": -52,
+      "dy": -44,
       "anchor": "end"
     },
     "singularity_index::claude-haiku-5.5": {
@@ -80,15 +85,15 @@
     },
     "singularity_index::deepseek-v4.1-flash-eco-1214": {
       "dx": -20,
-      "dy": -36,
-      "anchor": "end"
-    },
-    "singularity_index::gemini-4-neon": {
-      "dx": -40,
-      "dy": -52,
+      "dy": -8,
       "anchor": "end"
     },
     "singularity_index::gemini-helium": {
+      "dx": -20,
+      "dy": -72,
+      "anchor": "end"
+    },
+    "singularity_index::gpt-6.1-terra": {
       "dx": -20,
       "dy": -52,
       "anchor": "end"

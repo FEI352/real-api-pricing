@@ -1,0 +1,237 @@
+{
+  "probeType": "daily-pricing-verification",
+  "scope": "2026-12-22 Stage 2 Worker-Pricing. Repository is on NY (ssh ny), path /root/workspace/real-api-pricing. Work done: independent re-parse of today's AA models HTML and diff against the 2026-12-21 snapshot by model NAME (payload .slug is not stable); evaluate the upstream delta for adopted-price impact; run the pricing self-search; create list-prices for the genuinely new priced model families; report registration requirements. Evidence + list-prices only: no subscriptions.json / adopted.csv / manifest edit, no build, no deploy.",
+  "checkedAt": "2026-12-22T09:20:45+08:00",
+  "collectedAt": "2026-12-22",
+  "summary": "AA payload 2026-12-22 has 313 model rows (was 309 parsed yesterday / 312 in the prior snapshot rawRecords). AA dropped the explicit slug field from the models RSC payload; the flat slug is now release.slug + '-' + clean_suffix(suffix), so ~79-80 slugs look 'renamed' while names/ids/scores are unchanged (Worker-AA: 71 rows renamed, 18 currently scored; mappings preserved by name then by UUID). By NAME the real delta is 14 added names / 13 removed names. New: Claude Opus 5.6 x5 effort rows (AA v5.1 58.71-64.82), Claude Sonnet 5.6 x5 (45.92-59.14), Muse Ember 1.1 (High) 33.574 and (Xhigh) 35.438, SubQ Savant 1.5 37.421, GPT-6.3 Astra (Max, Default System Prompt) with null score/price. Removed: all 5 Opus 5.5 and 5 Sonnet 5.5 rows (replaced by 5.6), DeepSeek V4.1 Flash 1017 (Max), GLM-5.3-Flash, Muse Glimmer (High). Among 298 common-name rows only 2 price changes, both on unmapped models with no subscription consumer: Nemotron 3.5 Lightning cache 0.035->0.04, Beam 1.0 input 0.40->0.35 and output 1.20->1.10 (cache unchanged 0.04). 0 intelligenceIndex changes. Created one list-prices file for the two new priced families: data/research/list-prices-claude56-round1-2026-12-22.json (claude-opus-5.6 4/0.2/20 blend 0.394; claude-sonnet-5.6 2/0.1/10 blend 0.197). Upstream verdict=review, 576 commits, mergeBase null, head a1a773a6, upstreamHead 15e3360c; the only delta since yesterday's review is 2 commits (PR #335 merge + its research commit) adding data/research/opencode-go-glm53-kimi-fast-round1-2026-12-21.json, explicitly research-only. NO merge / NO ingest. Self-search: Anthropic released Claude Opus 5.6 and Sonnet 5.6 on 2026-12-21 at unchanged prices; Muse Glimmer 1.5 (2026-12-18, 30B dense, Apache 2.0 local open weights) still has no API list price; INTELLECT-4 (2026-12-19) is on OpenRouter at $0.10/$0.40/c$0.01 but is not in the AA payload, so still candidate only.",
+  "upstreamEvaluation": {
+    "script": "realplan-rs upstream-check --json /tmp/upstream.json (run 09:02 by preflight)",
+    "verdict": "review",
+    "commitCount": 576,
+    "head": "a1a773a608beb69cdf9a8d42949b99544c9521c8",
+    "upstreamHead": "15e3360cd73c7b1331b86d94ae265f4fdb818687",
+    "mergeBase": null,
+    "reason": "576 个新提交；触及非生成物数据目录；上游改动风险前缀 87 个；源码级双改 2 个（真冲突）；生成物重叠 78 个（可 stash 丢弃重建）",
+    "commitCountExplanation": "576 不是可用 delta: mergeBase 为 null（历史不相关）且 clone 是 shallow。上游是旧 Python 线（scripts/*.py），本地是 Go/Rust 重写。任何 merge/checkout 都会回退重写。",
+    "substantiveSinceLastReviewedHead": {
+      "baseline": "2026-12-21 probe upstreamHead cffebc52 (mergeBase null)",
+      "delta": 2,
+      "commits": [
+        {
+          "sha": "15e3360c",
+          "date": "2026-12-21",
+          "subject": "Merge pull request #335 from klarkxy/data/opencode-go-glm53-kimi-fast-2026-12-21"
+        },
+        {
+          "sha": "179a6315",
+          "date": "2026-12-21",
+          "subject": "Research: OpenCode Go adds paid GLM-5.3 Fast and Kimi K3.1 Pro Fast in the models API (2026-12-21, research-only)"
+        }
+      ],
+      "files": [
+        "data/research/opencode-go-glm53-kimi-fast-round1-2026-12-21.json"
+      ],
+      "content": "OpenCode Go models API catalog grows 38 -> 40: glm-5.3-fast (canonical zhipuai/glm-5.3, $2.8 in / $8.8 out / $0.52 cache read per 1M, monthly_usage go 20 / go-plus 80 / go-teams 25) and kimi-k3.1-pro-fast (canonical moonshotai/kimi-k3.1-pro, $4 in / $20 out / $0.4 cache read / $4 cache write, monthly_usage go 20 / go-plus 80 / go-teams 25). Both are Fast variants of already-published base models at exactly 2x the base per-token price; neither appears on the OpenCode Go landing page or in the docs. The upstream file's own adoptionStatus is 'research-only; not adopted' and it changes no adopted row.",
+      "adoptedImpact": "none"
+    },
+    "flags": {
+      "conflictRiskPrefixes": [],
+      "riskTouchedUpstream": 87,
+      "localOverlapSource": [
+        "data/i18n/adopted.en.json",
+        "data/subscriptions.json"
+      ],
+      "localOverlapGenerated": 78,
+      "touchesData": true,
+      "touchesDataSignificant": true,
+      "touchesGeneratedOutputs": true
+    },
+    "action": "Reject merge (unrelated histories / legacy Python lineage). No checkout, no auto-adopt. PR #335 content is research-only and does not change any adopted value; record it as a candidate (OpenCode Go Fast variants) only."
+  },
+  "aaPayloadCheck": {
+    "html": "/tmp/aa_models.html",
+    "htmlSha256": "435626ef0a572b4fca626996b9250702963b35005a394d1b0e298afce53e8650",
+    "agentsHtmlSha256": "489f3bf0a33c2e59ea63e23f651a988fd56c241a736c6ea176f987f9c4faea43",
+    "sourceHealth": "verdict healthy (3 healthy, 0 malformed, 0 undetermined) at 01:02Z; models 1362576 bytes, agents 1272720 bytes",
+    "parser": "realplan-rs aa-fetch-parse /tmp/aa_models.html -> 313 rows (exit 0, decoded rsc chars 440396)",
+    "prevSnapshot": "data/research/scores-aa-round7-2026-12-21.json (rawRecords.aa_intelligence_index 312, scores 267, 51 project models)",
+    "workerAASnapshot": "NOT YET WRITTEN as of 09:20 (Worker-AA still running; dependency noted)",
+    "slugChurn": {
+      "note": "Do NOT diff raw payload .slug against the prior snapshot: AA dropped the flat slug field today; the flat slug is now derived as release.slug + '-' + clean_suffix(suffix). Comparing .slug reports 80 added / 79 removed which is a rename artifact (Worker-AA verified same UUID id, same name, same score; 71 rows renamed, 18 of them currently scored). Compare by name (what this probe did) or by UUID.",
+      "namesAdded": 14,
+      "namesRemoved": 13,
+      "payloadRows": 313,
+      "priorRawRows": 312
+    },
+    "addedNames": [
+      "Claude Opus 5.6 (Low, Default Fallback) — 58.7071 — 4 / 20 / c0.2",
+      "Claude Opus 5.6 (Medium, Default Fallback) — 58.9124 — 4 / 20 / c0.2",
+      "Claude Opus 5.6 (High, Default Fallback) — 61.2018 — 4 / 20 / c0.2",
+      "Claude Opus 5.6 (Xhigh, Default Fallback) — 61.9853 — 4 / 20 / c0.2",
+      "Claude Opus 5.6 (Max, Default Fallback) — 64.8221 — 4 / 20 / c0.2",
+      "Claude Sonnet 5.6 (Low, Default Fallback) — 45.9235 — 2 / 10 / c0.1",
+      "Claude Sonnet 5.6 (Medium, Default Fallback) — 49.0657 — 2 / 10 / c0.1",
+      "Claude Sonnet 5.6 (High, Default Fallback) — 54.2498 — 2 / 10 / c0.1",
+      "Claude Sonnet 5.6 (Xhigh, Default Fallback) — 57.3980 — 2 / 10 / c0.1",
+      "Claude Sonnet 5.6 (Max, Default Fallback) — 59.1400 — 2 / 10 / c0.1",
+      "Muse Ember 1.1 (High) — 33.5740 — 0.07 / 0.35 / c0.002",
+      "Muse Ember 1.1 (Xhigh) — 35.4378 — 0.07 / 0.35 / c0.002",
+      "SubQ Savant 1.5 — 37.4213 — 0.10 / 0.50 / c0.01",
+      "GPT-6.3 Astra (Max, Default System Prompt) — null score, null price"
+    ],
+    "removedNames": [
+      "Claude Opus 5.5 (Low/Medium/High/Xhigh/Max, Default Fallback) — 5 rows",
+      "Claude Sonnet 5.5 (Low/Medium/High/Xhigh/Max, Default Fallback) — 5 rows",
+      "DeepSeek V4.1 Flash 1017 (Max)",
+      "GLM-5.3-Flash",
+      "Muse Glimmer (High)"
+    ],
+    "commonNameDiffs": {
+      "common": 298,
+      "priceChanges": [
+        "Nemotron 3.5 Lightning: cacheHitPrice 0.035 -> 0.04 (input 0.06 / output 0.20 unchanged) — NOT in aa-slug-map, no subscription consumer",
+        "Beam 1.0: input 0.40 -> 0.35, output 1.20 -> 1.10 (cache 0.04 unchanged) — NOT in aa-slug-map, no subscription consumer"
+      ],
+      "intelligenceIndexChanges": 0,
+      "priceAffectsAdoptedValue": false
+    }
+  },
+  "listPricesInventory": {
+    "manifestListPriceFilesBefore": 33,
+    "newFiles": [
+      "data/research/list-prices-claude56-round1-2026-12-22.json"
+    ],
+    "newFileDetail": {
+      "models": [
+        {
+          "model": "claude-opus-5.6",
+          "input": 4.0,
+          "cachedInput": 0.2,
+          "output": 20.0,
+          "blend_standard_97_2.5_0.5": 0.394
+        },
+        {
+          "model": "claude-sonnet-5.6",
+          "input": 2.0,
+          "cachedInput": 0.1,
+          "output": 10.0,
+          "blend_standard_97_2.5_0.5": 0.197
+        }
+      ],
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing + launch coverage (XenoSpectrum 2026-12-21); AA v5.1 payload fields agree (4/0.2/20 and 2/0.1/10 for all 5 effort rows)",
+      "status": "WRITTEN, untracked; NOT in manifest.listPriceFiles yet. Manifest registration is Lead-owned: append after list-prices-muse-glimmer-round1-2026-12-20.json (index 32) or let sync-aa DiscoverListPriceFiles pick it up."
+    },
+    "notCreated": [
+      {
+        "model": "muse-glimmer-1.5",
+        "reason": "Worker-AA reports Lead decided 2026-12-21 NOT to adopt (no official list price). AA v5.1 payload price is null (open weights, local). Do not wire prices."
+      },
+      {
+        "model": "intellect-4",
+        "reason": "Not in the AA payload / not scored, no project model mapping. OpenRouter $0.10/$0.40/c$0.01 is a single-provider channel list, not an official list price. Candidate only."
+      },
+      {
+        "model": "subq-savant-1.5",
+        "reason": "New AA row (idx 37.4213, $0.10/$0.50/c$0.01) but NOT mapped by Worker-AA and no adoption decision; per convention no list-price file until mapped/adopted. Candidate only."
+      }
+    ],
+    "existingCoverage": "muse-ember-1.1 already priced by list-prices-muse-ember-1-1-round1-2026-12-17.json ($0.07/$0.35/c$0.002), so the two new (High)/(Xhigh) effort rows need no new file."
+  },
+  "priceReconciliation": {
+    "note": "Worker-AA snapshot for 2026-12-22 was not yet built at probe time; reconciliation is against the 2026-12-21 snapshot and today's parsed payload.",
+    "newProjectModels": [
+      "claude-opus-5.6",
+      "claude-sonnet-5.6"
+    ],
+    "retiredProjectModels": [
+      "claude-opus-5.5",
+      "claude-sonnet-5.5"
+    ],
+    "listBlendedRequired": "Yes: claude-opus-5.6 -> 0.394, claude-sonnet-5.6 -> 0.197 (both non-null once the new list-prices file is registered). All other new rows either map to an already-priced project model (muse-ember-1.1) or remain unmapped (subq-savant-1.5, GPT-6.3 Astra default-system-prompt variant).",
+    "subscriptionRowsForNewModels": 0,
+    "adoptedRowsEdited": 0
+  },
+  "candidatesAndWatchlist": [
+    {
+      "model": "Claude Opus 5.6 / Claude Sonnet 5.6 (Anthropic, released 2026-12-21)",
+      "plan": "n/a (API list price)",
+      "price": "Opus $4 / cache $0.20 / $20; Sonnet $2 / cache $0.10 / $10 per Mtok",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing ; https://xenospectrum.com/en/claude-opus-56-cost-benchmark-comparison/ (2026-12-21)",
+      "decision": "list-prices file written; mapping + adoption (subscription rows/DISPLAY) are Lead decisions."
+    },
+    {
+      "model": "Anthropic double-usage promo (Claude Opus 5.6 / Sonnet 5.6 launch)",
+      "plan": "Claude plans (unspecified)",
+      "price": "usage billed at half rate until 2027-01-04 08:00; one-time free reset",
+      "source": "https://www.nodeseek.com/post-1146685-1 (2026-12-22) — forum report, NOT official",
+      "decision": "watchlist only; needs official confirmation before any quota change"
+    },
+    {
+      "model": "Muse Glimmer 1.5 (Meta, released 2026-12-18)",
+      "plan": "n/a — local/open weights, Apache 2.0",
+      "price": "no official API list price; AA payload price null",
+      "source": "https://research.meta.ai/blog/muse-glimmer-1-5 ; https://dev.meta.ai/models/muse-glimmer",
+      "decision": "NOT adopted (Lead 2026-12-21); no list-prices; do not map"
+    },
+    {
+      "model": "INTELLECT-4 (Prime Intellect, released 2026-12-19)",
+      "plan": "OpenRouter (single provider Prime Intellect)",
+      "price": "$0.10 in / $0.40 out / $0.01 cache read; free endpoint exists",
+      "source": "https://openrouter.ai/prime-intellect/intellect-4",
+      "decision": "candidate only — not in AA payload, unscored, no adoption"
+    },
+    {
+      "model": "SubQ Savant 1.5 (new AA row 2026-12-22)",
+      "plan": "n/a",
+      "price": "$0.10 / $0.50 / c$0.01 (AA payload)",
+      "source": "AA models payload 2026-12-22 (name 'SubQ Savant 1.5', idx 37.4213)",
+      "decision": "candidate only — unmapped, no adoption, no list-prices file"
+    },
+    {
+      "model": "OpenCode Go GLM-5.3 Fast / Kimi K3.1 Pro Fast (upstream PR #335, research-only)",
+      "plan": "opencode_go",
+      "price": "glm-5.3-fast $2.8/$8.8/c$0.52; kimi-k3.1-pro-fast $4/$20/c$0.4/write $4 (per 1M)",
+      "source": "upstream data/research/opencode-go-glm53-kimi-fast-round1-2026-12-21.json (research-only; not adopted)",
+      "decision": "candidate only — no adopted row; upstream file explicitly says maintainer review required"
+    }
+  ],
+  "negativeFindings": [
+    "No intelligenceIndex change on any of the 298 common-name rows.",
+    "Only 2 price changes (Nemotron 3.5 Lightning cache, Beam 1.0 input/output); neither is mapped to a project model or consumed by a subscription row.",
+    "No adopted-value change written by this worker; subscriptions.json / adopted.csv / manifest untouched.",
+    "No new list-price needed for Muse Ember 1.1 (already covered), for SubQ Savant 1.5 (unmapped), or for the GPT-6.3 Astra default-system-prompt variant (null score/price).",
+    "Upstream adds only a research-only OpenCode Go file; no adopted value affected."
+  ],
+  "observations": [
+    "AA payload lost the flat slug field today; flat slug = release.slug + '-' + clean_suffix(suffix). Name- or UUID-based diffs are the only safe comparison.",
+    "Opus 5.5 / Sonnet 5.5 rows disappeared from AA entirely; the 5.6 families take their place at the same list prices. This is a model-generation swap, not a price change.",
+    "Worker-AA will supply 10 slug->model mappings (claude-opus-5.6 / claude-sonnet-5.6) and will report them for config/aa-slug-map.json (Lead-owned).",
+    "My listening worktree has 79 dirty files (charts, derived, data/adopted.csv, data/i18n/adopted.en.json, data/subscriptions.json) from the pipeline; I did not touch them."
+  ],
+  "anomalies": [
+    "No cmd/realplan/main.go registration points exist any more: the Go engine (cmd/realplan/main.go, 342 lines) has no SCORE_FILES / LIST_PRICE_FILES / DISPLAY constants. Registration is data-driven: data/research/manifest.json::scoreFiles and ::listPriceFiles, and data/models.json::display (display names). No main.go edit is needed or possible today.",
+    "Preflight /tmp/preflight.json is dated 2026-12-21 (stale by a day) - it reports the 12-21 sha. Today's html sha is 435626ef... (recorded in /tmp/source_health.json 01:02Z).",
+    "Worker-AA snapshot scores-aa-round7-2026-12-22.json not yet present at 09:20; list-prices file is created before the snapshot."
+  ],
+  "recommendationsForLead": {
+    "listPrices": "Register data/research/list-prices-claude56-round1-2026-12-22.json in data/research/manifest.json::listPriceFiles (append after list-prices-muse-glimmer-round1-2026-12-20.json, index 32) — or re-run sync-aa which auto-discovers new list-prices files. Then compute will pick up list_blended 0.394 (claude-opus-5.6) and 0.197 (claude-sonnet-5.6).",
+    "registrations": "No cmd/realplan/main.go edits. The old SCORE_FILES / LIST_PRICE_FILES / DISPLAY constants are gone from the Go rewrite. Manifest scoreFiles gets scores-aa-round7-2026-12-22.json immediately AFTER scores-aa-round7-2026-12-21.json (index 66; i.e. at the position right after the version it replaces, NOT at the end — supplements depend on this). Display names (if Lead adopts) go in data/models.json::display. Slug mappings go in config/aa-slug-map.json.",
+    "adopted": "Whether to add subscription rows for claude-opus-5.6 / claude-sonnet-5.6 is Lead's decision. If cloned 1:1 from the 5.5 rows the real_usd_per_mtok values stay identical (same list price, same plan quotas).",
+    "upstream": "Do not merge. PR #335 is research-only; keep as candidate only."
+  },
+  "changeList": {
+    "result": "Created one list-prices file and this probe. No subscriptions.json / adopted.csv / manifest edit, no compute/build.",
+    "created": [
+      "data/research/list-prices-claude56-round1-2026-12-22.json",
+      "data/research/probe-pricing-2026-12-22.json"
+    ],
+    "modified": [],
+    "notRun": [
+      "realplan build-adopted",
+      "realplan compute",
+      "realplan update",
+      "realplan check",
+      "deployment"
+    ]
+  }
+}

@@ -2483,6 +2483,26 @@
       "en": "Shared-pool conversion: the $20 tier pool is consumed at list price x model multiplier; the equivalent list-price allowance for Amazon Ergo 1.0 is $50 (official coverage table, 4x multiplier for this model) / Vercel list blended $0.0691/MTok (cached $0.03/input $1/output $3, standard workload) = 723.6M tokens/month; real = $20 / 723.6 MTok. Allowances for models in the same shared pool are alternatives and do not add up; billed per team, not per seat; this tier has no 5-hour window; no rollover; when allowance is exhausted standard credentials fall back to AI Gateway credits, and this row prices the pass allowance itself. Provider is token-pass (currently served by Wafer)."
     },
     {
+      "zh": "卡网标价30 CNY（用户报告OpenAI企业优惠Team 1席位30天）；2026-12-21 CFETS人民币汇率中间价1美元=6.7083元（12月22日中间价于检索时尚未发布，采用最新已发布期数）中国货币网 https://www.chinamoney.com.cn/chinese/ccprnoticecontent/index.html?searchDate=2026-12-21 ，30÷6.7083折算$4.4721；官网定价 https://learn.chatgpt.com/docs/pricing",
+      "en": "Card-vendor listed price 30 CNY (user-reported OpenAI enterprise promo, Team 1 seat, 30 days); CFETS central parity on 2026-12-21 was 1 USD = 6.7083 CNY (latest published fixing before the 12-22 bulletin was released) https://www.chinamoney.com.cn/chinese/ccprnoticecontent/index.html?searchDate=2026-12-21 , 30 / 6.7083 converted to USD 4.4721; official pricing https://learn.chatgpt.com/docs/pricing"
+    },
+    {
+      "zh": "限时30天（至2027-01-21）：Team 1席位用量等同ChatGPT Plus（gpt-6.3-astra行8.071亿tokens/月）；30 CNY为卡网标价，按2026-12-21 CFETS中间价6.7083折算；到期删除并邮件提醒。",
+      "en": "Limited 30-day promo (until 2027-01-21): 1 Team seat, allowance equal to ChatGPT Plus (gpt-6.3-astra row, 807.1M tokens/month); 30 CNY is the card-vendor price converted at the 2026-12-21 CFETS parity of 6.7083; delete on expiry and send email reminder."
+    },
+    {
+      "zh": "X @SnowyWar36965 社区口述（2026-09-28，维护者转交截图）：Droid Pro $20 跑 Claude Opus 5.6 小动画用掉 5h 窗约70%，帖主按等价 API 消耗折算 5h≈$15.4、周≈$45、月≈$160（Max 10x≈$154/$450/$1,600，约合 1.76/5.1/18 亿 token）；droid-pro-opus55-community-round1-2026-09-29.json；https://factory.ai/pricing Pro $20/月",
+      "en": "X @SnowyWar36965 community report (2026-09-28, screenshot relayed by the maintainer): Droid Pro $20 running a Claude Opus 5.6 animation used about 70% of the 5h window; the poster converted equivalent API consumption to 5h≈$15.4, week≈$45, month≈$160 (Max 10x≈$154/$450/$1,600, roughly 176M/510M/1.8B tokens); droid-pro-opus55-community-round1-2026-09-29.json; https://factory.ai/pricing Pro $20/month"
+    },
+    {
+      "zh": "维护者 Devin CLI /usage + /session-stats 双检查点（2026-10-31）：会话开始 Daily 0%/Weekly 47%，结束 Daily 13%/Weekly 53%；同一会话 in 321,872/out 41,557/cache_read 8,035,217 = 8,398,646 tok（8.4M，100% claude-sonnet-5.6 High）；devin-sonnet55-round1-2026-10-31.json；https://docs.devin.ai/admin/billing/self-serve Pro $20/月",
+      "en": "Maintainer's Devin CLI /usage + /session-stats double checkpoint (2026-10-31): start Daily 0% / Weekly 47%, end Daily 13% / Weekly 53%; same session in 321,872 / out 41,557 / cache_read 8,035,217 = 8,398,646 tok (8.4M, 100% claude-sonnet-5.6 High); devin-sonnet55-round1-2026-10-31.json; https://docs.devin.ai/admin/billing/self-serve Pro $20/month"
+    },
+    {
+      "zh": "Factory官方倍率 Opus 5.5 1.6× / claude-sonnet-5.6 0.8×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json",
+      "en": "Factory official multipliers Opus 5.5 1.6× / claude-sonnet-5.6 0.8×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json"
+    },
+    {
       "zh": "测算环境与纯硬件依据：纯单卡 NVIDIA RTX 5090 (32GB GDDR7, sm_120) 本地运行环境。基于开源仓库 shiftedx/Qwen3.8-27B-RTX5090-SGLang-DFlash 实测：Qwen3.8-27B NVFP4 主模型配合 SGLang 运行时与 DFlash2 投机草稿头。在 8,187-in / 1,024-out 标准编码任务评测下，投机命中峰值 405.5 tok/s，AA 综合基准折算端到端 Task Time 为 14.8 秒；满血 155K~256K 上下文实测解码速率 193 tok/s。",
       "en": "Measurement environment and pure-hardware basis: single NVIDIA RTX 5090 (32GB GDDR7, sm_120) local runtime. Measured against the open-source shiftedx/Qwen3.8-27B-RTX5090-SGLang-DFlash repo: the Qwen3.8-27B NVFP4 main model with the SGLang runtime and a DFlash2 speculative draft head. On the 8,187-in / 1,024-out standard coding task, speculative-hit peak 405.5 tok/s, AA composite benchmark end-to-end task time 14.8 seconds; 193 tok/s measured decode at full 155K-256K context."
     },

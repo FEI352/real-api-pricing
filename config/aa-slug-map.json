@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-19",
+  "updatedAt": "2026-12-22",
   "note": "Exact AA slug/model mappings; replaces hardcoded --slug-map/--host-map CLI flags. New models add one line here (no Python edits).",
   "intelligenceSlug": {
     "claude-fable-5-1": "claude-fable-5.1",
@@ -144,7 +144,19 @@
     "qwen4-max": "qwen4-max",
     "step-5": "step-5",
     "tencent-hy4-flash": "hy4-flash",
-    "tencent-hy4": "hy4"
+    "tencent-hy4": "hy4",
+    "claude-opus-5-6-low-default-fallback": "claude-opus-5.6",
+    "claude-opus-5-6-medium-default-fallback": "claude-opus-5.6",
+    "claude-opus-5-6-high-default-fallback": "claude-opus-5.6",
+    "claude-opus-5-6-xhigh-default-fallback": "claude-opus-5.6",
+    "claude-opus-5-6-max-default-fallback": "claude-opus-5.6",
+    "claude-sonnet-5-6-low-default-fallback": "claude-sonnet-5.6",
+    "claude-sonnet-5-6-medium-default-fallback": "claude-sonnet-5.6",
+    "claude-sonnet-5-6-high-default-fallback": "claude-sonnet-5.6",
+    "claude-sonnet-5-6-xhigh-default-fallback": "claude-sonnet-5.6",
+    "claude-sonnet-5-6-max-default-fallback": "claude-sonnet-5.6",
+    "muse-ember-1-1-high": "muse-ember-1.1",
+    "muse-ember-1-1-xhigh": "muse-ember-1.1"
   },
   "codingHost": {
     "028d3cd51f559101d7c9850e48d97c20": "glm-5.3-flash",

@@ -64,7 +64,8 @@
     "list-prices-gpt-6-astra-round1-2026-12-19.json",
     "list-prices-vercel-token-pass-round1-2026-12-19.json",
     "list-prices-deepseek-v41-eco-1214-round1-2026-12-19.json",
-    "list-prices-muse-glimmer-round1-2026-12-20.json"
+    "list-prices-muse-glimmer-round1-2026-12-20.json",
+    "list-prices-claude56-round1-2026-12-22.json"
   ],
   "note": "Data-driven registry for scripts/compute.py (auto-maintained by realplan sync-aa). Order matters: newest AA snapshot follows the snapshot it revises; later list-price files override earlier models.",
   "schemaVersion": 1,
@@ -136,6 +137,7 @@
     "scores-aa-round7-2026-12-19.json",
     "scores-aa-round7-2026-12-20.json",
     "scores-aa-round7-2026-12-21.json",
+    "scores-aa-round7-2026-12-22.json",
     "scores-agent-arena-round2-2026-10-01.json",
     "scores-hyperqwen-local-2026-10-02.json",
     "scores-agent-arena-round3-2026-10-20.json",
@@ -153,7 +155,8 @@
     "scores-new-models-round1-2026-09-23.json",
     "scores-open-design-round1-2026-09-09.json",
     "scores-stepfun-step5-round1-2026-09-21.json",
-    "scores-singularity-index-2026-12-20.json"
+    "scores-singularity-index-2026-12-20.json",
+    "scores-singularity-index-2026-12-21.json"
   ],
-  "updatedAt": "2026-12-21"
+  "updatedAt": "2026-12-22"
 }

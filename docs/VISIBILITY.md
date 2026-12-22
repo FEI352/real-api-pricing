@@ -1,16 +1,16 @@
 # 模型 × 榜 可见性矩阵 / Model-by-board visibility
 
 > 由 `realplan-rs visibility-matrix --write-docs` 生成，请勿手改。
-> 生成时间：2026-12-19 15:34 +08:00；数据：`web/public/data/site.json`（generatedAt=2026-12-19）。
+> 生成时间：2026-12-22 11:31 +08:00；数据：`web/public/data/site.json`（generatedAt=2026-12-22）。
 > 口径：mappings 与 configurations 的 join 与 `web/src/loadData.ts` 的 `unpackData()` 完全一致；可见性判据与 `web/src/domain.ts` 一致。
 
 ## 1. 榜覆盖统计
 
 | 榜 | 名称 | 快照 | 配置数 | 映射数 | 有分模型 | 最高分 |
 | --- | --- | --- | ---: | ---: | ---: | --- |
-| `singularity_index` | Singularity Index (ECI-weighted) | 2026-12-18 | 80 | 467 | 80 | 175.34 · `gpt-6.3-astra` |
-| `aa_intelligence_index` | Artificial Analysis Intelligence Index v5.1 | 2026-12-19 | 88 | 597 | 32 | 61.621 · `claude-fable-5.2` |
-| `arena_agent_mode` | Agent Arena · Overall (Ranking / Pareto) | 2026-11-12 | 54 | 360 | 46 | 30.48 · `claude-fable-5.2` |
+| `singularity_index` | Singularity Index (ECI-weighted) | 2026-12-21 | 80 | 479 | 80 | 174.98 · `gpt-6.3-astra` |
+| `aa_intelligence_index` | Artificial Analysis Intelligence Index v5.1 | 2026-12-22 | 100 | 701 | 34 | 64.8221 · `claude-opus-5.6` |
+| `arena_agent_mode` | Agent Arena · Overall (Ranking / Pareto) | 2026-11-12 | 54 | 370 | 46 | 30.48 · `claude-fable-5.2` |
 
 ## 2. 全模型 × 榜 可见性总表
 
@@ -26,8 +26,10 @@
 | `claude-opus-4.8` | ✓ | — | — | 1 |
 | `claude-opus-5` | ✓ | — | ✓ | 2 |
 | `claude-opus-5.5` | ✓ | ✓ | ✓ | 3 |
+| `claude-opus-5.6` | — | ✓ | — | 1 |
 | `claude-sonnet-5` | ✓ | — | ✓ | 2 |
 | `claude-sonnet-5.5` | ✓ | ✓ | ✓ | 3 |
+| `claude-sonnet-5.6` | — | ✓ | — | 1 |
 | `composer-2.5` | — | — | — | 0 |
 | `deepseek-v4-flash` | ✓ | — | — | 1 |
 | `deepseek-v4-flash-fast` | — | — | — | 0 |
@@ -36,6 +38,7 @@
 | `deepseek-v4.1-flash-1017` | ✓ | ✓ | ✓ | 3 |
 | `deepseek-v4.1-flash-1214` | ✓ | ✓ | — | 2 |
 | `deepseek-v4.1-flash-eco` | — | — | — | 0 |
+| `deepseek-v4.1-flash-eco-1214` | — | — | — | 0 |
 | `deepseek-v4.1-flash-fast` | — | — | — | 0 |
 | `gemini-3.6-flash` | ✓ | — | — | 1 |
 | `gemini-3.7-flash` | ✓ | — | ✓ | 2 |
@@ -154,4 +157,4 @@
 node -e "const d=require('./web/public/data/site.json');const c=Object.fromEntries(d.configurations.map(x=>[x.configuration_id,x]));console.log([...new Set(d.mappings.filter(m=>c[m.configuration_id].model==='claude-haiku-5.5'&&c[m.configuration_id].score!=null).map(m=>c[m.configuration_id].board))].sort())"
 ```
 
-（当前快照：104 个模型 / 3 个榜 / 1424 条映射；其中 19 个模型在所有榜均无分。）
+（当前快照：107 个模型 / 3 个榜 / 1550 条映射；其中 20 个模型在所有榜均无分。）

@@ -9,7 +9,7 @@
 <text x="56.000" y="146.000" font-size="44" fill="#35483E" text-anchor="start" font-weight="400" class="serif" font-style="italic">Pareto frontier</text>
 <text x="384.000" y="143.000" font-size="16" fill="#858B81" text-anchor="start" font-weight="400" >Pareto frontier · Full</text>
 <text x="1388.000" y="76.000" font-size="31" fill="#343A33" text-anchor="end" font-weight="400" class="serif">Artificial Analysis</text>
-<text x="1388.000" y="107.000" font-size="12" fill="#737771" text-anchor="end" font-weight="400" >Leaderboard snapshot  2026-12-21</text>
+<text x="1388.000" y="107.000" font-size="12" fill="#737771" text-anchor="end" font-weight="400" >Leaderboard snapshot  2026-12-22</text>
 <text x="1388.000" y="136.000" font-size="12" fill="#737771" text-anchor="end" font-weight="400" >Intelligence Index v5.1</text>
 <rect x="40" y="184" width="1360" height="612" rx="20" fill="#FFFFFF"/>
 <path d="M1079.546 233.000V705.000" stroke="#E8EBE7" stroke-dasharray="2 7" opacity=".8"/>
@@ -54,14 +54,20 @@
 <text x="66.000" y="469.000" font-size="12" fill="#697169" text-anchor="middle" font-weight="400" transform="rotate(-90 66 469.0)">Intelligence Index</text>
 <text x="720.000" y="775.000" font-size="13" fill="#5D655E" text-anchor="middle" font-weight="400" >Real price · USD per million tokens</text>
 <text x="1338.000" y="775.000" font-size="12" fill="#737B74" text-anchor="end" font-weight="400" >Cheaper →</text>
-<path id="frontier" d="M120.000,285.893 L622.579,285.893 L729.325,287.493 L816.607,310.637 L819.160,349.696 L986.329,353.349 L1195.570,521.415 L1282.735,556.995 L1338.000,556.995" fill="none" stroke="#303630" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="frontier" d="M120.000,254.416 L819.160,254.416 L838.185,287.493 L860.432,310.290 L986.329,353.349 L1051.958,429.805 L1195.570,521.415 L1282.735,556.995 L1338.000,556.995" fill="none" stroke="#303630" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0021732044" data-score="24.3862" data-x="970.126" data-y="652.036" transform="translate(970.126 652.036)"><title>GPT-6 Luna · Plus · $0.00217/MTok · 24.3862 · highGPT-6 Luna (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#16A34A" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.029895366" data-score="55.1326" data-x="600.578" data-y="349.696" transform="translate(600.578 349.696)"><title>Claude Opus 5.5 · Devin Max · $0.0299/MTok · 55.1326 · mediumClaude Opus 5.5 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <path d="M0 -6L6 0 0 6 -6 0Z" fill="#A1A1AA" opacity=".68"/>
 </g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.029895366" data-score="64.8221" data-x="600.578" data-y="254.416" transform="translate(600.578 254.416)"><title>Claude Opus 5.6 · Devin Max · $0.0299/MTok · 64.8221 · mediumClaude Opus 5.6 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<path d="M0 -6L6 0 0 6 -6 0Z" fill="#A1A1AA" opacity=".68"/>
+</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.031055901" data-score="51.958" data-x="595.209" data-y="380.913" transform="translate(595.209 380.913)"><title>Claude Sonnet 5.5 · Devin Pro · $0.03106/MTok · 51.958 · mediumClaude Sonnet 5.5 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<path d="M0 -6L6 0 0 6 -6 0Z" fill="#A1A1AA" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.031055901" data-score="59.14" data-x="595.209" data-y="310.290" transform="translate(595.209 310.290)"><title>Claude Sonnet 5.6 · Devin Pro · $0.03106/MTok · 59.14 · mediumClaude Sonnet 5.6 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <path d="M0 -6L6 0 0 6 -6 0Z" fill="#A1A1AA" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0024363503" data-score="34.0514" data-x="954.014" data-y="556.995" transform="translate(954.014 556.995)"><title>Claude Haiku 5.5 · Devin Pro · $0.00244/MTok · 34.0514 · lowClaude Haiku 5.5 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
@@ -73,10 +79,19 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.068259386" data-score="55.1326" data-x="484.193" data-y="349.696" transform="translate(484.193 349.696)"><title>Claude Opus 5.5 · Devin Pro · $0.06826/MTok · 55.1326 · highClaude Opus 5.5 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <path d="M0 -6L6 0 0 6 -6 0Z" fill="#A1A1AA" opacity=".68"/>
 </g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.068259386" data-score="64.8221" data-x="484.193" data-y="254.416" transform="translate(484.193 254.416)"><title>Claude Opus 5.6 · Devin Pro · $0.06826/MTok · 64.8221 · highClaude Opus 5.6 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<path d="M0 -6L6 0 0 6 -6 0Z" fill="#A1A1AA" opacity=".68"/>
+</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.079176564" data-score="55.1326" data-x="463.278" data-y="349.696" transform="translate(463.278 349.696)"><title>Claude Opus 5.5 · Droid Max · $0.07918/MTok · 55.1326 · mediumClaude Opus 5.5 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#0A0ABF" opacity=".68"/>
 </g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.079176564" data-score="64.8221" data-x="463.278" data-y="254.416" transform="translate(463.278 254.416)"><title>Claude Opus 5.6 · Droid Max · $0.07918/MTok · 64.8221 · mediumClaude Opus 5.6 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#0A0ABF" opacity=".68"/>
+</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.093023256" data-score="55.1326" data-x="440.559" data-y="349.696" transform="translate(440.559 349.696)"><title>Claude Opus 5.5 · Droid Pro · $0.09302/MTok · 55.1326 · lowClaude Opus 5.5 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#0A0ABF" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.093023256" data-score="64.8221" data-x="440.559" data-y="254.416" transform="translate(440.559 254.416)"><title>Claude Opus 5.6 · Droid Pro · $0.09302/MTok · 64.8221 · lowClaude Opus 5.6 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#0A0ABF" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0012248748" data-score="34.0514" data-x="1050.952" data-y="556.995" transform="translate(1050.952 556.995)"><title>Claude Haiku 5.5 · Pro · &gt;100k tier · $0.00122/MTok · 34.0514 · mediumClaude Haiku 5.5 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
@@ -91,16 +106,21 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.00070980356" data-score="34.0514" data-x="1127.865" data-y="556.995" transform="translate(1127.865 556.995)"><title>Claude Haiku 5.5 · Max 20x · from Sep 14 · 50/50 mixed tier · $0.00071/MTok · 34.0514 · lowClaude Haiku 5.5 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC5A2E" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="true" data-price="0.0063415562" data-score="55.1326" data-x="819.160" data-y="349.696" transform="translate(819.160 349.696)"><title>Claude Opus 5.5 · Max 20x · from Sep 14 / Claude Opus 5.5 · Max 5x · from Sep 14 · $0.00634/MTok · 55.1326 · mediumClaude Opus 5.5 (max) · Exact served-model reference; quota-measurement effort is unverified.Claude Opus 5.5 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0063415562" data-score="55.1326" data-x="819.160" data-y="349.696" transform="translate(819.160 349.696)"><title>Claude Opus 5.5 · Max 20x · from Sep 14 / Claude Opus 5.5 · Max 5x · from Sep 14 · $0.00634/MTok · 55.1326 · mediumClaude Opus 5.5 (max) · Exact served-model reference; quota-measurement effort is unverified.Claude Opus 5.5 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC5A2E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="true" data-price="0.0063415562" data-score="64.8221" data-x="819.160" data-y="254.416" transform="translate(819.160 254.416)"><title>Claude Opus 5.6 · Max 20x · from Sep 14 / Claude Opus 5.6 · Max 5x · from Sep 14 · $0.00634/MTok · 64.8221 · mediumClaude Opus 5.6 (max) · Exact served-model reference; quota-measurement effort is unverified.Claude Opus 5.6 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-11" y="-11" width="22" height="22" rx="6" fill="#FFF" stroke="#CC5A2E" stroke-width="1.35"/>
 <circle r="4" fill="#CC5A2E"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0065659882" data-score="55.1326" data-x="814.258" data-y="349.696" transform="translate(814.258 349.696)"><title>Claude Opus 5.5 · Pro · $0.00657/MTok · 55.1326 · highClaude Opus 5.5 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC5A2E" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="true" data-price="0.025575448" data-score="61.621" data-x="622.579" data-y="285.893" transform="translate(622.579 285.893)"><title>Claude Fable 5.2 · Pro · $0.02558/MTok · 61.621 · mediumClaude Fable 5.2 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
-<rect x="-11" y="-11" width="22" height="22" rx="6" fill="#FFF" stroke="#CC5A2E" stroke-width="1.35"/>
-<circle r="4" fill="#CC5A2E"/>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0065659882" data-score="64.8221" data-x="814.258" data-y="254.416" transform="translate(814.258 254.416)"><title>Claude Opus 5.6 · Pro · $0.00657/MTok · 64.8221 · highClaude Opus 5.6 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC5A2E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.025575448" data-score="61.621" data-x="622.579" data-y="285.893" transform="translate(622.579 285.893)"><title>Claude Fable 5.2 · Pro · $0.02558/MTok · 61.621 · mediumClaude Fable 5.2 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC5A2E" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.052447552" data-score="34.0058" data-x="521.338" data-y="557.443" transform="translate(521.338 557.443)"><title>Grok 4.7 · SuperGrok / Grok 4.7 · SuperGrok Heavy · $0.05245/MTok · 34.0058 · mediumGrok 4.7 (xhigh) · Exact served-model reference; quota-measurement effort is unverified.Grok 4.7 (xhigh) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#9333EA" opacity=".68"/>
@@ -274,7 +294,13 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.078408195" data-score="51.958" data-x="464.653" data-y="380.913" transform="translate(464.653 380.913)"><title>Claude Sonnet 5.5 · OpenKodo Pro · $0.07841/MTok · 51.958 · mediumClaude Sonnet 5.5 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#6B4423" opacity=".68"/>
 </g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.078408195" data-score="59.14" data-x="464.653" data-y="310.290" transform="translate(464.653 310.290)"><title>Claude Sonnet 5.6 · OpenKodo Pro · $0.07841/MTok · 59.14 · mediumClaude Sonnet 5.6 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#6B4423" opacity=".68"/>
+</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.19605911" data-score="55.1326" data-x="335.458" data-y="349.696" transform="translate(335.458 349.696)"><title>Claude Opus 5.5 · OpenKodo Pro · $0.19606/MTok · 55.1326 · mediumClaude Opus 5.5 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#6B4423" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.19605911" data-score="64.8221" data-x="335.458" data-y="254.416" transform="translate(335.458 254.416)"><title>Claude Opus 5.6 · OpenKodo Pro · $0.19606/MTok · 64.8221 · mediumClaude Opus 5.6 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#6B4423" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0048058346" data-score="31.2286" data-x="858.250" data-y="584.752" transform="translate(858.250 584.752)"><title>DeepSeek V4.1 Flash 1017 Eco · OpenKodo Pro · $0.00481/MTok · 31.2286 · mediumDeepSeek V4.1 Flash 1017 (max) · Served-model alias: deepseek-v4.1-flash-eco is the same model as deepseek-v4.1-flash-1017 (user decision 2026-09-30); reference inherited. Exact served-model reference; quota-measurement effort is unverified.</title>
@@ -317,6 +343,9 @@
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#DBA6FA" opacity=".68" stroke="#9571AA" stroke-width=".9"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.19685039" data-score="51.958" data-x="334.890" data-y="380.913" transform="translate(334.890 380.913)"><title>Claude Sonnet 5.5 · Command Code GOAT · $0.19685/MTok · 51.958 · mediumClaude Sonnet 5.5 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#DBA6FA" opacity=".68" stroke="#9571AA" stroke-width=".9"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.19685039" data-score="59.14" data-x="334.890" data-y="310.290" transform="translate(334.890 310.290)"><title>Claude Sonnet 5.6 · Command Code GOAT · $0.19685/MTok · 59.14 · mediumClaude Sonnet 5.6 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#DBA6FA" opacity=".68" stroke="#9571AA" stroke-width=".9"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0073502389" data-score="34.0514" data-x="798.352" data-y="556.995" transform="translate(798.352 556.995)"><title>Claude Haiku 5.5 · Command Code GOAT · $0.00735/MTok · 34.0514 · mediumClaude Haiku 5.5 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
@@ -497,9 +526,8 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0076791941" data-score="59.1047" data-x="792.180" data-y="310.637" transform="translate(792.180 310.637)"><title>Gemini 4 Neon · Google AI Ultra 5x (Turkey) · $0.00768/MTok · 59.1047 · lowGemini 4 Neon (xhigh) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#84CC16" opacity=".68" stroke="#5A8B0F" stroke-width=".9"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="true" data-price="0.0064574454" data-score="59.1047" data-x="816.607" data-y="310.637" transform="translate(816.607 310.637)"><title>Gemini 4 Neon · Google AI Pro (Student) · $0.00646/MTok · 59.1047 · mediumGemini 4 Neon (xhigh) · Exact served-model reference; quota-measurement effort is unverified.</title>
-<rect x="-11" y="-11" width="22" height="22" rx="6" fill="#FFF" stroke="#84CC16" stroke-width="1.35"/>
-<circle r="4" fill="#84CC16"/>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0064574454" data-score="59.1047" data-x="816.607" data-y="310.637" transform="translate(816.607 310.637)"><title>Gemini 4 Neon · Google AI Pro (Student) · $0.00646/MTok · 59.1047 · mediumGemini 4 Neon (xhigh) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#84CC16" opacity=".68" stroke="#5A8B0F" stroke-width=".9"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.017786388" data-score="59.1047" data-x="673.779" data-y="310.637" transform="translate(673.779 310.637)"><title>Gemini 4 Neon · Google AI Ultra 5x (India) · $0.01779/MTok · 59.1047 · mediumGemini 4 Neon (xhigh) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#84CC16" opacity=".68" stroke="#5A8B0F" stroke-width=".9"/>
@@ -576,9 +604,8 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.012389885" data-score="61.4583" data-x="724.746" data-y="287.493" transform="translate(724.746 287.493)"><title>GPT-6.3 Astra · ChatGPT Pro 10x · $0.01239/MTok · 61.4583 · mediumGPT-6.3 Astra (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#16A34A" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="true" data-price="0.011993931" data-score="61.4583" data-x="729.325" data-y="287.493" transform="translate(729.325 287.493)"><title>GPT-6.3 Astra · ChatGPT Pro 20x · $0.01199/MTok · 61.4583 · mediumGPT-6.3 Astra (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
-<rect x="-11" y="-11" width="22" height="22" rx="6" fill="#FFF" stroke="#16A34A" stroke-width="1.35"/>
-<circle r="4" fill="#16A34A"/>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.011993931" data-score="61.4583" data-x="729.325" data-y="287.493" transform="translate(729.325 287.493)"><title>GPT-6.3 Astra · ChatGPT Pro 20x · $0.01199/MTok · 61.4583 · mediumGPT-6.3 Astra (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#16A34A" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0054389209" data-score="46.9859" data-x="840.805" data-y="429.805" transform="translate(840.805 429.805)"><title>GPT-6.1 Terra · Plus · $0.00544/MTok · 46.9859 · mediumGPT-6.1 Terra (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#16A34A" opacity=".68"/>
@@ -592,8 +619,15 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0048866302" data-score="51.958" data-x="855.900" data-y="380.913" transform="translate(855.900 380.913)"><title>Claude Sonnet 5.5 · Pro · $0.00489/MTok · 51.958 · lowClaude Sonnet 5.5 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC5A2E" opacity=".68"/>
 </g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0048866302" data-score="59.14" data-x="855.900" data-y="310.290" transform="translate(855.900 310.290)"><title>Claude Sonnet 5.6 · Pro · $0.00489/MTok · 59.14 · lowClaude Sonnet 5.6 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC5A2E" opacity=".68"/>
+</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0047320254" data-score="51.958" data-x="860.432" data-y="380.913" transform="translate(860.432 380.913)"><title>Claude Sonnet 5.5 · Max 20x · from Sep 14 / Claude Sonnet 5.5 · Max 5x · from Sep 14 · $0.00473/MTok · 51.958 · lowClaude Sonnet 5.5 (max) · Exact served-model reference; quota-measurement effort is unverified.Claude Sonnet 5.5 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC5A2E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="true" data-price="0.0047320254" data-score="59.14" data-x="860.432" data-y="310.290" transform="translate(860.432 310.290)"><title>Claude Sonnet 5.6 · Max 20x · from Sep 14 / Claude Sonnet 5.6 · Max 5x · from Sep 14 · $0.00473/MTok · 59.14 · lowClaude Sonnet 5.6 (max) · Exact served-model reference; quota-measurement effort is unverified.Claude Sonnet 5.6 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-11" y="-11" width="22" height="22" rx="6" fill="#FFF" stroke="#CC5A2E" stroke-width="1.35"/>
+<circle r="4" fill="#CC5A2E"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.00024497465" data-score="34.0514" data-x="1277.832" data-y="556.995" transform="translate(1277.832 556.995)"><title>Claude Haiku 5.5 · Pro · $0.00024/MTok · 34.0514 · mediumClaude Haiku 5.5 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC5A2E" opacity=".68"/>
@@ -603,6 +637,9 @@
 <circle r="4" fill="#CC5A2E"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.039588282" data-score="51.958" data-x="560.990" data-y="380.913" transform="translate(560.990 380.913)"><title>Claude Sonnet 5.5 · Droid Max · $0.03959/MTok · 51.958 · mediumClaude Sonnet 5.5 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#0A0ABF" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.039588282" data-score="59.14" data-x="560.990" data-y="310.290" transform="translate(560.990 310.290)"><title>Claude Sonnet 5.6 · Droid Max · $0.03959/MTok · 59.14 · mediumClaude Sonnet 5.6 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#0A0ABF" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0019794141" data-score="24.3862" data-x="983.293" data-y="652.036" transform="translate(983.293 652.036)"><title>GPT-6 Luna · Droid Max · $0.00198/MTok · 24.3862 · mediumGPT-6 Luna (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
@@ -656,6 +693,20 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0019319938" data-score="37.6697" data-x="986.711" data-y="521.415" transform="translate(986.711 521.415)"><title>DeepSeek V4.1 Flash 1214 · Vercel Token Pass Plus · $0.00193/MTok · 37.6697 · mediumDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8A94A6" opacity=".68"/>
 </g>
+<g class="point" data-billing="subscription" data-frontier="true" data-price="0.0055409491" data-score="61.4583" data-x="838.185" data-y="287.493" transform="translate(838.185 287.493)"><title>GPT-6.3 Astra · ChatGPT Team (1 seat) · $0.00554/MTok · 61.4583 · lowGPT-6.3 Astra (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-11" y="-11" width="22" height="22" rx="6" fill="#FFF" stroke="#16A34A" stroke-width="1.35"/>
+<circle r="4" fill="#16A34A"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.00048593937" data-score="24.3862" data-x="1181.279" data-y="652.036" transform="translate(1181.279 652.036)"><title>GPT-6 Luna · ChatGPT Team (1 seat) · $0.00049/MTok · 24.3862 · lowGPT-6 Luna (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#16A34A" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.002949934" data-score="53.8089" data-x="927.049" data-y="362.712" transform="translate(927.049 362.712)"><title>GPT-6.2 Sol · ChatGPT Team (1 seat) · $0.00295/MTok · 53.8089 · lowGPT-6.2 Sol (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#16A34A" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="true" data-price="0.0012161699118894813" data-score="46.9859" data-x="1051.958" data-y="429.805" transform="translate(1051.958 429.805)"><title>GPT-6.1 Terra · ChatGPT Team (1 seat) · $0.00122/MTok · 46.9859 · lowGPT-6.1 Terra (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-11" y="-11" width="22" height="22" rx="6" fill="#FFF" stroke="#16A34A" stroke-width="1.35"/>
+<circle r="4" fill="#16A34A"/>
+</g>
 <g class="point" data-billing="metered" data-frontier="false" data-price="0.00966" data-score="37.6697" data-x="759.831" data-y="521.415" transform="translate(759.831 521.415)"><title>DeepSeek V4.1 Flash 1214 · DeepSeek V4.1 Flash 1214 API off-peak · $0.00966/MTok · 37.6697 · highDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#4D6BFE" stroke-width="1.5" opacity=".68"/>
 </g>
@@ -707,35 +758,35 @@
 <g class="point" data-billing="metered" data-frontier="false" data-price="0.14775" data-score="54.7611" data-x="375.337" data-y="353.349" transform="translate(375.337 353.349)"><title>Gemini Helium · Gemini Helium API · $0.14775/MTok · 54.7611 · highGemini Helium (xhigh) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#84CC16" stroke-width="1.5" opacity=".68"/>
 </g>
-<g class="front-label" data-model="claude-fable-5.2">
-<path data-board="aa_intelligence_index" data-x="622.579" data-y="285.893" d="M616.721,272.085Q616.721,252.893 608.579,252.893" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
-<text x="602.579" y="233.893" font-size="16" fill="#343C34" text-anchor="end" font-weight="400" class="label-name">Claude Fable 5.2 · max</text>
-<text x="602.579" y="253.893" font-size="11.5" fill="#8B9487" text-anchor="end" font-weight="400" >Pro</text>
-<text x="602.579" y="273.893" font-size="14" fill="#566150" text-anchor="end" font-weight="400" class="number">$0.02558</text>
+<g class="front-label" data-model="claude-opus-5.6">
+<path data-board="aa_intelligence_index" data-x="819.160" data-y="254.416" d="M815.583,239.849Q815.583,197.416 805.160,197.416" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
+<text x="799.160" y="178.416" font-size="16" fill="#343C34" text-anchor="end" font-weight="400" class="label-name">Claude Opus 5.6 · max</text>
+<text x="799.160" y="198.416" font-size="11.5" fill="#8B9487" text-anchor="end" font-weight="400" >Max 5x / 20x · from Sep 14</text>
+<text x="799.160" y="218.416" font-size="14" fill="#566150" text-anchor="end" font-weight="400" class="number">$0.00634</text>
 </g>
 <g class="front-label" data-model="gpt-6.3-astra">
-<path data-board="aa_intelligence_index" data-x="729.325" data-y="287.493" d="M742.464,280.257Q742.464,249.493 798.325,249.493" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
-<text x="792.325" y="230.493" font-size="16" fill="#343C34" text-anchor="end" font-weight="400" class="label-name">GPT-6.3 Astra · max</text>
-<text x="792.325" y="250.493" font-size="11.5" fill="#8B9487" text-anchor="end" font-weight="400" >ChatGPT Pro 20x</text>
-<text x="792.325" y="270.493" font-size="14" fill="#566150" text-anchor="end" font-weight="400" class="number">$0.01199</text>
+<path data-board="aa_intelligence_index" data-x="838.185" data-y="287.493" d="M850.666,279.173Q850.666,249.493 895.185,249.493" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
+<text x="901.185" y="230.493" font-size="16" fill="#343C34" text-anchor="start" font-weight="400" class="label-name">GPT-6.3 Astra · max</text>
+<text x="901.185" y="250.493" font-size="11.5" fill="#8B9487" text-anchor="start" font-weight="400" >ChatGPT Team (1 seat)</text>
+<text x="901.185" y="270.493" font-size="14" fill="#566150" text-anchor="start" font-weight="400" class="number">$0.00554</text>
 </g>
-<g class="front-label" data-model="gemini-4-neon">
-<path data-board="aa_intelligence_index" data-x="816.607" data-y="310.637" d="M822.178,296.710Q822.178,265.637 834.607,265.637" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
-<text x="840.607" y="246.637" font-size="16" fill="#343C34" text-anchor="start" font-weight="400" class="label-name">Gemini 4 Neon · xhigh</text>
-<text x="840.607" y="266.637" font-size="11.5" fill="#8B9487" text-anchor="start" font-weight="400" >Google AI Pro (Student)</text>
-<text x="840.607" y="286.637" font-size="14" fill="#566150" text-anchor="start" font-weight="400" class="number">$0.00646</text>
-</g>
-<g class="front-label" data-model="claude-opus-5.5">
-<path data-board="aa_intelligence_index" data-x="819.160" data-y="349.696" d="M804.176,350.377Q804.176,350.696 797.160,350.696" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
-<text x="791.160" y="331.696" font-size="16" fill="#343C34" text-anchor="end" font-weight="400" class="label-name">Claude Opus 5.5 · max</text>
-<text x="791.160" y="351.696" font-size="11.5" fill="#8B9487" text-anchor="end" font-weight="400" >Max 5x / 20x · from Sep 14</text>
-<text x="791.160" y="371.696" font-size="14" fill="#566150" text-anchor="end" font-weight="400" class="number">$0.00634</text>
+<g class="front-label" data-model="claude-sonnet-5.6">
+<path data-board="aa_intelligence_index" data-x="860.432" data-y="310.290" d="M854.573,296.481Q854.573,277.290 846.432,277.290" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
+<text x="840.432" y="258.290" font-size="16" fill="#343C34" text-anchor="end" font-weight="400" class="label-name">Claude Sonnet 5.6 · max</text>
+<text x="840.432" y="278.290" font-size="11.5" fill="#8B9487" text-anchor="end" font-weight="400" >Max 5x / 20x · from Sep 14</text>
+<text x="840.432" y="298.290" font-size="14" fill="#566150" text-anchor="end" font-weight="400" class="number">$0.00473</text>
 </g>
 <g class="front-label" data-model="gemini-helium">
-<path data-board="aa_intelligence_index" data-x="986.329" data-y="353.349" d="M980.471,339.540Q980.471,320.349 972.329,320.349" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
-<text x="966.329" y="301.349" font-size="16" fill="#343C34" text-anchor="end" font-weight="400" class="label-name">Gemini Helium · xhigh</text>
-<text x="966.329" y="321.349" font-size="11.5" fill="#8B9487" text-anchor="end" font-weight="400" >Google AI Pro (Student)</text>
-<text x="966.329" y="341.349" font-size="14" fill="#566150" text-anchor="end" font-weight="400" class="number">$0.00194</text>
+<path data-board="aa_intelligence_index" data-x="986.329" data-y="353.349" d="M978.009,340.868Q978.009,332.349 972.329,332.349" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
+<text x="966.329" y="313.349" font-size="16" fill="#343C34" text-anchor="end" font-weight="400" class="label-name">Gemini Helium · xhigh</text>
+<text x="966.329" y="333.349" font-size="11.5" fill="#8B9487" text-anchor="end" font-weight="400" >Google AI Pro (Student)</text>
+<text x="966.329" y="353.349" font-size="14" fill="#566150" text-anchor="end" font-weight="400" class="number">$0.00194</text>
+</g>
+<g class="front-label" data-model="gpt-6.1-terra">
+<path data-board="aa_intelligence_index" data-x="1051.958" data-y="429.805" d="M1057.342,415.805Q1057.342,403.805 1061.958,403.805" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
+<text x="1067.958" y="384.805" font-size="16" fill="#343C34" text-anchor="start" font-weight="400" class="label-name">GPT-6.1 Terra · max</text>
+<text x="1067.958" y="404.805" font-size="11.5" fill="#8B9487" text-anchor="start" font-weight="400" >ChatGPT Team (1 seat)</text>
+<text x="1067.958" y="424.805" font-size="14" fill="#566150" text-anchor="start" font-weight="400" class="number">$0.00122</text>
 </g>
 <g class="front-label" data-model="deepseek-v4.1-flash-eco-1214">
 <path data-board="aa_intelligence_index" data-x="1195.570" data-y="521.415" d="M1189.711,507.606Q1189.711,488.415 1181.570,488.415" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
@@ -790,7 +841,7 @@
 <path d="M584 849 l5 5 -5 5 -5 -5Z" fill="none" stroke="#8B958D" stroke-width="1.2"/>
 <text x="598.360" y="858.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Metered API</text>
 <text x="56.000" y="898.000" font-size="12" fill="#727B72" text-anchor="start" font-weight="400" >Default month = 4 weeks; Kimi pool = 5×, Droid = 2× weekly · Dollar/credit: 97% cache / 2.5% input / 0.5% output · Direct totals unchanged</text>
-<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >198 subscription positions / 17 API positions / 7 frontier positions</text>
+<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >215 subscription positions / 17 API positions / 7 frontier positions</text>
 <text x="56.000" y="922.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >AA Intelligence Index retained for broad model coverage. Cost per task &amp; speed temporarily sourced from Artificial Analysis.</text>
 <text x="56.000" y="943.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >Subscriptions and metered APIs share one frontier; line segments are visual guides, not purchasable plans.</text>
 <text x="1384.000" y="943.000" font-size="11" fill="#929A90" text-anchor="end" font-weight="400" >artificialanalysis.ai/leaderboards/models</text>

@@ -1,0 +1,34 @@
+{
+  "collectedAt": "2026-12-22",
+  "sourceType": "official pricing page + launch coverage",
+  "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+  "checkedAt": "2026-12-22",
+  "launchAt": "2026-12-21",
+  "scope": "Anthropic Claude Opus 5.6 and Claude Sonnet 5.6 (released 2026-12-21) API list prices per 1M tokens, unchanged from the 5.5 generation: Opus input $4.00 / cache read $0.20 / output $20.00; Sonnet input $2.00 / cache read $0.10 / output $10.00. Standard project workload blend (97% cached / 2.5% input / 0.5% output): Opus 0.394, Sonnet 0.197 USD/MTok. First listed on the AA v5.1 leaderboard on 2026-12-22 as claude-opus-5-6-*-default-fallback and claude-sonnet-5-6-*-default-fallback (AA price fields 4/0.2/20 and 2/0.1/10 agree).",
+  "models": [
+    {
+      "model": "claude-opus-5.6",
+      "vendor": "Anthropic",
+      "input": 4.0,
+      "cachedInput": 0.2,
+      "output": 20.0,
+      "currency": "USD",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "checkedAt": "2026-12-22",
+      "confidence": "high",
+      "note": "Released 2026-12-21; prices unchanged vs Opus 5.5: $4.00 input / $0.20 cache read / $20.00 output per 1M tokens, 1M context / 128K max output. AA v5.1 leaderboard payload 2026-12-22 lists price1mInputTokens=4, price1mOutputTokens=20, cacheHitPrice=0.2 for all five effort rows (low/medium/high/xhigh/max). Blend 0.97*0.2 + 0.025*4 + 0.005*20 = 0.394 USD/MTok."
+    },
+    {
+      "model": "claude-sonnet-5.6",
+      "vendor": "Anthropic",
+      "input": 2.0,
+      "cachedInput": 0.1,
+      "output": 10.0,
+      "currency": "USD",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "checkedAt": "2026-12-22",
+      "confidence": "high",
+      "note": "Released 2026-12-21; prices unchanged vs Sonnet 5.5: $2.00 input / $0.10 cache read / $10.00 output per 1M tokens, 1M context / 128K max output. AA v5.1 leaderboard payload 2026-12-22 lists price1mInputTokens=2, price1mOutputTokens=10, cacheHitPrice=0.1 for all five effort rows (low/medium/high/xhigh/max). Blend 0.97*0.1 + 0.025*2 + 0.005*10 = 0.197 USD/MTok."
+    }
+  ]
+}

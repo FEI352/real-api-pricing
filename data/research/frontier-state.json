@@ -1,84 +1,84 @@
 {
-  "date": "2026-12-21",
-  "total_points": 516,
+  "date": "2026-12-22",
+  "total_points": 543,
   "cost_frontier": [
     {
-      "id": "droid_max::gpt-6-luna",
+      "id": "chatgpt_team_1seat::gpt-6-luna",
       "variant": "GPT-6 Luna (low)",
       "score": 8.9249,
-      "cost": 0.000646
+      "cost": 0.000159
     },
     {
-      "id": "google_ai_pro_student::gemini-helium",
-      "variant": "Gemini Helium (minimal)",
-      "score": 20.8786,
-      "cost": 0.001965
-    },
-    {
-      "id": "chatgpt_pro_20x::gpt-6.1-terra",
+      "id": "chatgpt_team_1seat::gpt-6.1-terra",
       "variant": "GPT-6.1 Terra (low)",
       "score": 25.0242,
-      "cost": 0.002064
+      "cost": 0.000967
     },
     {
-      "id": "google_ai_pro_student::gemini-helium",
-      "variant": "Gemini Helium (low)",
-      "score": 25.1092,
-      "cost": 0.002744
-    },
-    {
-      "id": "chatgpt_pro_20x::gpt-6.1-terra",
+      "id": "chatgpt_team_1seat::gpt-6.1-terra",
       "variant": "GPT-6.1 Terra (medium)",
       "score": 33.6983,
-      "cost": 0.00537
+      "cost": 0.002515
     },
     {
-      "id": "chatgpt_pro_20x::gpt-6.3-astra",
+      "id": "chatgpt_team_1seat::gpt-6.3-astra",
       "variant": "GPT-6.3 Astra (low)",
       "score": 38.6283,
-      "cost": 0.006205
+      "cost": 0.002867
     },
     {
-      "id": "google_ai_pro_student::gemini-helium",
-      "variant": "Gemini Helium (medium)",
-      "score": 39.9245,
-      "cost": 0.011918
-    },
-    {
-      "id": "chatgpt_pro_20x::gpt-6.1-terra",
+      "id": "chatgpt_team_1seat::gpt-6.1-terra",
       "variant": "GPT-6.1 Terra (xhigh)",
       "score": 41.0687,
-      "cost": 0.012106
+      "cost": 0.00567
     },
     {
-      "id": "chatgpt_pro_20x::gpt-6.3-astra",
+      "id": "chatgpt_team_1seat::gpt-6.2-sol",
+      "variant": "GPT-6.2 Sol (medium)",
+      "score": 47.8942,
+      "cost": 0.007092
+    },
+    {
+      "id": "chatgpt_team_1seat::gpt-6.3-astra",
       "variant": "GPT-6.3 Astra (medium)",
       "score": 53.6788,
-      "cost": 0.018335
+      "cost": 0.00847
     },
     {
-      "id": "chatgpt_pro_20x::gpt-6.3-astra",
+      "id": "chatgpt_team_1seat::gpt-6.3-astra",
       "variant": "GPT-6.3 Astra (high)",
       "score": 57.64,
-      "cost": 0.036402
+      "cost": 0.016817
     },
     {
-      "id": "chatgpt_pro_20x::gpt-6.3-astra",
+      "id": "claude_max_20x::claude-opus-5.6",
+      "variant": "Claude Opus 5.6 (low)",
+      "score": 58.7071,
+      "cost": 0.023229
+    },
+    {
+      "id": "chatgpt_team_1seat::gpt-6.3-astra",
       "variant": "GPT-6.3 Astra (xhigh)",
       "score": 58.9294,
-      "cost": 0.051244
+      "cost": 0.023673
     },
     {
-      "id": "chatgpt_pro_20x::gpt-6.3-astra",
-      "variant": "GPT-6.3 Astra (max)",
-      "score": 61.4583,
-      "cost": 0.122751
+      "id": "claude_max_20x::claude-opus-5.6",
+      "variant": "Claude Opus 5.6 (high)",
+      "score": 61.2018,
+      "cost": 0.035386
     },
     {
-      "id": "claude_pro::claude-fable-5.2",
-      "variant": "Claude Fable 5.2 (max)",
-      "score": 61.621,
-      "cost": 1.40491
+      "id": "claude_max_20x::claude-opus-5.6",
+      "variant": "Claude Opus 5.6 (xhigh)",
+      "score": 61.9853,
+      "cost": 0.055965
+    },
+    {
+      "id": "claude_max_20x::claude-opus-5.6",
+      "variant": "Claude Opus 5.6 (max)",
+      "score": 64.8221,
+      "cost": 0.186026
     }
   ],
   "price_frontier": [
@@ -89,34 +89,34 @@
       "real_price": 0.00043909143
     },
     {
+      "id": "chatgpt_team_1seat::gpt-6.1-terra",
+      "variant": "GPT-6.1 Terra (max)",
+      "score": 46.9859,
+      "real_price": 0.0012161699118894813
+    },
+    {
       "id": "google_ai_pro_student::gemini-helium",
       "variant": "Gemini Helium (xhigh)",
       "score": 54.7611,
       "real_price": 0.0019372336
     },
     {
-      "id": "claude_max_20x::claude-opus-5.5",
-      "variant": "Claude Opus 5.5 (max)",
-      "score": 55.1326,
-      "real_price": 0.0063415562
+      "id": "claude_max_20x::claude-sonnet-5.6",
+      "variant": "Claude Sonnet 5.6 (max)",
+      "score": 59.14,
+      "real_price": 0.0047320254
     },
     {
-      "id": "google_ai_pro_student::gemini-4-neon",
-      "variant": "Gemini 4 Neon (xhigh)",
-      "score": 59.1047,
-      "real_price": 0.0064574454
-    },
-    {
-      "id": "chatgpt_pro_20x::gpt-6.3-astra",
+      "id": "chatgpt_team_1seat::gpt-6.3-astra",
       "variant": "GPT-6.3 Astra (max)",
       "score": 61.4583,
-      "real_price": 0.011993931
+      "real_price": 0.0055409491
     },
     {
-      "id": "claude_pro::claude-fable-5.2",
-      "variant": "Claude Fable 5.2 (max)",
-      "score": 61.621,
-      "real_price": 0.025575448
+      "id": "claude_max_20x::claude-opus-5.6",
+      "variant": "Claude Opus 5.6 (max)",
+      "score": 64.8221,
+      "real_price": 0.0063415562
     }
   ]
 }
