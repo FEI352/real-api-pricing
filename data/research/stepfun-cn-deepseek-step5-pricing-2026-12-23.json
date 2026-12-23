@@ -1,0 +1,317 @@
+{
+  "collectedAt": "2026-12-23",
+  "checkedAt": "2026-12-23",
+  "sourceType": "official StepFun China docs (platform.stepfun.com) - Step Plan billing, API pricing, model pages",
+  "scope": "StepFun China platform (platform.stepfun.com) only. No global platform.stepfun.ai availability or pricing asserted.",
+  "sources": [
+    "https://platform.stepfun.com/docs/zh/step-plan/pricing.md",
+    "https://platform.stepfun.com/docs/zh/guides/pricing/details.md",
+    "https://platform.stepfun.com/docs/zh/guides/models/deepseek-v4-1-flash.md",
+    "https://platform.stepfun.com/docs/zh/guides/models/step-5.md",
+    "https://platform.stepfun.com/docs/zh/announcements/step-plan-tier-adjustment.md",
+    "https://platform.stepfun.com/docs/zh/announcements/step-plan-usage-adjustment.md"
+  ],
+  "fetchedDocs": [
+    {
+      "url": "https://platform.stepfun.com/docs/zh/step-plan/pricing.md",
+      "localFile": "/tmp/stepfun-pricing.md",
+      "bytes": 3932,
+      "sha256": "99671a1d530005b5f5b9413c6c3763acb29798e6e0279815146429b6200353bb",
+      "httpStatus": 200,
+      "note": "Step Plan standing tiers, 1 CNY = 1,000,000 Credit, 10% DeepSeek cap, shared balance, peak/off-peak table, top-up packs, no rollover."
+    },
+    {
+      "url": "https://platform.stepfun.com/docs/zh/guides/pricing/details.md",
+      "localFile": "/tmp/stepfun-details.raw",
+      "bytes": 7090,
+      "sha256": "ae76711c801613a2135f1d67d8237e7d4fc7818c72793c26a62cae572ca3f575",
+      "httpStatus": 200,
+      "note": "Official CNY API price table: step-5 all-day; deepseek-v4.1-flash off-peak/peak; peak window and China statutory holiday exclusion."
+    },
+    {
+      "url": "https://platform.stepfun.com/docs/zh/guides/models/deepseek-v4-1-flash.md",
+      "localFile": "/tmp/stepfun-dsmodel.raw",
+      "bytes": 4113,
+      "sha256": "6af2f710c120bacc4a8385cfb50327d49e5802db403b1f58b5fe89f0c493e4a9",
+      "httpStatus": 200,
+      "note": "Model ID deepseek-v4.1-flash; 1M context, max output 384K; text/image/video input; 10% Step Plan cap."
+    },
+    {
+      "url": "https://platform.stepfun.com/docs/zh/guides/models/step-5.md",
+      "localFile": "/tmp/stepfun-step5model.raw",
+      "bytes": 5310,
+      "sha256": "e298e7d4317938d8fc74e91772103c4caed990c5b48594fef59a2d32f011ea5d",
+      "httpStatus": 200,
+      "note": "Model ID step-5; 1M context, max output 64K; confirms current Step 5 model page."
+    }
+  ],
+  "officialPricingCnyPerMtok": {
+    "step-5": {
+      "billingPeriod": "all-day",
+      "cachedInput": 0.7,
+      "input": 7,
+      "output": 20
+    },
+    "deepseek-v4.1-flash": {
+      "offPeak": {
+        "cachedInput": 0.02,
+        "input": 1,
+        "output": 4
+      },
+      "peak": {
+        "cachedInput": 0.04,
+        "input": 2,
+        "output": 8
+      }
+    }
+  },
+  "officialModelIds": {
+    "step-5": "step-5",
+    "deepseek-v4.1-flash": "deepseek-v4.1-flash"
+  },
+  "peakRules": {
+    "beijingTimeWindows": "Mon-Fri 09:00-12:00 and 14:00-18:00",
+    "offPeak": "all other times",
+    "deduction": "2x Credit at peak, 1x off-peak for Step 5 and DeepSeek V4.1 Flash in Step Plan",
+    "deepseekHolidayRule": "DeepSeek V4.1 Flash peak excludes China statutory holidays; other models use all-day prices",
+    "legacyStep5Exception": "Some historical Step 5 subscriptions remain 1x all-day per announcement; all Credit plans deduct DeepSeek V4.1 Flash at 2x peak / 1x off-peak"
+  },
+  "stepPlan": {
+    "creditScale": "1 CNY = 1,000,000 Credit",
+    "reset": "Monthly Credit expires at end of period; no rollover",
+    "standingTiers": [
+      {
+        "name": "Plus",
+        "monthlyCreditM": 1600,
+        "monthlyCny": 99,
+        "quarterlyCny": 269,
+        "annualCny": 936
+      },
+      {
+        "name": "Pro",
+        "monthlyCreditM": 8000,
+        "monthlyCny": 199,
+        "quarterlyCny": 539,
+        "annualCny": 1860
+      },
+      {
+        "name": "Max",
+        "monthlyCreditM": 20000,
+        "monthlyCny": 399,
+        "quarterlyCny": 1129,
+        "annualCny": 4266
+      }
+    ],
+    "legacyTiers": [
+      {
+        "name": "Mini",
+        "monthlyCreditM": 400,
+        "monthlyCny": 49,
+        "note": "new purchases stopped 2026-11-20; existing subscribers keep terms on renewal"
+      },
+      {
+        "name": "Max",
+        "monthlyCreditM": 40000,
+        "monthlyCny": 699,
+        "note": "new purchases stopped 2026-11-20; existing subscribers keep terms on renewal"
+      }
+    ],
+    "deepseekCap": {
+      "fractionOfMonthlyTotal": 0.1,
+      "sharedPool": "Step series and DeepSeek V4.1 Flash share the total plan Credit balance; Step calls do not consume DeepSeek allowance; after the DeepSeek monthly allowance is exhausted the remaining balance still serves Step series models."
+    },
+    "topUpPacks": [
+      {
+        "name": "小油包",
+        "priceCny": 49,
+        "creditM": 400,
+        "validityDays": 30
+      },
+      {
+        "name": "大油包",
+        "priceCny": 99,
+        "creditM": 1600,
+        "validityDays": 30
+      }
+    ]
+  },
+  "derivedAdoption": {
+    "fx": {
+      "usdPerCny": 6.7787,
+      "date": "2026-09-04",
+      "source": "data/conventions.json"
+    },
+    "standardTokenMix": {
+      "cache": 0.97,
+      "input": 0.025,
+      "output": 0.005
+    },
+    "cnyBlendedPerMtok": {
+      "deepseekOffPeak": 0.0644,
+      "deepseekPeak": 0.1288,
+      "step5AllDay": 0.954
+    },
+    "usdBlendedPerMtok": {
+      "deepseekOffPeak": "0.0095003467",
+      "deepseekPeak": "0.0190006933",
+      "step5AllDay": "0.1407349492"
+    },
+    "modelMapping": {
+      "official": "deepseek-v4.1-flash",
+      "project": "deepseek-v4.1-flash-1214",
+      "note": "Official StepFun docs use the generic model ID deepseek-v4.1-flash and mention no 1017/1214 snapshot. The 2026-12-23 launch postdates the 1214 split; generic routing convention assigns deepseek-v4.1-flash-1214. Snapshot attribution is inferred, not stated by StepFun."
+    },
+    "stepPlanDeepseekRows": [
+      {
+        "plan_id": "stepfun_plus_cn_offpeak",
+        "tier": "Plus (¥99)",
+        "period": "offpeak",
+        "monthly_price_cny": 99,
+        "monthly_price_usd": "14.6",
+        "plan_total_credit_m": 1600,
+        "deepseek_cap_credit_m": 160,
+        "blended_cny_per_mtok": 0.0644,
+        "monthly_yi": "24.845",
+        "monthly_tokens": 2484500000,
+        "real_usd_per_mtok": "0.0058782734"
+      },
+      {
+        "plan_id": "stepfun_plus_cn_peak",
+        "tier": "Plus (¥99)",
+        "period": "peak",
+        "monthly_price_cny": 99,
+        "monthly_price_usd": "14.6",
+        "plan_total_credit_m": 1600,
+        "deepseek_cap_credit_m": 160,
+        "blended_cny_per_mtok": 0.1288,
+        "monthly_yi": "12.422",
+        "monthly_tokens": 1242200000,
+        "real_usd_per_mtok": "0.01175702"
+      },
+      {
+        "plan_id": "stepfun_pro_cn_offpeak",
+        "tier": "Pro (¥199)",
+        "period": "offpeak",
+        "monthly_price_cny": 199,
+        "monthly_price_usd": "29.36",
+        "plan_total_credit_m": 8000,
+        "deepseek_cap_credit_m": 800,
+        "blended_cny_per_mtok": 0.0644,
+        "monthly_yi": "124.224",
+        "monthly_tokens": 12422400000,
+        "real_usd_per_mtok": "0.0023632037"
+      },
+      {
+        "plan_id": "stepfun_pro_cn_peak",
+        "tier": "Pro (¥199)",
+        "period": "peak",
+        "monthly_price_cny": 199,
+        "monthly_price_usd": "29.36",
+        "plan_total_credit_m": 8000,
+        "deepseek_cap_credit_m": 800,
+        "blended_cny_per_mtok": 0.1288,
+        "monthly_yi": "62.112",
+        "monthly_tokens": 6211200000,
+        "real_usd_per_mtok": "0.0047264073"
+      },
+      {
+        "plan_id": "stepfun_max_cn_offpeak",
+        "tier": "Max (¥399)",
+        "period": "offpeak",
+        "monthly_price_cny": 399,
+        "monthly_price_usd": "58.86",
+        "plan_total_credit_m": 20000,
+        "deepseek_cap_credit_m": 2000,
+        "blended_cny_per_mtok": 0.0644,
+        "monthly_yi": "310.559",
+        "monthly_tokens": 31055900000,
+        "real_usd_per_mtok": "0.0018953192"
+      },
+      {
+        "plan_id": "stepfun_max_cn_peak",
+        "tier": "Max (¥399)",
+        "period": "peak",
+        "monthly_price_cny": 399,
+        "monthly_price_usd": "58.86",
+        "plan_total_credit_m": 20000,
+        "deepseek_cap_credit_m": 2000,
+        "blended_cny_per_mtok": 0.1288,
+        "monthly_yi": "155.28",
+        "monthly_tokens": 15528000000,
+        "real_usd_per_mtok": "0.0037906262"
+      },
+      {
+        "plan_id": "stepfun_mini_cn_offpeak",
+        "tier": "Mini (老客 ¥49)",
+        "period": "offpeak",
+        "monthly_price_cny": 49,
+        "monthly_price_usd": "7.23",
+        "plan_total_credit_m": 400,
+        "deepseek_cap_credit_m": 40,
+        "blended_cny_per_mtok": 0.0644,
+        "monthly_yi": "6.211",
+        "monthly_tokens": 621100000,
+        "real_usd_per_mtok": "0.0116382622"
+      },
+      {
+        "plan_id": "stepfun_mini_cn_peak",
+        "tier": "Mini (老客 ¥49)",
+        "period": "peak",
+        "monthly_price_cny": 49,
+        "monthly_price_usd": "7.23",
+        "plan_total_credit_m": 400,
+        "deepseek_cap_credit_m": 40,
+        "blended_cny_per_mtok": 0.1288,
+        "monthly_yi": "3.106",
+        "monthly_tokens": 310600000,
+        "real_usd_per_mtok": "0.0232727773"
+      },
+      {
+        "plan_id": "stepfun_max_old_cn_offpeak",
+        "tier": "Max (老客 ¥699)",
+        "period": "offpeak",
+        "monthly_price_cny": 699,
+        "monthly_price_usd": "103.12",
+        "plan_total_credit_m": 40000,
+        "deepseek_cap_credit_m": 4000,
+        "blended_cny_per_mtok": 0.0644,
+        "monthly_yi": "621.118",
+        "monthly_tokens": 62111800000,
+        "real_usd_per_mtok": "0.0016601856"
+      },
+      {
+        "plan_id": "stepfun_max_old_cn_peak",
+        "tier": "Max (老客 ¥699)",
+        "period": "peak",
+        "monthly_price_cny": 699,
+        "monthly_price_usd": "103.12",
+        "plan_total_credit_m": 40000,
+        "deepseek_cap_credit_m": 4000,
+        "blended_cny_per_mtok": 0.1288,
+        "monthly_yi": "310.559",
+        "monthly_tokens": 31055900000,
+        "real_usd_per_mtok": "0.0033203712"
+      }
+    ],
+    "paygRows": [
+      {
+        "plan_id": "stepfun_deepseek_v41_flash_offpeak_api",
+        "plan_name": "StepFun DeepSeek V4.1 Flash API 闲时",
+        "served_model": "deepseek-v4.1-flash-1214",
+        "real_usd_per_mtok": "0.0095003467"
+      },
+      {
+        "plan_id": "stepfun_deepseek_v41_flash_peak_api",
+        "plan_name": "StepFun DeepSeek V4.1 Flash API 忙时",
+        "served_model": "deepseek-v4.1-flash-1214",
+        "real_usd_per_mtok": "0.0190006933"
+      },
+      {
+        "plan_id": "stepfun_step5_api",
+        "plan_name": "StepFun Step 5 API",
+        "served_model": "step-5",
+        "real_usd_per_mtok": "0.1407349492"
+      }
+    ]
+  }
+}
