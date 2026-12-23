@@ -115,6 +115,10 @@
       "en": "Added 644M (2026-10-31, Anthropic tier; first Devin Pro tier token+% same-frame sample): segment worth $2.0238÷6%×4 weeks÷Anthropic-tier blended price $0.2095/MTok; raw basis 560M kept for comparison; n=1 single session → medium"
     },
     {
+      "zh": "维护者 Devin CLI /usage + /session-stats 双检查点（2026-10-31）：会话开始 Daily 0%/Weekly 47%，结束 Daily 13%/Weekly 53%；同一会话 in 321,872/out 41,557/cache_read 8,035,217 = 8,398,646 tok（8.4M，100% claude-sonnet-5.6 High）；devin-sonnet55-round1-2026-10-31.json；https://docs.devin.ai/admin/billing/self-serve Pro $20/月",
+      "en": "Maintainer's Devin CLI /usage + /session-stats double checkpoint (2026-10-31): start Daily 0% / Weekly 47%, end Daily 13% / Weekly 53%; same session in 321,872 / out 41,557 / cache_read 8,035,217 = 8,398,646 tok (8.4M, 100% claude-sonnet-5.6 High); devin-sonnet55-round1-2026-10-31.json; https://docs.devin.ai/admin/billing/self-serve Pro $20/month"
+    },
+    {
       "zh": "维护者 Devin CLI /usage + /session-stats 双检查点（2026-10-31，紧接 Sonnet 5.5 段）：开始 Daily 13%/Weekly 53%，结束 Daily 17%/Weekly 55%；同一会话 24,455,396 tok（Haiku 5.5 Max 24M 98%）；devin-haiku55-round1-2026-10-31.json；https://docs.devin.ai/admin/billing/self-serve Pro $20/月",
       "en": "Maintainer's Devin CLI /usage + /session-stats double checkpoint (2026-10-31, immediately after the Sonnet 5.5 segment): start Daily 13% / Weekly 53%, end Daily 17% / Weekly 55%; same session 24,455,396 tok (Haiku 5.5 Max 24M 98%); devin-haiku55-round1-2026-10-31.json; https://docs.devin.ai/admin/billing/self-serve Pro $20/month"
     },
@@ -161,6 +165,10 @@
     {
       "zh": "帖主周 list-worth $45×2（Factory 30天窗＝2×7天窗，2026-10-03裁定）＝$90 ÷ Anthropic档混合价$0.419/MTok＝2.15亿（同 droid_max×opus-5.5 口径；帖主自带 token 列 18亿/$1,600≈$0.89/MTok 为其自身负载，不采）；帖主月值 $160（3.82亿，原采用值）约为其周值3.56×，与30天窗＝2×周不符，不采；弱点：口述估算、无面板截图与 token 分拆、n=1、5h/周/月换算过程未公开 → low；对照：本机实测 Droid Max 月 worth $1,058.45 ÷ 官方约10× ＝ Pro 约$105.85（2.53亿），帖主值约为其 0.85×",
       "en": "The poster's weekly list-worth $45×2 (Factory's 30-day window = 2× the 7-day window, ruling 2026-10-03) = $90 ÷ Anthropic-tier blended price $0.419/MTok = 215M (same basis as droid_max×opus-5.5; the poster's own token column 1.8B/$1,600≈$0.89/MTok reflects their own workload — not adopted); the poster's monthly value $160 (382M, the previously adopted value) is about 3.56× their weekly value, inconsistent with the 30-day window = 2× week — not adopted; weaknesses: verbal estimate, no panel screenshot or token breakdown, n=1, the 5h/week/month conversion undisclosed → low; comparison: the locally measured Droid Max monthly worth $1,058.45 ÷ official ≈10× gives Pro about $105.85 (253M); the poster's value is about 0.85× of that"
+    },
+    {
+      "zh": "X @SnowyWar36965 社区口述（2026-09-28，维护者转交截图）：Droid Pro $20 跑 Claude Opus 5.6 小动画用掉 5h 窗约70%，帖主按等价 API 消耗折算 5h≈$15.4、周≈$45、月≈$160（Max 10x≈$154/$450/$1,600，约合 1.76/5.1/18 亿 token）；droid-pro-opus55-community-round1-2026-09-29.json；https://factory.ai/pricing Pro $20/月",
+      "en": "X @SnowyWar36965 community report (2026-09-28, screenshot relayed by the maintainer): Droid Pro $20 running a Claude Opus 5.6 animation used about 70% of the 5h window; the poster converted equivalent API consumption to 5h≈$15.4, week≈$45, month≈$160 (Max 10x≈$154/$450/$1,600, roughly 176M/510M/1.8B tokens); droid-pro-opus55-community-round1-2026-09-29.json; https://factory.ai/pricing Pro $20/month"
     },
     {
       "zh": "issue #54（NTRYourWaifu）：agy /quota 每 5 分钟轮询周额度 %，三个周窗、只计 3.8 Flash ≥95% 区段，853.43M raw = +165.77pp；community-issues-round1-2026-09-29.json；维护者本地实测：B整段55.343M raw(cache45.69M/in9.26M/out0.40M)=周条+9.88%；gemini-weekly-round7-2026-09-21.json；workload-conversion-round1-2026-09-30.json",
@@ -2027,6 +2035,10 @@
       "en": "Factory official multipliers Opus 5.5 1.6× / claude-sonnet-5.5 0.8×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json"
     },
     {
+      "zh": "Factory官方倍率 Opus 5.5 1.6× / claude-sonnet-5.6 0.8×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json",
+      "en": "Factory official multipliers Opus 5.5 1.6× / claude-sonnet-5.6 0.8×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json"
+    },
+    {
       "zh": "Factory官方倍率 Opus 5.5 1.6× / gpt-6-astra 4×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json",
       "en": "Factory official multipliers Opus 5.5 1.6× / gpt-6-astra 4×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json"
     },
@@ -2491,16 +2503,28 @@
       "en": "Limited 30-day promo (until 2027-01-21): 1 Team seat, allowance equal to ChatGPT Plus (gpt-6.3-astra row, 807.1M tokens/month); 30 CNY is the card-vendor price converted at the 2026-12-21 CFETS parity of 6.7083; delete on expiry and send email reminder."
     },
     {
-      "zh": "X @SnowyWar36965 社区口述（2026-09-28，维护者转交截图）：Droid Pro $20 跑 Claude Opus 5.6 小动画用掉 5h 窗约70%，帖主按等价 API 消耗折算 5h≈$15.4、周≈$45、月≈$160（Max 10x≈$154/$450/$1,600，约合 1.76/5.1/18 亿 token）；droid-pro-opus55-community-round1-2026-09-29.json；https://factory.ai/pricing Pro $20/月",
-      "en": "X @SnowyWar36965 community report (2026-09-28, screenshot relayed by the maintainer): Droid Pro $20 running a Claude Opus 5.6 animation used about 70% of the 5h window; the poster converted equivalent API consumption to 5h≈$15.4, week≈$45, month≈$160 (Max 10x≈$154/$450/$1,600, roughly 176M/510M/1.8B tokens); droid-pro-opus55-community-round1-2026-09-29.json; https://factory.ai/pricing Pro $20/month"
+      "zh": "官方 Mistral 定价页 https://mistral.ai/pricing 与 Vibe 页 https://mistral.ai/products/vibe（2026-12-23 核对）：Vibe Max $74.99/月（不含税），写明 5x Pro's usage；Vibe Pro $14.99/月。Max 月池按 Pro 的 5 倍折算：$1627.5 = 5 × ($300 coding + $25.5 Studio API)。",
+      "en": "Official Mistral pricing page https://mistral.ai/pricing and Vibe page https://mistral.ai/products/vibe (checked 2026-12-23): Vibe Max $74.99/month (excluding taxes), stated as 5x Pro's usage; Vibe Pro $14.99/month. Max monthly pool derived as 5x Pro: $1627.5 = 5 × ($300 coding + $25.5 Studio API)."
     },
     {
-      "zh": "维护者 Devin CLI /usage + /session-stats 双检查点（2026-10-31）：会话开始 Daily 0%/Weekly 47%，结束 Daily 13%/Weekly 53%；同一会话 in 321,872/out 41,557/cache_read 8,035,217 = 8,398,646 tok（8.4M，100% claude-sonnet-5.6 High）；devin-sonnet55-round1-2026-10-31.json；https://docs.devin.ai/admin/billing/self-serve Pro $20/月",
-      "en": "Maintainer's Devin CLI /usage + /session-stats double checkpoint (2026-10-31): start Daily 0% / Weekly 47%, end Daily 13% / Weekly 53%; same session in 321,872 / out 41,557 / cache_read 8,035,217 = 8,398,646 tok (8.4M, 100% claude-sonnet-5.6 High); devin-sonnet55-round1-2026-10-31.json; https://docs.devin.ai/admin/billing/self-serve Pro $20/month"
+      "zh": "169.7 亿 = 5 × Pro 的 33.94 亿；real = 74.99 ÷ 169.7 亿 = 0.0044189747 美元/MTok。官方仅公布 5x Pro's usage，未独立给出 token 池 → low。",
+      "en": "16.97B = 5 × Pro's 3.394B; real = 74.99 ÷ 16.97B = 0.0044189747 USD/MTok. Official page only states 5x Pro's usage and publishes no independent token pool -\u003e low."
     },
     {
-      "zh": "Factory官方倍率 Opus 5.5 1.6× / claude-sonnet-5.6 0.8×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json",
-      "en": "Factory official multipliers Opus 5.5 1.6× / claude-sonnet-5.6 0.8×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json"
+      "zh": "84.4 亿 = 5 × Pro 的 16.88 亿；real = 74.99 ÷ 84.4 亿 = 0.0088850711 美元/MTok。官方仅公布 5x Pro's usage，未独立给出 token 池 → low。",
+      "en": "8.44B = 5 × Pro's 1.688B; real = 74.99 ÷ 8.44B = 0.0088850711 USD/MTok. Official page only states 5x Pro's usage and publishes no independent token pool -\u003e low."
+    },
+    {
+      "zh": "842.4 亿 = 5 × Pro 的 168.48 亿；real = 74.99 ÷ 842.4 亿 = 0.00089019468 美元/MTok。官方仅公布 5x Pro's usage，未独立给出 token 池 → low。",
+      "en": "84.24B = 5 × Pro's 16.848B; real = 74.99 ÷ 84.24B = 0.00089019468 USD/MTok. Official page only states 5x Pro's usage and publishes no independent token pool -\u003e low."
+    },
+    {
+      "zh": "500.77 亿 = 5 × Pro 的 100.154 亿；real = 74.99 ÷ 500.77 亿 = 0.0014974939 美元/MTok。官方仅公布 5x Pro's usage，未独立给出 token 池 → low。",
+      "en": "50.077B = 5 × Pro's 10.0154B; real = 74.99 ÷ 50.077B = 0.0014974939 USD/MTok. Official page only states 5x Pro's usage and publishes no independent token pool -\u003e low."
+    },
+    {
+      "zh": "1001.54 亿 = 5 × Pro 的 200.308 亿；real = 74.99 ÷ 1001.54 亿 = 0.00074874693 美元/MTok。官方仅公布 5x Pro's usage，未独立给出 token 池 → low。",
+      "en": "100.154B = 5 × Pro's 20.0308B; real = 74.99 ÷ 100.154B = 0.00074874693 USD/MTok. Official page only states 5x Pro's usage and publishes no independent token pool -\u003e low."
     },
     {
       "zh": "测算环境与纯硬件依据：纯单卡 NVIDIA RTX 5090 (32GB GDDR7, sm_120) 本地运行环境。基于开源仓库 shiftedx/Qwen3.8-27B-RTX5090-SGLang-DFlash 实测：Qwen3.8-27B NVFP4 主模型配合 SGLang 运行时与 DFlash2 投机草稿头。在 8,187-in / 1,024-out 标准编码任务评测下，投机命中峰值 405.5 tok/s，AA 综合基准折算端到端 Task Time 为 14.8 秒；满血 155K~256K 上下文实测解码速率 193 tok/s。",

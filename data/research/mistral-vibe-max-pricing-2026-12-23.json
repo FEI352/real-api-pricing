@@ -1,0 +1,109 @@
+{
+  "collectedAt": "2026-12-23",
+  "sourceType": "official Mistral Vibe pricing page (HTML + embedded JSON-LD OfferCatalog)",
+  "sources": [
+    "https://mistral.ai/pricing/",
+    "https://docs.mistral.ai/inference/pricing"
+  ],
+  "officialPageCapture": {
+    "url": "https://mistral.ai/pricing/",
+    "capturedAtLocal": "2026-12-23 19:50:06 +0800",
+    "rawHtmlFile": "/tmp/mistral-pricing-2026-12-23.html",
+    "rawHtmlBytes": 637254,
+    "rawHtmlSha256": "e486f42b0c60a7f3ff9a67c72be59e03676736f1ef02968e47368b19f35ff09f",
+    "jsonLdOfferCatalog": {
+      "url": "https://mistral.ai/pricing/",
+      "name": "Mistral pricing",
+      "@type": "OfferCatalog",
+      "@context": "https://schema.org",
+      "itemListElement": [
+        {
+          "name": "Vibe Free",
+          "@type": "Offer",
+          "price": "0",
+          "description": "Personal AI agent on web and mobile, limited messages and coding sessions",
+          "priceCurrency": "USD"
+        },
+        {
+          "name": "Vibe Pro",
+          "@type": "Offer",
+          "price": "14.99",
+          "description": "Per month excluding taxes, all-day coding and higher limits",
+          "priceCurrency": "USD"
+        },
+        {
+          "name": "Vibe Max",
+          "@type": "Offer",
+          "price": "74.99",
+          "description": "Per month excluding taxes, 5x Pro's usage in Vibe, in the CLI, IDE, or on web.",
+          "priceCurrency": "USD"
+        },
+        {
+          "name": "Vibe Education",
+          "@type": "Offer",
+          "price": "0",
+          "description": "Verified students, valid up to 12 months",
+          "priceCurrency": "USD"
+        },
+        {
+          "name": "Vibe Team",
+          "@type": "Offer",
+          "price": "24.99",
+          "description": "Per user per month excluding taxes, 30GB storage per user, domain verification, data export",
+          "priceCurrency": "USD"
+        },
+        {
+          "name": "Vibe Enterprise",
+          "@type": "Offer",
+          "description": "Private deployments with custom models, agents, workflows, audit logs, SAML SSO, white label. Contact sales."
+        }
+      ]
+    }
+  },
+  "observed": {
+    "vibePlans": [
+      {
+        "name": "Vibe Pro",
+        "price": "14.99",
+        "currency": "USD",
+        "description": "Per month excluding taxes, all-day coding and higher limits",
+        "source": "pricing page JSON-LD and visible card"
+      },
+      {
+        "name": "Vibe Max",
+        "price": "74.99",
+        "currency": "USD",
+        "description": "Per month excluding taxes, 5x Pro's usage in Vibe, in the CLI, IDE, or on web.",
+        "visibleCard": {
+          "priceDisplay": "$74.99 /mo",
+          "taxLabel": "Excluding taxes",
+          "button": "Upgrade to Max",
+          "features": [
+            "Mistral 5 Flash and Nano, our newest models.",
+            "Everything in Pro.",
+            "Faster responses and priority access at peak times.",
+            "5x Pro's usage in Vibe, in the CLI, IDE, or on web."
+          ]
+        },
+        "source": "pricing page JSON-LD and visible card"
+      }
+    ],
+    "note": "The live page also mentions 'Extend usage with PAYG credits' for usage past a plan limit at API rate. No separate monthly token count or dollar allowance for Vibe Max is published on the pricing page; the plan is stated as 5x Pro's usage."
+  },
+  "adoption": {
+    "planId": "mistral_vibe_max",
+    "planName": "Mistral Vibe Max",
+    "billing": "subscription",
+    "priceUsdPerMonth": "74.99",
+    "servedModels": [
+      "mistral-large-4",
+      "glm-5.3",
+      "deepseek-v4.1-flash-1017",
+      "mistral-5-flash",
+      "mistral-5-nano"
+    ],
+    "derivation": "Exact 5x the same-model Mistral Vibe Pro row (monthly_tokens and monthly_yi). Pro monthly pool $325.5 = coding $300 + Studio API $25.5; Max monthly pool $1627.5 = 5 x $325.5 = $1500 + $127.5 API. real_usd_per_mtok recomputed as 74.99 / monthly_tokens * 1e6.",
+    "confidence": "low",
+    "confidenceNote": "Official page states 5x Pro's usage but publishes no independent monthly token count; rows are derived from Pro and marked low."
+  }
+}

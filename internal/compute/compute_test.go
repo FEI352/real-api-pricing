@@ -14,7 +14,7 @@ func TestRun(t *testing.T) {
 	if err != nil { t.Fatal(err) }
 	res, err := Run(root)
 	if err != nil { t.Fatal(err) }
-	if res.Points != 543 || res.Configurations != 238 || res.Mappings != 1550 {
+	if res.Points != 548 || res.Configurations != 238 || res.Mappings != 1562 {
 		t.Fatalf("unexpected counts: %+v", res)
 	}
 	if res.Consistent != 173 || res.Suspect != 4 || res.NoCuratedBaseline != 3 || res.CrossModelSuspect != 10 {
@@ -28,7 +28,7 @@ func TestRun(t *testing.T) {
 func TestGoldenParity(t *testing.T) {
 	root, _ := filepath.Abs(filepath.Join("..", ".."))
 	cases := map[string]string{
-		"data/adopted.csv":                  "74f073c3c5ce2a8875e73abaa94f74331a28882c1cf5b449541502cf398015ab",
+		"data/adopted.csv":                  "f66ffb25a8a6c2eb7b2711cff35e9e3d01bb23c740fcadc90586a4bd8084867f",
 		// Golden hashes refreshed 2026-12-22 for the highest-reasoning-effort
 		// Singularity Index selection: positional diff vs the previous
 		// golden shows only singularity_index__* point fields (455 scored
@@ -37,8 +37,8 @@ func TestGoldenParity(t *testing.T) {
 		// pre-Token-Pass derived files shows exactly 16 added vercel_token_pass*
 		// points and 34 added mappings, with every pre-existing point and
 		// mapping byte-identical.
-		"derived/points.json":           "76d1f738872b307559373ed8e84465ef86a62a96a6c84ce6ee9d981633f0d717",
-		"derived/benchmark-points.json": "7e2a7d3d76590263823542ac1a4b146bf994a7505a7529933df38a4d69e6432b",
+		"derived/points.json":           "f5671a79349b27f9bdbfb000f839460fae59e6088523f0d020de92f5a6f705cd",
+		"derived/benchmark-points.json": "cbfb3179e357ae586f3b9ab363f40781c864e02a66e58e4f794490dfbca7cede",
 	}
 	for rel, want := range cases {
 		b, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(rel)))
@@ -58,7 +58,7 @@ func TestSemanticParityInvariants(t *testing.T) {
 	var pts struct{ Points []map[string]any `json:"points"` }
 	b, _ := os.ReadFile(filepath.Join(root, "derived", "points.json"))
 	if err := jsonUnmarshal(b, &pts); err != nil { t.Fatal(err) }
-	if len(pts.Points) != 543 { t.Fatalf("points=%d", len(pts.Points)) }
+	if len(pts.Points) != 548 { t.Fatalf("points=%d", len(pts.Points)) }
 }
 
 func jsonUnmarshal(b []byte, v any) error { return json.Unmarshal(b, v) }
