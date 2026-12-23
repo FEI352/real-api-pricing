@@ -14,6 +14,8 @@ import (
 	"sort"
 	"strings"
 	"unicode"
+
+	"github.com/FEI352/real-api-pricing/internal/project"
 )
 
 const PathRel = "data/i18n/adopted.en.json"
@@ -73,7 +75,7 @@ func SaveDoc(root string, doc *Doc) error {
 	b, err := json.MarshalIndent(doc, "", "  ")
 	if err != nil { return err }
 	b = append(b, '\n')
-	return os.WriteFile(filepath.Join(root, filepath.FromSlash(PathRel)), b, 0o644)
+	return project.WriteAtomic(filepath.Join(root, filepath.FromSlash(PathRel)), b, 0o644)
 }
 
 // RequiredStrings returns de-duplicated ordered required zh->en and en->zh strings.

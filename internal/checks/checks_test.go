@@ -58,3 +58,46 @@ func TestCheckProfiles(t *testing.T) {
 		}
 	}
 }
+
+func TestRunDefaultRecordsAll22Durations(t *testing.T) {
+	if len(checkChain) != 22 {
+		t.Fatalf("len(checkChain) = %d, want 22 (default chain unchanged)", len(checkChain))
+	}
+	sum, err := Run(t.TempDir())
+	if err != nil {
+		t.Fatalf("Run returned err: %v", err)
+	}
+	if sum.Total != 22 || len(sum.DurationsMs) != 22 {
+		t.Fatalf("default Total=%d len(DurationsMs)=%d, want 22/22", sum.Total, len(sum.DurationsMs))
+	}
+	if len(sum.Skipped) != 0 {
+		t.Fatalf("default profile Skipped=%v, want empty", sum.Skipped)
+	}
+	for _, c := range checkChain {
+		ms, ok := sum.DurationsMs[c.name]
+		if !ok || ms < 0 {
+			t.Fatalf("missing or negative duration for %s: %v", c.name, ms)
+		}
+	}
+	if sum.OK != (sum.FailCount == 0) {
+		t.Fatalf("OK=%v inconsistent with FailCount=%d", sum.OK, sum.FailCount)
+	}
+}
+
+func TestRunFastRecordsSkippedAnd14Durations(t *testing.T) {
+	sum, err := RunWithOptions(t.TempDir(), Options{Fast: true})
+	if err != nil {
+		t.Fatalf("RunWithOptions fast returned err: %v", err)
+	}
+	if sum.Total != 14 || len(sum.DurationsMs) != 14 {
+		t.Fatalf("fast Total=%d len(DurationsMs)=%d, want 14/14", sum.Total, len(sum.DurationsMs))
+	}
+	if len(sum.Skipped) != 8 {
+		t.Fatalf("fast Skipped len=%d (%v), want 8", len(sum.Skipped), sum.Skipped)
+	}
+	for _, skippedName := range sum.Skipped {
+		if _, ran := sum.DurationsMs[skippedName]; ran {
+			t.Fatalf("skipped check %s appears in DurationsMs", skippedName)
+		}
+	}
+}

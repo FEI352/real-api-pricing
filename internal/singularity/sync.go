@@ -2,6 +2,8 @@
 package singularity
 
 import (
+	"context"
+	"crypto/sha256"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -15,6 +17,7 @@ import (
 
 	"github.com/FEI352/real-api-pricing/internal/checks"
 	"github.com/FEI352/real-api-pricing/internal/pipeline"
+	"github.com/FEI352/real-api-pricing/internal/project"
 )
 
 const (
@@ -55,6 +58,14 @@ type Options struct {
 	DataURL     string
 	RankingsURL string
 	EffortsURL  string
+	NoCharts    bool
+	MaxDuration time.Duration
+	SkipDeployIfUnchanged bool
+}
+
+// updatePipeline is overridable in tests to observe forwarded pipeline options.
+var updatePipeline = func(root string, opts pipeline.Options) (map[string]any, error) {
+	return pipeline.UpdateWithOptions(root, opts)
 }
 
 type indexModel struct {
@@ -305,6 +316,8 @@ type deployInfo struct {
 	Ran    bool            `json:"ran"`
 	OK     bool            `json:"ok"`
 	Checks *checks.Summary `json:"checks,omitempty"`
+	Stages any             `json:"stages,omitempty"`
+	Reason string          `json:"reason,omitempty"`
 }
 
 type Summary struct {
@@ -325,6 +338,7 @@ type Summary struct {
 	ManifestChanged        bool                    `json:"manifestChanged"`
 	ConventionsBumped      bool                    `json:"conventionsBumped"`
 	CatalogMappingWarnings []CatalogMappingWarning `json:"catalogMappingWarnings,omitempty"`
+	ContentHash            string                  `json:"contentHash,omitempty"`
 	Deploy                 *deployInfo             `json:"deploy,omitempty"`
 }
 
@@ -336,9 +350,12 @@ func todaySG() string {
 	return time.Now().In(loc).Format("2006-01-02")
 }
 
-func httpGet(url string) ([]byte, error) {
+func httpGetCtx(ctx context.Context, url string) ([]byte, error) {
+	if ctx == nil {
+		ctx = context.Background()
+	}
 	client := &http.Client{Timeout: 45 * time.Second}
-	req, err := http.NewRequest("GET", url, nil)
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
 	if err != nil {
 		return nil, err
 	}
@@ -353,6 +370,24 @@ func httpGet(url string) ([]byte, error) {
 		return nil, fmt.Errorf("%s: HTTP %d", url, resp.StatusCode)
 	}
 	return io.ReadAll(resp.Body)
+}
+
+func httpGet(url string) ([]byte, error) {
+	return httpGetCtx(context.Background(), url)
+}
+
+// snapshotContentHash hashes snapshot content excluding volatile collection and
+// per-row check timestamps so identical data yields an identical hash.
+func snapshotContentHash(snap snapshotDoc) string {
+	cp := snap
+	cp.CollectedAt = ""
+	cp.Scores = append([]scoreRecord(nil), snap.Scores...)
+	for i := range cp.Scores {
+		cp.Scores[i].CheckedAt = ""
+	}
+	b, _ := json.Marshal(cp)
+	sum := sha256.Sum256(b)
+	return fmt.Sprintf("%x", sum)
 }
 
 func latestGlob(dir, pattern string, excludes ...string) (string, error) {
@@ -394,6 +429,12 @@ func RunSync(opts Options) (Summary, error) {
 	if root == "" {
 		return summary, fmt.Errorf("root required")
 	}
+	ctx := context.Background()
+	cancel := func() {}
+	if opts.MaxDuration > 0 {
+		ctx, cancel = context.WithTimeout(ctx, opts.MaxDuration)
+	}
+	defer cancel()
 	syncDate := opts.Date
 	if syncDate == "" {
 		syncDate = todaySG()
@@ -431,15 +472,15 @@ func RunSync(opts Options) (Summary, error) {
 			return summary, err
 		}
 	} else {
-		rawIndex, err = httpGet(dataURL)
+		rawIndex, err = httpGetCtx(ctx, dataURL)
 		if err != nil {
 			return summary, err
 		}
-		rawRank, err = httpGet(rankingsURL)
+		rawRank, err = httpGetCtx(ctx, rankingsURL)
 		if err != nil {
 			return summary, err
 		}
-		rawEfforts, err = httpGet(effortsURL)
+		rawEfforts, err = httpGetCtx(ctx, effortsURL)
 		if err != nil {
 			return summary, err
 		}
@@ -791,21 +832,41 @@ func RunSync(opts Options) (Summary, error) {
 		}
 		summary.ConventionsBumped = true
 	}
-	if opts.Deploy {
-		res, err := pipeline.Update(root)
-		info := &deployInfo{Ran: true}
-		if sum, ok := res["check"].(checks.Summary); ok {
-			s := sum
-			info.Checks = &s
-			info.OK = sum.OK
+	summary.ContentHash = snapshotContentHash(snap)
+	hashPath := filepath.Join(research, "singularity-index-content.hash")
+	if opts.Deploy && opts.SkipDeployIfUnchanged && !opts.Force {
+		if prev, readErr := os.ReadFile(hashPath); readErr == nil && strings.TrimSpace(string(prev)) == summary.ContentHash {
+			summary.Deploy = &deployInfo{Ran: false, OK: true, Reason: "unchanged"}
+			summary.OK = true
+			return summary, nil
 		}
-		if ok, _ := res["ok"].(bool); ok {
-			info.OK = true
+	}
+	if opts.Deploy {
+		if err := ctx.Err(); err != nil {
+			summary.OK = false
+			return summary, fmt.Errorf("sync-singularity before deploy: %w", err)
+		}
+		res, err := updatePipeline(root, pipeline.Options{NoCharts: opts.NoCharts, MaxDuration: opts.MaxDuration})
+		info := &deployInfo{Ran: true}
+		if res != nil {
+			info.Stages = res["stages"]
+			if sum, ok := res["check"].(checks.Summary); ok {
+				s := sum
+				info.Checks = &s
+				info.OK = sum.OK
+			}
+			if ok, _ := res["ok"].(bool); ok {
+				info.OK = true
+			}
 		}
 		summary.Deploy = info
 		if err != nil {
+			summary.OK = false
 			return summary, err
 		}
+	}
+	if summary.ContentHash != "" {
+		_ = project.WriteAtomic(hashPath, []byte(summary.ContentHash+"\n"), 0o644)
 	}
 	summary.OK = true
 	return summary, nil

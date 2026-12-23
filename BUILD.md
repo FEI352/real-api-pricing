@@ -41,10 +41,26 @@ CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o bin/realplan ./cmd/realplan
 8. `check` — runs all 22 native guards and prints one compact JSON summary.
 
 `realplan update` takes an exclusive lock at `/tmp/realplan-update.lock` and
-emits JSON stage events (`stage`/`event`/`duration_ms`) on stderr. Flags:
-`--no-charts` skips chart plot/render/publish and implies fast checks;
-`--fast-checks` runs the 14 data/config checks and skips chart/HTML guards plus
-`verify_deploy_assets.py`.
+emits JSON stage events (`stage`/`event`/`duration_ms`/`durationMs`/`ok`) on
+stderr. Flags: `--no-charts` skips chart plot/render/publish and implies fast
+checks; `--fast-checks` runs the 14 data/config checks and skips chart/HTML guards
+plus `verify_deploy_assets.py`; `--max-duration D` bounds total pipeline time
+(cancels child process groups and aborts before atomic deploy on expiry, exiting
+non-zero without marking `ok:true`). `sync-singularity --deploy` also accepts
+`--no-charts`, `--max-duration` and `--skip-deploy-if-unchanged` (content-hash
+gated). Batch subscription/model upserts go through a single atomic write and at
+most one pipeline run via:
+
+```sh
+./bin/realplan upsert-models --file batch.json [--dry-run] [--no-deploy] [--no-charts] [--max-duration 5m]
+```
+
+`batch.json` is a JSON array of `plan_id`, `plan_name`, `price_usd`, `model`,
+`monthly_yi` (or `allowance_usd`), `source_zh`/`source_en`, `note_zh`/`note_en`,
+plus optional `plan_name_en`, `confidence`, `full_tier`, `inherit_date`,
+`cached_price`, `input_price`, `output_price`, `channel`. All rows are preflighted
+before any file write; unchanged rows (by content hash) skip disk writes and
+deploy entirely.
 
 Step-by-step equivalents:
 

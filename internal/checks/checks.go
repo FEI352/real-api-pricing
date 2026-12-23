@@ -38,9 +38,11 @@ type Summary struct {
 	FailCount        int       `json:"failCount"`
 	ExitCode         int       `json:"exitCode"`
 	DurationSec      float64   `json:"durationSec,omitempty"`
-	KnownNoiseChecks []string  `json:"knownNoiseChecks,omitempty"`
-	Failures         []Failure `json:"failures,omitempty"`
-	Notes            []string  `json:"notes,omitempty"`
+	KnownNoiseChecks []string         `json:"knownNoiseChecks,omitempty"`
+	Failures         []Failure        `json:"failures,omitempty"`
+	Notes            []string         `json:"notes,omitempty"`
+	DurationsMs      map[string]int64 `json:"durationsMs,omitempty"`
+	Skipped          []string         `json:"skipped,omitempty"`
 }
 
 // Options controls the check profile.
@@ -132,7 +134,14 @@ func Run(root string) (Summary, error) {
 func RunWithOptions(root string, opts Options) (Summary, error) {
 	started := time.Now()
 	chain := selectedChecks(opts)
-	sum := Summary{Total: len(chain)}
+	sum := Summary{Total: len(chain), DurationsMs: make(map[string]int64, len(chain))}
+	if opts.Fast {
+		for _, c := range checkChain {
+			if c.skipFast {
+				sum.Skipped = append(sum.Skipped, c.name)
+			}
+		}
+	}
 	for _, c := range chain {
 		startedC := time.Now()
 		var probs []string
@@ -145,7 +154,7 @@ func RunWithOptions(root string, opts Options) (Summary, error) {
 			probs, note, err = c.fn(root)
 			if err != nil { probs = append(probs, err.Error()) }
 		}()
-		_ = startedC
+		sum.DurationsMs[c.name] = time.Since(startedC).Milliseconds()
 		if len(probs) > 0 {
 			sum.FailCount++
 			if len(probs) > 12 { probs = append(probs[:12], fmt.Sprintf("… and %d more", len(probs)-12)) }

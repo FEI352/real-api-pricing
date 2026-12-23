@@ -47,19 +47,20 @@ func usage() {
 
 Usage:
   realplan sync-aa [--date YYYY-MM-DD] [--skip-fetch] [--dry-run] [--deploy] [--force]
-  realplan sync-singularity [--date YYYY-MM-DD] [--skip-fetch] [--dry-run] [--deploy] [--force]
+  realplan sync-singularity [--date YYYY-MM-DD] [--skip-fetch] [--dry-run] [--deploy] [--force] [--no-charts] [--max-duration D] [--skip-deploy-if-unchanged]
   realplan fix-labels [--check]
   realplan build-adopted
   realplan compute
   realplan refresh-tasktime [--model ID] [--limit N] [--out PATH] [--no-latency] [--refresh-cache] [--show]
   realplan probe <model> [--aa-slug SLUG] [--openrouter-slug SLUG]
   realplan i18n-sync [--apply-json FILE]
-  realplan add-sub --plan-id ID --plan-name NAME --price-usd N --model MODEL --monthly-yi N|--allowance-usd N --source-zh TEXT --note-zh TEXT [...]
+  realplan add-sub --plan-id ID --plan-name NAME --price-usd N --model MODEL --monthly-yi N|--allowance-usd N --source-zh TEXT --note-zh TEXT [...] [--max-duration D]
+  realplan upsert-models --file batch.json [--dry-run] [--no-deploy] [--no-charts] [--fast-checks] [--max-duration D]
   realplan clone-sub --anchor-model M --target-model M [--ratio 1.0] [--target-name NAME] [--price-file FILE]
   realplan plot
   realplan build-html
   realplan publish
-  realplan update [--no-charts] [--fast-checks]
+  realplan update [--no-charts] [--fast-checks] [--max-duration D]
   realplan check
   realplan query <model> [--limit N]
   realplan diff
@@ -119,10 +120,16 @@ func main() {
 		dryRun := fs.Bool("dry-run", false, "plan only; do not write data files")
 		deploy := fs.Bool("deploy", false, "run full build + deploy + checks after syncing")
 		force := fs.Bool("force", false, "overwrite existing snapshot/raw archives")
+		noCharts := fs.Bool("no-charts", false, "skip chart plot/render/publish during deploy pipeline (implies fast checks)")
+		maxDuration := fs.Duration("max-duration", 0, "total timeout for fetch and deploy pipeline (0 = no deadline)")
+		skipUnchanged := fs.Bool("skip-deploy-if-unchanged", false, "skip deploy pipeline when snapshot content hash is unchanged")
 		_ = fs.Parse(rest)
-		sum, err := singularity.RunSync(singularity.Options{Root: resolveRoot(), Date: *date, SkipFetch: *skipFetch, DryRun: *dryRun, Deploy: *deploy, Force: *force})
+		sum, err := singularity.RunSync(singularity.Options{Root: resolveRoot(), Date: *date, SkipFetch: *skipFetch, DryRun: *dryRun, Deploy: *deploy, Force: *force, NoCharts: *noCharts, MaxDuration: *maxDuration, SkipDeployIfUnchanged: *skipUnchanged})
 		printJSON(sum, true)
-		if err != nil || !sum.OK { os.Exit(1) }
+		if err != nil || !sum.OK {
+			if err != nil { fmt.Fprintln(os.Stderr, "realplan sync-singularity:", err) }
+			os.Exit(1)
+		}
 
 	case "fix-labels":
 		fs := flag.NewFlagSet("fix-labels", flag.ExitOnError)
@@ -247,6 +254,7 @@ func main() {
 		noteZh := fs.String("note-zh", "", "Chinese decision note")
 		noteEn := fs.String("note-en", "", "English decision note")
 		noDeploy := fs.Bool("no-deploy", false, "only generate data, no deploy")
+		maxDuration := fs.Duration("max-duration", 0, "total timeout for deploy pipeline (0 = no deadline)")
 		_ = fs.Parse(rest)
 		if *planID == "" || *planName == "" || *priceUSD == 0 || *model == "" || *sourceZh == "" || *noteZh == "" {
 			fmt.Fprintln(os.Stderr, "realplan add-sub: missing required flags --plan-id --plan-name --price-usd --model --source-zh --note-zh")
@@ -258,10 +266,48 @@ func main() {
 			Channel: *channel, SourceZh: *sourceZh, SourceEn: *sourceEn, NoteZh: *noteZh, NoteEn: *noteEn, NoDeploy: *noDeploy}
 		if *monthlyYi != 0 { v := *monthlyYi; opts.MonthlyYi = &v }
 		if *allowanceUSD != 0 { v := *allowanceUSD; opts.AllowanceUSD = &v }
-		opts.Deploy = func() (any, error) { return pipeline.Update(opts.Root) }
+		opts.Deploy = func() (any, error) { return pipeline.UpdateWithOptions(opts.Root, pipeline.Options{MaxDuration: *maxDuration}) }
 		res, err := subs.Add(opts)
 		if err != nil { fmt.Fprintln(os.Stderr, "realplan add-sub:", err); os.Exit(1) }
 		printJSON(res, false)
+
+	case "upsert-models":
+		fs := flag.NewFlagSet("upsert-models", flag.ExitOnError)
+		filePath := fs.String("file", "", "JSON file containing an array of model/subscription items (required)")
+		dryRun := fs.Bool("dry-run", false, "preflight and report planned changes only; write nothing and do not deploy")
+		noDeploy := fs.Bool("no-deploy", false, "write canonical data once without running the deploy pipeline")
+		noCharts := fs.Bool("no-charts", false, "skip chart stages during the single deploy pipeline (implies fast checks)")
+		fastChecks := fs.Bool("fast-checks", false, "run only data/config checks during deploy")
+		maxDuration := fs.Duration("max-duration", 0, "total timeout for deploy pipeline (0 = no deadline)")
+		_ = fs.Parse(rest)
+		if strings.TrimSpace(*filePath) == "" {
+			fmt.Fprintln(os.Stderr, "realplan upsert-models: --file is required")
+			os.Exit(2)
+		}
+		b, err := os.ReadFile(*filePath)
+		if err != nil { fmt.Fprintln(os.Stderr, "realplan upsert-models:", err); os.Exit(1) }
+		var items []subs.BatchItem
+		if err := json.Unmarshal(b, &items); err != nil {
+			var wrap struct{ Items []subs.BatchItem `json:"items"` }
+			if err2 := json.Unmarshal(b, &wrap); err2 != nil {
+				fmt.Fprintln(os.Stderr, "realplan upsert-models: invalid JSON array:", err)
+				os.Exit(1)
+			}
+			items = wrap.Items
+		}
+		if len(items) == 0 {
+			fmt.Fprintln(os.Stderr, "realplan upsert-models: --file contains no items")
+			os.Exit(2)
+		}
+		r := resolveRoot()
+		opts := subs.BatchOptions{Root: r, Items: items, DryRun: *dryRun, NoDeploy: *noDeploy}
+		opts.Deploy = func() (any, error) {
+			return pipeline.UpdateWithOptions(r, pipeline.Options{NoCharts: *noCharts, FastChecks: *fastChecks, MaxDuration: *maxDuration})
+		}
+		res, err := subs.UpsertBatch(opts)
+		if res != nil { printJSON(res, true) }
+		if err != nil { fmt.Fprintln(os.Stderr, "realplan upsert-models:", err); os.Exit(1) }
+		if ok, _ := res["ok"].(bool); !ok { os.Exit(1) }
 
 	case "clone-sub", "clone-subscriptions":
 		fs := flag.NewFlagSet("clone-sub", flag.ExitOnError)
@@ -300,10 +346,11 @@ func main() {
 		fs := flag.NewFlagSet("update", flag.ExitOnError)
 		noCharts := fs.Bool("no-charts", false, "skip chart plot/render/publish stages (implies fast checks)")
 		fastChecks := fs.Bool("fast-checks", false, "run only data/config checks (skip chart/HTML/deploy guards)")
+		maxDuration := fs.Duration("max-duration", 0, "total pipeline timeout (0 = no deadline); aborts before deploy on expiry")
 		_ = fs.Parse(rest)
 		r := resolveRoot()
-		res, err := pipeline.UpdateWithOptions(r, pipeline.Options{NoCharts: *noCharts, FastChecks: *fastChecks})
-		if err != nil { fmt.Fprintln(os.Stderr, "realplan update:", err); os.Exit(1) }
+		res, err := pipeline.UpdateWithOptions(r, pipeline.Options{NoCharts: *noCharts, FastChecks: *fastChecks, MaxDuration: *maxDuration})
+		if err != nil { fmt.Fprintln(os.Stderr, "realplan update:", err); printJSON(res, true); os.Exit(1) }
 		printJSON(res, true)
 		if ok, _ := res["ok"].(bool); !ok { os.Exit(1) }
 

@@ -1,7 +1,9 @@
 package singularity
 
 import (
+	"context"
 	"encoding/json"
+	"errors"
 	"math"
 	"net/http"
 	"net/http/httptest"
@@ -9,6 +11,10 @@ import (
 	"path/filepath"
 	"runtime"
 	"testing"
+	"time"
+
+	"github.com/FEI352/real-api-pricing/internal/checks"
+	"github.com/FEI352/real-api-pricing/internal/pipeline"
 )
 
 func f64(v float64) *float64 { return &v }
@@ -340,5 +346,174 @@ func TestRunSyncRejectsSnapshotDateMismatch(t *testing.T) {
 	})
 	if err == nil {
 		t.Fatal("expected snapshot date mismatch error")
+	}
+}
+
+func TestSnapshotContentHashIgnoresCollectedAndCheckedAt(t *testing.T) {
+	base := snapshotDoc{
+		CollectedAt: "2026-12-20T00:00:00Z",
+		Extraction:  map[string]any{"snapshotDate": "2026-12-18", "k": "v"},
+		Scores: []scoreRecord{
+			{Model: "m1", Score: 90.5, CheckedAt: "2026-12-20"},
+			{Model: "m2", Score: 80.25, CheckedAt: "2026-12-20"},
+		},
+	}
+	h1 := snapshotContentHash(base)
+	t2 := base
+	t2.CollectedAt = "2026-12-24T12:34:56Z"
+	t2.Scores = append([]scoreRecord(nil), base.Scores...)
+	t2.Scores[0].CheckedAt = "2026-12-24"
+	t2.Scores[1].CheckedAt = "2026-12-24"
+	if h2 := snapshotContentHash(t2); h1 != h2 {
+		t.Fatalf("content hash changed on timestamp-only edit: %s vs %s", h1, h2)
+	}
+	t3 := t2
+	t3.Scores = append([]scoreRecord(nil), t2.Scores...)
+	t3.Scores[1].Score = 80.26
+	if h3 := snapshotContentHash(t3); h3 == h1 {
+		t.Fatal("content hash did not change when score changed")
+	}
+}
+
+func newSingularityTestServer(t *testing.T) *httptest.Server {
+	t.Helper()
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		switch r.URL.Path {
+		case "/data/index.json":
+			_, _ = w.Write([]byte(`{"date":"2026-12-18","total":1,"siOffset":1,"siOffsetN":2,"models":[
+				{"id":"model-a","name":"Model A","lab":"lab-a","date":"2026-12-01","n":40,"si":100,"siLo":90,"siHi":110,"ranked":true}
+			]}`))
+		case "/api/v1/rankings.json":
+			_, _ = w.Write([]byte(`{"date":"2026-12-18","total":1,"items":[{"id":"model-a","rank":1}]}`))
+		case "/data/efforts.json":
+			_, _ = w.Write([]byte(`{"date":"2026-12-18","models":{}}`))
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	t.Cleanup(srv.Close)
+	return srv
+}
+
+func newSingularityTestRoot(t *testing.T) string {
+	t.Helper()
+	root := t.TempDir()
+	writeFile(t, filepath.Join(root, SlugMapRel), `{"modelMap":{"model-a":"model-a"}}`)
+	writeFile(t, filepath.Join(root, "data", "research", "manifest.json"), `{"scoreFiles":[]}`)
+	writeFile(t, filepath.Join(root, "data", "conventions.json"), `{"updatedAt":"2026-12-18"}`)
+	return root
+}
+
+func TestRunSyncForwardsOptionsToPipeline(t *testing.T) {
+	srv := newSingularityTestServer(t)
+	root := newSingularityTestRoot(t)
+
+	origUpdate := updatePipeline
+	t.Cleanup(func() { updatePipeline = origUpdate })
+	var captured pipeline.Options
+	calls := 0
+	updatePipeline = func(r string, opts pipeline.Options) (map[string]any, error) {
+		calls++
+		if r != root {
+			t.Errorf("pipeline root = %q, want %q", r, root)
+		}
+		captured = opts
+		return map[string]any{
+			"ok":     true,
+			"stages": map[string]int64{"compute": 12},
+			"check":  checks.Summary{OK: true},
+		}, nil
+	}
+
+	sum, err := RunSync(Options{
+		Root: root, Date: "2026-12-19", Deploy: true,
+		NoCharts: true, MaxDuration: 2 * time.Minute,
+		DataURL: srv.URL + "/data/index.json", RankingsURL: srv.URL + "/api/v1/rankings.json",
+		EffortsURL: srv.URL + "/data/efforts.json",
+	})
+	if err != nil { t.Fatalf("RunSync: %v", err) }
+	if calls != 1 || captured.NoCharts != true || captured.MaxDuration != 2*time.Minute {
+		t.Fatalf("pipeline options not forwarded: calls=%d opts=%+v", calls, captured)
+	}
+	if !sum.OK || sum.Deploy == nil || !sum.Deploy.Ran || !sum.Deploy.OK || sum.Deploy.Stages == nil {
+		t.Fatalf("unexpected deploy summary: %+v", sum.Deploy)
+	}
+	if sum.ContentHash == "" {
+		t.Fatal("ContentHash not populated")
+	}
+	hb, readErr := os.ReadFile(filepath.Join(root, "data", "research", "singularity-index-content.hash"))
+	if readErr != nil || string(hb) != sum.ContentHash+"\n" {
+		t.Fatalf("hash file mismatch: %q %v", hb, readErr)
+	}
+}
+
+func TestRunSyncSkipDeployWhenUnchanged(t *testing.T) {
+	srv := newSingularityTestServer(t)
+	root := newSingularityTestRoot(t)
+
+	origUpdate := updatePipeline
+	t.Cleanup(func() { updatePipeline = origUpdate })
+	calls := 0
+	updatePipeline = func(r string, opts pipeline.Options) (map[string]any, error) {
+		calls++
+		return map[string]any{"ok": true, "check": checks.Summary{OK: true}}, nil
+	}
+
+	baseOpts := Options{
+		Root: root, Deploy: true, SkipDeployIfUnchanged: true,
+		DataURL: srv.URL + "/data/index.json", RankingsURL: srv.URL + "/api/v1/rankings.json",
+		EffortsURL: srv.URL + "/data/efforts.json",
+	}
+	o1 := baseOpts
+	o1.Date = "2026-12-19"
+	s1, err := RunSync(o1)
+	if err != nil { t.Fatal(err) }
+	if s1.Deploy == nil || !s1.Deploy.Ran || calls != 1 {
+		t.Fatalf("first run should deploy once: deploy=%+v calls=%d", s1.Deploy, calls)
+	}
+
+	// Same content on a later sync date (different collectedAt/checkedAt) skips deploy.
+	o2 := baseOpts
+	o2.Date = "2026-12-20"
+	s2, err := RunSync(o2)
+	if err != nil { t.Fatal(err) }
+	if s2.Deploy == nil || s2.Deploy.Ran || s2.Deploy.Reason != "unchanged" || !s2.OK {
+		t.Fatalf("second unchanged run should skip deploy: deploy=%+v ok=%v", s2.Deploy, s2.OK)
+	}
+	if calls != 1 {
+		t.Fatalf("pipeline ran %d times on unchanged hash, want 1", calls)
+	}
+
+	// Force overrides skip-deploy-if-unchanged.
+	o3 := baseOpts
+	o3.Date = "2026-12-21"
+	o3.Force = true
+	s3, err := RunSync(o3)
+	if err != nil { t.Fatal(err) }
+	if s3.Deploy == nil || !s3.Deploy.Ran || calls != 2 {
+		t.Fatalf("Force=true must still run deploy: deploy=%+v calls=%d", s3.Deploy, calls)
+	}
+}
+
+func TestRunSyncPipelineErrorNotMarkedOK(t *testing.T) {
+	srv := newSingularityTestServer(t)
+	root := newSingularityTestRoot(t)
+
+	origUpdate := updatePipeline
+	t.Cleanup(func() { updatePipeline = origUpdate })
+	updatePipeline = func(r string, opts pipeline.Options) (map[string]any, error) {
+		return map[string]any{"ok": false, "aborted": true}, context.DeadlineExceeded
+	}
+	sum, err := RunSync(Options{
+		Root: root, Date: "2026-12-19", Deploy: true, MaxDuration: time.Second,
+		DataURL: srv.URL + "/data/index.json", RankingsURL: srv.URL + "/api/v1/rankings.json",
+		EffortsURL: srv.URL + "/data/efforts.json",
+	})
+	if err == nil || !errors.Is(err, context.DeadlineExceeded) {
+		t.Fatalf("expected DeadlineExceeded from pipeline, got %v", err)
+	}
+	if sum.OK || sum.Deploy == nil || sum.Deploy.OK {
+		t.Fatalf("failed/timed out pipeline marked summary OK: %+v", sum)
 	}
 }

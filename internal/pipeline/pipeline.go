@@ -3,6 +3,7 @@
 package pipeline
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -25,22 +26,56 @@ const (
 	updateLockPath = "/tmp/realplan-update.lock"
 )
 
-// Options controls optional pipeline stages and the check profile.
+// Options controls optional pipeline stages, timeout, lock and check profile.
+// Zero value preserves the historical Update behavior (all charts, full checks,
+// no deadline, default update lock path).
 type Options struct {
-	NoCharts   bool
-	FastChecks bool
+	NoCharts    bool
+	FastChecks  bool
+	MaxDuration time.Duration
+	LockPath    string
+	Progress    io.Writer
 }
 
-func runCmd(dir, name string, args ...string) (string, error) {
-	cmd := exec.Command(name, args...)
+// StageTiming records one pipeline stage duration and failure (if any).
+type StageTiming struct {
+	Name       string `json:"name"`
+	DurationMs int64  `json:"durationMs"`
+	Err        string `json:"err,omitempty"`
+}
+
+func runCmdCtx(ctx context.Context, dir, name string, args ...string) (string, error) {
+	if ctx == nil {
+		ctx = context.Background()
+	}
+	cmd := exec.CommandContext(ctx, name, args...)
 	cmd.Dir = dir
+	// Isolate child in its own process group and kill the whole group on
+	// context timeout so npm/node/vite grandchildren cannot survive as orphans.
+	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
+	cmd.Cancel = func() error {
+		if cmd.Process == nil {
+			return nil
+		}
+		return syscall.Kill(-cmd.Process.Pid, syscall.SIGKILL)
+	}
+	cmd.WaitDelay = 5 * time.Second
 	out, err := cmd.CombinedOutput()
 	if err != nil {
+		if ctx.Err() != nil {
+			return string(out), fmt.Errorf("%s (in %s): %w", name+" "+strings.Join(args, " "), dir, ctx.Err())
+		}
 		lines := strings.Split(strings.TrimSpace(string(out)), "\n")
-		if len(lines) > 8 { lines = lines[len(lines)-8:] }
+		if len(lines) > 8 {
+			lines = lines[len(lines)-8:]
+		}
 		return string(out), fmt.Errorf("%s (in %s): %v: %s", name+" "+strings.Join(args, " "), dir, err, strings.Join(lines, "\n"))
 	}
 	return string(out), nil
+}
+
+func runCmd(dir, name string, args ...string) (string, error) {
+	return runCmdCtx(context.Background(), dir, name, args...)
 }
 
 func copyFile(src, dst string) error {
@@ -153,22 +188,36 @@ func acquireUpdateLock() (func(), error) {
 	return acquireLock(updateLockPath)
 }
 
-func logStageEvent(stage, event string, elapsed time.Duration) {
-	line, err := json.Marshal(map[string]any{
+func progressWriter(opts Options) io.Writer {
+	if opts.Progress != nil {
+		return opts.Progress
+	}
+	return os.Stderr
+}
+
+func logStageEventTo(w io.Writer, stage, event string, elapsed time.Duration, runErr error) {
+	ok := event == "end" && runErr == nil
+	payload := map[string]any{
 		"stage":       stage,
 		"event":       event,
 		"duration_ms": elapsed.Milliseconds(),
-	})
+		"durationMs":  elapsed.Milliseconds(),
+		"ok":          ok,
+	}
+	if runErr != nil {
+		payload["error"] = runErr.Error()
+	}
+	line, err := json.Marshal(payload)
 	if err != nil {
 		return
 	}
-	_, _ = os.Stderr.Write(append(line, '\n'))
+	_, _ = w.Write(append(line, '\n'))
 }
 
 type stageDef struct {
 	name   string
 	charts bool
-	run    func(root string, opts Options, res map[string]any) error
+	run    func(ctx context.Context, root string, opts Options, res map[string]any) error
 }
 
 func checkOptions(opts Options) checks.Options {
@@ -177,7 +226,7 @@ func checkOptions(opts Options) checks.Options {
 
 func stagePlan(opts Options) []stageDef {
 	all := []stageDef{
-		{name: "build-adopted", run: func(root string, opts Options, res map[string]any) error {
+		{name: "build-adopted", run: func(ctx context.Context, root string, opts Options, res map[string]any) error {
 			rows, err := adopted.WriteCSV(root)
 			if err != nil {
 				return err
@@ -185,7 +234,7 @@ func stagePlan(opts Options) []stageDef {
 			res["adoptedRows"] = rows
 			return nil
 		}},
-		{name: "compute", run: func(root string, opts Options, res map[string]any) error {
+		{name: "compute", run: func(ctx context.Context, root string, opts Options, res map[string]any) error {
 			cr, err := compute.Run(root)
 			if err != nil {
 				return err
@@ -193,7 +242,7 @@ func stagePlan(opts Options) []stageDef {
 			res["compute"] = cr
 			return nil
 		}},
-		{name: "plot", charts: true, run: func(root string, opts Options, res map[string]any) error {
+		{name: "plot", charts: true, run: func(ctx context.Context, root string, opts Options, res map[string]any) error {
 			pr, err := charts.Plot(root)
 			if err != nil {
 				return err
@@ -201,15 +250,15 @@ func stagePlan(opts Options) []stageDef {
 			res["plot"] = pr
 			return nil
 		}},
-		{name: "render_svg", charts: true, run: func(root string, opts Options, res map[string]any) error {
-			out, err := runCmd(root, "node", "scripts/render_svg.cjs")
+		{name: "render_svg", charts: true, run: func(ctx context.Context, root string, opts Options, res map[string]any) error {
+			out, err := runCmdCtx(ctx, root, "node", "scripts/render_svg.cjs")
 			if err != nil {
 				return fmt.Errorf("render_svg.cjs: %w", err)
 			}
 			res["renderedPngs"] = len(strings.Split(strings.TrimSpace(out), "\n"))
 			return nil
 		}},
-		{name: "publish", charts: true, run: func(root string, opts Options, res map[string]any) error {
+		{name: "publish", charts: true, run: func(ctx context.Context, root string, opts Options, res map[string]any) error {
 			pub, err := charts.PublishCharts(root)
 			if err != nil {
 				return err
@@ -217,17 +266,20 @@ func stagePlan(opts Options) []stageDef {
 			res["publishedCharts"] = pub
 			return nil
 		}},
-		{name: "web-build", run: func(root string, opts Options, res map[string]any) error {
+		{name: "web-build", run: func(ctx context.Context, root string, opts Options, res map[string]any) error {
 			webDir := filepath.Join(root, "web")
 			if _, err := os.Stat(filepath.Join(webDir, "node_modules")); err == nil {
-				if _, err := runCmd(webDir, "npm", "run", "build"); err != nil {
+				if _, err := runCmdCtx(ctx, webDir, "npm", "run", "build"); err != nil {
 					return err
 				}
 				res["webBuilt"] = true
 			}
 			return nil
 		}},
-		{name: "deploy", run: func(root string, opts Options, res map[string]any) error {
+		{name: "deploy", run: func(ctx context.Context, root string, opts Options, res map[string]any) error {
+			if err := ctx.Err(); err != nil {
+				return err
+			}
 			if _, err := os.Stat("/var/www"); err == nil {
 				if err := SyncDistToDeploy(filepath.Join(root, "web", "dist"), deployDir); err != nil {
 					return err
@@ -236,7 +288,7 @@ func stagePlan(opts Options) []stageDef {
 			}
 			return nil
 		}},
-		{name: "check", run: func(root string, opts Options, res map[string]any) error {
+		{name: "check", run: func(ctx context.Context, root string, opts Options, res map[string]any) error {
 			sum, err := checks.RunWithOptions(root, checkOptions(opts))
 			if err != nil {
 				return err
@@ -259,26 +311,90 @@ func stagePlan(opts Options) []stageDef {
 	return plan
 }
 
-// UpdateWithOptions executes the native pipeline with optional chart skips and
-// check profile, guarded by an exclusive flock on /tmp/realplan-update.lock.
+// runStages runs plan sequentially under ctx, recording per-stage timings and
+// emitting one JSON progress line per event to opts.Progress (default stderr).
+// On deadline or error it stops before any subsequent stage (notably deploy)
+// and returns a non-nil error so callers never mistake partial work for success.
+func runStages(ctx context.Context, root string, plan []stageDef, opts Options, res map[string]any) error {
+	if ctx == nil {
+		ctx = context.Background()
+	}
+	stagesMs := map[string]int64{}
+	timings := []StageTiming{}
+	res["stages"] = stagesMs
+	res["stageTimings"] = timings
+	w := progressWriter(opts)
+	for _, st := range plan {
+		if err := ctx.Err(); err != nil {
+			res["ok"] = false
+			res["aborted"] = true
+			res["stageTimings"] = append(timings, StageTiming{Name: st.name, Err: err.Error()})
+			logStageEventTo(w, st.name, "timeout", 0, err)
+			return fmt.Errorf("stage %s: %w", st.name, err)
+		}
+		logStageEventTo(w, st.name, "start", 0, nil)
+		started := time.Now()
+		runErr := st.run(ctx, root, opts, res)
+		elapsed := time.Since(started)
+		stagesMs[st.name] = elapsed.Milliseconds()
+		info := StageTiming{Name: st.name, DurationMs: elapsed.Milliseconds()}
+		if runErr != nil {
+			info.Err = runErr.Error()
+		}
+		timings = append(timings, info)
+		res["stageTimings"] = timings
+		if runErr != nil {
+			logStageEventTo(w, st.name, "error", elapsed, runErr)
+			res["ok"] = false
+			if ctxErr := ctx.Err(); ctxErr != nil {
+				res["aborted"] = true
+				return fmt.Errorf("stage %s: %w: %v", st.name, ctxErr, runErr)
+			}
+			return fmt.Errorf("stage %s: %w", st.name, runErr)
+		}
+		logStageEventTo(w, st.name, "end", elapsed, nil)
+		if ctxErr := ctx.Err(); ctxErr != nil {
+			// Non-cancellable in-process work (e.g. compute) finished after the
+			// deadline: abort before later stages such as atomic deploy.
+			res["ok"] = false
+			res["aborted"] = true
+			logStageEventTo(w, st.name, "timeout", elapsed, ctxErr)
+			return fmt.Errorf("stage %s completed after deadline: %w", st.name, ctxErr)
+		}
+	}
+	return nil
+}
+
+// UpdateWithOptions executes the native pipeline with optional chart skips,
+// check profile and total duration cap, guarded by an exclusive flock.
 func UpdateWithOptions(root string, opts Options) (map[string]any, error) {
 	res := map[string]any{"ok": false}
-	release, err := acquireUpdateLock()
+	lockPath := opts.LockPath
+	if lockPath == "" {
+		lockPath = updateLockPath
+	}
+	release, err := acquireLock(lockPath)
 	if err != nil {
+		res["error"] = err.Error()
 		return res, err
 	}
 	defer release()
+	ctx := context.Background()
+	cancel := func() {}
+	if opts.MaxDuration > 0 {
+		ctx, cancel = context.WithTimeout(ctx, opts.MaxDuration)
+	}
+	defer cancel()
 	if opts.NoCharts {
 		res["chartsSkipped"] = true
 	}
-	for _, st := range stagePlan(opts) {
-		logStageEvent(st.name, "start", 0)
-		started := time.Now()
-		if err := st.run(root, opts, res); err != nil {
-			logStageEvent(st.name, "error", time.Since(started))
-			return res, err
-		}
-		logStageEvent(st.name, "end", time.Since(started))
+	if opts.MaxDuration > 0 {
+		res["maxDurationMs"] = opts.MaxDuration.Milliseconds()
+	}
+	if err := runStages(ctx, root, stagePlan(opts), opts, res); err != nil {
+		res["ok"] = false
+		res["error"] = err.Error()
+		return res, err
 	}
 	return res, nil
 }
