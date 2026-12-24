@@ -12,7 +12,7 @@ import (
 
 var interactiveColorOrder = []string{"OpenAI", "Anthropic", "SpaceXAI", "Kimi", "Zhipu", "MiniMax", "Alibaba", "DeepSeek",
 	"Google", "Xiaomi", "Tencent", "Cursor", "OpenCode", "Command Code", "Ollama",
-	"StepFun", "Devin", "Factory"}
+	"StepFun", "Devin", "Factory", "Vercel"}
 
 // BuildHTML renders derived/points.json + benchmark-points.json into the
 // interactive Plotly page _build/帕累托交互图.html using the embedded template.
