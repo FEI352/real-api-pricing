@@ -1,7 +1,7 @@
 {
  "collectedAt": "2026-12-24",
  "revises": "data/research/scores-aa-round7-2026-12-24.json",
- "revisionNote": "全量刷新 2026-12-24 AA models 榜与 coding-agents 页，替换 scores-aa-round7-2026-12-24.json 的 aa_intelligence_index / aa_terminal_bench_4 / aa_coding_agent_index 三个榜。新增模型映射 37 条。",
+ "revisionNote": "全量刷新 2026-12-24 AA models 榜与 coding-agents 页，替换 scores-aa-round7-2026-12-24.json 的 aa_intelligence_index / aa_terminal_bench_4 / aa_coding_agent_index 三个榜。新增模型映射 39 条。",
  "extraction": {
   "agentsPayloadSha256": "40dbd593eab34f98b2ec2d6c6523d147ae1e2ed36357e70300065790bded421e",
   "counts": {
@@ -9,13 +9,15 @@
   },
   "mappingAdditions": {
    "codingHost": {
+    "0596a32a5c7349729a6ea0404d0635a9": "mistral-5-nano",
     "79d98930a587d07e7443fbff219e0c65": "mistral-5-flash",
-    "b19b817fb32ede0856946a696108cb10": "mistral-5-nano"
+    "b19b817fb32ede0856946a696108cb10": "mistral-5-nano",
+    "e901ef6a925017029331f3708efa9146": "mistral-5-flash"
    },
    "inheritedFiles": [
     {
      "file": "scores-aa-round7-2026-12-24.json",
-     "inheritedHosts": 79,
+     "inheritedHosts": 77,
      "inheritedSlugs": 118
     }
    ],
@@ -49,6 +51,8 @@
     "gpt-6-astra-xhigh": "gpt-6-astra",
     "inkling-small": "inkling-small",
     "kimi-k3-1-pro-high": "kimi-k3.1-pro",
+    "kimi-k3-2-flash": "kimi-k3.2-flash",
+    "kimi-k3-2-flash-max": "kimi-k3.2-flash",
     "kimi-k3-low": "kimi-k3-low",
     "ling-3-1-flash": "ling-3.1-flash",
     "minimax-m3": "minimax-m3",
@@ -1495,6 +1499,33 @@
     "shortName": "Gemini 4 Neon (high)",
     "slug": "gemini-4-neon-high",
     "terminalBench40": 0.636363636363636,
+    "terminalBenchVersion": "4.1"
+   },
+   "source": "https://artificialanalysis.ai/leaderboards/models",
+   "checkedAt": "2026-12-24"
+  },
+  {
+   "model": "kimi-k3.2-flash",
+   "boardId": "aa_intelligence_index",
+   "variantLabel": "Kimi K3.2 Flash (Max)",
+   "score": 43.6525,
+   "secondary": {
+    "cacheHitPrice": 0.006,
+    "configurationRank": 37,
+    "costPerTaskUsd": 1.6389,
+    "deprecated": false,
+    "effort": "max",
+    "hle": null,
+    "intelligenceIndexIsEstimated": null,
+    "isReasoning": true,
+    "modelCreatorName": "Kimi",
+    "price1mInputTokens": 0.3,
+    "price1mOutputTokens": 1.2,
+    "scicode": null,
+    "scoreRoundedDisplay": 44,
+    "shortName": "Kimi K3.2 Flash (Max)",
+    "slug": "kimi-k3-2-flash-max",
+    "terminalBench40": 0.585858585858586,
     "terminalBenchVersion": "4.1"
    },
    "source": "https://artificialanalysis.ai/leaderboards/models",
@@ -3456,6 +3487,24 @@
     "shortName": "Gemini 4 Neon (high)",
     "slug": "gemini-4-neon-high",
     "terminalBench40Fraction": 0.636363636363636,
+    "terminalBenchVersion": "4.1"
+   },
+   "source": "https://artificialanalysis.ai/leaderboards/models",
+   "checkedAt": "2026-12-24",
+   "note": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（models 榜载荷 scores.terminalbench-4-1 优先、缺失回退 terminalBench40/4.0，fraction×100）；与 tbench.ai 官方榜分开计分。"
+  },
+  {
+   "model": "kimi-k3.2-flash",
+   "boardId": "aa_terminal_bench_4",
+   "variantLabel": "Artificial Analysis - Kimi K3.2 Flash (Max)",
+   "score": 58.5859,
+   "secondary": {
+    "agentHarness": "Artificial Analysis",
+    "configurationRank": 37,
+    "reasoningEffort": "max",
+    "shortName": "Kimi K3.2 Flash (Max)",
+    "slug": "kimi-k3-2-flash-max",
+    "terminalBench40Fraction": 0.585858585858586,
     "terminalBenchVersion": "4.1"
    },
    "source": "https://artificialanalysis.ai/leaderboards/models",

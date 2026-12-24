@@ -6260,6 +6260,57 @@
     }
   },
   {
+    "configuration_id": "aa_intelligence_index:a110d5e1d2b8106e",
+    "board": "aa_intelligence_index",
+    "model": "kimi-k3.2-flash",
+    "variant": "Kimi K3.2 Flash (Max)",
+    "score_is_estimated": null,
+    "score_is_self_reported": false,
+    "agent_harness": null,
+    "reasoning_effort": "max",
+    "service_mode": null,
+    "score": 43.6525,
+    "score_low": null,
+    "score_high": null,
+    "mean_cost_usd_per_task": 1.6389,
+    "median_cost_usd_per_task": null,
+    "benchmark_list_price": 0.01932,
+    "response_time_seconds": null,
+    "output_speed_tps": null,
+    "speed_source": null,
+    "speed_detail": null,
+    "source": "https://artificialanalysis.ai/leaderboards/models",
+    "checked_at": "2026-12-24",
+    "archive": "scores-aa-round7-2026-12-24.json",
+    "raw_record": {
+      "boardId": "aa_intelligence_index",
+      "checkedAt": "2026-12-24",
+      "model": "kimi-k3.2-flash",
+      "score": 43.6525,
+      "secondary": {
+        "cacheHitPrice": 0.006,
+        "configurationRank": 37,
+        "costPerTaskUsd": 1.6389,
+        "deprecated": false,
+        "effort": "max",
+        "hle": null,
+        "intelligenceIndexIsEstimated": null,
+        "isReasoning": true,
+        "modelCreatorName": "Kimi",
+        "price1mInputTokens": 0.3,
+        "price1mOutputTokens": 1.2,
+        "scicode": null,
+        "scoreRoundedDisplay": 44,
+        "shortName": "Kimi K3.2 Flash (Max)",
+        "slug": "kimi-k3-2-flash-max",
+        "terminalBench40": 0.585858585858586,
+        "terminalBenchVersion": "4.1"
+      },
+      "source": "https://artificialanalysis.ai/leaderboards/models",
+      "variantLabel": "Kimi K3.2 Flash (Max)"
+    }
+  },
+  {
     "configuration_id": "aa_intelligence_index:75a5e22218f0198b",
     "board": "aa_intelligence_index",
     "model": "gpt-6.2-sol",
@@ -16954,7 +17005,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:a5603e772c0175c1",
+    "configuration_id": "singularity_index:48f0419b3d408307",
     "board": "singularity_index",
     "model": "amazon-ergo",
     "variant": "Amazon Ergo (Max)",
@@ -16974,11 +17025,11 @@
     "speed_source": null,
     "speed_detail": null,
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "amazon-ergo",
       "score": 159.24,
       "secondary": {
@@ -17014,7 +17065,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:6d369c332fdb7375",
+    "configuration_id": "singularity_index:327176a08fe0153e",
     "board": "singularity_index",
     "model": "claude-fable-5",
     "variant": "Fable 5 (Max)",
@@ -17039,11 +17090,11 @@
       "task_time_s": 136.84
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "claude-fable-5",
       "score": 162.36,
       "secondary": {
@@ -17095,7 +17146,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:6444ce38099c35ca",
+    "configuration_id": "singularity_index:fb65c0e01141484a",
     "board": "singularity_index",
     "model": "claude-fable-5.1",
     "variant": "Fable 5.1 (Max)",
@@ -17115,11 +17166,11 @@
     "speed_source": null,
     "speed_detail": null,
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "claude-fable-5.1",
       "score": 165.71,
       "secondary": {
@@ -17171,7 +17222,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:1ed2f6939b271994",
+    "configuration_id": "singularity_index:037700973a78795b",
     "board": "singularity_index",
     "model": "claude-fable-5.2",
     "variant": "Fable 5.2 (Max)",
@@ -17183,7 +17234,7 @@
     "score": 171.87,
     "score_low": null,
     "score_high": null,
-    "mean_cost_usd_per_task": 32.6296,
+    "mean_cost_usd_per_task": 32.6707,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": 0.594,
     "response_time_seconds": 1721.89,
@@ -17253,11 +17304,11 @@
       ]
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "claude-fable-5.2",
       "score": 171.87,
       "secondary": {
@@ -17271,11 +17322,11 @@
         "bestReasoningEffort": "max",
         "cacheHitPrice": 0.2,
         "ciBasis": "not published for the highest-effort profile; reportedSiLo/reportedSiHi describe the standard (Reported SI) row only",
-        "costPerTaskUsd": 32.6296,
+        "costPerTaskUsd": 32.6707,
         "costSpeedReuse": {
           "archive": "scores-aa-round7-2026-12-24.json",
           "note": "Cost per task and task-time/speed values temporarily reused from the corresponding Artificial Analysis Intelligence configuration; no separate Singularity Index cost/speed dataset exists.",
-          "score": 61.621,
+          "score": 61.8858,
           "slug": "claude-fable-5-2",
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Claude Fable 5.2 (max)"
@@ -17309,7 +17360,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:58781c8a4162b770",
+    "configuration_id": "singularity_index:70c9a9fffb779d60",
     "board": "singularity_index",
     "model": "claude-haiku-5.5",
     "variant": "Haiku 5.5 (Max)",
@@ -17321,7 +17372,7 @@
     "score": 159.58,
     "score_low": null,
     "score_high": null,
-    "mean_cost_usd_per_task": 2.2806,
+    "mean_cost_usd_per_task": 2.2751,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": 0.0147,
     "response_time_seconds": 1458.15,
@@ -17427,11 +17478,11 @@
       ]
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "claude-haiku-5.5",
       "score": 159.58,
       "secondary": {
@@ -17446,11 +17497,11 @@
         "bestReasoningEffort": "max",
         "cacheHitPrice": 0.01,
         "ciBasis": "not published for the highest-effort profile; reportedSiLo/reportedSiHi describe the standard (Reported SI) row only",
-        "costPerTaskUsd": 2.2806,
+        "costPerTaskUsd": 2.2751,
         "costSpeedReuse": {
           "archive": "scores-aa-round7-2026-12-24.json",
           "note": "Cost per task and task-time/speed values temporarily reused from the corresponding Artificial Analysis Intelligence configuration; no separate Singularity Index cost/speed dataset exists.",
-          "score": 34.0514,
+          "score": 34.1524,
           "slug": "claude-haiku-5-5",
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Claude Haiku 5.5 (max)"
@@ -17484,7 +17535,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:e661507dee0158e6",
+    "configuration_id": "singularity_index:9310617e500e71a7",
     "board": "singularity_index",
     "model": "claude-opus-4.8",
     "variant": "Opus 4.8 (Max)",
@@ -17509,11 +17560,11 @@
       "task_time_s": 68.01
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "claude-opus-4.8",
       "score": 158.91,
       "secondary": {
@@ -17566,7 +17617,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:e5b6b461058adbe3",
+    "configuration_id": "singularity_index:08c396ae09e0063d",
     "board": "singularity_index",
     "model": "claude-opus-5",
     "variant": "Opus 5 (Max)",
@@ -17591,11 +17642,11 @@
       "task_time_s": 108.92
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "claude-opus-5",
       "score": 163.07,
       "secondary": {
@@ -17647,7 +17698,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:43c2e289e20b4913",
+    "configuration_id": "singularity_index:ff938b5d8f42d2b2",
     "board": "singularity_index",
     "model": "claude-opus-5.5",
     "variant": "Opus 5.5 (Max)",
@@ -17774,11 +17825,11 @@
       ]
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "claude-opus-5.5",
       "score": 168.12,
       "secondary": {
@@ -17830,7 +17881,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:076f20cf257ccb04",
+    "configuration_id": "singularity_index:55dae1ecfbc30a2f",
     "board": "singularity_index",
     "model": "claude-opus-5.6",
     "variant": "Opus 5.6 (Max)",
@@ -17842,24 +17893,24 @@
     "score": 175.65,
     "score_low": null,
     "score_high": null,
-    "mean_cost_usd_per_task": 11.5578,
+    "mean_cost_usd_per_task": 11.5357,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": 0.394,
-    "response_time_seconds": 1560.44,
-    "output_speed_tps": 127.8,
+    "response_time_seconds": 1575.9,
+    "output_speed_tps": 126.7,
     "speed_source": "aa_archive",
     "speed_detail": {
       "source": "aa_archive",
       "archive": "scores-singularity-index-2026-12-23.json",
-      "tps": 127.8,
-      "task_time_s": 1560.44
+      "tps": 126.7,
+      "task_time_s": 1575.9
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "claude-opus-5.6",
       "score": 175.65,
       "secondary": {
@@ -17873,11 +17924,11 @@
         "bestReasoningEffort": "max",
         "cacheHitPrice": 0.2,
         "ciBasis": "not published for the highest-effort profile; reportedSiLo/reportedSiHi describe the standard (Reported SI) row only",
-        "costPerTaskUsd": 11.5578,
+        "costPerTaskUsd": 11.5357,
         "costSpeedReuse": {
           "archive": "scores-aa-round7-2026-12-24.json",
           "note": "Cost per task and task-time/speed values temporarily reused from the corresponding Artificial Analysis Intelligence configuration; no separate Singularity Index cost/speed dataset exists.",
-          "score": 64.8221,
+          "score": 65.2297,
           "slug": "claude-opus-5-6-max-default-fallback",
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Claude Opus 5.6 (max)"
@@ -17911,7 +17962,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:d984044727855316",
+    "configuration_id": "singularity_index:61b2e78d896caac1",
     "board": "singularity_index",
     "model": "claude-sonnet-5",
     "variant": "Sonnet 5 (Max)",
@@ -17936,11 +17987,11 @@
       "task_time_s": 193.61
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "claude-sonnet-5",
       "score": 156.57,
       "secondary": {
@@ -17993,7 +18044,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:768709c5f9ded453",
+    "configuration_id": "singularity_index:2f9505994ea1e3e9",
     "board": "singularity_index",
     "model": "claude-sonnet-5.5",
     "variant": "Sonnet 5.5 (Max)",
@@ -18005,7 +18056,7 @@
     "score": 165.92,
     "score_low": null,
     "score_high": null,
-    "mean_cost_usd_per_task": 12.2482,
+    "mean_cost_usd_per_task": 12.2439,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": 0.197,
     "response_time_seconds": 2408.95,
@@ -18111,11 +18162,11 @@
       ]
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "claude-sonnet-5.5",
       "score": 165.92,
       "secondary": {
@@ -18129,11 +18180,11 @@
         "bestReasoningEffort": "max",
         "cacheHitPrice": 0.1,
         "ciBasis": "not published for the highest-effort profile; reportedSiLo/reportedSiHi describe the standard (Reported SI) row only",
-        "costPerTaskUsd": 12.2482,
+        "costPerTaskUsd": 12.2439,
         "costSpeedReuse": {
           "archive": "scores-aa-round7-2026-12-24.json",
           "note": "Cost per task and task-time/speed values temporarily reused from the corresponding Artificial Analysis Intelligence configuration; no separate Singularity Index cost/speed dataset exists.",
-          "score": 51.958,
+          "score": 52.2018,
           "slug": "claude-sonnet-5-5",
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Claude Sonnet 5.5 (max)"
@@ -18167,7 +18218,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:1db168a76ae0a2a3",
+    "configuration_id": "singularity_index:7f6a808b615ca5a8",
     "board": "singularity_index",
     "model": "claude-sonnet-5.6",
     "variant": "Sonnet 5.6 (Max)",
@@ -18179,24 +18230,24 @@
     "score": 171.68,
     "score_low": null,
     "score_high": null,
-    "mean_cost_usd_per_task": 7.8862,
+    "mean_cost_usd_per_task": 7.9618,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": 0.197,
-    "response_time_seconds": 1301.13,
-    "output_speed_tps": 169.9,
+    "response_time_seconds": 1316.63,
+    "output_speed_tps": 169.5,
     "speed_source": "aa_archive",
     "speed_detail": {
       "source": "aa_archive",
       "archive": "scores-singularity-index-2026-12-23.json",
-      "tps": 169.9,
-      "task_time_s": 1301.13
+      "tps": 169.5,
+      "task_time_s": 1316.63
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "claude-sonnet-5.6",
       "score": 171.68,
       "secondary": {
@@ -18210,11 +18261,11 @@
         "bestReasoningEffort": "max",
         "cacheHitPrice": 0.1,
         "ciBasis": "not published for the highest-effort profile; reportedSiLo/reportedSiHi describe the standard (Reported SI) row only",
-        "costPerTaskUsd": 7.8862,
+        "costPerTaskUsd": 7.9618,
         "costSpeedReuse": {
           "archive": "scores-aa-round7-2026-12-24.json",
           "note": "Cost per task and task-time/speed values temporarily reused from the corresponding Artificial Analysis Intelligence configuration; no separate Singularity Index cost/speed dataset exists.",
-          "score": 59.14,
+          "score": 59.3084,
           "slug": "claude-sonnet-5-6-max-default-fallback",
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Claude Sonnet 5.6 (max)"
@@ -18248,7 +18299,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:14274724a014225c",
+    "configuration_id": "singularity_index:abf9e287b87b3fbb",
     "board": "singularity_index",
     "model": "deepseek-v4-flash",
     "variant": "DeepSeek V4 Flash (Max)",
@@ -18273,11 +18324,11 @@
       "task_time_s": 14.63
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "deepseek-v4-flash",
       "score": 151.24,
       "secondary": {
@@ -18328,7 +18379,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:469769cc0885862d",
+    "configuration_id": "singularity_index:67da00f77f53a7d5",
     "board": "singularity_index",
     "model": "deepseek-v4-flash-vision-exp",
     "variant": "DeepSeek V4 Flash Vision (Max)",
@@ -18353,11 +18404,11 @@
       "task_time_s": 15.3
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "deepseek-v4-flash-vision-exp",
       "score": 154.09,
       "secondary": {
@@ -18405,7 +18456,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:5b08648eee443814",
+    "configuration_id": "singularity_index:bdda4b8fecc6cb63",
     "board": "singularity_index",
     "model": "deepseek-v4-pro",
     "variant": "DeepSeek V4 Pro (Max)",
@@ -18430,11 +18481,11 @@
       "task_time_s": 1102.18
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "deepseek-v4-pro",
       "score": 149.78,
       "secondary": {
@@ -18485,7 +18536,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:073dc28aabc623df",
+    "configuration_id": "singularity_index:bffa7d0329d3549a",
     "board": "singularity_index",
     "model": "deepseek-v4.1-flash-1017",
     "variant": "DeepSeek V4.1 Flash 1017 (Max)",
@@ -18497,7 +18548,7 @@
     "score": 159.48,
     "score_low": null,
     "score_high": null,
-    "mean_cost_usd_per_task": 0.6884,
+    "mean_cost_usd_per_task": 0.6927,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": 0.01932,
     "response_time_seconds": 293.01,
@@ -18630,11 +18681,11 @@
       ]
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "deepseek-v4.1-flash-1017",
       "score": 159.48,
       "secondary": {
@@ -18647,11 +18698,11 @@
         "bestReasoningEffort": "max",
         "cacheHitPrice": 0.006,
         "ciBasis": "not published for the highest-effort profile; reportedSiLo/reportedSiHi describe the standard (Reported SI) row only",
-        "costPerTaskUsd": 0.6884,
+        "costPerTaskUsd": 0.6927,
         "costSpeedReuse": {
           "archive": "scores-aa-round7-2026-12-24.json",
           "note": "Cost per task and task-time/speed values temporarily reused from the corresponding Artificial Analysis Intelligence configuration; no separate Singularity Index cost/speed dataset exists.",
-          "score": 31.2286,
+          "score": 31.3715,
           "slug": "deepseek-v4-1-flash-1017",
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "DeepSeek V4.1 Flash 1017 (max)"
@@ -18685,7 +18736,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:b233b6dbff32765b",
+    "configuration_id": "singularity_index:e022d3edb2b7f059",
     "board": "singularity_index",
     "model": "deepseek-v4.1-flash-1214",
     "variant": "DeepSeek V4.1 Flash 1214 (Max)",
@@ -18697,7 +18748,7 @@
     "score": 163.51,
     "score_low": null,
     "score_high": null,
-    "mean_cost_usd_per_task": 0.9747,
+    "mean_cost_usd_per_task": 1.1724,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": 0.01932,
     "response_time_seconds": 539.94,
@@ -18830,11 +18881,11 @@
       ]
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "deepseek-v4.1-flash-1214",
       "score": 163.51,
       "secondary": {
@@ -18846,11 +18897,11 @@
         "bestReasoningEffort": "max",
         "cacheHitPrice": 0.006,
         "ciBasis": "not published for the highest-effort profile; reportedSiLo/reportedSiHi describe the standard (Reported SI) row only",
-        "costPerTaskUsd": 0.9747,
+        "costPerTaskUsd": 1.1724,
         "costSpeedReuse": {
           "archive": "scores-aa-round7-2026-12-24.json",
           "note": "Cost per task and task-time/speed values temporarily reused from the corresponding Artificial Analysis Intelligence configuration; no separate Singularity Index cost/speed dataset exists.",
-          "score": 37.6697,
+          "score": 39.565,
           "slug": "deepseek-v4-1-flash-max",
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "DeepSeek V4.1 Flash 1214 (max)"
@@ -18884,7 +18935,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:b4aa9f9a9ec62366",
+    "configuration_id": "singularity_index:ae13965166855093",
     "board": "singularity_index",
     "model": "gemini-3.1-pro",
     "variant": "Gemini 3.1 Pro (High)",
@@ -18909,11 +18960,11 @@
       "task_time_s": 23.02
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "gemini-3.1-pro",
       "score": 154.78,
       "secondary": {
@@ -18963,7 +19014,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:94bde2eae63dc482",
+    "configuration_id": "singularity_index:a9860890beef3c52",
     "board": "singularity_index",
     "model": "gemini-3.6-flash",
     "variant": "Gemini 3.6 Flash (High)",
@@ -18988,11 +19039,11 @@
       "task_time_s": 18.07
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "gemini-3.6-flash",
       "score": 153.85,
       "secondary": {
@@ -19043,7 +19094,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:a2afadd53992c625",
+    "configuration_id": "singularity_index:aaf985cd7722136b",
     "board": "singularity_index",
     "model": "gemini-3.7-flash",
     "variant": "Gemini 3.7 Flash (High)",
@@ -19068,11 +19119,11 @@
       "task_time_s": 7.56
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "gemini-3.7-flash",
       "score": 157.36,
       "secondary": {
@@ -19122,7 +19173,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:bf908186a9d0cf70",
+    "configuration_id": "singularity_index:f25f24ee25fea1fd",
     "board": "singularity_index",
     "model": "gemini-3.8-flash",
     "variant": "Gemini 3.8 Flash (High)",
@@ -19146,11 +19197,11 @@
       "task_time_s": 494.67
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "gemini-3.8-flash",
       "score": 157.98,
       "secondary": {
@@ -19200,7 +19251,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:57aad8bc328b995c",
+    "configuration_id": "singularity_index:0947ca9f7ea909a9",
     "board": "singularity_index",
     "model": "gemini-4-argon",
     "variant": "Gemini 4 Argon (High)",
@@ -19225,11 +19276,11 @@
       "task_time_s": 1431.19
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "gemini-4-argon",
       "score": 166.56,
       "secondary": {
@@ -19279,7 +19330,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:bded0a3d8139e111",
+    "configuration_id": "singularity_index:740f4acd96e3528f",
     "board": "singularity_index",
     "model": "gemini-4-carbon",
     "variant": "Gemini 4 Carbon (High)",
@@ -19291,7 +19342,7 @@
     "score": 169.1,
     "score_low": null,
     "score_high": null,
-    "mean_cost_usd_per_task": 8.7998,
+    "mean_cost_usd_per_task": 8.7461,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": 0.394,
     "response_time_seconds": 2910.53,
@@ -19370,11 +19421,11 @@
       ]
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "gemini-4-carbon",
       "score": 169.1,
       "secondary": {
@@ -19386,11 +19437,11 @@
         "bestReasoningEffort": "high",
         "cacheHitPrice": 0.2,
         "ciBasis": "not published for the highest-effort profile; reportedSiLo/reportedSiHi describe the standard (Reported SI) row only",
-        "costPerTaskUsd": 8.7998,
+        "costPerTaskUsd": 8.7461,
         "costSpeedReuse": {
           "archive": "scores-aa-round7-2026-12-24.json",
           "note": "Cost per task and task-time/speed values temporarily reused from the corresponding Artificial Analysis Intelligence configuration; no separate Singularity Index cost/speed dataset exists.",
-          "score": 55.1225,
+          "score": 55.3159,
           "slug": "gemini-4-carbon",
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Gemini 4 Carbon (high)"
@@ -19424,7 +19475,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:a43d0f315ba56b9c",
+    "configuration_id": "singularity_index:8c79d3efa6737566",
     "board": "singularity_index",
     "model": "gemini-4-hydrogen",
     "variant": "Gemini 4 Hydrogen (Max)",
@@ -19436,7 +19487,7 @@
     "score": 166.86,
     "score_low": null,
     "score_high": null,
-    "mean_cost_usd_per_task": 3.6061,
+    "mean_cost_usd_per_task": 3.7409,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": 0.14775,
     "response_time_seconds": 964.4,
@@ -19524,11 +19575,11 @@
       ]
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "gemini-4-hydrogen",
       "score": 166.86,
       "secondary": {
@@ -19542,11 +19593,11 @@
         "bestReasoningEffort": "max",
         "cacheHitPrice": 0.075,
         "ciBasis": "not published for the highest-effort profile; reportedSiLo/reportedSiHi describe the standard (Reported SI) row only",
-        "costPerTaskUsd": 3.6061,
+        "costPerTaskUsd": 3.7409,
         "costSpeedReuse": {
           "archive": "scores-aa-round7-2026-12-24.json",
           "note": "Cost per task and task-time/speed values temporarily reused from the corresponding Artificial Analysis Intelligence configuration; no separate Singularity Index cost/speed dataset exists.",
-          "score": 49.9286,
+          "score": 50.8868,
           "slug": "gemini-4-hydrogen",
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Gemini 4 Hydrogen (xhigh)"
@@ -19580,7 +19631,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:543b84e880d1f57d",
+    "configuration_id": "singularity_index:a7450ee261302e6b",
     "board": "singularity_index",
     "model": "gemini-4-neon",
     "variant": "Gemini 4 Neon (Extra high)",
@@ -19592,7 +19643,7 @@
     "score": 170.53,
     "score_low": null,
     "score_high": null,
-    "mean_cost_usd_per_task": 7.521,
+    "mean_cost_usd_per_task": 7.5441,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": 0.2955,
     "response_time_seconds": 1863.0,
@@ -19671,11 +19722,11 @@
       ]
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "gemini-4-neon",
       "score": 170.53,
       "secondary": {
@@ -19688,11 +19739,11 @@
         "bestReasoningEffort": "xhigh",
         "cacheHitPrice": 0.15,
         "ciBasis": "not published for the highest-effort profile; reportedSiLo/reportedSiHi describe the standard (Reported SI) row only",
-        "costPerTaskUsd": 7.521,
+        "costPerTaskUsd": 7.5441,
         "costSpeedReuse": {
           "archive": "scores-aa-round7-2026-12-24.json",
           "note": "Cost per task and task-time/speed values temporarily reused from the corresponding Artificial Analysis Intelligence configuration; no separate Singularity Index cost/speed dataset exists.",
-          "score": 59.1047,
+          "score": 59.3904,
           "slug": "gemini-4-neon-xhigh",
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Gemini 4 Neon (xhigh)"
@@ -19726,7 +19777,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:6e6653421b0c793f",
+    "configuration_id": "singularity_index:b2d6ecadfe908523",
     "board": "singularity_index",
     "model": "gemini-helium",
     "variant": "Gemini 4 Helium (Extra high)",
@@ -19738,7 +19789,7 @@
     "score": 168.37,
     "score_low": null,
     "score_high": null,
-    "mean_cost_usd_per_task": 3.7997,
+    "mean_cost_usd_per_task": 3.7984,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": 0.14775,
     "response_time_seconds": 993.32,
@@ -19808,11 +19859,11 @@
       ]
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "gemini-helium",
       "score": 168.37,
       "secondary": {
@@ -19826,11 +19877,11 @@
         "bestReasoningEffort": "xhigh",
         "cacheHitPrice": 0.075,
         "ciBasis": "not published for the highest-effort profile; reportedSiLo/reportedSiHi describe the standard (Reported SI) row only",
-        "costPerTaskUsd": 3.7997,
+        "costPerTaskUsd": 3.7984,
         "costSpeedReuse": {
           "archive": "scores-aa-round7-2026-12-24.json",
           "note": "Cost per task and task-time/speed values temporarily reused from the corresponding Artificial Analysis Intelligence configuration; no separate Singularity Index cost/speed dataset exists.",
-          "score": 54.7611,
+          "score": 55.3116,
           "slug": "gemini-helium-xhigh",
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Gemini Helium (xhigh)"
@@ -19864,7 +19915,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:4613f607106f0ee1",
+    "configuration_id": "singularity_index:30ebbe64bd12fd9e",
     "board": "singularity_index",
     "model": "glm-5",
     "variant": "GLM 5 (High)",
@@ -19889,11 +19940,11 @@
       "task_time_s": 49.52
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "glm-5",
       "score": 146.2,
       "secondary": {
@@ -19941,7 +19992,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:d19dac2f70164c2f",
+    "configuration_id": "singularity_index:bfdca0866ecde6ac",
     "board": "singularity_index",
     "model": "glm-5.1",
     "variant": "GLM 5.1 (Max)",
@@ -19966,11 +20017,11 @@
       "task_time_s": 67.09
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "glm-5.1",
       "score": 147.94,
       "secondary": {
@@ -20020,7 +20071,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:dc8330b51310f71f",
+    "configuration_id": "singularity_index:f429e8153d9e1162",
     "board": "singularity_index",
     "model": "glm-5.2",
     "variant": "GLM 5.2 (Max)",
@@ -20045,11 +20096,11 @@
       "task_time_s": 33.21
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "glm-5.2",
       "score": 152.99,
       "secondary": {
@@ -20103,7 +20154,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:d3bd80b313bc1bc0",
+    "configuration_id": "singularity_index:92e42e56fe7445dc",
     "board": "singularity_index",
     "model": "glm-5.3",
     "variant": "GLM 5.3 (Max)",
@@ -20123,11 +20174,11 @@
     "speed_source": null,
     "speed_detail": null,
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "glm-5.3",
       "score": 157.26,
       "secondary": {
@@ -20178,7 +20229,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:b4bff7d2622337c2",
+    "configuration_id": "singularity_index:5c1eee47beaf121f",
     "board": "singularity_index",
     "model": "glm-5.3-flash",
     "variant": "GLM 5.3 Flash (Max)",
@@ -20323,11 +20374,11 @@
       ]
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "glm-5.3-flash",
       "score": 153.78,
       "secondary": {
@@ -20378,7 +20429,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:e74401a1c1ccca44",
+    "configuration_id": "singularity_index:f465a0e7d2852a30",
     "board": "singularity_index",
     "model": "glm-5.4",
     "variant": "GLM 5.4 (Max)",
@@ -20390,7 +20441,7 @@
     "score": 159.55,
     "score_low": null,
     "score_high": null,
-    "mean_cost_usd_per_task": 6.6244,
+    "mean_cost_usd_per_task": 6.5734,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": 0.3092,
     "response_time_seconds": 395.36,
@@ -20523,11 +20574,11 @@
       ]
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "glm-5.4",
       "score": 159.55,
       "secondary": {
@@ -20539,7 +20590,7 @@
         "bestReasoningEffort": "max",
         "cacheHitPrice": 0.26,
         "ciBasis": "not published for the highest-effort profile; reportedSiLo/reportedSiHi describe the standard (Reported SI) row only",
-        "costPerTaskUsd": 6.6244,
+        "costPerTaskUsd": 6.5734,
         "costSpeedReuse": {
           "archive": "scores-aa-round7-2026-12-24.json",
           "note": "Cost per task and task-time/speed values temporarily reused from the corresponding Artificial Analysis Intelligence configuration; no separate Singularity Index cost/speed dataset exists.",
@@ -20577,7 +20628,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:e856a1ea51f9169a",
+    "configuration_id": "singularity_index:296df4fa3bc47708",
     "board": "singularity_index",
     "model": "gpt-5.5",
     "variant": "GPT-5.5 (Extra high)",
@@ -20602,11 +20653,11 @@
       "task_time_s": 75.52
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "gpt-5.5",
       "score": 159.61,
       "secondary": {
@@ -20658,7 +20709,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:110109ea9030d957",
+    "configuration_id": "singularity_index:cf05b6666a0df163",
     "board": "singularity_index",
     "model": "gpt-5.6-luna",
     "variant": "GPT-5.6 Luna (Max)",
@@ -20683,11 +20734,11 @@
       "task_time_s": 113.75
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "gpt-5.6-luna",
       "score": 155.63,
       "secondary": {
@@ -20740,7 +20791,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:156707bdd25b610b",
+    "configuration_id": "singularity_index:1db11bc99db965f2",
     "board": "singularity_index",
     "model": "gpt-5.6-sol",
     "variant": "GPT-5.6 Sol (Max)",
@@ -20765,11 +20816,11 @@
       "task_time_s": 133.9
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "gpt-5.6-sol",
       "score": 162.09,
       "secondary": {
@@ -20822,7 +20873,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:776cc27110794f9c",
+    "configuration_id": "singularity_index:ab448c3b163081de",
     "board": "singularity_index",
     "model": "gpt-5.6-terra",
     "variant": "GPT-5.6 Terra (Max)",
@@ -20842,11 +20893,11 @@
     "speed_source": null,
     "speed_detail": null,
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "gpt-5.6-terra",
       "score": 158.85,
       "secondary": {
@@ -20899,7 +20950,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:a46ae03bf16007ac",
+    "configuration_id": "singularity_index:9e478638d242a3bd",
     "board": "singularity_index",
     "model": "gpt-6-astra",
     "variant": "GPT-6 Astra (Max)",
@@ -20919,11 +20970,11 @@
     "speed_source": null,
     "speed_detail": null,
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "gpt-6-astra",
       "score": 167.39,
       "secondary": {
@@ -20976,7 +21027,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:920c40d937c6b6b7",
+    "configuration_id": "singularity_index:2aeb9251ce81c4ee",
     "board": "singularity_index",
     "model": "gpt-6-luna",
     "variant": "GPT-6 Luna (Max)",
@@ -20988,7 +21039,7 @@
     "score": 156.44,
     "score_low": null,
     "score_high": null,
-    "mean_cost_usd_per_task": 0.2696,
+    "mean_cost_usd_per_task": 0.274,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": 0.0147,
     "response_time_seconds": 521.29,
@@ -21112,11 +21163,11 @@
       ]
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "gpt-6-luna",
       "score": 156.44,
       "secondary": {
@@ -21131,7 +21182,7 @@
         "bestReasoningEffort": "max",
         "cacheHitPrice": 0.01,
         "ciBasis": "not published for the highest-effort profile; reportedSiLo/reportedSiHi describe the standard (Reported SI) row only",
-        "costPerTaskUsd": 0.2696,
+        "costPerTaskUsd": 0.274,
         "costSpeedReuse": {
           "archive": "scores-aa-round7-2026-12-24.json",
           "note": "Cost per task and task-time/speed values temporarily reused from the corresponding Artificial Analysis Intelligence configuration; no separate Singularity Index cost/speed dataset exists.",
@@ -21169,7 +21220,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:46a358cc4bfd0117",
+    "configuration_id": "singularity_index:1d55ed6a51c3196a",
     "board": "singularity_index",
     "model": "gpt-6-sol",
     "variant": "GPT-6 Sol (Max)",
@@ -21194,11 +21245,11 @@
       "task_time_s": 156.62
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "gpt-6-sol",
       "score": 163.26,
       "secondary": {
@@ -21251,7 +21302,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:294b1b990351b16c",
+    "configuration_id": "singularity_index:6635a9b36573f3c4",
     "board": "singularity_index",
     "model": "gpt-6.1-sol",
     "variant": "GPT-6.1 Sol (Max)",
@@ -21271,11 +21322,11 @@
     "speed_source": null,
     "speed_detail": null,
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "gpt-6.1-sol",
       "score": 166.18,
       "secondary": {
@@ -21327,7 +21378,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:5325175ddd7082af",
+    "configuration_id": "singularity_index:4b67c5ef4397add3",
     "board": "singularity_index",
     "model": "gpt-6.1-terra",
     "variant": "GPT-6.1 Terra (Max)",
@@ -21339,7 +21390,7 @@
     "score": 164.67,
     "score_low": null,
     "score_high": null,
-    "mean_cost_usd_per_task": 1.0824,
+    "mean_cost_usd_per_task": 1.077,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": 0.0985,
     "response_time_seconds": 737.86,
@@ -21445,11 +21496,11 @@
       ]
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "gpt-6.1-terra",
       "score": 164.67,
       "secondary": {
@@ -21464,11 +21515,11 @@
         "bestReasoningEffort": "max",
         "cacheHitPrice": 0.05,
         "ciBasis": "not published for the highest-effort profile; reportedSiLo/reportedSiHi describe the standard (Reported SI) row only",
-        "costPerTaskUsd": 1.0824,
+        "costPerTaskUsd": 1.077,
         "costSpeedReuse": {
           "archive": "scores-aa-round7-2026-12-24.json",
           "note": "Cost per task and task-time/speed values temporarily reused from the corresponding Artificial Analysis Intelligence configuration; no separate Singularity Index cost/speed dataset exists.",
-          "score": 46.9859,
+          "score": 47.0573,
           "slug": "gpt-6-1-terra",
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "GPT-6.1 Terra (max)"
@@ -21502,7 +21553,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:8c5867026cb109d4",
+    "configuration_id": "singularity_index:dd750bf903ce8579",
     "board": "singularity_index",
     "model": "gpt-6.2-astra",
     "variant": "GPT-6.2 Astra (Max)",
@@ -21522,11 +21573,11 @@
     "speed_source": null,
     "speed_detail": null,
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "gpt-6.2-astra",
       "score": 170.88,
       "secondary": {
@@ -21578,7 +21629,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:336b11bb8658c1c8",
+    "configuration_id": "singularity_index:3469905b78354b37",
     "board": "singularity_index",
     "model": "gpt-6.2-sol",
     "variant": "GPT-6.2 Sol (Max)",
@@ -21696,11 +21747,11 @@
       ]
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "gpt-6.2-sol",
       "score": 167.62,
       "secondary": {
@@ -21752,7 +21803,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:e6344ddc9ce6d021",
+    "configuration_id": "singularity_index:1cd7f4ee7dfbe59e",
     "board": "singularity_index",
     "model": "gpt-6.3-astra",
     "variant": "GPT-6.3 Astra (Persistent)",
@@ -21764,7 +21815,7 @@
     "score": 174.99,
     "score_low": null,
     "score_high": null,
-    "mean_cost_usd_per_task": 8.0647,
+    "mean_cost_usd_per_task": 8.7051,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": 0.788,
     "response_time_seconds": 702.02,
@@ -21861,11 +21912,11 @@
       ]
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "gpt-6.3-astra",
       "score": 174.99,
       "secondary": {
@@ -21880,7 +21931,7 @@
         "bestReasoningEffort": "persistent",
         "cacheHitPrice": 0.4,
         "ciBasis": "not published for the highest-effort profile; reportedSiLo/reportedSiHi describe the standard (Reported SI) row only",
-        "costPerTaskUsd": 8.0647,
+        "costPerTaskUsd": 8.7051,
         "costSpeedReuse": {
           "archive": "scores-aa-round7-2026-12-24.json",
           "note": "Cost per task and task-time/speed values temporarily reused from the corresponding Artificial Analysis Intelligence configuration; no separate Singularity Index cost/speed dataset exists.",
@@ -21918,7 +21969,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:59d6a9a1f00d2998",
+    "configuration_id": "singularity_index:a5634a3956536f8d",
     "board": "singularity_index",
     "model": "grok-4.5",
     "variant": "Grok 4.5 (High)",
@@ -21943,11 +21994,11 @@
       "task_time_s": 21.77
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "grok-4.5",
       "score": 154.74,
       "secondary": {
@@ -21997,7 +22048,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:8a5a4409763282d3",
+    "configuration_id": "singularity_index:e9319c4e6816684c",
     "board": "singularity_index",
     "model": "grok-4.6",
     "variant": "Grok 4.6 (Extra high)",
@@ -22022,11 +22073,11 @@
       "task_time_s": 55.72
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "grok-4.6",
       "score": 157.66,
       "secondary": {
@@ -22078,7 +22129,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:d82b4f3f95c2807a",
+    "configuration_id": "singularity_index:c099ff2ca127b780",
     "board": "singularity_index",
     "model": "grok-4.7",
     "variant": "Grok 4.7 (Extra high)",
@@ -22090,7 +22141,7 @@
     "score": 158.6,
     "score_low": null,
     "score_high": null,
-    "mean_cost_usd_per_task": 14.8861,
+    "mean_cost_usd_per_task": 16.0742,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": 0.565,
     "response_time_seconds": 910.14,
@@ -22169,11 +22220,11 @@
       ]
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "grok-4.7",
       "score": 158.6,
       "secondary": {
@@ -22186,11 +22237,11 @@
         "bestReasoningEffort": "xhigh",
         "cacheHitPrice": 0.5,
         "ciBasis": "not published for the highest-effort profile; reportedSiLo/reportedSiHi describe the standard (Reported SI) row only",
-        "costPerTaskUsd": 14.8861,
+        "costPerTaskUsd": 16.0742,
         "costSpeedReuse": {
           "archive": "scores-aa-round7-2026-12-24.json",
           "note": "Cost per task and task-time/speed values temporarily reused from the corresponding Artificial Analysis Intelligence configuration; no separate Singularity Index cost/speed dataset exists.",
-          "score": 34.0058,
+          "score": 34.3926,
           "slug": "grok-4-7",
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Grok 4.7 (xhigh)"
@@ -22224,7 +22275,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:fc44c9a84aadabbe",
+    "configuration_id": "singularity_index:7753fa809f67e424",
     "board": "singularity_index",
     "model": "hy3",
     "variant": "Hy3 (Extra high)",
@@ -22249,11 +22300,11 @@
       "task_time_s": 33.53
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "hy3",
       "score": 139.52,
       "secondary": {
@@ -22303,7 +22354,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:3eefb0776be2996d",
+    "configuration_id": "singularity_index:8ca9d56716b73dc7",
     "board": "singularity_index",
     "model": "hy4",
     "variant": "Hy4 (High)",
@@ -22367,11 +22418,11 @@
       ]
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "hy4",
       "score": 159.78,
       "secondary": {
@@ -22421,7 +22472,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:aa641c5ab3c49546",
+    "configuration_id": "singularity_index:82bf58cc527f3f69",
     "board": "singularity_index",
     "model": "hy4-flash",
     "variant": "Hy4 Flash (High)",
@@ -22503,11 +22554,11 @@
       ]
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "hy4-flash",
       "score": 154.71,
       "secondary": {
@@ -22556,7 +22607,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:e22ef442cfe8797c",
+    "configuration_id": "singularity_index:010cc27861321bbe",
     "board": "singularity_index",
     "model": "hy4-preview",
     "variant": "Hy4 preview (Max)",
@@ -22576,11 +22627,11 @@
     "speed_source": null,
     "speed_detail": null,
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "hy4-preview",
       "score": 157.22,
       "secondary": {
@@ -22618,7 +22669,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:38a4a72edc135fab",
+    "configuration_id": "singularity_index:b5c9c1b550575fb3",
     "board": "singularity_index",
     "model": "inkling",
     "variant": "Inkling (Max)",
@@ -22643,11 +22694,11 @@
       "task_time_s": 837.82
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "inkling",
       "score": 146.73,
       "secondary": {
@@ -22699,7 +22750,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:cb08f4deab4ee962",
+    "configuration_id": "singularity_index:d3dbdc40444d0bd3",
     "board": "singularity_index",
     "model": "inkling-small",
     "variant": "Inkling Small (Max)",
@@ -22719,11 +22770,11 @@
     "speed_source": null,
     "speed_detail": null,
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "inkling-small",
       "score": 147.23,
       "secondary": {
@@ -22775,7 +22826,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:c03786d8490b91a3",
+    "configuration_id": "singularity_index:49788554766922f2",
     "board": "singularity_index",
     "model": "kimi-k2.5",
     "variant": "Kimi K2.5 (Max)",
@@ -22800,11 +22851,11 @@
       "task_time_s": 59.53
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "kimi-k2.5",
       "score": 147.49,
       "secondary": {
@@ -22853,7 +22904,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:f97658ce81875589",
+    "configuration_id": "singularity_index:5c79b95c2f4ebc00",
     "board": "singularity_index",
     "model": "kimi-k2.6",
     "variant": "Kimi K2.6 (Max)",
@@ -22878,11 +22929,11 @@
       "task_time_s": 108.04
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "kimi-k2.6",
       "score": 151.86,
       "secondary": {
@@ -22933,7 +22984,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:e9aeb769f6a0cb1e",
+    "configuration_id": "singularity_index:75b7eb1d079f5d76",
     "board": "singularity_index",
     "model": "kimi-k2.7-code",
     "variant": "Kimi K2.7 Code (Max)",
@@ -22958,11 +23009,11 @@
       "task_time_s": 36.9
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "kimi-k2.7-code",
       "score": 150.36,
       "secondary": {
@@ -23010,7 +23061,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:5423380e87c9719d",
+    "configuration_id": "singularity_index:4c80943f849cdfc1",
     "board": "singularity_index",
     "model": "kimi-k3",
     "variant": "Kimi K3 (Max)",
@@ -23030,11 +23081,11 @@
     "speed_source": null,
     "speed_detail": null,
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "kimi-k3",
       "score": 157.63,
       "secondary": {
@@ -23082,7 +23133,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:2d19a23403d27dd6",
+    "configuration_id": "singularity_index:0dfa872c12fe3015",
     "board": "singularity_index",
     "model": "kimi-k3.1-pro",
     "variant": "Kimi K3.1-Pro (Max)",
@@ -23094,7 +23145,7 @@
     "score": 161.4,
     "score_low": null,
     "score_high": null,
-    "mean_cost_usd_per_task": 4.5936,
+    "mean_cost_usd_per_task": 4.5529,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": 0.294,
     "response_time_seconds": 496.32,
@@ -23227,11 +23278,11 @@
       ]
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "kimi-k3.1-pro",
       "score": 161.4,
       "secondary": {
@@ -23244,11 +23295,11 @@
         "bestReasoningEffort": "max",
         "cacheHitPrice": 0.2,
         "ciBasis": "not published for the highest-effort profile; reportedSiLo/reportedSiHi describe the standard (Reported SI) row only",
-        "costPerTaskUsd": 4.5936,
+        "costPerTaskUsd": 4.5529,
         "costSpeedReuse": {
           "archive": "scores-aa-round7-2026-12-24.json",
           "note": "Cost per task and task-time/speed values temporarily reused from the corresponding Artificial Analysis Intelligence configuration; no separate Singularity Index cost/speed dataset exists.",
-          "score": 43.0565,
+          "score": 43.1575,
           "slug": "kimi-k3-1-pro",
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Kimi K3.1 Pro"
@@ -23282,7 +23333,67 @@
     }
   },
   {
-    "configuration_id": "singularity_index:b4283f33cba75dc5",
+    "configuration_id": "singularity_index:ab00d366beabaf88",
+    "board": "singularity_index",
+    "model": "kimi-k3.2-flash",
+    "variant": "Kimi K3.2 Flash (Max)",
+    "score_is_estimated": null,
+    "score_is_self_reported": false,
+    "agent_harness": null,
+    "reasoning_effort": "max",
+    "service_mode": null,
+    "score": 163.81,
+    "score_low": null,
+    "score_high": null,
+    "mean_cost_usd_per_task": null,
+    "median_cost_usd_per_task": null,
+    "benchmark_list_price": null,
+    "response_time_seconds": null,
+    "output_speed_tps": null,
+    "speed_source": null,
+    "speed_detail": null,
+    "source": "https://singularityindex.xyz/data/index.json",
+    "checked_at": "2026-12-23",
+    "archive": "scores-singularity-index-2026-12-23.json",
+    "raw_record": {
+      "boardId": "singularity_index",
+      "checkedAt": "2026-12-23",
+      "model": "kimi-k3.2-flash",
+      "score": 163.81,
+      "secondary": {
+        "availableReasoningEfforts": [
+          "high",
+          "max"
+        ],
+        "bestReasoningEffort": "max",
+        "ciBasis": "not published for the highest-effort profile; reportedSiLo/reportedSiHi describe the standard (Reported SI) row only",
+        "effortAeciEstimate": 168.02,
+        "effortEstimated": true,
+        "effortObservedCount": 14,
+        "effortValueCount": 15,
+        "effortsSource": "https://singularityindex.xyz/data/efforts.json",
+        "lab": "moonshot",
+        "officialId": "kimi-k3.2-flash",
+        "officialName": "Kimi K3.2 Flash",
+        "rank": 21,
+        "ranked": true,
+        "reasoningEffort": "max",
+        "reasoningEffortBasis": "Estimate",
+        "reasoningEffortBest": true,
+        "reasoningEffortDeltaVsBest": 0,
+        "reasoningEffortLabel": "Max",
+        "releaseDate": "2026-12-22",
+        "reportedSI": 163.84,
+        "reportedSiHi": 166.4,
+        "reportedSiLo": 161.3,
+        "results": 15
+      },
+      "source": "https://singularityindex.xyz/data/index.json",
+      "variantLabel": "Kimi K3.2 Flash (Max)"
+    }
+  },
+  {
+    "configuration_id": "singularity_index:27cf426686968d70",
     "board": "singularity_index",
     "model": "mimo-v2.5",
     "variant": "MiMo V2.5 (Extra high)",
@@ -23307,11 +23418,11 @@
       "task_time_s": 77.59
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "mimo-v2.5",
       "score": 145.76,
       "secondary": {
@@ -23359,7 +23470,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:241a64e751820bb0",
+    "configuration_id": "singularity_index:753d94cf507dd87b",
     "board": "singularity_index",
     "model": "mimo-v2.5-pro",
     "variant": "MiMo V2.5 Pro (Extra high)",
@@ -23384,11 +23495,11 @@
       "task_time_s": 67.05
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "mimo-v2.5-pro",
       "score": 151.25,
       "secondary": {
@@ -23438,7 +23549,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:bc591e865f4076f8",
+    "configuration_id": "singularity_index:4cdc8bc62da8e450",
     "board": "singularity_index",
     "model": "mimo-v2.6-flash",
     "variant": "MiMo V2.6 Flash (High)",
@@ -23463,11 +23574,11 @@
       "task_time_s": 3319.88
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "mimo-v2.6-flash",
       "score": 155.77,
       "secondary": {
@@ -23516,7 +23627,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:f71d0f337c6a142f",
+    "configuration_id": "singularity_index:5575b31f8805ab80",
     "board": "singularity_index",
     "model": "mimo-v2.6-pro",
     "variant": "MiMo V2.6 Pro (Max)",
@@ -23528,7 +23639,7 @@
     "score": 157.65,
     "score_low": null,
     "score_high": null,
-    "mean_cost_usd_per_task": 0.3229,
+    "mean_cost_usd_per_task": 0.3224,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": 0.018717,
     "response_time_seconds": 1289.7,
@@ -23580,11 +23691,11 @@
       ]
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "mimo-v2.6-pro",
       "score": 157.65,
       "secondary": {
@@ -23596,11 +23707,11 @@
         "bestReasoningEffort": "max",
         "cacheHitPrice": 0.0036,
         "ciBasis": "not published for the highest-effort profile; reportedSiLo/reportedSiHi describe the standard (Reported SI) row only",
-        "costPerTaskUsd": 0.3229,
+        "costPerTaskUsd": 0.3224,
         "costSpeedReuse": {
           "archive": "scores-aa-round7-2026-12-24.json",
           "note": "Cost per task and task-time/speed values temporarily reused from the corresponding Artificial Analysis Intelligence configuration; no separate Singularity Index cost/speed dataset exists.",
-          "score": 27.4264,
+          "score": 27.4769,
           "slug": "mimo-v2-6-pro",
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "MiMo-V2.6-Pro"
@@ -23634,7 +23745,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:6a829f72fb4a8d4a",
+    "configuration_id": "singularity_index:1e9a4647f40656ec",
     "board": "singularity_index",
     "model": "minimax-m2.5",
     "variant": "MiniMax M2.5 (High)",
@@ -23659,11 +23770,11 @@
       "task_time_s": 37.53
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "minimax-m2.5",
       "score": 121.21,
       "secondary": {
@@ -23711,7 +23822,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:5d5a23290a4eb7ef",
+    "configuration_id": "singularity_index:138d0c27befea95b",
     "board": "singularity_index",
     "model": "minimax-m2.7",
     "variant": "MiniMax M2.7 (High)",
@@ -23736,11 +23847,11 @@
       "task_time_s": 47.7
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "minimax-m2.7",
       "score": 133.67,
       "secondary": {
@@ -23788,7 +23899,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:37e2e7de2aa0d7e0",
+    "configuration_id": "singularity_index:fb066a18cb007178",
     "board": "singularity_index",
     "model": "minimax-m3",
     "variant": "MiniMax M3 (Max)",
@@ -23808,11 +23919,11 @@
     "speed_source": null,
     "speed_detail": null,
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "minimax-m3",
       "score": 149.98,
       "secondary": {
@@ -23863,7 +23974,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:a969fa232c018c5e",
+    "configuration_id": "singularity_index:62d3cd9c777a1a27",
     "board": "singularity_index",
     "model": "minimax-m3.1-flash",
     "variant": "MiniMax M3.1 (Max)",
@@ -23883,11 +23994,11 @@
     "speed_source": null,
     "speed_detail": null,
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "minimax-m3.1-flash",
       "score": 154.07,
       "secondary": {
@@ -23926,7 +24037,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:496209a3b3e9b8ed",
+    "configuration_id": "singularity_index:08ddc5cc270e8f88",
     "board": "singularity_index",
     "model": "minimax-m4",
     "variant": "MiniMax M4 (Max)",
@@ -23938,7 +24049,7 @@
     "score": 162.46,
     "score_low": null,
     "score_high": null,
-    "mean_cost_usd_per_task": 1.907,
+    "mean_cost_usd_per_task": 1.7982,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": 0.084,
     "response_time_seconds": 1045.91,
@@ -23990,11 +24101,11 @@
       ]
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "minimax-m4",
       "score": 162.46,
       "secondary": {
@@ -24008,11 +24119,11 @@
         "bestReasoningEffort": "max",
         "cacheHitPrice": 0.05,
         "ciBasis": "not published for the highest-effort profile; reportedSiLo/reportedSiHi describe the standard (Reported SI) row only",
-        "costPerTaskUsd": 1.907,
+        "costPerTaskUsd": 1.7982,
         "costSpeedReuse": {
           "archive": "scores-aa-round7-2026-12-24.json",
           "note": "Cost per task and task-time/speed values temporarily reused from the corresponding Artificial Analysis Intelligence configuration; no separate Singularity Index cost/speed dataset exists.",
-          "score": 42.7127,
+          "score": 43.3938,
           "slug": "minimax-m4-max",
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "MiniMax-M4 (max)"
@@ -24046,7 +24157,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:b3946b8e35d28e29",
+    "configuration_id": "singularity_index:15664681a486f9ea",
     "board": "singularity_index",
     "model": "mistral-5-flash",
     "variant": "Mistral 5 Flash Preview (Max)",
@@ -24058,7 +24169,7 @@
     "score": 160.8,
     "score_low": null,
     "score_high": null,
-    "mean_cost_usd_per_task": 0.9909,
+    "mean_cost_usd_per_task": 0.9659,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": 0.0325,
     "response_time_seconds": 842.14,
@@ -24110,11 +24221,11 @@
       ]
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "mistral-5-flash",
       "score": 160.8,
       "secondary": {
@@ -24126,11 +24237,11 @@
         "bestReasoningEffort": "max",
         "cacheHitPrice": 0.025,
         "ciBasis": "not published for the highest-effort profile; reportedSiLo/reportedSiHi describe the standard (Reported SI) row only",
-        "costPerTaskUsd": 0.9909,
+        "costPerTaskUsd": 0.9659,
         "costSpeedReuse": {
           "archive": "scores-aa-round7-2026-12-24.json",
           "note": "Cost per task and task-time/speed values temporarily reused from the corresponding Artificial Analysis Intelligence configuration; no separate Singularity Index cost/speed dataset exists.",
-          "score": 36.6653,
+          "score": 36.7368,
           "slug": "mistral-5-0-flash-max",
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Mistral 5 Flash (max)"
@@ -24164,7 +24275,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:bf359a6482e611b9",
+    "configuration_id": "singularity_index:d77d12533e8f73f8",
     "board": "singularity_index",
     "model": "mistral-5-nano",
     "variant": "Mistral 5 Nano Preview (Max)",
@@ -24176,7 +24287,7 @@
     "score": 159.08,
     "score_low": null,
     "score_high": null,
-    "mean_cost_usd_per_task": 0.5769,
+    "mean_cost_usd_per_task": 0.5667,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": 0.01625,
     "response_time_seconds": 636.41,
@@ -24219,11 +24330,11 @@
       ]
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "mistral-5-nano",
       "score": 159.08,
       "secondary": {
@@ -24235,11 +24346,11 @@
         "bestReasoningEffort": "max",
         "cacheHitPrice": 0.0125,
         "ciBasis": "not published for the highest-effort profile; reportedSiLo/reportedSiHi describe the standard (Reported SI) row only",
-        "costPerTaskUsd": 0.5769,
+        "costPerTaskUsd": 0.5667,
         "costSpeedReuse": {
           "archive": "scores-aa-round7-2026-12-24.json",
           "note": "Cost per task and task-time/speed values temporarily reused from the corresponding Artificial Analysis Intelligence configuration; no separate Singularity Index cost/speed dataset exists.",
-          "score": 33.2798,
+          "score": 33.5236,
           "slug": "mistral-5-0-nano-max",
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Mistral 5 Nano (max)"
@@ -24273,7 +24384,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:2b573d6ebb8e6c5a",
+    "configuration_id": "singularity_index:bbe4413dd8fe68a2",
     "board": "singularity_index",
     "model": "mistral-large-4",
     "variant": "Mistral Large 4 (High)",
@@ -24328,11 +24439,11 @@
       ]
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "mistral-large-4",
       "score": 154.46,
       "secondary": {
@@ -24383,7 +24494,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:d1a22a154bd6c0c4",
+    "configuration_id": "singularity_index:c32277d9deb38fb9",
     "board": "singularity_index",
     "model": "mistral-medium-3.5",
     "variant": "Mistral Medium 3.5 (High)",
@@ -24408,11 +24519,11 @@
       "task_time_s": 290.44
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "mistral-medium-3.5",
       "score": 140.85,
       "secondary": {
@@ -24461,7 +24572,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:ddbc9f064a1dca40",
+    "configuration_id": "singularity_index:0812610470f3feae",
     "board": "singularity_index",
     "model": "muse-ember-1.1",
     "variant": "Muse Ember 1.1 (Max)",
@@ -24473,7 +24584,7 @@
     "score": 161.12,
     "score_low": null,
     "score_high": null,
-    "mean_cost_usd_per_task": 0.0882,
+    "mean_cost_usd_per_task": 0.0932,
     "median_cost_usd_per_task": null,
     "benchmark_list_price": 0.00544,
     "response_time_seconds": 320.56,
@@ -24516,11 +24627,11 @@
       ]
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "muse-ember-1.1",
       "score": 161.12,
       "secondary": {
@@ -24535,11 +24646,11 @@
         "bestReasoningEffort": "max",
         "cacheHitPrice": 0.002,
         "ciBasis": "not published for the highest-effort profile; reportedSiLo/reportedSiHi describe the standard (Reported SI) row only",
-        "costPerTaskUsd": 0.0882,
+        "costPerTaskUsd": 0.0932,
         "costSpeedReuse": {
           "archive": "scores-aa-round7-2026-12-24.json",
           "note": "Cost per task and task-time/speed values temporarily reused from the corresponding Artificial Analysis Intelligence configuration; no separate Singularity Index cost/speed dataset exists.",
-          "score": 37.0874,
+          "score": 37.3732,
           "slug": "muse-ember-1-1-max",
           "sourceBoard": "aa_intelligence_index",
           "variantLabel": "Muse Ember 1.1 (max)"
@@ -24573,7 +24684,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:15b455d0cea09256",
+    "configuration_id": "singularity_index:bfabbe1527755757",
     "board": "singularity_index",
     "model": "muse-spark-1.2",
     "variant": "Muse Spark 1.2 (Extra high)",
@@ -24598,11 +24709,11 @@
       "task_time_s": 23.52
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "muse-spark-1.2",
       "score": 155.38,
       "secondary": {
@@ -24652,7 +24763,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:a49f6ee63c692808",
+    "configuration_id": "singularity_index:c16b8a446ceee4f0",
     "board": "singularity_index",
     "model": "muse-spark-1.3",
     "variant": "Muse Spark 1.3 (Max)",
@@ -24672,11 +24783,11 @@
     "speed_source": null,
     "speed_detail": null,
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "muse-spark-1.3",
       "score": 158.55,
       "secondary": {
@@ -24729,7 +24840,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:2e78d0292789afc3",
+    "configuration_id": "singularity_index:11999089e8936469",
     "board": "singularity_index",
     "model": "muse-wonder",
     "variant": "Muse Wonder (Max)",
@@ -24784,11 +24895,11 @@
       ]
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "muse-wonder",
       "score": 161.8,
       "secondary": {
@@ -24841,7 +24952,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:06d303e96b858b4e",
+    "configuration_id": "singularity_index:2b8057920930a3da",
     "board": "singularity_index",
     "model": "nemotron-3-ultra",
     "variant": "Nemotron 3 Ultra (Max)",
@@ -24866,11 +24977,11 @@
       "task_time_s": 304.77
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "nemotron-3-ultra",
       "score": 147.35,
       "secondary": {
@@ -24922,7 +25033,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:20cafbdaa832abf2",
+    "configuration_id": "singularity_index:804436294247aff2",
     "board": "singularity_index",
     "model": "qwen3.6-plus",
     "variant": "Qwen 3.6 Plus (Max)",
@@ -24947,11 +25058,11 @@
       "task_time_s": 110.46
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "qwen3.6-plus",
       "score": 149.89,
       "secondary": {
@@ -25001,7 +25112,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:2ff5341edfd427b9",
+    "configuration_id": "singularity_index:2b639784ddf0d1b6",
     "board": "singularity_index",
     "model": "qwen3.7-max",
     "variant": "Qwen 3.7 Max (Max)",
@@ -25026,11 +25137,11 @@
       "task_time_s": 17.05
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "qwen3.7-max",
       "score": 154.17,
       "secondary": {
@@ -25080,7 +25191,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:e90ad0d51b083d87",
+    "configuration_id": "singularity_index:649ae7ebc07cf2ad",
     "board": "singularity_index",
     "model": "qwen3.7-plus",
     "variant": "Qwen 3.7 Plus (High)",
@@ -25105,11 +25216,11 @@
       "task_time_s": 45.77
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "qwen3.7-plus",
       "score": 149.37,
       "secondary": {
@@ -25159,7 +25270,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:ed7d3bad5286fe7d",
+    "configuration_id": "singularity_index:a7e6625602c3eaa2",
     "board": "singularity_index",
     "model": "qwen3.8-27b",
     "variant": "Qwen 3.8 27B (Extra high)",
@@ -25179,11 +25290,11 @@
     "speed_source": null,
     "speed_detail": null,
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "qwen3.8-27b",
       "score": 150.52,
       "secondary": {
@@ -25234,7 +25345,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:494806199e053306",
+    "configuration_id": "singularity_index:722e89900cafa66b",
     "board": "singularity_index",
     "model": "qwen3.8-flash",
     "variant": "Qwen 3.8 Flash (Extra high)",
@@ -25259,11 +25370,11 @@
       "task_time_s": 1612.75
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "qwen3.8-flash",
       "score": 155.51,
       "secondary": {
@@ -25313,7 +25424,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:4477e32a59845127",
+    "configuration_id": "singularity_index:8ef3c1215f9ef0b2",
     "board": "singularity_index",
     "model": "qwen3.8-max",
     "variant": "Qwen 3.8 Max (Extra high)",
@@ -25338,11 +25449,11 @@
       "task_time_s": 66.24
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "qwen3.8-max",
       "score": 157.01,
       "secondary": {
@@ -25394,7 +25505,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:a41f78c4a3d17b04",
+    "configuration_id": "singularity_index:73be2b2669339cc9",
     "board": "singularity_index",
     "model": "qwen4-max",
     "variant": "Qwen 4 Max (Extra high)",
@@ -25449,11 +25560,11 @@
       ]
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "qwen4-max",
       "score": 161.44,
       "secondary": {
@@ -25503,7 +25614,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:849d00f256f6a210",
+    "configuration_id": "singularity_index:d42136fe39ccadfe",
     "board": "singularity_index",
     "model": "step-3.7-flash",
     "variant": "Step 3.7 Flash (High)",
@@ -25528,11 +25639,11 @@
       "task_time_s": 16.69
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "step-3.7-flash",
       "score": 142.18,
       "secondary": {
@@ -25581,7 +25692,7 @@
     }
   },
   {
-    "configuration_id": "singularity_index:81a37f3b2e298b97",
+    "configuration_id": "singularity_index:fc359dc2bbdff056",
     "board": "singularity_index",
     "model": "step-5-preview",
     "variant": "Step 5 Preview (High)",
@@ -25606,11 +25717,11 @@
       "task_time_s": 742.52
     },
     "source": "https://singularityindex.xyz/data/index.json",
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-23",
     "archive": "scores-singularity-index-2026-12-23.json",
     "raw_record": {
       "boardId": "singularity_index",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-23",
       "model": "step-5-preview",
       "score": 157.39,
       "secondary": {

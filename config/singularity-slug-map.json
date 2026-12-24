@@ -6,8 +6,27 @@
   "snapshotDate": "2026-12-21",
   "note": "Exact Singularity Index model id -> project model id mappings for ranked models (>=5 fits). Snapshot scores use SI (ECI-weighted Singularity Index) at each model's highest available reasoning-effort tier from data/efforts.json. Cost per task and task-time/speed fields are temporarily reused from the newest matching AA Intelligence configuration; no better dataset exists yet.",
   "reasoningEffortRule": {
-    "canonicalOrder": ["none", "minimal", "low", "medium", "high", "xhigh", "max", "persistent"],
-    "labels": {"none": "No reasoning", "minimal": "Minimal", "low": "Low", "medium": "Medium", "high": "High", "xhigh": "Extra high", "max": "Max", "persistent": "Persistent", "standard": "Reported SI"},
+    "canonicalOrder": [
+      "none",
+      "minimal",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max",
+      "persistent"
+    ],
+    "labels": {
+      "none": "No reasoning",
+      "minimal": "Minimal",
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "xhigh": "Extra high",
+      "max": "Max",
+      "persistent": "Persistent",
+      "standard": "Reported SI"
+    },
     "selection": "Highest canonical tier present in the model's efforts.json profiles (selected by tier rank, not SI value); standard/Reported SI only when no recognised explicit profile exists. Per-row audit fields: reasoningEffort, availableReasoningEfforts, bestReasoningEffort, reportedSI/reportedSiLo/reportedSiHi, effortObservedCount/effortValueCount/effortEstimated."
   },
   "modelMap": {
@@ -95,7 +114,8 @@
     "qwen-3.8-max": "qwen3.8-max",
     "qwen-4-max": "qwen4-max",
     "aa-step-3-7-flash": "step-3.7-flash",
-    "aa-step-5": "step-5-preview"
+    "aa-step-5": "step-5-preview",
+    "kimi-k3.2-flash": "kimi-k3.2-flash"
   },
   "costSpeedReuse": {
     "sourceBoard": "aa_intelligence_index",

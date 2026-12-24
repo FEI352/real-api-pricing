@@ -36,7 +36,8 @@
     "stepfun_max_old_cn_offpeak::deepseek-v4.1-flash-1214",
     "stepfun_max_old_cn_peak::deepseek-v4.1-flash-1214",
     "stepfun_deepseek_v41_flash_offpeak_api::deepseek-v4.1-flash-1214",
-    "stepfun_deepseek_v41_flash_peak_api::deepseek-v4.1-flash-1214"
+    "stepfun_deepseek_v41_flash_peak_api::deepseek-v4.1-flash-1214",
+    "opendesign_go::kimi-k3.2-flash"
   ],
   "reasons": {
     "mistral_vibe_pro::glm-5.3": "Mistral Vibe Pro 确实转售 Z.ai 的 GLM 5.3（2026-11-03 X @AdamHolterer 的用量图即以此为对象：同一 $14.99 在 Vibe 内跑 GLM 5.3 的用量是 Z.ai API 标价的 33.7 倍）。渠道仍按套餐归属记 Mistral，模型厂牌记 Zhipu，两者都真实。",
@@ -74,6 +75,7 @@
     "stepfun_max_old_cn_offpeak::deepseek-v4.1-flash-1214": "StepFun 中国站 Step Plan 自 2026-12-23 起在套餐内提供 DeepSeek V4.1 Flash（官方模型页 https://platform.stepfun.com/docs/zh/guides/models/deepseek-v4-1-flash.md 与计费页 https://platform.stepfun.com/docs/zh/step-plan/pricing.md）：DeepSeek 使用套餐月度总额度的 10%，与 Step 系列共用总余额。渠道按套餐归属记 StepFun，模型厂牌记 DeepSeek。",
     "stepfun_max_old_cn_peak::deepseek-v4.1-flash-1214": "StepFun 中国站 Step Plan 自 2026-12-23 起在套餐内提供 DeepSeek V4.1 Flash（官方模型页 https://platform.stepfun.com/docs/zh/guides/models/deepseek-v4-1-flash.md 与计费页 https://platform.stepfun.com/docs/zh/step-plan/pricing.md）：DeepSeek 使用套餐月度总额度的 10%，与 Step 系列共用总余额。渠道按套餐归属记 StepFun，模型厂牌记 DeepSeek。",
     "stepfun_deepseek_v41_flash_offpeak_api::deepseek-v4.1-flash-1214": "StepFun 中国站按量 API 官方定价表 https://platform.stepfun.com/docs/zh/guides/pricing/details.md 列出 deepseek-v4.1-flash（人民币计价），模型厂牌为 DeepSeek；渠道归 StepFun。",
-    "stepfun_deepseek_v41_flash_peak_api::deepseek-v4.1-flash-1214": "StepFun 中国站按量 API 官方定价表 https://platform.stepfun.com/docs/zh/guides/pricing/details.md 列出 deepseek-v4.1-flash（人民币计价），模型厂牌为 DeepSeek；渠道归 StepFun。"
+    "stepfun_deepseek_v41_flash_peak_api::deepseek-v4.1-flash-1214": "StepFun 中国站按量 API 官方定价表 https://platform.stepfun.com/docs/zh/guides/pricing/details.md 列出 deepseek-v4.1-flash（人民币计价），模型厂牌为 DeepSeek；渠道归 StepFun。",
+    "opendesign_go::kimi-k3.2-flash": "OpenDesign Go Coding Plan 自 2026-12-22 起正式上线 Kimi K3.2 Flash（官方模型页 https://router.open-design.ai/zh/models/kimi-k3-2-flash/，官方定价与额度规则 https://open-design.ai/pricing/ 与 https://open-design.ai/model-credits/ 均明确列出 Kimi K3.2 Flash，月额度 $100、Credit multiplier 0.6x）。渠道按套餐归属记 OpenDesign，模型厂牌记 Kimi（Moonshot）。"
   }
 }

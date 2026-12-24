@@ -1,0 +1,24 @@
+{
+  "collectedAt": "2026-12-24",
+  "sourceType": "official model page + Artificial Analysis pricing",
+  "source": "https://router.open-design.ai/zh/models/kimi-k3-2-flash/",
+  "sourceZh": "https://router.open-design.ai/zh/models/kimi-k3-2-flash/",
+  "checkedAt": "2026-12-24",
+  "scope": "Kimi K3.2 Flash official API list price $0.3 input / $1.2 output / $0.006 cache hit per 1M tokens, matching Moonshot official pricing as listed by OpenDesign Router (zero markup) and Artificial Analysis.",
+  "models": [
+    {
+      "model": "kimi-k3.2-flash",
+      "officialApiName": "kimi-k3.2-flash",
+      "modelVersion": "Kimi-K3.2-Flash",
+      "vendor": "Moonshot",
+      "input": 0.3,
+      "cachedInput": 0.006,
+      "output": 1.2,
+      "currency": "USD",
+      "source": "https://router.open-design.ai/zh/models/kimi-k3-2-flash/",
+      "checkedAt": "2026-12-24",
+      "confidence": "high",
+      "note": "Official list price $0.3/$1.2 and cache hit $0.006 per MTok; matches AA price1mInputTokens=0.3, price1mOutputTokens=1.2, cacheHitPrice=0.006. Flat rate (no peak/off-peak split). Standard blended list price = 0.97*0.006 + 0.025*0.3 + 0.005*1.2 = $0.01932/MTok."
+    }
+  ]
+}

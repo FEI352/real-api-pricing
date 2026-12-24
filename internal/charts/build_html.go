@@ -61,7 +61,11 @@ func BuildHTML(root string) (int, error) {
 	ptsDoc["configuration_points"] = filtered
 
 	colors := map[string]any{}
-	for _, name := range interactiveColorOrder { colors[name] = theme.ColorOf(name) }
+	seenColor := map[string]bool{}
+	for _, name := range interactiveColorOrder { if !seenColor[name] { colors[name] = theme.ColorOf(name); seenColor[name] = true } }
+	for _, pair := range theme.Channels {
+		if len(pair) >= 2 && !seenColor[pair[1]] { colors[pair[1]] = theme.ColorOf(pair[1]); seenColor[pair[1]] = true }
+	}
 	colors["other"] = theme.Fallback
 
 	var dataBuf bytes.Buffer
