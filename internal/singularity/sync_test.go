@@ -517,3 +517,95 @@ func TestRunSyncPipelineErrorNotMarkedOK(t *testing.T) {
 		t.Fatalf("failed/timed out pipeline marked summary OK: %+v", sum)
 	}
 }
+
+func TestRunSyncCheckFailurePropagatesOKFalse(t *testing.T) {
+	srv := newSingularityTestServer(t)
+	root := newSingularityTestRoot(t)
+
+	origUpdate := updatePipeline
+	t.Cleanup(func() { updatePipeline = origUpdate })
+	cases := []struct {
+		name string
+		res  map[string]any
+	}{
+		{"checks failed with ok false", map[string]any{
+			"ok":     false,
+			"stages": map[string]int64{"check": 12},
+			"check":  checks.Summary{OK: false, ExitCode: 1, FailCount: 1},
+		}},
+		{"ok false overrides passing check summary", map[string]any{
+			"ok":    false,
+			"check": checks.Summary{OK: true, ExitCode: 0},
+		}},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			updatePipeline = func(r string, opts pipeline.Options) (map[string]any, error) {
+				return tc.res, nil
+			}
+			sum, err := RunSync(Options{
+				Root: root, Date: "2026-12-24", Deploy: true,
+				DataURL: srv.URL + "/data/index.json", RankingsURL: srv.URL + "/api/v1/rankings.json",
+				EffortsURL: srv.URL + "/data/efforts.json",
+			})
+			if err != nil {
+				t.Fatalf("RunSync should stay error-compatible on checks failure, got %v", err)
+			}
+			if sum.OK {
+				t.Fatalf("Summary.OK = true on failed checks, want false: %+v", sum)
+			}
+			if sum.Deploy == nil || !sum.Deploy.Ran || sum.Deploy.OK {
+				t.Fatalf("Deploy info wrong on failed checks: %+v", sum.Deploy)
+			}
+		})
+	}
+}
+
+func TestRunSyncNonDeployDryRunAndPassingDeployOK(t *testing.T) {
+	srv := newSingularityTestServer(t)
+	root := newSingularityTestRoot(t)
+
+	origUpdate := updatePipeline
+	t.Cleanup(func() { updatePipeline = origUpdate })
+	calls := 0
+	updatePipeline = func(r string, opts pipeline.Options) (map[string]any, error) {
+		calls++
+		return map[string]any{
+			"ok":    true,
+			"check": checks.Summary{OK: true, ExitCode: 0},
+		}, nil
+	}
+	baseOpts := Options{
+		Root: root, Date: "2026-12-24",
+		DataURL: srv.URL + "/data/index.json", RankingsURL: srv.URL + "/api/v1/rankings.json",
+		EffortsURL: srv.URL + "/data/efforts.json",
+	}
+
+	noDeploy := baseOpts
+	noDeploy.Deploy = false
+	sum, err := RunSync(noDeploy)
+	if err != nil || !sum.OK || sum.Deploy != nil {
+		t.Fatalf("non-deploy run must stay OK with no deploy info: sum.OK=%v deploy=%+v err=%v", sum.OK, sum.Deploy, err)
+	}
+	if calls != 0 {
+		t.Fatalf("non-deploy run invoked pipeline %d times", calls)
+	}
+
+	dryRun := baseOpts
+	dryRun.Deploy = true
+	dryRun.DryRun = true
+	sum, err = RunSync(dryRun)
+	if err != nil || !sum.OK || sum.Deploy != nil {
+		t.Fatalf("dry-run must stay OK: sum.OK=%v deploy=%+v err=%v", sum.OK, sum.Deploy, err)
+	}
+	if calls != 0 {
+		t.Fatalf("dry-run invoked pipeline %d times", calls)
+	}
+
+	deploy := baseOpts
+	deploy.Deploy = true
+	sum, err = RunSync(deploy)
+	if err != nil || !sum.OK || sum.Deploy == nil || !sum.Deploy.OK {
+		t.Fatalf("passing deploy run must be OK: sum.OK=%v deploy=%+v err=%v", sum.OK, sum.Deploy, err)
+	}
+}

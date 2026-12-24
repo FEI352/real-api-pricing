@@ -848,17 +848,19 @@ func RunSync(opts Options) (Summary, error) {
 		}
 		res, err := updatePipeline(root, pipeline.Options{NoCharts: opts.NoCharts, MaxDuration: opts.MaxDuration})
 		info := &deployInfo{Ran: true}
+		deployOK := res != nil
 		if res != nil {
 			info.Stages = res["stages"]
+			if ok, present := res["ok"].(bool); present {
+				deployOK = ok
+			}
 			if sum, ok := res["check"].(checks.Summary); ok {
 				s := sum
 				info.Checks = &s
-				info.OK = sum.OK
-			}
-			if ok, _ := res["ok"].(bool); ok {
-				info.OK = true
+				deployOK = deployOK && sum.OK
 			}
 		}
+		info.OK = deployOK
 		summary.Deploy = info
 		if err != nil {
 			summary.OK = false
@@ -868,6 +870,6 @@ func RunSync(opts Options) (Summary, error) {
 	if summary.ContentHash != "" {
 		_ = project.WriteAtomic(hashPath, []byte(summary.ContentHash+"\n"), 0o644)
 	}
-	summary.OK = true
+	summary.OK = !opts.Deploy || (summary.Deploy != nil && summary.Deploy.OK)
 	return summary, nil
 }
