@@ -1,4 +1,4 @@
-Singularity Index (ECI-weighted) | Singularity Index | 2026-12-23
+Singularity Index (ECI-weighted) | Singularity Index | 2026-12-24
 前沿按全量订阅/API（含不计额度的 ≈$0 促销点，与帕累托图一致）的单价与得分筛选，非额度排名；同价同分套餐均保留；缺分模型不参与，估算不确定性未纳入筛选。
 订阅额度总览 · 套餐 × 实际服务模型
 默认月 = 4 周，Kimi独立月池 = 周池×5，Droid 月 = 周×2；饱和使用；全口径 token；按量 API 无月额度
@@ -9,12 +9,12 @@ Singularity Index (ECI-weighted) | Singularity Index | 2026-12-23
 汇率来源：https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html
 序号  套餐                             价格/月     服务模型                      月额度(亿)  $/MTok   置信度  Singularity Index  得分版本                        Harness  思考强度    映射
 ----  -------------------------------  ----------  ----------------------------  ----------  -------  ------  -----------------  ------------------------------  -------  ----------  -----------------------------
-1     Claude Max 20x (9/14+)           USD 200     claude-haiku-5.5              8453.042    0.00024  medium  159.58             Haiku 5.5 (Max)                 —        max         model_configuration_reference
-2     Claude Max 20x (9/14+)           USD 200     claude-sonnet-5.6             422.652     0.00473  low     171.68             Sonnet 5.6 (Max)                —        max         model_configuration_reference
-3     Claude Max 20x (9/14+)           USD 200     claude-opus-5.6               315.38      0.00634  medium  175.65             Opus 5.6 (Max)                  —        max         model_configuration_reference
-4     OpenDesign Go (Self-hosted Eco)  USD 10      deepseek-v4.1-flash-eco-1214  227.743     0.00044  medium  163.51             DeepSeek V4.1 Flash 1214 (Max)  —        max         model_configuration_reference
-5     Claude Max 5x (9/14+)            USD 100     claude-sonnet-5.6             211.326     0.00473  low     171.68             Sonnet 5.6 (Max)                —        max         model_configuration_reference
-6     Claude Max 5x (9/14+)            USD 100     claude-opus-5.6               157.69      0.00634  low     175.65             Opus 5.6 (Max)                  —        max         model_configuration_reference
+1     Claude Max 20x (9/14+)           USD 200     claude-haiku-5.5              8453.042    0.00024  medium  159.48             Haiku 5.5 (Max)                 —        max         model_configuration_reference
+2     Claude Max 20x (9/14+)           USD 200     claude-sonnet-5.6             422.652     0.00473  low     171.93             Sonnet 5.6 (Max)                —        max         model_configuration_reference
+3     Claude Max 20x (9/14+)           USD 200     claude-opus-5.6               315.38      0.00634  medium  175.83             Opus 5.6 (Max)                  —        max         model_configuration_reference
+4     OpenDesign Go (Self-hosted Eco)  USD 10      deepseek-v4.1-flash-eco-1214  227.743     0.00044  medium  163.46             DeepSeek V4.1 Flash 1214 (Max)  —        max         model_configuration_reference
+5     Claude Max 5x (9/14+)            USD 100     claude-sonnet-5.6             211.326     0.00473  low     171.93             Sonnet 5.6 (Max)                —        max         model_configuration_reference
+6     Claude Max 5x (9/14+)            USD 100     claude-opus-5.6               157.69      0.00634  low     175.83             Opus 5.6 (Max)                  —        max         model_configuration_reference
 7     ChatGPT Team 1席位               USD 4.4721  gpt-6.1-terra                 36.772      0.00122  low     164.67             GPT-6.1 Terra (Max)             —        max         model_configuration_reference
-8     Google AI Pro 学生版             USD 5.0     gemini-helium                 25.81       0.00194  medium  168.37             Gemini 4 Helium (Extra high)    —        xhigh       model_configuration_reference
-9     ChatGPT Team 1席位               USD 4.4721  gpt-6.3-astra                 8.071       0.00554  low     174.99             GPT-6.3 Astra (Persistent)      —        persistent  model_configuration_reference
+8     Google AI Pro 学生版             USD 5.0     gemini-helium                 25.81       0.00194  medium  168.23             Gemini 4 Helium (Extra high)    —        xhigh       model_configuration_reference
+9     ChatGPT Team 1席位               USD 4.4721  gpt-6.3-astra                 8.071       0.00554  low     174.98             GPT-6.3 Astra (Persistent)      —        persistent  model_configuration_reference

@@ -1,0 +1,349 @@
+{
+  "date": "2026-12-25",
+  "checkedAt": "2026-12-25T09:33:40+08:00",
+  "collector": "Worker-Search (real-api-pricing daily sync agent team)",
+  "window": {
+    "from": "2026-12-24",
+    "to": "2026-12-25"
+  },
+  "scope": "evidence-only; no adopted values, list-prices, subscriptions, manifest, derived, or scheduled tasks modified; arena.ai not requested (Cloudflare challenge rule respected)",
+  "boards": {
+    "aaVersion": "Artificial Analysis Intelligence Index v5.1.1 (official changelog 2026-12-23 entry: Terminal-Bench 4.1 & Terminal-Bench-Science moved to mini-swe-agent 3.1.0 with context compaction; FrontierPhysics grading now includes runs hitting the 20-hour limit during a tool call; no v5.2 as of 2026-12-25 09:29 SGT). Local repo already on v5.1.1 via commits 8665ea51 and 0f444d8c.",
+    "codingAgentVersion": "Artificial Analysis Coding Agent Index v2.1 (unchanged; 107 configurations in scores-aa-round7-2026-12-25.json).",
+    "aaSnapshotNote": "Local scores-aa-round7-2026-12-25.json appeared at 09:14 SGT during this run (292 scores; another worker's uncommitted work, manifest.json 09:16). Leaderboard version unchanged (v5.1.1 / v2.1 / TB 4.1). AA changelog 24 Dec 2026 adds dfs-flash1 evaluation entry but its AA page still has Intelligence Index N/A, no token price, 'No publicly available API'.",
+    "singularityNote": "Upstream singularityindex.xyz data/index.json, api/v1/rankings.json and data/efforts.json all report date=2026-12-24 (consistent, 220 ranked items; #1 claude-opus-5.6 SI 176.2 n=73, #2 gpt-ada SI 176.13 n=7 status=Unreleased access=Invitation-only enterprise preview, #3 gpt-6.3-astra 174.29). Local snapshot is still scores-singularity-index-2026-12-23.json. NY rap-sync-singularity.timer is scheduled at 09:30 SGT (service inactive at 09:26). Note for today's SI sync: GPT-Ada has no public API list price (invitation-only preview), so it has no list-price file and cannot enter cost/list-price charts; do not fabricate a price. In 2026-12-23 local SI snapshot, kimi-k3.2-flash=163.81 and deepseek-v4.1-flash-1214=163.51 are mapped, while Hy4.1 flash has no separate SI id (hy4-flash=154.71). [09:33 更新] NY rap-sync-singularity.timer 已于 09:30 触发并生成 scores-singularity-index-2026-12-24.json（本地工作区新文件，非本 worker 写入，scores=86，matchedProjectModels=86）。重要告警：该快照 extraction.catalogMappingWarnings 非空——[{'officialId':'step-5','projectModel':'step-5','officialName':'Step 5','rank':46,'si':158.7}]（n=8）！step-5 是项目 active catalog 模型（opencode_go、stepfun_step5_api 等多行在役），但 config/singularity-slug-map.json 的 modelMap 尚未收 'step-5':'step-5'。按 skill §3 铁律，catalogMappingWarnings 非空即停止部署（不得把非空 warning 的 ok:true 当成功），Lead 今日部署 SI 前需先人工裁定是否给 config/singularity-slug-map.json 补 modelMap['step-5']='step-5'（注意 Step 5 是推理模型、官方 SI 最高 effort 档与成本口径核对），否则 SI 12-24 同步会被门禁挡住。相反 GPT-Ada 因不在 active catalog，未触发 warning（符合预期）。",
+    "arenaNote": "No arena.ai fetch attempted (known Cloudflare cf-mitigated challenge; prohibited to bypass or repeatedly request). Via public official HF dataset lmarena-ai/leaderboard-dataset API: lastModified=2026-12-24T04:11:11Z, commits for 2026-12-23 subsets (agent_steerability / agent_task_outcome / agent_tool_efficiency etc.) and agent/latest-00000-of-00001.parquet updated (12,350 B, xet 125e714e...); search snippet of https://arena.ai/leaderboard/agent also shows 'Agent Arena Index · Dec 23, 2026 · 5,376,979 sessions' (#1 Claude Fable 5.2 Max 1,448, #2 GPT-6.3 Astra Max 1,395). Leaderboard changelog latest entry remains Dec 23, 2026 (Claude Opus 5.6 High added to Agent Arena Coding Index & Code Arena WebDev). Local scores-agent-arena latest snapshot is 2026-11-12 (42 days stale, >7d threshold => [需人工介入] retained). HF agent/latest parquet only covers 'latest' subset configs, so it cannot be treated as a drop-in full overall snapshot without schema verification."
+  },
+  "candidates": [
+    {
+      "topic": "GPT-5.6 Sol 标价基线脱节（仓库仍为 2026-11-21 已结束促销价 $4/$0.4/$20）",
+      "fact": "OpenAI 官方 gpt-5.6-sol.md（12-25 经 Jina 抓取）与 Command Code 12-25 模型表均为 Standard 输入 $5 / 缓存读 $0.50 / 缓存写 $6.25 / 输出 $30（>272K 输入 2×、输出 1.5×，即 $10/$45），未涨到 $5.50/$33。OpenRouter /models 顶层虽仍写 $5.50/$33，但 OpenRouter 自己的 endpoints 接口显示 OpenAI 官方端点为 $5/$30（Azure/Bedrock 也是 $5/$30，batch 端点 $2.50/$15），故昨日 The Inference 的 +10% 涨价说属 OR 目录顶层异常字段/非官方挂牌，不作为涨价依据。OpenAI 官方 ChatGPT rate card（help.openai.com 12642688）的 GPT-5.6 Sol credits 费率 125/12.5/750 per 1M 也佐证 $5/$0.5/$30。但仓库 manifest 登记的 list-prices-2026-09.json（checkedAt 2026-09-05，note 明写促销至少到 2026-11-21）仍给 gpt-5.6-sol 记 $4/$0.4/$20，site.json 中 chatgpt_plus/chatgpt_pro/command_code_goat/droid_max 等 21 行 gpt-5.6-sol 的 list_price 全是 $4/$0.4/$20、list_blended=$0.588（官方现价混合价应为 $0.97*0.5+$0.025*5+$0.005*30=$0.76）；data/official-api-prices.json 的 openai_gpt56_sol_api 也是 checkedAt=2026-09-05 的 $4/$20（promoThrough 2026-11-21）。这会影响 Cost per Task 分母 benchmark_list_price 与 Price 前沿。",
+      "date": "2026-12-25（复核；促销 2026-11-21 到期）",
+      "sources": [
+        "https://developers.openai.com/api/docs/models/gpt-5.6-sol.md",
+        "https://developers.openai.com/api/docs/pricing",
+        "https://openrouter.ai/api/v1/models/openai/gpt-5.6-sol/endpoints",
+        "https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business",
+        "https://commandcode.ai/docs/resources/pricing-limits"
+      ],
+      "evidence": "official",
+      "suggestion": "adopt",
+      "reason": "官方 Standard 价 $5/$0.50/$30 已连续两日一手核实，促销期 2026-11-21 早已结束；建议 Lead/Worker-Pricing 新建 list-prices round 文件覆盖 gpt-5.6-sol 为 $5/$0.50/$30（含 longContext $10/$1/$45、cacheWrite 等 variant，勿改旧归档文件）并同步刷新 official-api-prices.json，决策权交 Lead/人工（延续昨日标记，今日证据已排除 $5.50/$33 涨价说）。"
+    },
+    {
+      "topic": "腾讯混元 Hy4.1 flash 发布并开放权重：hy4-flash 原地静默升级、同价（跨平台连锁影响）",
+      "fact": "腾讯云官方公告 2636：自北京时间 2026-12-24 14:00 起，TokenHub/ADP/CloudBase 的 Hy4 flash 静默升级为 Hy4.1 flash，model 参数仍为 hy4-flash，计费标准不变（中国站 ¥0.5 in / ¥2 out / ¥0.02 缓存命中 per Mtok；国际站官方挂牌 $0.07/$0.281/cr$0.003）。GitHub/HF 官方仓库开源权重（220B 总参含 64B Engram、12B 激活、1M ctx、原生图输入），README 明写 'Hy4.1 flash is priced the same as Hy4 flash, and Hy4 pricing is unchanged'，Hy4 旗舰减少过度思考（API 价未变）。OpenCode Go 的 hy4-flash 模型显示名已改为 'Hy4.1 flash'（Usage 仍 $100/月）；OpenDesign Go 同时列出 Hunyuan 4 Flash 与 Hunyuan Hy4.1 Flash（乘数均 1×，仓库未收）；Command Code GOAT 新增独立行 tencent/hy4.1-flash（$0.07/$0.281/cr$0.003，GOAT 月额度 $15），同时保留 Tencent Hy4 Flash（$15）；腾讯云 TokenHub 个人 Token Plan（12-24 21:08 更新）可用模型已从 Hy4 flash 换为 Hy4.1 flash（ID 仍为 hy4-flash）。但 AA 截至 12-25 无 Hy4.1 flash 智力分（仅有 Tencent Hy4 Flash II=22.2506、Hy4 II=32.2165），SI 2026-12-23 快照只有 Hy4 Flash=154.71 无独立 Hy4.1 条目。OpenRouter 顶层 tencent/hy4.1-flash $0.035/$0.1405 是 Tencent Cloud 端点限时 5 折（划线原价即 $0.07/$0.281，未见官方结束日期，DeepInfra 端点为 $0.056/$0.2248 折后价），不应作为官方 list price。另 WorkBuddy 内 Hy4.1 flash 限免至 2027-01-31（腾讯开发者社区文章转述）。",
+      "date": "2026-12-24",
+      "sources": [
+        "https://cloud.tencent.com/announce/detail/2636",
+        "https://github.com/Tencent-Hunyuan/Hy4.1-flash",
+        "https://huggingface.co/tencent/Hy4.1-flash",
+        "https://cloud.tencent.com/product/tokenhub",
+        "https://cloud.tencent.com/document/product/1823/130060",
+        "https://opencode.ai/inference/go/v1/models",
+        "https://open-design.ai/model-credits/",
+        "https://commandcode.ai/docs/plans/goat",
+        "https://openrouter.ai/api/v1/models/tencent/hy4.1-flash/endpoints",
+        "https://cloud.tencent.com/developer/article/2820650"
+      ],
+      "evidence": "official",
+      "suggestion": "adopt",
+      "reason": "官方原地升级意味着现有挂 hy4-flash 的在役点位实际已在调用 Hy4.1 flash，而仓库这些点位的榜分仍指向 Hy4 Flash（AA 22.25 / SI 154.71）。建议：① 短期把在役 hy4-flash 行备注更新为 '自 2026-12-24 14:00 CST 起官方 hy4-flash 已原地升级为 Hy4.1 flash（当前 AA/SI 尚未出 Hy4.1 分，暂沿用旧 Hy4 Flash 分并显著标注）'，或在决策上把旧 hy4-flash 行按新模型切换处理直至 AA 出分，避免把旧 22.25 分静默当成 Hy4.1 的能力；② GOAT 的 tencent/hy4.1-flash（$15/月额度、无 AA 分）与 OpenDesign Go 的 Hunyuan Hy4.1 Flash（1× 乘数）暂不单独建点，等 AA/SI 出分再入；③ 绝不采用 OpenRouter $0.035/$0.1405 的 5 折促销作 list price。"
+    },
+    {
+      "topic": "腾讯 Token Plan 中国站限时积分折扣更新（2026-12-21 12:00 → 12-31 12:00）+ 12-30 Hy3 下线 / 2027-01-07 K2.7 下线",
+      "fact": "腾讯云文档 140042（2026-12-24 21:08 更新）进行中的活动 1（通用 Token Plan + Hy Token Plan，2026-12-21 12:00 至 2026-12-31 12:00 北京时间）较上一期（12-04 至 12-21 11:59）变更：Hy4.1 flash（model id hy4-flash）8.8 折不变（8.8/35.2/0.352 积分 per Mtok），Hy4 5 折不变；Kimi K2.7 Code 由 8 折收紧到 8.5 折（110.5/459/22.1 积分）；Kimi K3.1 Pro 由 6.5 折加深到 5.5 折（143/748/14.3 积分）；GLM-5.3-Flash 由 6.5 折加深到 4 折（6.4/22.4/1.84 积分）；GLM-5.4 由 8 折加深到 6.5 折（104/364/26 积分）；新增 Kimi K2.8 Preview 8 折（活动 2，至 12-31 12:00）与 DeepSeek V4.1 Flash 1214 3 折（活动 3，6/24/0.12 积分，至 12-31 12:00）。官方套餐概览 130060（12-24 21:08）同时标注：Kimi K2.7 Code 将于 2027-01-07 下线；Hy3（hy3 / hy3-preview / hy3-202608）将于 2026-12-30 00:00 下线（公告 2602：自动切换至 hy4-flash 并按 hy4-flash 计费）；并已将原 Token Plan 改名为「通用 Token Plan」。注意：仓库现有 tencent_token_plan_* 4 档行是国际站美元档（$7/$17/$51/$103 含 1,000/2,600/7,900/15,900 credits，来源 intl.cloud.tencent.com 81315/81316），且国际站 12-16 版文档仍是旧活动（12-04~12-16 促销已过期、未列 12-21 新一轮活动），中国站新活动（12-21 起）与国际站在役行币种/积分池不同。仓库国际站在役行完全没有 hy4-flash 点（只有 hy4 与已 12-07 下线的 hy4-preview），而国际站 12-16 积分系数表里 hy4-flash 已列（常态系数 cached/in/out=0.469/10.938/43.906 credits/Mtok）。",
+      "date": "2026-12-24（活动 12-21 12:00 起生效）",
+      "sources": [
+        "https://cloud.tencent.com/document/product/1823/140042",
+        "https://cloud.tencent.com/document/product/1823/130060",
+        "https://cloud.tencent.com/announce/detail/2602",
+        "https://intl.cloud.tencent.com/document/product/1300/81315",
+        "https://intl.cloud.tencent.com/document/product/1300/81316"
+      ],
+      "evidence": "official",
+      "suggestion": "watch",
+      "reason": "中国站限时积分促销（至 12-31 12:00）与仓库国际站美元 Token Plan 不是同一计费页，且属限时活动（项目惯例不按短期促销覆盖常态额度）；但两点需 Worker-Pricing 注意：① 中国站 hy4-flash 已切为 Hy4.1 flash，若日后建中国站 Token Plan 行，model id 仍是 hy4-flash；② 国际站 hy4-flash（常态系数 0.469/10.938/43.906）是国际站 Token Plan 当前主力可用模型之一而仓库 0 行覆盖，可补常态行；③ Hy3 12-30 下线（见单独退役候选）。"
+    },
+    {
+      "topic": "停服/退役清理包 A：hy4-preview（12-07 已下线 18 天）与 muse-spark-1.2/1.3-contributor（12-16 已从 Model API 移除）仍在 derived/site 中挂 SI 分未标 hiddenByDefault",
+      "fact": "① 腾讯云公告 2559：Hy4 preview（hy4-preview）已于北京时间 2026-12-07 00:00 正式下线，自动切换至 Hy4 并按 Hy4 计费。但仓库 subscriptions.json 仍有 6 行 hy4-preview（opencode_go、command_code_goat、tencent_token_plan_lite/standard/pro/max），derived/site 均生成点位（tier=full、hiddenByDefault=false），且经 SI 精确映射挂到 Hy4 preview (Max)=157.22 分（OpenCode Go 实时模型 API 已无 hy4-preview；OpenDesign 官网仍列 Hy4 Preview 属其页面未清理，腾讯官方源已停）。② Meta 官方 dev.meta.ai/docs/pricing-rate-limits 明示：muse-spark-1.3-contributor 与 muse-spark-1.2-contributor 已于 2026-12-16 从 Model API 与 Muse Code PAYG 移除，请求直接失败。OpenCode Go 实时 /inference/go/v1/models 42 个模型中已无这两个 id（GOAT 当前页面模型列表中只列 Muse Spark 1.3/1.2 标准版 $1.25/$4.25，无 contributor 变体；GOAT planScope 89 个 modelIds 里也无 contributor id）。仓库仍有 4 行 contributor 订阅（opencode_go 2 行 + command_code_goat 2 行），site 点位 tier=full、hiddenByDefault=false，靠 servedModelAliases 挂到 Muse Spark 1.2/1.3 的 SI 分。两者均未写入 config/deprecated-models.json。另本地 openkodo 的 GLM-5.3 FlashX 已在 OpenKodo 官方 12-15 公告退役（仓库 openkodo_* 无此行，仅 GOAT 仍有 glm-5.3-flashx 行，而 GOAT 官网 12-25 仍列 GLM-5.3 FlashX $0.37/$1.25，故 GOAT 行未停）。",
+      "date": "2026-12-07（hy4-preview 停服）/ 2026-12-16（Muse contributor 停服）；2026-12-25 复核仍在 site 未隐藏",
+      "sources": [
+        "https://cloud.tencent.com/announce/detail/2559",
+        "https://dev.meta.ai/docs/pricing-rate-limits",
+        "https://opencode.ai/inference/go/v1/models",
+        "https://commandcode.ai/docs/plans/goat",
+        "https://commandcode.ai/docs/resources/pricing-limits",
+        "https://openkodo.ai/announcements/plan-upgrade-2026-12"
+      ],
+      "evidence": "official",
+      "suggestion": "adopt",
+      "reason": "这些都是已官方停服/移除的在役点位清理（不影响主前沿因 tier=full，但会在全量视图/查询与映射中保留已不可购买的额度与旧模型分）。建议 Worker-Pricing/Lead 将 hy4-preview 与 muse-spark-1.2/1.3-contributor 加入 config/deprecated-models.json（数据保留、默认不勾选，符合仓库 deprecated-models 既定机制，勿直接删行以免破坏历史对比）；hy4-preview 的 tencent_token_plan_* 4 行本就按 12-07 将下线标注、更应归档。另 GOAT 上 mimo-v2.5-pro（GOAT planScope 89 个 id 已不含 mimo-v2.5，小米官方 Token Plan 已只列 v2.6）建议一并核对是否归入 deprecated。"
+    },
+    {
+      "topic": "退役预警包 B：Kimi K2 系列 API 2026 年底退役、腾讯云 Token Plan 内 kimi-k2.7-code 2027-01-07 下线、Hy3 12-30 下线",
+      "fact": "① Kimi 官方 platform.kimi.ai/docs/pricing/chat.md（12-25 抓取）明确：K2 系列自 2026-10-31 起不再对新注册用户开放，官方计划「by the end of December 2026」全部退役（约 6 天后），引导迁移至 K3.1 Pro。仓库有 14 行 K2 系订阅，其中 kimi-k2.7-code 有 12 行（Kimi 会员 49/99/199/699、Kimi Plus/Pro/Max/Ultra 共 8 个 Kimi 国内会员档位 + GOAT/Ollama Pro/Ollama Max），在 site.json 有 11 个点（其中 Kimi 会员 199 和 Kimi Pro 199 为 tier=main 且 hiddenByDefault=false，挂 SI=150.36）。注意区分：Moonshot 官方 Kimi API 的 K2 退役与腾讯云 Token Plan 中国站 kimi-k2.7-code（官方标 2027-01-07 下线）及 Kimi 会员订阅的 Kimi Code 渠道生命周期并不完全等同（Qoder 平台另已宣布普通账号 12-15 退役 Kimi-K2.8-Preview、SA 2027-01-15 退役），各渠道截止时间不同，不可一刀切标全部 K2 立即停服。② 腾讯 hy3（hy3-202608）2026-12-30 00:00 从腾讯云 TokenHub/ADP/CloudBase 下线并自动切到 hy4-flash（公告 2602），而 OpenCode Go 实时 API 已无 hy3（仓库 opencode_go:hy3 仍在，tier=full、hidden=false，挂 SI=139.52），GOAT 当前页仍列 Tencent Hy3（$0.14/$0.58，预算 $70，故 GOAT 行非腾讯直连）。",
+      "date": "2026-12-25（官方页现行声明；退役日 2026-12-30 / 2026-12-31 / 2027-01-07）",
+      "sources": [
+        "https://platform.kimi.ai/docs/pricing/chat.md",
+        "https://cloud.tencent.com/document/product/1823/130060",
+        "https://cloud.tencent.com/announce/detail/2602",
+        "https://opencode.ai/inference/go/v1/models",
+        "http://docs.qoder.com/release-notes/kimi-k2-8-preview-retirement"
+      ],
+      "evidence": "official",
+      "suggestion": "watch",
+      "reason": "Hy3 在腾讯云直连（Token Plan 中国站）12-30 即切到 hy4-flash，OpenCode Go 渠道已下架 hy3，建议 Lead 决定是否把 opencode_go:hy3 加入 deprecated-models（tencent_token_plan 国际站概览未列 hy3、中国站 12-30 才切）。Kimi K2.7 Code 在 Kimi 官方 API 年底退役，但仓库 11 个点主要来自 Kimi 国内会员 Code 套餐与 Ollama/GOAT 第三方渠道，会员内 K2.7 Standard 是否同步 12-31 退役尚无会员页一手公告，故先 watch 至 12-31 官方 cutoff 确认后再批量 deprecated，不要提前误杀。"
+    },
+    {
+      "topic": "OpenKodo 套餐窗口与 0%-fee Wallet / Muse Ember 1.1 折扣（本地月池正确但 quota_window 文字陈旧）",
+      "fact": "实时接口 https://openkodo.dev/api/public/plans（2026-12-24T02:02:06Z 更新）确认现行档位：Lite $4.99/mo（池 $60，5h $9、7d $18，max_concurrency=3）、Go $9.9/mo（池 $120，5h $18、7d $36，max_concurrency=6）、Pro $19.9/mo（池 $250，5h $37.5、7d $75，max_concurrency=12）；这与 12-15 公告（Lite/Go/Pro 5h $9/$18/$37.5、7d $18/$36/$75）一致。但本地 subscriptions.json 的 openkodo_* 行 quota_window 字段仍写旧的 '5h $10 · 7d $15 · 1m $60'、'5h $20 · 7d $30 · 1m $120'、'5h $40 · 7d $60 · 1m $250'（文字与 quota_window_en 陈旧，monthly_tokens 计算本身是按 $60/$120/$250 月池正确折算的）。各模型单模型月上限与本地已完全一致（Lite $60/$45/$35/$5/$5/$5，Go $120/$90/$75/$40/$25 等，Pro $250/$180/$150/$80 等）；DeepSeek 系列 API 返回的 input/output price_micros 是高峰价 $0.30/$1.20 另带 offpeak 0.15/0.6（与本地按闲时折算逻辑一致，非涨价）。新发现两处差异：① Muse Ember 1.1 在 OpenKodo 实时模型接口带 discount_percent=20（实际价 $0.056/$0.28/cr$0.0016，list_price 字段 $0.07/$0.35/$0.002），且 12-15 公告写明免费窗口结束后转 1:1 Wallet 计费，而实时 model_allowances 中 Lite/Go/Pro 仍给 muse-ember-1.1 列了 $20/$20/$40 月度 cap（本地 openkodo_* 无 muse-ember-1.1 行）；② SubQ Savant 1.4/1.5、Muse Glimmer 1.5、Mistral 5 Flash/Nano、Ergo 等在 OpenKodo 标 wallet_only=true 且价格低于官方 list（如 Savant $0.05/$0.25、Glimmer $0.24/$0.96），wallet_only 不进套餐月度 allowance，故本地未收是正确的。公告还称 Lite/Go/Pro 并发 5/20/40（12-15 网页文案）而实时 API max_concurrency 为 3/6/12（接口字段 12-24 更新，存在口径差异）。",
+      "date": "2026-12-24（API updated_at 2026-12-24T02:02:06Z）；2026-12-25 抓取",
+      "sources": [
+        "https://openkodo.dev/api/public/plans",
+        "https://openkodo.dev/api/public/models",
+        "https://openkodo.ai/announcements/plan-upgrade-2026-12",
+        "https://openkodo.ai/pricing"
+      ],
+      "evidence": "official",
+      "suggestion": "adopt",
+      "reason": "月池与单模型 cap 主值未变（不触发金额重算），但本地 openkodo_* 的 quota_window / quota_window_en 文字（5h $10/$20/$40、7d $15/$30/$60）与官方现行 5h $9/$18/$37.5、7d $18/$36/$75 不一致，属于纯展示标签过期，建议 Worker-Pricing 在下次人工校对顺手同步这 3 组字符串（英文同步 i18n）。Muse Ember 1.1 的套餐内额度与 8 折 wallet 计费边界不清（公告说转 1:1 Wallet、API allowance 却列 $20-$40），先观察不建行。"
+    },
+    {
+      "topic": "OpenCode Go 目录变动：Hy4 Flash 原地切为 Hy4.1 flash、Kimi K3.2 Flash / SubQ Savant 1.5 上架 OpenCode Go、若干 Fast 与免费变体未入库",
+      "fact": "OpenCode Go 实时模型 API（https://opencode.ai/inference/go/v1/models，42 个模型，其中 chat 33 个）与官方文档核对：① hy4-flash 名称已为 'Hy4.1 flash'，月 Usage $100 不变；② kimi-k3.2-flash 已在 OpenCode Go 上架（$0.3/$1.2/cr$0.006/cw$0.3，Go 月 Usage $15、Go Plus $60、Teams $20），而仓库 opencode_go 无 kimi-k3.2-flash 行（opendesign_go 昨日已建 kimi-k3.2-flash 行）；③ subq-savant-1.4 与 subq-savant-1.5 均在 OpenCode Go 上架（status='beta'，标价 $0.1/$0.5/cr$0.01，Go 月 Usage $30），本地 0 行；④ 另有 deepseek-v4.1-flash-fast（$0.3/$1.2/cr$0.006，月 Usage $20）、glm-5.3-fast（$2.8/$8.8/cr$0.52，月 Usage $20）、kimi-k3.1-pro-fast（$4/$20/cr$0.4，月 Usage $20）三个付费 Fast 变体本地 opencode_go 未收；⑤ 免费行 iceman-contributor-free 与 beam-contributor 在 Go 列表内（$0 价、monthly_usage=null，research-only 按惯例不入 adopted）；⑥ 本地 opencode_go 的 glm-5.3 / kimi-k3.1-pro 月 Usage 分别为 $200 / $60，与实时 API 完全一致（models.json openCodeGoModels 与 subscriptions 0 差异）。注意 OpenCode Go 文档把 Kimi K3.2 Flash 列在 ZDR=0 天隐私表内，而 Moonshot 官方 platform.kimi.ai 仍标 kimi-k3.2-flash 未对公众 API 开放（contact sales），说明 Kimi K3.2 Flash 目前通过 OpenCode Go / OpenDesign 等合作渠道可用、Moonshot 自家开放平台 PAYG 尚未开放。",
+      "date": "2026-12-25",
+      "sources": [
+        "https://opencode.ai/inference/go/v1/models",
+        "https://opencode.ai/docs/go/",
+        "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart.md",
+        "https://platform.kimi.ai/docs/pricing/chat.md"
+      ],
+      "evidence": "official",
+      "suggestion": "defer",
+      "reason": "Kimi K3.2 Flash 已有 AA v5.1.1 分 43.6525（Max）和 SI 163.81，OpenCode Go 月 Usage $15 与 $0.3/$1.2/cr$0.006 官方渠道挂牌价已由 OpenCode 官方 API 与 list-prices-kimi-k32-flash-round1-2026-12-24.json 双重确认，具备建 opencode_go::kimi-k3.2-flash 行的完整数据条件（且不会比现有 OpenDesign Go $100/月名义额度的行更优，可作为补充点位，采纳与否交 Lead）；SubQ Savant 1.5 因 slug 未映射（AA .scores[] 0 行）且官方 API 处 12-27 前 5 折期，建议先 defer 至映射决策与促销期后一并处理。Fast 变体与免费变体维持既往不采/观察惯例。"
+    },
+    {
+      "topic": "Kimi K3.2 Flash 官方直连 API 仍未开放（延续候选状态更新）",
+      "fact": "2026-12-25 再抓 https://platform.kimi.ai/docs/pricing/chat.md 与 quickstart.md：K3 系列表格上方仍原样保留 NOTE：「`kimi-k3.2-flash` isn't available on the Kimi API Platform yet. Please contact sales for access」。官方直连 PAYG 仍未公开开放，但第三方订阅渠道（OpenDesign Go、OpenCode Go）已正式商用。仓库已通过 12-24 commit 0f444d8c 建立 opendesign_go::kimi-k3.2-flash 点位（51.76 亿/月、list_price $0.3/$1.2/cr$0.006、AA v5.1.1 Max 43.6525、SI 163.81），昨日探针「repo 无 k3.2 行」的状态已过时。OpenRouter 主列表至今无 moonshotai/kimi-k3.2-flash。",
+      "date": "2026-12-25",
+      "sources": [
+        "https://platform.kimi.ai/docs/pricing/chat.md",
+        "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart.md",
+        "https://artificialanalysis.ai/models/kimi-k3-2-flash"
+      ],
+      "evidence": "official",
+      "suggestion": "watch",
+      "reason": "Moonshot 直连 API 一旦去掉 'contact sales' 开放公开 PAYG，需立即用官方 pricing/chat.md 正式复核缓存写价（OpenCode Go API 给的是 cache write $0.3）并考虑建官方直连 API 行；当前直连候选维持 watch（仓库已有 OpenDesign Go 渠道点位，不再是完全无点位）。"
+    },
+    {
+      "topic": "SubQ Savant 1.5（官方 API 5 折至 12-27 23:59 PST，常态价 $0.10/$0.50/cr$0.01）+ SubQ 官方订阅计划 + AA Coding 51.26 分未入本地 .scores[]",
+      "fact": "SubQ 官方文档 docs.subq.ai/using-the-api/models/（12-25 抓取）顶部横幅：SubQ Savant 与 SubQ Snap token 价 5 折至 December 27, 11:59 PM PST（即北京时间 2026-12-28 15:59）。Savant 1.5（model id `subq-savant-1.5`，Early access，4M ctx，输入支持文本/图像）折后页面显示 $0.05 in / $0.005 cr / $0.25 out（图像输入 $0.10），OpenRouter 模型说明注明促销后 12-28 起恢复 $0.10/$0.50，AA rawRecords 与 OpenCode Go 标价也均为 $0.10/$0.50/cr$0.01，故常态 list price 应认定 $0.10/$0.50/cr$0.01。AA 12-25 本地新快照 rawRecords.aa_intelligence_index 有 subq-savant-1-5（II=37.5223），rawRecords.aa_coding_agent_index 也有 Claude Code - SubQ Savant 1.5（indexScore=0.512576 ≈ 51.26），AA 官方文章亦称 Savant 1.5 Coding Agent Index 51 分上 Pareto，但因 config/aa-slug-map.json 无任何 savant 映射，本地 .scores[] 中 subq-savant 仍为 0 行，subscriptions 中 0 行。渠道：OpenCode Go 月 Usage $30；GOAT 预算 $30（Savant 1.4 为 $15），两边标价均 $0.10/$0.50。SI 上游 2026-12-24 rankings 中 subq-savant-1.5 SI=159.79（#37，n=8）未在本地 si-slug-map。SubQ 官方另有组织订阅计划 Explorer（$50/月或年付 $30/月）与 Adventurer（$100/月或年付 $60/月，2.5× Explorer 周用量，页面未给周美元池绝对值，只给倍数），不适合直接折算 token 池。",
+      "date": "2026-12-21（模型发布）/ 促销至 2026-12-27 23:59 PST；2026-12-25 复核",
+      "sources": [
+        "https://docs.subq.ai/using-the-api/models/",
+        "https://docs.subq.ai/using-the-api/plans/",
+        "https://artificialanalysis.ai/articles/subq-savant-1-5",
+        "https://openrouter.ai/api/v1/models/subquadratic/subq-savant-1.5/endpoints",
+        "https://commandcode.ai/docs/plans/goat",
+        "https://opencode.ai/inference/go/v1/models"
+      ],
+      "evidence": "official",
+      "suggestion": "watch",
+      "reason": "模型本身官方渠道与 AA II 37.52 / Coding 51.26 / SI 159.79 俱全，是最接近可入库的连续观察候选；阻塞点在于 ① aa-slug-map.json 与 config/singularity-slug-map.json 未映射 subq-savant-1.5（属 Lead/AA Worker 映射决策，本 worker 不改 config），② 12-27 前官方 5 折促销（若误拿现价 $0.05/$0.25 会低估成本一半）。建议 12-28 促销结束后若官方恢复 $0.10/$0.50 且 Lead 批准 slug 映射，再以 $0.10/$0.50/cr$0.01 建档并优先评估 OpenCode Go（$30 月 Usage）或 GOAT（$30 月预算）行。"
+    },
+    {
+      "topic": "AA Intelligence Index 版本结论：已离开 v5.1（12-23 起为 v5.1.1），仓库已在 v5.1.1；今日 09:14 又出现新的 2026-12-25 快照（292 scores，非本 worker 写入）",
+      "fact": "AA 官方 changelog 与 methodology 页显示当前 Intelligence Index 版本为 v5.1.1（2026-12-23 发布：Terminal-Bench 4.1 与 Terminal-Bench-Science 切到 mini-swe-agent 3.1.0 并加入 context compaction；FrontierPhysics 评分纳入达到 20 小时时限的 tool-call runs），Coding Agent Index 维持 v2.1（107 配置），未见 v5.2。仓库 HEAD 已含 commit 8665ea51（sync AA Intelligence Index v5.1.1）与 0f444d8c，web/public/data/site.json boards.aa_intelligence_index.name 已为 'Artificial Analysis Intelligence Index v5.1.1'、snapshot=2026-12-24。本任务执行期间（09:14–09:16 SGT），NY 工作区由其他并发 worker 新写入未提交的 data/research/scores-aa-round7-2026-12-25.json（292 scores，版本名同为 v5.1.1 / v2.1 / TB 4.1，revisionNote 称新增模型映射 38 条）、or-tasktime-2026-12-25.json 并更新 manifest.json 与 conventions.json（本 worker 仅只读，未触碰这些文件）。对比 12-24 rawRecords 与 12-25 rawRecords，subq-savant-1-5、Hy4.1、GPT-Ada、muse-glimmer-1-5 的覆盖状态未变（均未新增进 .scores[]）。",
+      "date": "2026-12-23（v5.1.1 发布）/ 2026-12-25（本地快照复核）",
+      "sources": [
+        "https://artificialanalysis.ai/changelog",
+        "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
+        "https://artificialanalysis.ai/agents/coding-agents"
+      ],
+      "evidence": "official",
+      "suggestion": "adopt",
+      "reason": "给 Lead 的口径校正：任务背景里的「AA 为 v5.1」已在 12-23 变为 v5.1.1 且仓库已同步，无需再做 v5.1→新版本迁移；Lead 收尾 Gate 1/2 时直接以并发 AA worker 产出的 12-25 快照与 manifest 变更继续走既定 realplan check / update 流程即可（注意本次 Worker-Search 读取时 scores-aa-round7-2026-12-25.json 与 manifest 尚未 commit）。"
+    },
+    {
+      "topic": "dfs-flash1（depthfirst 安全专用模型）：AA changelog 12-24 新收录但 II=N/A、无公开 API 与 token 价",
+      "fact": "AA 官方 changelog 24 Dec 2026 条目列出 'New language model evaluation results available: dfs-flash1'，本地 AA 12-25 快照 rawRecords.aa_intelligence_index 也已含 dfs-flash1（slug=dfs-flash1，ii=null，price1mInput/Output=null）。但 AA 模型页显示 dfs-flash1（depthfirst，2026-12-22 发布的闭源研究预览，763B 总参/16B 激活、1M ctx，面向 0-day 漏洞检测，基于 DeepSeek V4.1 Flash 系微调）Intelligence Index=N/A、Price 为空、Weights Not available、'No publicly available API'（仅 depthfirst 平台 research preview，官方披露的是 dfbench v1.5 召回 60.7% 与平均每计划任务成本 $0.48 而非每 MTok 挂牌价）。",
+      "date": "2026-12-22（发布）/ 2026-12-24（AA 收录）",
+      "sources": [
+        "https://artificialanalysis.ai/changelog",
+        "https://artificialanalysis.ai/models/dfs-flash1",
+        "https://news.sulat.com/2026/12/23/depthfirst-dfs-flash1/"
+      ],
+      "evidence": "official",
+      "suggestion": "defer",
+      "reason": "AA changelog 的「New language model evaluation results available」容易误导为出了 II 分，实际该模型 II 为 null 且无公开 API/token 挂牌价、非通用前沿对话模型（垂直安全模型），不满足入榜门槛，不采用。"
+    },
+    {
+      "topic": "OpenAI GPT-Ada（SI 2026-12-24 上游 #2，SI 176.13）：仅邀请制企业预览，无公开 API 价、AA 未评分",
+      "fact": "SI 上游 2026-12-24 快照（index/rankings/efforts 三文件 date 均为 2026-12-24）中 gpt-ada 排名 #2（SI=176.13，n=7，SI Lo/Hi=173.3/177），条目自带 status='Unreleased'、access='Invitation-only enterprise preview'。OpenAI 官方 Voyager 计划页、gpt-ada-physics 与 GPT-Ada system card addendum（PDF）确认 GPT-Ada 于 2026-12-21 随 OpenAI Voyager 计划推出，仅面向受邀企业与研究伙伴限量预览，官方未公布任何 token 价格，模型页/定价页未收录（不在 developers.openai.com/api/docs/pricing 列表）。Artificial Analysis 无 GPT-Ada 智力分（AA 12-25 rawRecords 无 gpt-ada），OpenRouter 无 GPT-Ada。",
+      "date": "2026-12-21（发布预览）/ SI 2026-12-24 快照收录",
+      "sources": [
+        "https://openai.com/index/voyager/",
+        "https://openai.com/index/gpt-ada-physics",
+        "https://deploymentsafety.openai.com/gpt-ada/gpt-ada.pdf",
+        "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/",
+        "https://singularityindex.xyz/data/index.json"
+      ],
+      "evidence": "official",
+      "suggestion": "defer",
+      "reason": "无公开 API list price、AA 无分、SI 自身都标 status=Unreleased，不可采用；特别提请 Lead 与 SI 同步 worker 注意：若 SI 2026-12-24 同步把 gpt-ada 识别为 catalogMappingWarnings 或候选，切勿为了消除 warning 去硬映射到某个有价格的模型 id，应在 SI 侧按未发布/无价模型排除（它本就不在本地 models.json 的 active catalog 里，catalogMappingWarnings 预计为空）。"
+    },
+    {
+      "topic": "Muse Glimmer 1.5 与 GLM-5.4 开放权重供给（延续未采用项，今日复核结论不变）",
+      "fact": "① Muse Glimmer 1.5：Meta 官方 dev.meta.ai 定价页仍只列 Muse Wonder 1.0（$4/$20/cr$0.2）、Muse Spark 1.3/1.2/1.1（$1.25/$4.25/cr$0.15）、Muse Ember 1.1（$0.07/$0.35/cr$0.002）与 Ember 1.0，未给 Muse Glimmer 1.5 官方 API list price（Glimmer 属开放权重线）。AA 12-25 rawRecords 有 muse-glimmer-1-5-xhigh（II=30.9563，AA 展示参考价 $0.30/$1.20/cr$0.04），但本地 aa-slug-map.json 无 muse-glimmer-1-5 映射，subscriptions 0 行（仅有未消费的 list-prices-muse-glimmer-round1-2026-12-20.json，model 为 muse-glimmer 而非 1.5）。OpenRouter 有 meta/muse-glimmer-1.5（$0.30/$1.20），OpenKodo 上 wallet_only 渠道价为 $0.24/$0.96（8 折渠道价）。② Z.ai GLM-5.4 开放权重（HF zai-org/GLM-5.4，754B，Loop Transformer）已于 12-23/24 放出，官方 API 价仍为 $1.40/$0.26/$4.40 未变（Z.ai docs 与 GOAT/OpenCode Go 均为此价）；仓库已有 GLM-5.4 list-prices（12-05 round）与订阅行。AA 12-25 raw 中 GLM-5.4 (Max) ii=37.173，repo 已映射 glm-5.4 行，无官方改价。",
+      "date": "2026-12-25（复核）",
+      "sources": [
+        "https://dev.meta.ai/docs/pricing-rate-limits",
+        "https://artificialanalysis.ai/articles/meta-muse-glimmer-1-5",
+        "https://huggingface.co/zai-org/GLM-5.4",
+        "https://docs.z.ai/guides/overview/pricing"
+      ],
+      "evidence": "official",
+      "suggestion": "defer",
+      "reason": "延续 12-20 至 12-24 裁定：Muse Glimmer 1.5 无一方官方 API list price（第三方渠道价不一且非 list）、slug 未映射、无订阅点，继续暂不采用；GLM-5.4 开放权重不带来 API 价变动，已覆盖，不新增。"
+    },
+    {
+      "topic": "INTELLECT-4 等非 AA 计分模型状态（延续未采用）",
+      "fact": "2026-12-25 复核 AA 12-25 rawRecords.aa_intelligence_index 中仍无 INTELLECT-4（只有旧的 intellect-3 'INTELLECT-3 (Based on GLM-4.5-Air)'，无 ii 分）；OpenRouter 上 INTELLECT-4 的 $0.10/$0.40 属第三方/社区推理报价。",
+      "date": "2026-12-25",
+      "sources": [
+        "https://artificialanalysis.ai/leaderboards/models"
+      ],
+      "evidence": "primary",
+      "suggestion": "defer",
+      "reason": "INTELLECT-4 仍无 AA 评分、无在库 slug/订阅点，维持 12-21/12-22 不采用裁定。"
+    },
+    {
+      "topic": "Anthropic Holiday 2026 限时 2 倍用量促销（12-21 11am PT → 2027-01-03 4pm PT）",
+      "fact": "Claude 官方帮助中心文章 19096155（本周更新）：2026-12-21 11:00 PT 至 2027-01-03 16:00 PT，Pro、Max、Ultra、Team 及 seat-based Enterprise 套餐的用量消耗按一半计入 5 小时和周限额（等效 2× 用量）；12-21 10:00 PT 前已开通套餐/组织的用户另赠一次限额重置（须在 12-24 23:59 PT 前使用，即北京时间 12-25 15:59 到期）。覆盖 Claude web/desktop/mobile 与 Claude Code，但不适用于 API、usage credits；Max/Ultra/高级 seat 的 Fable 也减半计入，Pro 档 Fable 仍走 usage credits。套餐标价未变（Pro $20、Max $100/$200 等）。",
+      "date": "2026-12-21（起）至 2027-01-03（止）；2026-12-25 官方页核实",
+      "sources": [
+        "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion"
+      ],
+      "evidence": "official",
+      "suggestion": "defer",
+      "reason": "纯限时节日活动（两周后 1 月 3 日即恢复），按项目「不按限时促销覆盖常态月额度」的既定先例不修改 Claude Pro/Max 常态 token 数与 real_usd_per_mtok；仅写入 watchlist 提醒 1 月 3 日后如有用户实测偏高注意归因，以及 Pro 档 Fable 不享 2×。"
+    },
+    {
+      "topic": "OpenAI ChatGPT 与 Codex 共享额度已官方落地（推翻昨日「官方未载传闻」判断），Plus 正在分批灰度",
+      "fact": "OpenAI Help Center 官方文章 20001625（Understanding ChatGPT and Codex shared usage limits，约 12-19 更新）、12642688（ChatGPT rate card，12-25 抓取显示 16 分钟前更新）与 11369540（Using Codex with your ChatGPT plan，23 小时前更新）一手确认：ChatGPT 与 Codex 共享同一 included allowance（把 Work 的 agentic 能力并入 ChatGPT 主体验），适用 Pro（Pro 100/200/500）、Business（Standard/Premium seats）以及正在灰度推出的 Plus（'Shared usage is rolling out to Plus'，尚未对所有 Plus 账号生效，若仍是 separate limits 看 limit notice 的 reset 时间）。计量改为按 token（不同模型/速度倍率不同，Instant 纯文本聊天仍不限量不占额度）；共享模式下 Plus 与 Business Standard 同时受 5-hour 和 weekly 双重限制（两个窗口都必须有余额，5h 重置不补周额度），Pro 与 Business Premium 只有 weekly 限制。文章 12642688 给出 credits 费率表：GPT-5.6 Sol 为 in 125 / cached 12.5 / out 750 credits per 1M（对应 $5/$0.5/$30），GPT-6.3 Astra 为 200/10/1000，GPT-6.2 Sol 为 50/2.5/250。Business Standard/Premium 在 2026-12-31 前 Fast 按 Standard 费率计；Plus 套餐价格仍 $20/月、Pro 仍 $100/$200/$500 档。",
+      "date": "2026-12-19~25（官方帮助中心持续更新，12-25 核实）",
+      "sources": [
+        "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits",
+        "https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business",
+        "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"
+      ],
+      "evidence": "official",
+      "suggestion": "watch",
+      "reason": "昨日探针把「ChatGPT/Codex 共用额度」记为官方未载，今日已找到官方专文证实（需更正结论）。但共享池只把 ChatGPT 的非 Instant 推理/图像/Voice 与 Codex 放进同一 token 计量池，并没有提高套餐绝对 token 数，且 Plus 仍在分批 rollout，本地 chatgpt_plus（12 行，data_date 11-30~12-07）的 token 反推样本受新旧窗口口径影响；在拿到明确处于共享额度状态下的 Plus/Pro /usage 实测前不盲改常态月 token 数，建议标注给 Worker-Pricing 关注后续社区满窗实测。"
+    },
+    {
+      "topic": "Cursor 品牌并入 Grok Build 及 cursor.com/pricing 308 跳转 grok.com/pricing（仓库 cursor_* 为 legacy 老档、仍可续用）",
+      "fact": "实测 https://cursor.com/pricing 返回 HTTP 308 永久重定向到 https://grok.com/pricing（目标页从 HK 直连返回 403，未绕过）。官方 Grok Help 页 grok.com/help/account-and-billing/pricing 与官方新闻 grok.com/news/cursor-is-now-grok-build（2026-11-30 发布）证实：SpaceX（文中称 SpaceXSI）8 月收购 Cursor 后，11-30 起 Cursor 与 Grok coding 产品统一更名 Grok Build（12-7 起 Slack/GitHub 标签从 @Cursor 改为 @Build）。Grok Build 现已并入 The X Subscription 面向新客户销售：Free $0 / Plus $8 / Premium $30（4× Plus）/ Super $100（15× Plus）/ Ultra $200（50× Plus）每月，Teams $30/$100/$200 per seat/mo，共享 Grok+Grok Build 周用量池（周池覆盖 Grok 4.7/4.6/4.5/Composer 2.5，第三方模型在 Premium 及以上按 API list price 扣预付 credit）。Legacy 老 Cursor 档（Hobby Free / Pro $20 / Pro+ $60 / Ultra $200 / Teams Standard $40 / Teams Premium $120）官方明示不对新客开放但老订阅可保留、可续费、可在老档之间升级（Pro→Pro+）而不强制迁移，老档双池为 Grok Build Models + Other Models。仓库现有 cursor_* 8 个 plan_id（cursor_pro $20、cursor_pro_plus $60、cursor_ultra $200 及 fast 变体）属 legacy 档，其老用户仍可正常使用（不构成停服），但 cursor_pro_plus（$60）与 The X Subscription 的 Premium $30 不是一回事。",
+      "date": "2026-11-30（品牌合并公告）/ 2026-12-25（308 跳转与官方帮助页核实）",
+      "sources": [
+        "https://grok.com/news/cursor-is-now-grok-build",
+        "https://grok.com/help/account-and-billing/pricing",
+        "https://cursor.com/pricing"
+      ],
+      "evidence": "official",
+      "suggestion": "watch",
+      "reason": "现有 cursor_pro / cursor_pro_plus / cursor_ultra 行代表存量老订阅权益，官方明确「不切换就一直有效」，不能当作已停服删除；但新用户已买不到这些档，且 cursor_* 的 measured data_date 停留在 2026-08/09（部分为 grok-4.6/4.5 时期旧样本）。建议 Lead 知悉 cursor.com/pricing 已 308 跳 grok.com/pricing 的事实，暂缓新建 The X Subscription 行（第三方模型需预付 credit 按 list 价另付、Plus 不含第三方模型，规则与纯订阅池差异大），老 cursor 行在备注或下一轮人工校对中注明 legacy 属性即可。"
+    },
+    {
+      "topic": "Devin / Cognition 12-24 套餐变动：新增 'Free with ChatGPT' $0 卡（$200 云额度 / 30 天，连接 ChatGPT 订阅）",
+      "fact": "devin.ai/pricing 12-25 实抓确认（与 AI Plan Tracker 12-24 变更记录一致）：Devin 定价页 Individual 选项新增 'Free with ChatGPT'（$0、无需信用卡、30 天 $200 Cloud credit、可用 Devin Bots、需连接 GitHub、标注 'Devin powered by ChatGPT plan / Use your ChatGPT plan'）。官方文档链接指向 https://docs.devin.ai/admin/billing/chatgpt。原有 Free $0（light quota）、Pro $20/月、Max $200/月、Teams $80/月（共享 on-demand credits、最多 100 成员）价格与权益描述未变。",
+      "date": "2026-12-24",
+      "sources": [
+        "https://devin.ai/pricing",
+        "https://www.aiplantracker.com/changes/this-week"
+      ],
+      "evidence": "official",
+      "suggestion": "defer",
+      "reason": "'Free with ChatGPT' 本质是借用用户已有 ChatGPT 套餐额度驱动 Devin Bots（而非独立 token 包月池，$200 cloud credit 仅限 30 天 sandbox VM 类云资源），与仓库 devin_pro::swe-2 这类 unmetered/API credits 口径不同且双重计入 ChatGPT 额度，不宜建独立性价比订阅点；现有 devin_pro $20 行无需变动。"
+    },
+    {
+      "topic": "Command Code GOAT：目录 89 模型（planScope）/ 122 全目录，新增 Hy4.1 Flash、SubQ Savant 1.5、Crux Alpha 免费延期至 2027-01-05；共享池 $70 vs $100 与 models.json fallback 漂移",
+      "fact": "GOAT 官方文档（12-25 抓取 RSC 解析）planScope 含 89 个 modelIds（页面计数器 GOAT plan 89 / All plans 122 / Deals 5 / Free 4），月费仍 $10、页首写 'up to $100 of credits'。per-model budgetUsd（rows 表）与本地对比：Hy4.1 Flash 作为独立条目（id=tencent/hy4.1-flash）列 $15 budgetUsd，而老的 Tencent Hy4 Flash 也保留 $15，两者本地只有 hy4-flash 1 行（本地 $15 与价 $0.07/$0.281/cr$0.003 与官网一致，只是未把「Hy4.1 Flash」单独建行）；SubQ Savant 1.5 的 budgetUsd 实为 $30（Savant 1.4 为 $15，标价均 $0.10/$0.50/cr$0.01）；Claude Sonnet 5.6 的 budgetUsd=$10（本地 claude-sonnet-5.6 行 cap=$10、mtok=0.508 亿一致，但 models.json commandCodeGoatModels 68 条数组里没有收录 claude-sonnet-5.6 / mistral-5-flash / mistral-5-nano，这三条目前靠 list-prices 文件提供价）；本地 models.json commandCodeGoatModels 中 glm-5.3 的 u 仍是 70（subscriptions 已是 12-17 改的 $60、mtok=1.94 亿，compute.go 只在 list-prices 缺失时用 models.json fallback，glm-5.3 有 list-prices 所以未出错，但 models.json 数组与 subscriptions 不同步），kimi-k3.1-pro 在 models.json 的 u 仍是 20（subscriptions 与官网均为 $60）；同样 commandCodeGoatModels 里 glm-5.3-flash 记 u=100（与官网 per-model budget $100 一致），而本地 subscriptions 的 glm-5.3-flash 行 mtok=2.8289B 是按 min(共享池$70, 模型$100)=$70 算的（若共享池已升 $100 则该行实际可到 $100 而非 $70，需 Worker-Pricing 核对共享池到底是 $70 还是 $100）。Crux Alpha Free 官方 deal 有效期为 until 2027-01-05T00:00:00Z（此前 12-18 日志提到 Crux Alpha 限免到 12-22，现已官方延期至 1 月 5 日），$0 且 AA 无分，按惯例 research-only。Ultrafast 预算 $10（与本地未收该行不冲突）。",
+      "date": "2026-12-25",
+      "sources": [
+        "https://commandcode.ai/docs/plans/goat",
+        "https://commandcode.ai/docs/resources/pricing-limits",
+        "https://commandcode.ai/models/hy4-1-flash",
+        "https://commandcode.ai/docs/resources/usage-limits"
+      ],
+      "evidence": "official",
+      "suggestion": "watch",
+      "reason": "① GOAT 页首当前写共享池 'up to $100'，但本地多条 12-16/12-17 前的 GOAT 行 decision_note 仍写「共享月池 $70」（12-17 部分新 note 已写 $100），例如 glm-5.3-flash 官网 per-model budget=$100，本地按 min($70,$100)=$70 只算了 28.289 亿（若共享池实为 $100 则少算 30%）；建议 Worker-Pricing 用官方 usage-limits 页或控制台实测确认 GOAT 常态共享月池是否已从 $70 升至 $100，再统一决定这批按 $70 封顶的行是否上调（可能直接影响 GOAT 点位成本与 Price 前沿，故不擅自建议立刻改）。② models.json commandCodeGoatModels 里 glm-5.3 (u=70) 与 kimi-k3.1-pro (u=20) 是陈旧 fallback 缓存（虽有 list-prices 遮蔽、compute 未出错），可顺手对齐；③ Hy4.1 Flash 独立行与 Savant 1.5 待 AA/SI 分与 slug 映射齐备后再决定建点。"
+    },
+    {
+      "topic": "OpenDesign Go 套餐与模型核对（12-24 已更新主体，今日新增核对 Hy4.1 Flash 与 DS 乘数变动提示）",
+      "fact": "open-design.ai/model-credits/ 与 pricing/ 12-25 实抓：Go 常态 $10/月（首月 $8、年付折合 $7，Year-End Sale 页面标 up to 60% off 年度/40% 月度促销），Coding Plan 池上限 $220/月、7d $55、5h $18；Go Plus $20/月（Coding $290 + Top $20 = $310），Go Pro $100（$660+$120=$780），Go Max $200（$1,110+$300=$1,410），Go Ultra $500/$750/$1,000 三档（常规月费，非促销价）。Coding Plan 模型乘数：DeepSeek V4.1 Flash 普通行 0.21×，DeepSeek V4.1 Flash 1214 单独行 0.42×，DeepSeek V4.1 Flash Eco 0.27×，Kimi K3.2 Flash 0.6×（限时优惠乘数，官网注明 'may be adjusted based on user feedback and upstream model pricing'），Hunyuan 4 Flash 1×、Hunyuan Hy4.1 Flash 1×（两个名字并列在 Coding Plan 列表）。本地 opendesign_go 3 行（deepseek-v4.1-flash-1214 按 $140 名义额度与闲时混合价记 144.928 亿、deepseek-v4.1-flash-eco-1214 227.743 亿、kimi-k3.2-flash 51.76 亿）均已在 12-24 更新（commit 0f444d8c），昨日 ds 1214 $120→$140 已落库。",
+      "date": "2026-12-25",
+      "sources": [
+        "https://open-design.ai/model-credits/",
+        "https://open-design.ai/pricing/"
+      ],
+      "evidence": "official",
+      "suggestion": "watch",
+      "reason": "本地 12-24 刚更新过 DS 1214 与 Kimi K3.2 Flash 两行，无需重复改动；仅提醒两点：① 官网当前 DS 1214 标 0.42× 与 DS Flash 0.21× 两个乘数并存、均为限时优惠乘数（官网明示 'may be adjusted'），若乘数回调本地 144.928 亿的 DS 1214 行需复核；② Hy4.1 Flash 在 OpenDesign Go 已可用（1× 乘数），但 Hy4.1 暂无 AA/SI 独立分，暂不新增点。"
+    },
+    {
+      "topic": "Vercel Token Pass 覆盖模型核对（12-17 文档含 GLM 5.4，仓库每档 7 行未含 glm-5.4）",
+      "fact": "Vercel 官方 Token Pass 文档（vercel.com/docs/ai-gateway/token-pass.md，lastUpdated=2026-12-17，今日抓取）Featured models 列表包含 9 个条目：Kimi K3、Kimi K3.1 Pro、GLM 5.3、GLM 5.3 Flash、GLM 5.4（zai/glm-5.4）、DeepSeek V4.1 Flash、DeepSeek V4.1 Flash 1017、DeepSeek V4.1 Flash 1214、Amazon Ergo 1.0。仓库 vercel_token_pass / vercel_token_pass_plus 各只有 7 行（无 glm-5.4）。GLM 5.4 在仓库已有 list-price $0.26/$1.4/$4.4 与 AA/SI 映射，若补只需确认官方覆盖表中 GLM 5.4 的具体倍率。rclabs 12-24 摘要提到 Vercel Blog 报告 GLM 5.4 加入 Token Pass，但官方文档 lastUpdated 仍是 12-17，说明 GLM 5.4 可能 12-17 已在文档中只是仓库建档时漏收，非 12-24 新事件。",
+      "date": "2026-12-17（文档最后更新）/ 2026-12-25 发现差异",
+      "sources": [
+        "https://vercel.com/docs/ai-gateway/token-pass"
+      ],
+      "evidence": "official",
+      "suggestion": "defer",
+      "reason": "非今日新变动，且需核对官方覆盖表中 GLM 5.4 的具体倍率（1× 还是 4×）与 Token Pass Plus 倍数后再算共享池 token 数，避免猜倍率；记入 notes 供 Worker-Pricing 在有余力时核查官方覆盖表（GLM 5.4 若 1× 则相当于 $100/$200 等值 list，若 4× 则 $25/$50），优先级低。"
+    }
+  ],
+  "watchlist": [
+    "【12-25 09:30 SGT】NY rap-sync-singularity.timer 在 09:30 SGT 拉取上游 2026-12-24 SI 快照（三文件 date 已一致为 2026-12-24，ranked 220 条）；本 worker 不执行、不干预 timer。提醒 Lead：GPT-Ada (#2, 176.13) 在 SI 官方条目里 status=Unreleased、无公开 API 价，不应硬塞进模型映射或给它假价格。",
+    "【12-27 23:59 PST / 北京时间 12-28 15:59】SubQ Savant 1.5 / 1.4 官方 API 5 折到期，预计恢复常态 $0.10/$0.50/cr$0.01；届时若 Lead 决定采纳 Savant 1.5（AA II 37.5223、Coding 51.26、SI 159.79），需先补 config/aa-slug-map.json 与 config/singularity-slug-map.json 映射并决定 model id，再按常态价建 list-prices。",
+    "【12-28 至 2027-01-07 密集退役/促销截止窗口】① 12-30 00:00 北京时间腾讯云 Hy3 (hy3/hy3-preview/hy3-202608) 下线并自动切 hy4-flash（Token Plan 用户按 hy4-flash 扣积分）；② 12-31 12:00 北京时间腾讯 Token Plan 中国站当前限时积分折扣（Kimi K3.1 Pro 5.5 折、GLM-5.3-Flash 4 折、GLM-5.4 6.5 折、DS V4.1 Flash 1214 3 折等）到期；③ 12-31 Moonshot 官方 API K2 系列计划全部退役；④ 2027-01-03 16:00 PT Claude Holiday 2× 用量结束；⑤ 2027-01-05 00:00 UTC GOAT Crux Alpha Free 结束；⑥ 2027-01-07 腾讯云 Token Plan kimi-k2.7-code 下线。",
+    "【Hy4.1 Flash 的 AA / SI 独立评分】AA 12-25 快照尚无 Hy4.1 Flash（只有 Hy4 Flash II=22.2506、Hy4 II=32.2165），SI 2026-12-23 快照也只有 Hy4 Flash=154.71；由于腾讯云、OpenCode Go、OpenDesign、GOAT 均在把 hy4-flash 路由或改名为 Hy4.1，一旦 AA 出了 Hy4.1 分（或确认 Hy4 Flash 条目原地改测 Hy4.1），现有挂旧分的在役点位口径需立即复核。",
+    "【GOAT 常态共享月池 $70 vs $100】GOAT 页首与 Limits 表现写 $10 换 'up to $100'，本地部分行仍按共享池 $70 封顶（如 glm-5.3-flash 模型 budget $100 但本地按 $70 计 28.289 亿）。若官方常态池确已升到 $100，会影响一批 GOAT 点位 monthly_tokens 与 Price 前沿，建议 Worker-Pricing 查 https://commandcode.ai/docs/resources/usage-limits 与登录态 usage 页核实。",
+    "【OpenAI GPT-5.6 Sol 官方价格监控】连续两日 OpenAI 官方定价页为 $5/$0.50/$30，而 OpenRouter /models 顶层字段持续写 $5.50/$33（endpoints 内 OpenAI 官方端点为 $5/$30）。若后续 OpenAI 官方 pricing.md 真的改为 $5.50/$33 才跟进；在此之前切勿采信 OR 顶层聚合字段。",
+    "【Kimi K3.2 Flash Moonshot 直连 API】platform.kimi.ai pricing/chat.md 仍写 contact sales；一旦开放公开 API 立即核对缓存写正式价并建官方直连行。OpenRouter 也未上架 kimi-k3.2-flash。",
+    "【Grok 4.8 / 4.9 与传闻】Grok 4.8/4.9 仍未正式发布；今日未见 Anthropic / Google / DeepSeek / Mistral / MiniMax 新一代旗舰发布（最新前沿仍停留在 Claude Opus/Sonnet 5.6 12-21、GPT-Ada 邀请预览 12-21、Kimi K3.2 Flash 12-22、Hy4.1 flash 12-24）。",
+    "【Vercel Token Pass GLM 5.4】官方 token-pass.md（lastUpdated 12-17）Featured models 含 GLM 5.4，仓库 vercel_token_pass / plus 两档各 7 行未收 glm-5.4；若补需先核对官方覆盖表中 GLM 5.4 倍率（1×/4×）再算共享池。"
+  ],
+  "needsHumanIntervention": [
+    {
+      "item": "Agent Arena 第三榜陈旧 42 天（本地最新 scores-agent-arena 快照 2026-11-12，线上 boards.arena_agent_mode.snapshot=2026-11-12），超过 runbook 7 天阈值",
+      "detail": "arena.ai 有 Cloudflare challenge（cf-mitigated），按铁律严禁绕过、未做任何请求。本 worker 仅通过公开官方 Hugging Face 数据集 API（lmarena-ai/leaderboard-dataset，lastModified=2026-12-24T04:11:11Z，12-24 有 2026-12-23 各 agent_* 子榜 commit，agent/latest parquet 12,350 B）与搜索结果摘要旁证官方 Agent Arena 已更新到 Dec 23, 2026（约 537.7 万 sessions，#1 Claude Fable 5.2 Max 1,448）。但 HF agent/latest parquet 是否等同仓库原抓取的 Overall (Ranking / Net Improvement %) 全量 schema 未经校验，本 worker 未将其写入快照。建议 Lead/人工决定恢复 Agent Arena 快照的正规人工导出途径。",
+      "sources": [
+        "https://huggingface.co/api/datasets/lmarena-ai/leaderboard-dataset",
+        "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/commits/main",
+        "https://arena.ai/leaderboard/agent"
+      ]
+    },
+    {
+      "item": "已官方停服/移除点位仍在 site 中挂 SI 分且 hiddenByDefault=false（hy4-preview 6 点、muse-spark-1.2/1.3-contributor 4 点，另有 OpenCode Go 的 hy3 点）",
+      "detail": "详见 candidates 退役包条目。本 worker 严格只读未改 config/deprecated-models.json 或 subscriptions.json。需 Lead/Worker-Pricing 决定是否加入 deprecated-models.json（推荐加入，符合现有 deprecated 机制，不会丢数据）。"
+    },
+    {
+      "item": "GPT-5.6 Sol list_price 仍用已结束促销价 $4/$0.4/$20（官方现价 $5/$0.50/$30）",
+      "detail": "详见 candidates 第 1 条。需 Lead 授权 Worker-Pricing 新建 list-prices round 覆盖（勿改历史归档 list-prices-2026-09.json）并刷新 official-api-prices.json；涉及 21 行订阅点 list_blended 与 Cost/Price 前沿分母。"
+    },
+    {
+      "item": "[09:33 新增·阻断 SI 部署风险] Singularity Index 2026-12-24 快照 catalogMappingWarnings 非空（step-5 未进 modelMap）",
+      "detail": "09:30 timer 生成的 scores-singularity-index-2026-12-24.json 中 extraction.catalogMappingWarnings=[{officialId:'step-5',projectModel:'step-5',officialName:'Step 5',rank:46,si:158.7}]（n=8）。step-5 为本地 active 在役模型（OpenCode Go、StepFun Step Plan/API 等均有行），config/singularity-slug-map.json::modelMap 缺 'step-5'。按项目铁律非空 catalogMappingWarnings 会停止部署。本 worker 未修改 config，请 Lead/Worker-AA 核对 Step 5 SI 分数档位与成本复用后决定是否补 modelMap['step-5']='step-5' 再重跑 sync-singularity。",
+      "sources": [
+        "https://singularityindex.xyz/data/index.json",
+        "https://singularityindex.xyz/api/v1/rankings.json",
+        "https://singularityindex.xyz/data/efforts.json"
+      ]
+    }
+  ],
+  "notes": "1. 写作用域合规：本任务仅在本地 /tmp 生成临时脚本与 JSON，scp 到 NY 后仅写入 data/research/probe-websearch-2026-12-25.json 这一个仓库文件；未修改 data/subscriptions.json、list-prices-*、manifest.json、derived/、models.json、config/*；未执行 git commit/push；未创建/修改/禁用任何定时任务（rap-sync-singularity.timer 保持 09:30 SGT 原样）。2. 并发情况说明：任务开始时（约 09:05 SGT）工作区 HEAD 0f444d8c 已含 Kimi K3.2 Flash 的 opendesign_go 行和 list-prices-kimi-k32-flash-round1-2026-12-24.json，故昨日探针中『repo 无 k3.2 行/文件』已过时，本报告已修正；执行到 09:14-09:16 SGT 时，其他并发 worker 在 NY 工作区写入未提交的 scores-aa-round7-2026-12-25.json、or-tasktime-2026-12-25.json 并修改 manifest.json 与 conventions.json，本 worker 对其全部只读、未干扰。3. 报价口径铁律执行：OpenRouter 顶层聚合价（如 gpt-5.6-sol $5.5/$33、hy4.1-flash $0.035/$0.1405、deepseek-v4.1-flash $0.02/$0.10）与厂商官方挂牌价不一致时，一律以厂商官方定价页/模型页或 OpenRouter endpoints 中该厂商第一方端点标价交叉核实为准；限时促销（SubQ 5 折至 12-27、腾讯 Token Plan 中国站积分折扣至 12-31、Claude Holiday 2× 至 1-03、OpenDesign 乘数优惠）均不当作常态 list price 或常态月额度直接覆盖。4. arena.ai 零请求：全程未请求 arena.ai 任何页面（仅搜索摘要与官方 HF 数据集 API 旁证），未触发任何 Cloudflare 绕过。"
+}

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-25",
   "source": "https://singularityindex.xyz/data/index.json",
   "effortsSource": "https://singularityindex.xyz/data/efforts.json",
-  "snapshotDate": "2026-12-21",
+  "snapshotDate": "2026-12-24",
   "note": "Exact Singularity Index model id -> project model id mappings for ranked models (>=5 fits). Snapshot scores use SI (ECI-weighted Singularity Index) at each model's highest available reasoning-effort tier from data/efforts.json. Cost per task and task-time/speed fields are temporarily reused from the newest matching AA Intelligence configuration; no better dataset exists yet.",
   "reasoningEffortRule": {
     "canonicalOrder": [
@@ -115,7 +115,8 @@
     "qwen-4-max": "qwen4-max",
     "aa-step-3-7-flash": "step-3.7-flash",
     "aa-step-5": "step-5-preview",
-    "kimi-k3.2-flash": "kimi-k3.2-flash"
+    "kimi-k3.2-flash": "kimi-k3.2-flash",
+    "step-5": "step-5"
   },
   "costSpeedReuse": {
     "sourceBoard": "aa_intelligence_index",

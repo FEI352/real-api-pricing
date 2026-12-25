@@ -1,0 +1,441 @@
+{
+  "generatedAt": "2026-12-25T10:43:48+08:00",
+  "dataSnapshot": "2026-12-25",
+  "root": "real-api-pricing",
+  "ignore": [],
+  "files": {
+    "charts/README.md": {
+      "sha256": "25026af91db4fb7915fdbda4002041cd8d407aaa3910cb5bdfdac0f58f9fbc42",
+      "bytes": 7107,
+      "mtime": "2026-12-25T02:33:06+00:00"
+    },
+    "charts/en/frontier/frontier-allowance-aa-intelligence-table.txt": {
+      "sha256": "731cb4916f22cdef06d3a625c20f3c2dcdba294ccb3849ed99abff763a079651",
+      "bytes": 3994,
+      "mtime": "2026-12-25T02:32:58+00:00"
+    },
+    "charts/en/frontier/frontier-allowance-aa-intelligence.png": {
+      "sha256": "04df903b1cee0e071553b7a9762471c0d8c5e3bb92631bafabe3cee78431b1f7",
+      "bytes": 277885,
+      "mtime": "2026-12-25T02:32:57+00:00"
+    },
+    "charts/en/frontier/frontier-allowance-aa-intelligence.svg": {
+      "sha256": "58377ae22b33752d65e8a8b593850c8ecb0b2b012bf499ca1a423e833a6cd966",
+      "bytes": 7835,
+      "mtime": "2026-12-25T02:32:57+00:00"
+    },
+    "charts/en/frontier/frontier-allowance-agent-arena-table.txt": {
+      "sha256": "a88b35fea2220a308fb87ecf18d99abd0eef8a60dcf33de9a612200d998a93ee",
+      "bytes": 4019,
+      "mtime": "2026-12-25T02:32:58+00:00"
+    },
+    "charts/en/frontier/frontier-allowance-agent-arena.png": {
+      "sha256": "804fd8348f880b762beefb3c48dfe1204f8c430d2cfb668af3f7e1526759ae35",
+      "bytes": 277137,
+      "mtime": "2026-12-25T02:32:58+00:00"
+    },
+    "charts/en/frontier/frontier-allowance-agent-arena.svg": {
+      "sha256": "dd0f82e6cd779066a2f48907d4e1adcd7f1423ade92d8e31e216c56593a1edf9",
+      "bytes": 8364,
+      "mtime": "2026-12-25T02:32:58+00:00"
+    },
+    "charts/en/frontier/frontier-allowance-singularity-index-table.txt": {
+      "sha256": "9b747849b79f5045f30c4225700230cfa882a0ce9184b18508ce50994a279955",
+      "bytes": 3969,
+      "mtime": "2026-12-25T02:32:58+00:00"
+    },
+    "charts/en/frontier/frontier-allowance-singularity-index.png": {
+      "sha256": "626cf8b081ee729c4f40899ca642000747bb4205dfd9264fa4c099965cbb1da9",
+      "bytes": 273528,
+      "mtime": "2026-12-25T02:32:58+00:00"
+    },
+    "charts/en/frontier/frontier-allowance-singularity-index.svg": {
+      "sha256": "6b21648a84d237f8aa477cd1a3c0007b2fd53db91c362fc0dfba88bc8a2e527a",
+      "bytes": 7792,
+      "mtime": "2026-12-25T02:32:58+00:00"
+    },
+    "charts/en/frontier/frontier-price-aa-intelligence-table.txt": {
+      "sha256": "95430142d5e9666eab334c7ff71431ec69e81c08906035b90c5dce1b6040dc19",
+      "bytes": 3971,
+      "mtime": "2026-12-25T02:32:57+00:00"
+    },
+    "charts/en/frontier/frontier-price-aa-intelligence.png": {
+      "sha256": "f52aec6eccc74423c8e9c51b8be7af7932a1561eb714f9c589fa02f9ae0c55ca",
+      "bytes": 267861,
+      "mtime": "2026-12-25T02:32:56+00:00"
+    },
+    "charts/en/frontier/frontier-price-aa-intelligence.svg": {
+      "sha256": "e5ea6f2d69c3f74d2e7e323a64ac3401156265dfe02fd878efb79fdb5c020510",
+      "bytes": 7821,
+      "mtime": "2026-12-25T02:32:56+00:00"
+    },
+    "charts/en/frontier/frontier-price-agent-arena-table.txt": {
+      "sha256": "835a4c4df80aadd0f0536b24ad8233aabb54317e89239d16f8b277e61b091868",
+      "bytes": 3996,
+      "mtime": "2026-12-25T02:32:57+00:00"
+    },
+    "charts/en/frontier/frontier-price-agent-arena.png": {
+      "sha256": "c9df7aa1de14fdce797e2acddf9589c157996700fb40c0798571deb89f3bdd3d",
+      "bytes": 271730,
+      "mtime": "2026-12-25T02:32:57+00:00"
+    },
+    "charts/en/frontier/frontier-price-agent-arena.svg": {
+      "sha256": "2bb8e64ab5915b8ddc28a2004293e1a84539b57e75f35e5959c1d0512e4fa0be",
+      "bytes": 8355,
+      "mtime": "2026-12-25T02:32:57+00:00"
+    },
+    "charts/en/frontier/frontier-price-singularity-index-table.txt": {
+      "sha256": "390c5811aba1f9d447d7f8b9dcb094918157219a4395341a93d346111a498f1d",
+      "bytes": 3946,
+      "mtime": "2026-12-25T02:32:57+00:00"
+    },
+    "charts/en/frontier/frontier-price-singularity-index.png": {
+      "sha256": "658149bc65b12a7e12e77841e80472c17d746623643df54bfbabeb689457fa0c",
+      "bytes": 264477,
+      "mtime": "2026-12-25T02:32:57+00:00"
+    },
+    "charts/en/frontier/frontier-price-singularity-index.svg": {
+      "sha256": "ca4d57f0c2b2ac84cae36ebdda2593d43a417c5914be5a96dd8d42ef3df7af6c",
+      "bytes": 7778,
+      "mtime": "2026-12-25T02:32:57+00:00"
+    },
+    "charts/en/overview/monthly-allowance-overview-fee-0-30-usd-table.txt": {
+      "sha256": "34c063f9b917dcdf98f7eab1b74ada938ec0d05a52e4ceaac7a267532783ea6c",
+      "bytes": 54429,
+      "mtime": "2026-12-25T02:33:06+00:00"
+    },
+    "charts/en/overview/monthly-allowance-overview-fee-0-30-usd.png": {
+      "sha256": "17a12ba13eac251d0cc790212161355605ea139f12655f4db61c0b10c445fee5",
+      "bytes": 3123421,
+      "mtime": "2026-12-25T02:33:03+00:00"
+    },
+    "charts/en/overview/monthly-allowance-overview-fee-0-30-usd.svg": {
+      "sha256": "e8b0ccff412b435ad73d9f88cd0d6d21703392fc95ec82c70cbf3d061366c7e0",
+      "bytes": 112320,
+      "mtime": "2026-12-25T02:33:03+00:00"
+    },
+    "charts/en/overview/monthly-allowance-overview-fee-100-300-usd-table.txt": {
+      "sha256": "b3ec9086c1374cbce5837273e58c56ab1b5f8caf743ce0e5d8bd500e08d4ceba",
+      "bytes": 15134,
+      "mtime": "2026-12-25T02:33:06+00:00"
+    },
+    "charts/en/overview/monthly-allowance-overview-fee-100-300-usd.png": {
+      "sha256": "18b2f459297e96b20128f019b4b6be99a2511af58e28cffc2d3439a8071c5178",
+      "bytes": 989475,
+      "mtime": "2026-12-25T02:33:04+00:00"
+    },
+    "charts/en/overview/monthly-allowance-overview-fee-100-300-usd.svg": {
+      "sha256": "b0bdd3422c9506e0a781686f671eb2d0cb6e842eb8489f308d6fed64c8fc5f3b",
+      "bytes": 34562,
+      "mtime": "2026-12-25T02:33:04+00:00"
+    },
+    "charts/en/overview/monthly-allowance-overview-fee-30-100-usd-table.txt": {
+      "sha256": "23029792af13f3b7b45fc03809baa77597abb09fc02070989bebcf1bbd50558a",
+      "bytes": 17713,
+      "mtime": "2026-12-25T02:33:06+00:00"
+    },
+    "charts/en/overview/monthly-allowance-overview-fee-30-100-usd.png": {
+      "sha256": "2df19cbe57881a8be4ac90b315adefc43cdbc37f996d50b99cbb1e706a950545",
+      "bytes": 1088844,
+      "mtime": "2026-12-25T02:33:04+00:00"
+    },
+    "charts/en/overview/monthly-allowance-overview-fee-30-100-usd.svg": {
+      "sha256": "d6b646c04c199dd3b480988ac1f1daad9ea6a4e3a68568db089fbfc3d00daf76",
+      "bytes": 38529,
+      "mtime": "2026-12-25T02:33:05+00:00"
+    },
+    "charts/en/overview/monthly-allowance-overview-hybrid-scale.png": {
+      "sha256": "75b753915ac56414a0d2c68a14b248bff8b2ae9ab0ef8ef725e2d38aba1051e0",
+      "bytes": 4882504,
+      "mtime": "2026-12-25T02:33:06+00:00"
+    },
+    "charts/en/overview/monthly-allowance-overview-hybrid-scale.svg": {
+      "sha256": "8f971a1dce292e754848f3bff60f31852e3eff586d984aa4b96d3183532bddd5",
+      "bytes": 177143,
+      "mtime": "2026-12-25T02:33:06+00:00"
+    },
+    "charts/en/overview/monthly-allowance-overview-table.txt": {
+      "sha256": "654e603189616f3be333db1dd16bb51053a14563e27d91c4bda34fab22790bec",
+      "bytes": 86327,
+      "mtime": "2026-12-25T02:33:06+00:00"
+    },
+    "charts/en/overview/monthly-allowance-overview.png": {
+      "sha256": "b4a617144493eccfad8a6db40b2d9cb69991ef953d3e3f291350c7dba95bf9a3",
+      "bytes": 4878897,
+      "mtime": "2026-12-25T02:33:05+00:00"
+    },
+    "charts/en/overview/monthly-allowance-overview.svg": {
+      "sha256": "1d26646edcd77055db6b0664c6beae622ec53ae34f52cc76dd5fb4985f9f199f",
+      "bytes": 177129,
+      "mtime": "2026-12-25T02:33:06+00:00"
+    },
+    "charts/en/overview/real-price-overview-table.txt": {
+      "sha256": "f8ae239cfbb5636585cc417b597326e554eb64e9ed4a2db1c831a6d96f7aa9a3",
+      "bytes": 92881,
+      "mtime": "2026-12-25T02:33:00+00:00"
+    },
+    "charts/en/overview/real-price-overview.png": {
+      "sha256": "79469ad0982914fdacf5955d2af3c2546464231dc3f6040e1f297f064f493f25",
+      "bytes": 4764669,
+      "mtime": "2026-12-25T02:32:59+00:00"
+    },
+    "charts/en/overview/real-price-overview.svg": {
+      "sha256": "6d0054763eb454417cd19e3d571a6ecc120bb2ee060a0ff14fe030d79c82e0d4",
+      "bytes": 190678,
+      "mtime": "2026-12-25T02:33:00+00:00"
+    },
+    "charts/en/pareto/pareto-aa-intelligence.png": {
+      "sha256": "02a0dbb2429729444140a51fa21bbdacb850aa5aaa2ee758a2e328b6372a164b",
+      "bytes": 415696,
+      "mtime": "2026-12-25T02:33:01+00:00"
+    },
+    "charts/en/pareto/pareto-aa-intelligence.svg": {
+      "sha256": "f049243ab06ffa3a9488d114d95a59963188b47b244ec4da55a008a25d6b3a2f",
+      "bytes": 137958,
+      "mtime": "2026-12-25T02:33:01+00:00"
+    },
+    "charts/en/pareto/pareto-agent-arena.png": {
+      "sha256": "d9ece99dac803baa6024af6c0ec7b06684dfdce17ecea96c4720fef52e594672",
+      "bytes": 433472,
+      "mtime": "2026-12-25T02:33:01+00:00"
+    },
+    "charts/en/pareto/pareto-agent-arena.svg": {
+      "sha256": "44b9c31ba1bc6755891691ab75bcf44b9625948727ae28c3cac9ad3e792aa7b3",
+      "bytes": 191234,
+      "mtime": "2026-12-25T02:33:01+00:00"
+    },
+    "charts/en/pareto/pareto-singularity-index.png": {
+      "sha256": "4872a8f500fc46e673eacd30dbd1b0693e87f1ed16a55895faa5ec4b9f7a387c",
+      "bytes": 453877,
+      "mtime": "2026-12-25T02:33:02+00:00"
+    },
+    "charts/en/pareto/pareto-singularity-index.svg": {
+      "sha256": "1fcb3f598ae37dde6fcca5d14cbffd50355fd2d3ea8dab1bb4c46e80a6163ba4",
+      "bytes": 244125,
+      "mtime": "2026-12-25T02:33:02+00:00"
+    },
+    "charts/zh/frontier/前沿单价_AA智力榜.png": {
+      "sha256": "ed9e6993e23f108bb73d1eed2f744ddf334fff73ce853981379b7efc56f462a0",
+      "bytes": 266357,
+      "mtime": "2026-12-25T02:32:56+00:00"
+    },
+    "charts/zh/frontier/前沿单价_AA智力榜.svg": {
+      "sha256": "6e4debf95399d91329c433699c8aa3fa0e29ad929f0d64b4fa2b310ca94a6f73",
+      "bytes": 7775,
+      "mtime": "2026-12-25T02:32:56+00:00"
+    },
+    "charts/zh/frontier/前沿单价_AgentArena榜.png": {
+      "sha256": "843f9ce46fc009b96ca68e99d2ac7f65c3bb2b64db2c71cb6e8add7a3374bb23",
+      "bytes": 270031,
+      "mtime": "2026-12-25T02:32:57+00:00"
+    },
+    "charts/zh/frontier/前沿单价_AgentArena榜.svg": {
+      "sha256": "c764b84588a68b435bf65834188587d30c175a3071d7b35cbab9fc274e2e2414",
+      "bytes": 8310,
+      "mtime": "2026-12-25T02:32:57+00:00"
+    },
+    "charts/zh/frontier/前沿单价_奇点指数榜.png": {
+      "sha256": "c1d42bac613c2c273ae6a66e52c43da90b633f683410798c03820ed437d76c0b",
+      "bytes": 261950,
+      "mtime": "2026-12-25T02:32:57+00:00"
+    },
+    "charts/zh/frontier/前沿单价_奇点指数榜.svg": {
+      "sha256": "df47808ad440417fda12a584c8e40888153068965c276ccca3be58381db40a26",
+      "bytes": 7732,
+      "mtime": "2026-12-25T02:32:57+00:00"
+    },
+    "charts/zh/frontier/前沿单价表_AA智力榜.txt": {
+      "sha256": "06091f386ef053c38b750407977de018068275a47881eb61d11c1b00e7d81f01",
+      "bytes": 3732,
+      "mtime": "2026-12-25T02:32:57+00:00"
+    },
+    "charts/zh/frontier/前沿单价表_AgentArena榜.txt": {
+      "sha256": "709b0a0aaeab06c6af90c4a15ac022713c973153f66bd33342203c388756316b",
+      "bytes": 3724,
+      "mtime": "2026-12-25T02:32:57+00:00"
+    },
+    "charts/zh/frontier/前沿单价表_奇点指数榜.txt": {
+      "sha256": "cf628de5cf415138b6fa160e98ea4df21cf41671d20f0f8ed0641b888b137017",
+      "bytes": 3729,
+      "mtime": "2026-12-25T02:32:57+00:00"
+    },
+    "charts/zh/frontier/前沿额度_AA智力榜.png": {
+      "sha256": "18b3209da2de6a28326d0fa0636dc44cf9969cba24da5fee0044dab8c68ce358",
+      "bytes": 273272,
+      "mtime": "2026-12-25T02:32:57+00:00"
+    },
+    "charts/zh/frontier/前沿额度_AA智力榜.svg": {
+      "sha256": "bdf271b9c754a4f6cb96c6ef1c544265d1e50a68104fbe029a82e8523df46331",
+      "bytes": 7761,
+      "mtime": "2026-12-25T02:32:57+00:00"
+    },
+    "charts/zh/frontier/前沿额度_AgentArena榜.png": {
+      "sha256": "441a91aa4e8810c9dfcbb6b4224b014be08658d5748a1a9171abdbc3e4c66478",
+      "bytes": 274804,
+      "mtime": "2026-12-25T02:32:58+00:00"
+    },
+    "charts/zh/frontier/前沿额度_AgentArena榜.svg": {
+      "sha256": "1d3deb34a751eca070ef86bdc07ea9216bb401edc4e9eb0e4dfb25182bafaef6",
+      "bytes": 8292,
+      "mtime": "2026-12-25T02:32:58+00:00"
+    },
+    "charts/zh/frontier/前沿额度_奇点指数榜.png": {
+      "sha256": "b5a6e35fb6a1dd7b0029ac295d3e9f72670fd46b4040b9c0264363795c7575d2",
+      "bytes": 269569,
+      "mtime": "2026-12-25T02:32:58+00:00"
+    },
+    "charts/zh/frontier/前沿额度_奇点指数榜.svg": {
+      "sha256": "bc1719e0b80e3445ced9b5fc56cab990b9fc153ae3c9446a0dbe552dae376c1a",
+      "bytes": 7718,
+      "mtime": "2026-12-25T02:32:58+00:00"
+    },
+    "charts/zh/frontier/前沿额度表_AA智力榜.txt": {
+      "sha256": "b32578174b7c5d31003d24504b7a785d8969fc49b20e9ebfa587b18d2943d2f8",
+      "bytes": 3748,
+      "mtime": "2026-12-25T02:32:58+00:00"
+    },
+    "charts/zh/frontier/前沿额度表_AgentArena榜.txt": {
+      "sha256": "63632a9a2bdb0eb58c97a009fd8f287f98120fb5773a306e798ff032f7584e2e",
+      "bytes": 3740,
+      "mtime": "2026-12-25T02:32:58+00:00"
+    },
+    "charts/zh/frontier/前沿额度表_奇点指数榜.txt": {
+      "sha256": "2909f956ee0684c685846fa018bd8159d70a3044a814136c1fd2c362fcd818f6",
+      "bytes": 3745,
+      "mtime": "2026-12-25T02:32:58+00:00"
+    },
+    "charts/zh/overview/单价总览.png": {
+      "sha256": "73325ad0294706f820bb8a5e61dc31bf9df422e1ccbde32a402f8d1670cdd7a9",
+      "bytes": 4763624,
+      "mtime": "2026-12-25T02:32:58+00:00"
+    },
+    "charts/zh/overview/单价总览.svg": {
+      "sha256": "e3f6f9e707230ff5cff685e467a4dbfc1c754e5dc4bf021f7b74413ddbe3d0e5",
+      "bytes": 190865,
+      "mtime": "2026-12-25T02:32:59+00:00"
+    },
+    "charts/zh/overview/单价总览表.txt": {
+      "sha256": "472d7a1033dfde9840cef8738b7eb2ab3eca0235cab6716134a29a5661d7bfe1",
+      "bytes": 87248,
+      "mtime": "2026-12-25T02:33:00+00:00"
+    },
+    "charts/zh/overview/额度总览.png": {
+      "sha256": "e3c912112e689ab248a62bc3003bec30d28c3cc750c417f205b15b7374a1dd00",
+      "bytes": 4511311,
+      "mtime": "2026-12-25T02:33:02+00:00"
+    },
+    "charts/zh/overview/额度总览.svg": {
+      "sha256": "fbacd0a0a92edd3215d9d40416d78d34678014d467b35e9f1c478fd2d91c7f7b",
+      "bytes": 175395,
+      "mtime": "2026-12-25T02:33:02+00:00"
+    },
+    "charts/zh/overview/额度总览_月费0-30美元.png": {
+      "sha256": "4d398c2f626d6b7e7b87fea2428593757f86a39f4746f13f9c1625f525e796bc",
+      "bytes": 2861466,
+      "mtime": "2026-12-25T02:33:02+00:00"
+    },
+    "charts/zh/overview/额度总览_月费0-30美元.svg": {
+      "sha256": "052f0e2e1c39807338256eab1c16e53b80c5965073a0018ab94957b5c35801eb",
+      "bytes": 111088,
+      "mtime": "2026-12-25T02:33:02+00:00"
+    },
+    "charts/zh/overview/额度总览_月费100-300美元.png": {
+      "sha256": "e3bbdaa42c0d70a85db9ea36d969ac77d8413090c81f7e6fccc5b58ac55f28d9",
+      "bytes": 918798,
+      "mtime": "2026-12-25T02:33:04+00:00"
+    },
+    "charts/zh/overview/额度总览_月费100-300美元.svg": {
+      "sha256": "d6f15512ecc056e69254038512b1211f8d26fada24d6ceff9a0cee0f4ca30870",
+      "bytes": 34194,
+      "mtime": "2026-12-25T02:33:04+00:00"
+    },
+    "charts/zh/overview/额度总览_月费30-100美元.png": {
+      "sha256": "dc4b103486f97d8bdb6b88627d5dea9bd580c88a5036151a2840c161296cc93a",
+      "bytes": 1033828,
+      "mtime": "2026-12-25T02:33:04+00:00"
+    },
+    "charts/zh/overview/额度总览_月费30-100美元.svg": {
+      "sha256": "b94e28728711e2e1c1a76890c91660cf833702da2fb1b49b78525fd6bb1e8f2b",
+      "bytes": 38251,
+      "mtime": "2026-12-25T02:33:04+00:00"
+    },
+    "charts/zh/overview/额度总览_混合比例.png": {
+      "sha256": "631785a135b4b3d76a0b9240b735302c31af8ddfbbfefe83c85b4bdcbd73da07",
+      "bytes": 4513800,
+      "mtime": "2026-12-25T02:33:05+00:00"
+    },
+    "charts/zh/overview/额度总览_混合比例.svg": {
+      "sha256": "6490b5e58fa587622075c75780fed93d21cfe8432b754098f83a6eed5109ad67",
+      "bytes": 175411,
+      "mtime": "2026-12-25T02:33:05+00:00"
+    },
+    "charts/zh/overview/额度总览表.txt": {
+      "sha256": "a2e2cfdfaf70e720eb5b64a77ff6880dbb23bcd3a261067044d66e67a3a0dc2d",
+      "bytes": 80975,
+      "mtime": "2026-12-25T02:33:06+00:00"
+    },
+    "charts/zh/overview/额度总览表_月费0-30美元.txt": {
+      "sha256": "0efc696ad59527834070e73f3ae8c122b3ef51b83df378d3f8932d0daf41378c",
+      "bytes": 51017,
+      "mtime": "2026-12-25T02:33:06+00:00"
+    },
+    "charts/zh/overview/额度总览表_月费100-300美元.txt": {
+      "sha256": "f27cf5689ed89c8a3d514f0ad8aedb0bb59d081e29209a95fb058b4b74808069",
+      "bytes": 14274,
+      "mtime": "2026-12-25T02:33:06+00:00"
+    },
+    "charts/zh/overview/额度总览表_月费30-100美元.txt": {
+      "sha256": "6adcff9935df26c7d4c3ed5b9f90b727f0762745b69594ce92a322bc19540eab",
+      "bytes": 16845,
+      "mtime": "2026-12-25T02:33:06+00:00"
+    },
+    "charts/zh/pareto/帕累托_AA智力榜.png": {
+      "sha256": "b22b96e2ffa6ebe98235bb4342736d876abedcedeed7dbd19f760bc286598ece",
+      "bytes": 407306,
+      "mtime": "2026-12-25T02:33:00+00:00"
+    },
+    "charts/zh/pareto/帕累托_AA智力榜.svg": {
+      "sha256": "0b19be397ddd880224bd0750e14063b1e18a5128a1bc5cf4d983c6a16874584f",
+      "bytes": 137885,
+      "mtime": "2026-12-25T02:33:00+00:00"
+    },
+    "charts/zh/pareto/帕累托_AgentArena榜.png": {
+      "sha256": "6ef960d8be47d005ae9e8638a721d6f9b098ed0f109a9c0a142832e8a26b7a0b",
+      "bytes": 425926,
+      "mtime": "2026-12-25T02:33:01+00:00"
+    },
+    "charts/zh/pareto/帕累托_AgentArena榜.svg": {
+      "sha256": "572069dedc1e03a3ee1d939d04c4ef4e5b228ead35bacb53152f45350388fac6",
+      "bytes": 191271,
+      "mtime": "2026-12-25T02:33:01+00:00"
+    },
+    "charts/zh/pareto/帕累托_奇点指数榜.png": {
+      "sha256": "d1b0b90aad280cc908cf19ffdd84db89cad789cdfb64170abf8319c5a33fcf14",
+      "bytes": 446323,
+      "mtime": "2026-12-25T02:33:01+00:00"
+    },
+    "charts/zh/pareto/帕累托_奇点指数榜.svg": {
+      "sha256": "8322d3a5f0de146b33be8597ae12d36e1e6ff8c41b9a54a977141723ef002e29",
+      "bytes": 244063,
+      "mtime": "2026-12-25T02:33:01+00:00"
+    },
+    "charts/zh/pareto/帕累托交互图.html": {
+      "sha256": "7d7cc55be19958dbe8c61cfaab8a86511373ae6a90b566d942d4700c23eed8f4",
+      "bytes": 3736482,
+      "mtime": "2026-12-25T02:32:56+00:00"
+    }
+  },
+  "summary": {
+    "total": 84,
+    "totalBytes": 51166217,
+    "byDir": {
+      "charts": 1,
+      "charts/en/frontier": 18,
+      "charts/en/overview": 17,
+      "charts/en/pareto": 6,
+      "charts/zh/frontier": 18,
+      "charts/zh/overview": 17,
+      "charts/zh/pareto": 7
+    }
+  }
+}

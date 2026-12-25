@@ -1,16 +1,16 @@
 # 模型 × 榜 可见性矩阵 / Model-by-board visibility
 
 > 由 `realplan-rs visibility-matrix --write-docs` 生成，请勿手改。
-> 生成时间：2026-12-22 11:31 +08:00；数据：`web/public/data/site.json`（generatedAt=2026-12-22）。
+> 生成时间：2026-12-25 10:43 +08:00；数据：`web/public/data/site.json`（generatedAt=2026-12-25）。
 > 口径：mappings 与 configurations 的 join 与 `web/src/loadData.ts` 的 `unpackData()` 完全一致；可见性判据与 `web/src/domain.ts` 一致。
 
 ## 1. 榜覆盖统计
 
 | 榜 | 名称 | 快照 | 配置数 | 映射数 | 有分模型 | 最高分 |
 | --- | --- | --- | ---: | ---: | ---: | --- |
-| `singularity_index` | Singularity Index (ECI-weighted) | 2026-12-21 | 80 | 479 | 80 | 174.98 · `gpt-6.3-astra` |
-| `aa_intelligence_index` | Artificial Analysis Intelligence Index v5.1 | 2026-12-22 | 100 | 701 | 34 | 64.8221 · `claude-opus-5.6` |
-| `arena_agent_mode` | Agent Arena · Overall (Ranking / Pareto) | 2026-11-12 | 54 | 370 | 46 | 30.48 · `claude-fable-5.2` |
+| `singularity_index` | Singularity Index (ECI-weighted) | 2026-12-24 | 85 | 528 | 85 | 175.83 · `claude-opus-5.6` |
+| `aa_intelligence_index` | Artificial Analysis Intelligence Index v5.1.1 | 2026-12-25 | 102 | 737 | 35 | 65.2297 · `claude-opus-5.6` |
+| `arena_agent_mode` | Agent Arena · Overall (Ranking / Pareto) | 2026-11-12 | 54 | 373 | 46 | 30.48 · `claude-fable-5.2` |
 
 ## 2. 全模型 × 榜 可见性总表
 
@@ -18,7 +18,7 @@
 
 | 模型 | `singularity_index` | `aa_intelligence_index` | `arena_agent_mode` | 有分榜数 |
 | --- | :-: | :-: | :-: | ---: |
-| `amazon-ergo` | — | — | — | 0 |
+| `amazon-ergo` | ✓ | — | — | 1 |
 | `claude-fable-5` | ✓ | — | ✓ | 2 |
 | `claude-fable-5.1` | ✓ | — | ✓ | 2 |
 | `claude-fable-5.2` | ✓ | ✓ | ✓ | 3 |
@@ -26,10 +26,10 @@
 | `claude-opus-4.8` | ✓ | — | — | 1 |
 | `claude-opus-5` | ✓ | — | ✓ | 2 |
 | `claude-opus-5.5` | ✓ | ✓ | ✓ | 3 |
-| `claude-opus-5.6` | — | ✓ | — | 1 |
+| `claude-opus-5.6` | ✓ | ✓ | — | 2 |
 | `claude-sonnet-5` | ✓ | — | ✓ | 2 |
 | `claude-sonnet-5.5` | ✓ | ✓ | ✓ | 3 |
-| `claude-sonnet-5.6` | — | ✓ | — | 1 |
+| `claude-sonnet-5.6` | ✓ | ✓ | — | 2 |
 | `composer-2.5` | — | — | — | 0 |
 | `deepseek-v4-flash` | ✓ | — | — | 1 |
 | `deepseek-v4-flash-fast` | — | — | — | 0 |
@@ -83,6 +83,7 @@
 | `kimi-k2.7-code-highspeed` | — | — | — | 0 |
 | `kimi-k3` | ✓ | — | ✓ | 2 |
 | `kimi-k3.1-pro` | ✓ | ✓ | ✓ | 3 |
+| `kimi-k3.2-flash` | ✓ | ✓ | — | 2 |
 | `longcat-2.0` | — | — | — | 0 |
 | `longcat-2.5` | — | — | — | 0 |
 | `mimo-v2.5` | ✓ | — | — | 1 |
@@ -123,7 +124,7 @@
 | `qwen4-max` | ✓ | ✓ | — | 2 |
 | `step-3.5-flash` | — | — | — | 0 |
 | `step-3.7-flash` | ✓ | — | — | 1 |
-| `step-5` | — | ✓ | — | 1 |
+| `step-5` | ✓ | ✓ | — | 2 |
 | `swe-2` | — | — | — | 0 |
 
 ## 3. 无分也能看到的位置
@@ -157,4 +158,4 @@
 node -e "const d=require('./web/public/data/site.json');const c=Object.fromEntries(d.configurations.map(x=>[x.configuration_id,x]));console.log([...new Set(d.mappings.filter(m=>c[m.configuration_id].model==='claude-haiku-5.5'&&c[m.configuration_id].score!=null).map(m=>c[m.configuration_id].board))].sort())"
 ```
 
-（当前快照：107 个模型 / 3 个榜 / 1550 条映射；其中 20 个模型在所有榜均无分。）
+（当前快照：108 个模型 / 3 个榜 / 1638 条映射；其中 19 个模型在所有榜均无分。）

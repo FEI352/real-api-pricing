@@ -1,0 +1,673 @@
+{
+  "schemaVersion": 1,
+  "worker": "Worker-Pricing",
+  "date": "2026-12-25",
+  "weekday": "Friday (Monday upstream weekly sync skipped; NO merge/checkout/push performed)",
+  "checkedAt": "2026-12-25T09:38:00+08:00",
+  "repoHeadAtStart": "0f444d8c4ba9184ff7cdbd8d77438ca316d82f8b",
+  "aaPayloadSha": {
+    "models": "0b83b0ac033a2a00a1f7c5a97cee8e8a82ce63ce36a392ff12a82c9ca8bef7ee",
+    "agents": "9d53cc95a999e730ea7c0ce9018c3e99b789c76e0720a1bfe8852a049cba82ef",
+    "prevSnapshotFile": "scores-aa-round7-2026-12-24.json",
+    "prevSnapshotPayloadSha": "3cb71def9e5ec094174f58091190205f154a938f76347356d669894c085d8c5b",
+    "workerAaSnapshotFile": "scores-aa-round7-2026-12-25.json",
+    "parsedTo": "/tmp/aa_models_raw_pricing.json",
+    "parseExitCode": 0,
+    "parseRowCount": 314
+  },
+  "inServicePriceChanges": [],
+  "inServicePriceChangesSummary": "0 changes across the 3-segment AA fields (price1mInputTokens / price1mOutputTokens / cacheHitPrice) on all shared live rows vs BOTH prior snapshot rawRecords (scores-aa-round7-2026-12-24.json) and Worker-AA new snapshot scores-aa-round7-2026-12-25.json (292 scores -> 292 scores, 0 score changes, 0 secondary 3-seg price changes, 0 costPerTaskUsd changes).",
+  "costPerTaskNote": {
+    "vsPrevSnapshotRawRecords": "Against prior snapshot scores (292 entries) in Worker-AA 12-25 snapshot: 0 score changes, 0 costPerTaskUsd changes, 0 three-segment price changes. Against rawRecords live rows by id: 0 three-segment price changes, only 8 ULP float64 rounding diffs (<1e-9 relative) on intelligenceIndexCostPerTask, 0 material cost changes.",
+    "vsStaleTmpAaModelsRawJson": "/tmp/aa_models_raw.json is an old pre-12-24-v5.1.1 313-row file (mtime 2026-12-24 04:14, before AA v5.1.1 16:55 sync); against it 56 costPerTask & 44 II changes appear (e.g. DS V4.1 Flash 1214 max 37.6697->39.565, kimi-k3.2-flash max 42.8581->43.6525), but those were ALREADY absorbed in yesterday 12-24 v5.1.1 snapshot & HEAD 0f444d8c derived/points.json (562 points), NOT new today.",
+    "baselineNoteForLeadGate2": "frontier-state.json is dated 2026-12-24 with 561 points and older scores (e.g. claude-opus-5.6 max 64.8221, DS 1214 37.6697), while repo derived/points.json & web/public/data/site.json at HEAD 0f444d8c already have 562 points and v5.1.1 scores (claude-opus-5.6 max 65.2297, DS 1214 39.565). Gate-2 cli diff / report against frontier-state.json will therefore report baseline catch-up score updates from 12-24 17:00 v5.1.1 commit, not caused by 12-25 snapshot (12-25 vs 12-24 AA scores = 0 change)."
+  },
+  "newSlugs": {
+    "literalTopLevelSlugVsPrevRawRecords": {
+      "addedCount": 72,
+      "removedCount": 85,
+      "explanation": "71 of the 72 \"new\" slugs are AA in-place slug renames with IDENTICAL AA row id and identical name/shortName (e.g. nvidia-nemotron-3-ultra-550b-a55b -> nemotron-3-ultra-550b-a55b-reasoning, claude-haiku-5-5 -> claude-haiku-5-5-max); not new models."
+    },
+    "trulyNewByAaRowId": [
+      {
+        "slug": "dfs-flash1",
+        "id": "7bae97a8-99a8-4927-ba6c-5a81c4e8fc39",
+        "creator": "depthfirst",
+        "name": "dfs-flash1",
+        "intelligenceIndex": null,
+        "price1mInputTokens": null,
+        "price1mOutputTokens": null,
+        "cacheHitPrice": null,
+        "note": "Security cyber model (post-trained DeepSeek V4.1 Flash 1017), research preview only in depthfirst platform since 2026-12-22; AA II=null and 3-seg prices=null. No project model mapping, no subscription rows, no AA score -> NO list-prices file needed.",
+        "sourceUrl": "https://depthfirst.com/research/dfs-flash1"
+      }
+    ],
+    "disappearedFromLeaderboardPayloadRecoveredDeprecated14": [
+      "claude-opus-5-5",
+      "claude-opus-5-5-high",
+      "claude-opus-5-5-low",
+      "claude-opus-5-5-medium",
+      "claude-opus-5-5-xhigh",
+      "claude-sonnet-5-5",
+      "claude-sonnet-5-5-high",
+      "claude-sonnet-5-5-low",
+      "claude-sonnet-5-5-medium",
+      "claude-sonnet-5-5-xhigh",
+      "deepseek-v4-1-flash-1017",
+      "glm-5-3-flash",
+      "kimi-k3-1-pro",
+      "muse-glimmer"
+    ],
+    "disappearedRecoveryVerification": "These 14 are recoveredDeprecated rows (with id undefined, source detail-page URLs) present in BOTH 12-24 and 12-25 snapshot rawRecords (327 -> 328 = 314 live + 14 recovered; live set only +dfs-flash1, -0). Spot-checked HTTP 200 on detail pages https://artificialanalysis.ai/models/muse-glimmer, https://artificialanalysis.ai/models/claude-opus-5-5, https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017 -> deprecated recovery handles them; Worker-AA 12-25 snapshot recoveredDeprecated=14, scores 292->292 with 0 added/removed model keys."
+  },
+  "needsListPrice": false,
+  "needsListPriceReason": "Round list-prices ZERO change. New model dfs-flash1 has no AA score, no list price (all null), no project model id and no subscription rows. SubQ Savant 1.5 (AA II=37.5223) is not in config/aa-slug-map.json, not in data/models.json display/openCodeGoModels, and has no list-price file; adding a subscription row for it in subscriptions.json ALONE would produce a point with list_blended=null (fails verify_list_blended) and 0 benchmark configurations. SubQ Savant 1.5 adoption must be a coordinated cross-scope package (slug-map + list-prices round1 + subscriptions + display), deferred to Lead/human.",
+  "listPricesResult": "本轮 list-prices 零改动",
+  "manifestRegistrationNeeded": {
+    "listPriceFilesAppend": [],
+    "scoreFilesActionForLead": "Worker-AA produced data/research/scores-aa-round7-2026-12-25.json (collectedAt=2026-12-25, 292 scores, rawRecords.aa_intelligence_index=328 rows = 314 live + 14 recovered, payloadSha256=0b83b0ac..., revises=scores-aa-round7-2026-12-24.json, non-supplement). It is NOT yet in manifest.scoreFiles (as of 09:40). Lead must insert \"scores-aa-round7-2026-12-25.json\" in manifest.json::scoreFiles IMMEDIATELY AFTER \"scores-aa-round7-2026-12-24.json\" (BEFORE all supplement files such as scores-agent-arena-*, scores-gemini-4-argon-*, scores-hyperqwen-*, scores-aa-round6-supplement-*; can be before or after scores-singularity-index-2026-12-24.json since different boardId, so currentScoreRecords position[\"aa_intelligence_index\"] stays ~69 and does NOT kill supplements). NEVER append to end of scoreFiles (trap #2/#6)."
+  },
+  "subscriptionChanges": [
+    {
+      "action": "ADD_ROW",
+      "file": "data/subscriptions.json",
+      "appliedByWorker": true,
+      "status": "ALREADY WRITTEN in working tree (git diff verified pure +26 lines, 0 lines deleted/modified elsewhere; data/adopted.csv untouched)",
+      "location": "data/subscriptions.json lines 3724-3749 (inserted after last opencode_go row at line 3723, before first opendesign_go row at new line 3750; row index 142 in rows array)",
+      "addedRow": {
+        "plan_id": "opencode_go",
+        "plan_name": "OpenCode Go",
+        "plan_name_en": "",
+        "billing": "subscription",
+        "price": "10",
+        "currency": "USD",
+        "price_usd": "10",
+        "served_model": "kimi-k3.2-flash",
+        "monthly_tokens": "776400000",
+        "monthly_yi": "7.764",
+        "real_usd_per_mtok": "0.012879959",
+        "unmetered": "",
+        "promo_until": "",
+        "confidence": "medium",
+        "chart_tier": "full",
+        "source": "https://opencode.ai/inference/go/v1/models ; https://opencode.ai/console/go ; https://opencode.ai/docs/console/go.md",
+        "decision_note": "Added 7.764 hundred million tokens per month: official per-model monthly Usage limit $15 on OpenCode Go ($60 on Go Plus) divided by project standard-workload blended list price $0.01932/MTok (cache read $0.006 / input $0.30 / output $1.20; cache write $0.30 not counted in standard mix), unrounded 7.763975. Official models API and Go landing page verified 2026-12-25 (first listed on Go 2026-12-22, release_date 2026-12-22): monthly_usage go=15 / go-plus=60 / go-teams=20, landing page 5h estimate 2,650 req and monthly $15 / $60. Plan price $10/month; per-model allowances share one pool and are not additive. Official windows: 5h = 20% of monthly allowance (5h window from first use), 7d = 50% of monthly allowance (resets Monday 00:00 UTC), monthly resets each billing month. List price evidence: list-prices-kimi-k32-flash-round1-2026-12-24.json",
+        "plan_gen": "",
+        "workload": "standard",
+        "data_date": "2026-12-25",
+        "data_date_kind": "official",
+        "data_date_from": "",
+        "quota_window": "5h 月额 20% · 7d 月额 50% · 1m 计费月重置",
+        "quota_window_en": "5h 20% of monthly · 7d 50% of monthly · 1m resets each billing month"
+      },
+      "computedMetrics": {
+        "threePartPricesUsdPerMTok": {
+          "cachedInput": 0.006,
+          "input": 0.3,
+          "output": 1.2,
+          "cacheWriteExcluded": 0.3
+        },
+        "standardBlendUsdPerMTok": 0.01932,
+        "monthlyAllowanceUsdGo": 15,
+        "monthlyTokensUnroundedYi": 7.763975155,
+        "monthlyYiRounded3": 7.764,
+        "monthlyTokens": 776400000,
+        "realUsdPerMTok": 0.012879959,
+        "benchmarkListPriceAa": 0.01932,
+        "estimatedAaCostPerTaskAtCurrentScore": "$1.6389 * (0.012879959 / 0.01932) = $1.092597 (II 43.6525; dominated by chatgpt_team_1seat points with much lower task cost -> NOT on Cost frontier; real $0.012879959/MTok > Price frontier max $0.0063415562 -> NOT on Price frontier)"
+      },
+      "dataDate": "2026-12-25",
+      "dataDateKind": "official",
+      "dataDateRationale": "CONVENTIONS.md line 40: official with announcement date uses announcement date; price table without separate announcement date uses project check date. Official Go pricing/model table checked live today 2026-12-25 (model first listed on Go 2026-12-22 / OpenCode capture 2026-12-23; price & limit $15 unchanged since).",
+      "evidenceUrls": [
+        "https://opencode.ai/inference/go/v1/models",
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go.md"
+      ],
+      "whyAdopt": [
+        "Official models API (HTTP 200, 42 models today) and landing page (HTTP 200, row \"Kimi K3.2 Flash New\", 5h 2,650 / 10,600, monthly $15 / $60) and docs/console/go.md retention table all publish paid Kimi K3.2 Flash on OpenCode Go ($0.30 / $0.006 / $1.20, go monthly_usage $15, go-plus $60).",
+        "Project model id kimi-k3.2-flash is already mapped in config/aa-slug-map.json (kimi-k3-2-flash-max and kimi-k3-2-flash), SI map (kimi-k3.2-flash), data/models.json display (\"Kimi K3.2 Flash\"), and already has list-prices-kimi-k32-flash-round1-2026-12-24.json registered in manifest.listPriceFiles (blended $0.01932). Only opencode_go::kimi-k3.2-flash subscription point was missing (only opendesign_go::kimi-k3.2-flash existed).",
+        "Blended list price comes from registered list-prices file ($0.01932), so list_blended is non-null and passes verify_list_blended; even without manifest change OpenCodeGoModels fallback is not needed. New point stays off both Cost and Price frontiers.",
+        "Uses pure ASCII source and decision_note (precedent: opencode_go::minimax-m3.1-flash at original lines 3283-3306), so i18n.RequiredStrings adds zero required strings: verified against live repo i18n logic -> missingZh=0, missingEn=0, orphans=0 with ZERO edits to data/i18n/adopted.en.json (outside Worker scope)."
+      ]
+    }
+  ],
+  "deferredSubscriptionChanges": [
+    {
+      "item": "OpenKodo 5h/7d quota window stale fields in data/subscriptions.json",
+      "action": "MAINTAIN DEFER (zero edits to OpenKodo rows per Lead instruction)",
+      "currentRepoState": {
+        "quotaWindowValuesStillRepo": {
+          "lite": "5h $10 · 7d $15 · 1m $60",
+          "go": "5h $20 · 7d $30 · 1m $120",
+          "pro": "5h $40 · 7d $60 · 1m $250"
+        },
+        "monthlyPoolsAndPerModelMonthlyCaps": "VERIFIED UNCHANGED vs live https://openkodo.dev/api/public/plans today: Lite $60 pool ($4.99), Go $120 pool ($9.9), Pro $250 pool ($19.9); all 34 per-model monthly allowances & all model three-part prices 0 diff vs openkodo-catalog-round2-2026-12-15.json -> monthly_yi / monthly_tokens / real_usd_per_mtok remain 100% correct!"
+      },
+      "officialNewEvidenceToday": {
+        "announcementUrl": "https://openkodo.ai/announcements/plan-upgrade-2026-12",
+        "announcementDate": "2026-12-15",
+        "billingDocUrl": "https://openkodo.ai/docs/billing",
+        "livePlansApiUrl": "https://openkodo.dev/api/public/plans",
+        "livePricingPageUrl": "https://openkodo.ai/pricing",
+        "confirmedValues": {
+          "windowsUsd": {
+            "lite": "5h $9 / 7d $18 (15% / 30% of $60)",
+            "go": "5h $18 / 7d $36 (15% / 30% of $120)",
+            "pro": "5h $37.5 / 7d $75 (15% / 30% of $250)"
+          },
+          "plansApiMicros": {
+            "lite": "credits_per_5h_micros=9000000, credits_per_week_micros=18000000, updated_at=2026-12-24T02:02:06Z",
+            "go": "18000000 / 36000000, updated_at=2026-12-24T02:02:06Z",
+            "pro": "37500000 / 75000000, updated_at=2026-12-24T02:02:06Z"
+          },
+          "noteOnConcurrencyFields": "Official announcement & docs/billing table & live /pricing HTML cards state concurrency Lite 5 / Go 15 / Pro 30 (same as repo text), whereas /api/public/plans JSON field max_concurrency currently returns 3 / 6 / 12 — source internal discrepancy; keep announcement/billing-page value 5/15/30 and note discrepancy to human."
+        }
+      },
+      "exactLinesIfLeadLaterApplies": {
+        "noteOnLineNumbers": "OpenKodo rows are AFTER our inserted opencode_go row (originally lines 3777-4658 -> NOW lines 3803-4684 in working tree, +26 offset). If Lead reverts our row, subtract 26 from every line number below.",
+        "currentWorkingTreeLineNumbers": {
+          "openkodo_lite": {
+            "block": "3803-3956",
+            "decision_note": [
+              3819,
+              3845,
+              3871,
+              3897,
+              3923,
+              3949
+            ],
+            "data_date": [
+              3822,
+              3848,
+              3874,
+              3900,
+              3926,
+              3952
+            ],
+            "quota_window": [
+              3825,
+              3851,
+              3877,
+              3903,
+              3929,
+              3955
+            ],
+            "quota_window_en": [
+              3826,
+              3852,
+              3878,
+              3904,
+              3930,
+              3956
+            ]
+          },
+          "openkodo_go": {
+            "block": "3959-4216",
+            "decision_note": [
+              3975,
+              4001,
+              4027,
+              4053,
+              4079,
+              4105,
+              4131,
+              4157,
+              4183,
+              4209
+            ],
+            "data_date": [
+              3978,
+              4004,
+              4030,
+              4056,
+              4082,
+              4108,
+              4134,
+              4160,
+              4186,
+              4212
+            ],
+            "quota_window": [
+              3981,
+              4007,
+              4033,
+              4059,
+              4085,
+              4111,
+              4137,
+              4163,
+              4189,
+              4215
+            ],
+            "quota_window_en": [
+              3982,
+              4008,
+              4034,
+              4060,
+              4086,
+              4112,
+              4138,
+              4164,
+              4190,
+              4216
+            ]
+          },
+          "openkodo_pro": {
+            "block": "4219-4684",
+            "decision_note": [
+              4235,
+              4261,
+              4287,
+              4313,
+              4339,
+              4365,
+              4391,
+              4417,
+              4443,
+              4469,
+              4495,
+              4521,
+              4547,
+              4573,
+              4599,
+              4625,
+              4651,
+              4677
+            ],
+            "data_date": [
+              4238,
+              4264,
+              4290,
+              4316,
+              4342,
+              4368,
+              4394,
+              4420,
+              4446,
+              4472,
+              4498,
+              4524,
+              4550,
+              4576,
+              4602,
+              4628,
+              4654,
+              4680
+            ],
+            "quota_window": [
+              4241,
+              4267,
+              4293,
+              4319,
+              4345,
+              4371,
+              4397,
+              4423,
+              4449,
+              4475,
+              4501,
+              4527,
+              4553,
+              4579,
+              4605,
+              4631,
+              4657,
+              4683
+            ],
+            "quota_window_en": [
+              4242,
+              4268,
+              4294,
+              4320,
+              4346,
+              4372,
+              4398,
+              4424,
+              4450,
+              4476,
+              4502,
+              4528,
+              4554,
+              4580,
+              4606,
+              4632,
+              4658,
+              4684
+            ]
+          }
+        },
+        "fieldChangesIfApplied": {
+          "quota_window_and_quota_window_en": "Lite -> \"5h $9 · 7d $18 · 1m $60\"; Go -> \"5h $18 · 7d $36 · 1m $120\"; Pro -> \"5h $37.5 · 7d $75 · 1m $250\"",
+          "data_date": "Keep \"2026-12-15\" (official announcement date per CONVENTIONS.md:40; do NOT change data_date_kind/data_date_from)",
+          "decision_note_and_i18n": "34 rows have 32 distinct decision_note strings, ALL tracked in data/i18n/adopted.en.json (outside Worker-Pricing write scope). Changing decision_note WITHOUT updating data/i18n/adopted.en.json breaks verify_i18n (missing new + orphan old entries) and web npm run data. Full validated 32-pair zh+en replacements (simulated i18n.Check = 0 problems) are saved in /tmp/proposed-openkodo-patch-2026-12-25.json and /tmp/proposed-i18n-adopted-en-2026-12-25.json for Lead if Lead chooses to include i18n file.",
+          "otherFileCoupling": "web/src/domain.test.ts line 1369 asserts openkodo_go::deepseek-v4.1-flash-1214 quota_window === \"5h $20 · 7d $30 · 1m $120\" (only run by web unit-test script / CI web job, not by realplan check; must update to \"5h $18 · 7d $36 · 1m $120\" to keep CI web test green)."
+        }
+      }
+    }
+  ],
+  "upstream": {
+    "verdict": "mergeable",
+    "commitCount": 595,
+    "head": "0f444d8c4ba9184ff7cdbd8d77438ca316d82f8b",
+    "upstreamHead": "7482f23132060473a013a8fa27329b32518549bb",
+    "upstreamHeadDate": "2026-12-24T05:14:03Z (2026-12-24 13:14:03 +0800)",
+    "mergeBase": null,
+    "shallowFalseCountNote": "commitCount=595 and mergeBase=null are shallow-clone artifacts; upstream tree is Python scripts (28 .py files) whereas local is Go/Rust rewrite with 0 .py. Upstream main HEAD verified independently via GitHub REST API (https://api.github.com/repos/Fei-Craft/real-api-pricing/commits?per_page=8): latest is still 7482f23132 (2026-12-24T05:14:03Z), ZERO commits after 2026-12-24T05:14:03Z.",
+    "baselineReference": "12-24 daily-log said next weekly PR review starts from PR #339. PR #339..#348 are the only PRs since 2026-12-22 late window (db9a3ddf..7482f231).",
+    "newPrsEvaluated": [
+      {
+        "pr": 339,
+        "mergeSha": "4e814dce",
+        "commits": [
+          "1d704e12"
+        ],
+        "scope": "data/research/opencode-go-kimi-k32-flash-round1-2026-12-23.json ONLY (440 lines)",
+        "researchOnly": true,
+        "touchesScriptsOrListPricesOrBuildAdopted": false
+      },
+      {
+        "pr": 340,
+        "mergeSha": "7aab95d6",
+        "commits": [
+          "91a505fc"
+        ],
+        "scope": "data/research/magpie-gpt63-astra-weekly-round1-2026-12-23.json ONLY (482 lines)",
+        "researchOnly": true,
+        "touchesScriptsOrListPricesOrBuildAdopted": false
+      },
+      {
+        "pr": 341,
+        "mergeSha": "b3b5da26",
+        "commits": [
+          "0cc45910"
+        ],
+        "scope": "data/research/kimi-allegretto-k32-flash-round1-2026-12-23.json ONLY (619 lines)",
+        "researchOnly": true,
+        "touchesScriptsOrListPricesOrBuildAdopted": false
+      },
+      {
+        "pr": 343,
+        "mergeSha": "a4c9a98c",
+        "commits": [
+          "51b47f14"
+        ],
+        "scope": "data/research/opencode-go-subq-savant-14-15-round1-2026-12-24.json ONLY (357 lines)",
+        "researchOnly": true,
+        "touchesScriptsOrListPricesOrBuildAdopted": false
+      },
+      {
+        "pr": "346 + 347 (plus rebuild #348)",
+        "mergeSha": "fccd0149 / d1716e1b / 7482f231",
+        "commits": [
+          "b87a5777",
+          "266798fb"
+        ],
+        "scope": "New FrontierCode 2.0 (AA) benchmark board: adds data/research/scores-aa-frontiercode2-round1-2026-12-20.json + modifies 12 Python scripts (scripts/benchmark_configs.py, compute.py, build_html.py, plot_*.py, checks/verify_*.py, publish_charts.py), web/src/App.tsx, web/src/domain.ts, data/i18n/adopted.en.json, DECISIONS/README/SOURCES, and derived/charts outputs (#348).",
+        "researchOnly": false,
+        "touchesScriptsOrListPricesOrBuildAdopted": true,
+        "note": "Touches Python scripts (legacy upstream architecture), NOT list-prices or build_adopted.py, and adds a NEW board aa_frontiercode_2 — irrelevant to local Go/Rust 3-board architecture and must never be cherry-picked or merged."
+      }
+    ],
+    "overallConclusion": "NO_INGEST",
+    "reason": "Today is Friday (Monday weekly sync explicitly skipped). Merge is strictly prohibited (mergeBase=null, upstream Python vs local Go/Rust fork divergence). PRs #339/#340/#341/#343 are pure research-only single JSON files with rich official/probe evidence — optional manual evidence-file copy for Lead only (git show upstream/main:<path> > data/research/<file>, never git cherry-pick merge commits that touch Python scripts/derived/charts). PR #346/#347/#348 (FrontierCode 2.0 board) touches Python scripts + web + i18n and must be REJECTED. So NO_INGEST for subscriptions/list-prices/scripts; optional research-only evidence copy for the 4 JSON files below.",
+    "optionalResearchOnlyEvidenceCopyCandidates": [
+      "data/research/opencode-go-kimi-k32-flash-round1-2026-12-23.json (PR #339, commit 1d704e12 — direct official evidence for opencode_go::kimi-k3.2-flash monthly_usage go=$15 / prices $0.30/$1.20/c$0.006; note our new subscriptions row cites live official URLs so does NOT depend on this file being copied)",
+      "data/research/opencode-go-subq-savant-14-15-round1-2026-12-24.json (PR #343, commit 51b47f14 — SubQ Savant 1.4/1.5 official OpenCode Go catalog evidence)",
+      "data/research/magpie-gpt63-astra-weekly-round1-2026-12-23.json (PR #340, commit 91a505fc — research-only full weekly burn measurement, plan multiplier not logged)",
+      "data/research/kimi-allegretto-k32-flash-round1-2026-12-23.json (PR #341, commit 0cc45910 — research-only Allegretto CNY199 K3.2 Flash probe)"
+    ],
+    "doNotTouchUpstream": [
+      "PR #346/#347/#348: FrontierCode 2.0 board + 12 Python scripts + web/src/domain.ts + App.tsx (incompatible with Go/Rust 3-board repo)",
+      "Merge of upstream/main (mergeBase=null, would revert Go/Rust rewrite to Python)"
+    ]
+  },
+  "candidates": [
+    {
+      "id": "opencode_go::kimi-k3.2-flash",
+      "type": "new subscription point on existing mapped model",
+      "evidenceUrls": [
+        "https://opencode.ai/inference/go/v1/models",
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go.md"
+      ],
+      "metrics": {
+        "priceUsd": 10,
+        "allowanceUsdMonthly": 15,
+        "monthlyYi": 7.764,
+        "realUsdPerMTok": 0.012879959,
+        "listBlended": 0.01932
+      },
+      "decision": "建议采用 — 已写入 data/subscriptions.json（仅新增 1 行 26 行块，AA 43.6525 / SI 163.81 自动映射，Cost/Price 双前沿均无变动，i18n 零改动即通过）"
+    },
+    {
+      "id": "openkodo_lite / openkodo_go / openkodo_pro (5h & 7d window fields)",
+      "type": "subscription window metadata correction (monthly_yi unchanged)",
+      "evidenceUrls": [
+        "https://openkodo.ai/announcements/plan-upgrade-2026-12",
+        "https://openkodo.ai/docs/billing",
+        "https://openkodo.dev/api/public/plans"
+      ],
+      "metrics": {
+        "windows": {
+          "lite": "5h $9 / 7d $18",
+          "go": "5h $18 / 7d $36",
+          "pro": "5h $37.5 / 7d $75"
+        },
+        "monthlyYiChange": 0
+      },
+      "decision": "暂不采用（按 Lead 指令维持 defer）— 月池与单模型月上限未变、monthly_yi 全对；窗口字段陈旧属展示口径，修正需同步改 32 条 i18n（写作用域外）及 web/src/domain.test.ts:1369 期望值。已备好通过 i18n 全量校验的补丁在 /tmp/proposed-openkodo-patch-2026-12-25.json 供 Lead/人工周一裁定。"
+    },
+    {
+      "id": "opencode_go / list-price subq-savant-1.5 (+ subq-savant-1.4)",
+      "type": "new paid model on OpenCode Go (and 50% promo on SubQ API)",
+      "evidenceUrls": [
+        "https://opencode.ai/inference/go/v1/models",
+        "https://subq.ai/subq-savant-1-5"
+      ],
+      "metrics": {
+        "openCodeGoMonthlyUsage": {
+          "go": 30,
+          "goPlus": 120,
+          "goTeams": 35
+        },
+        "pricesUsd": {
+          "input": 0.1,
+          "cached": 0.01,
+          "output": 0.5
+        },
+        "promo7DayPrice": {
+          "input": 0.05,
+          "cached": 0.005,
+          "output": 0.25,
+          "note": "50% off for 7 days from 2026-12-21 launch (~until 2026-12-28) on SubQ first-party API/gateways; OpenCode Go & AA list price remain $0.10/$0.01/$0.50"
+        },
+        "aaIntelligence": 37.5223,
+        "aaCostPerTaskUsd": 0.9188,
+        "simIfAdoptedOnOpenCodeGo": {
+          "blend": 0.0147,
+          "monthlyYi": 20.408,
+          "realUsdPerMTok": 0.0049000392,
+          "estAaCostPerTaskUsd": 0.3063
+        }
+      },
+      "decision": "暂不采用（需跨作用域裁定）— 若在 OpenCode Go 补齐映射与 list-prices，估算每任务成本约 $0.306 @ II 37.52（远高于当前 Cost 前沿在该分段的 $0.0025~$0.007 区间，不会进 Cost 前沿；real $0.0049 虽低于 Price 前沿顶 $0.00634，但 II 37.52 低于同价位在列的 47.06~55.31，也不进 Price 前沿）。暂不采用原因是：slug subq-savant-1-5 未映射项目 model id、无 list-prices 档（单独加订阅行会触发 list_blended=null 守卫失败）、data/models.json 无 display/openCodeGoModels、OpenCode Go 标记 limited_regions=true 且 beta。需 Lead 协调一次性补齐 config/aa-slug-map.json + list-prices 文件 + manifest + subscriptions 才能采用。"
+    },
+    {
+      "id": "dfs-flash1 (depthfirst)",
+      "type": "new AA top-level slug",
+      "evidenceUrls": [
+        "https://depthfirst.com/research/dfs-flash1",
+        "https://artificialanalysis.ai/models/dfs-flash1"
+      ],
+      "metrics": {
+        "aaIntelligence": null,
+        "priceInOutCache": null
+      },
+      "decision": "暂不采用 — 安全垂直模型（基于 DeepSeek V4.1 Flash 1017 后训练），仅在 depthfirst 平台 research preview，无公开 token list price、AA II 与三段价均为 null、无映射无订阅，无需建 list-prices。"
+    },
+    {
+      "id": "OpenKodo Team ($29.9/seat/mo, 2-20 seats, $250/seat pool)",
+      "type": "new subscription plan",
+      "evidenceUrls": [
+        "https://openkodo.ai/announcements/team-plan-2026-12",
+        "https://openkodo.ai/docs/billing#team-plan"
+      ],
+      "metrics": {
+        "priceUsdPerSeat": 29.9,
+        "allowanceUsdPerSeat": 250,
+        "windows": "5h 17.5%~25% / 7d 35%~50%",
+        "concurrency": "45~100"
+      },
+      "decision": "暂不采用 — 席位制团队共享池（5h/7d 比例随席位数从 17.5%→25% / 35%→50% 动态变化），不是固定窗口比例；每席位 Pro 模型池虽为 $250/月，但对应模型多为现有 Pro 已有点位的重复口径，留给 Lead/人工评估是否值得单独立项。"
+    },
+    {
+      "id": "Kimi Allegretto legacy CNY 199 × kimi-k3.2-flash (upstream PR #341)",
+      "type": "candidate derived quota row",
+      "evidenceUrls": [
+        "https://linux.do/t/topic/3405450"
+      ],
+      "metrics": {
+        "proposedMonthlyYi": 48.52,
+        "proposedRealUsdPerMTokAt39": 0.008038,
+        "note": "5h/month window ratio changed from 4% (25x) to 8% (12.5x) on legacy account 2026-12-22~23; local legacy kimi_allegretto_cn kimi-k3.1-pro monthly_yi is 21.765 at data_date 2026-10-27"
+      },
+      "decision": "暂不采用 — 单一旧版账号窗口比例已变（旧 5h 窗占比 4%→8%），上游 proposal 仅 1 个 legacy 账号受控探针，且与本仓现有 legacy Allegretto 行（按旧月池系数）口径存在迁移冲突；research-only，留人工裁定。"
+    },
+    {
+      "id": "ChatGPT Pro (plan_type=pro, multiplier unlogged) × GPT-6.3 Astra full weekly burn (upstream PR #340)",
+      "type": "sample measurement candidate",
+      "evidenceUrls": [],
+      "metrics": {
+        "weeklyUsd": 2292.733,
+        "impliedMonthlyTokensYiAt0788": 116.38
+      },
+      "decision": "暂不采用 — 上游自记 plan_type=pro 但未记录倍率标签（10x/20x/50x 不明），本地已有 chatgpt_pro_10x (80.711亿) 与 chatgpt_pro_20x (166.751亿)，该样本 116.38亿 介于两者之间无法归位具体套餐档；research-only。"
+    },
+    {
+      "id": "gpt-5.6-sol curated list-price stale promo ($4/$0.4/$20 vs previously flagged $5/$0.50/$30)",
+      "type": "list-price review carry-over from 12-24",
+      "evidenceUrls": [
+        "https://platform.openai.com/docs/pricing",
+        "https://openai.com/api/pricing/"
+      ],
+      "metrics": {
+        "currentListPrices2026_09Json": {
+          "input": 4,
+          "cachedInput": 0.4,
+          "output": 20
+        },
+        "aaPayload": "gpt-5-6-sol not present in current AA models payload (314 live rows)"
+      },
+      "decision": "暂不采用（维持未应用）— 官方 platform.openai.com/docs/pricing 当前页仅列 gpt-6.3-astra / gpt-6.2-sol / gpt-6.1-terra / gpt-6-luna，已无 gpt-5.6-sol API 价目；openai.com/api/pricing 的 \"GPT-5.6 Sol\" 仅为 Business/Enterprise 席位功能名而非 token 价；此前所谓 $5/$0.50/$30 官方现价未能在今日官方一手页面复核（未核实，不作为依据），且 gpt-5.6-sol 不在 AA 当前载荷、不影响现有 AA 配置分母。"
+    }
+  ],
+  "threeModelCoverage": {
+    "claude-opus-5.6": {
+      "listPrice": {
+        "present": true,
+        "file": "data/research/list-prices-claude56-round1-2026-12-22.json",
+        "model": "claude-opus-5.6",
+        "input": 4,
+        "cachedInput": 0.2,
+        "output": 20,
+        "currency": "USD",
+        "blended": 0.394
+      },
+      "subscriptionRows": {
+        "count": 8,
+        "plans": [
+          "devin_max",
+          "devin_pro",
+          "droid_max",
+          "droid_pro",
+          "claude_max_20x",
+          "claude_pro",
+          "openkodo_pro",
+          "claude_max_5x"
+        ],
+        "servedModelLineNumbersInOriginalFile": [
+          378,
+          560,
+          612,
+          664,
+          1028,
+          1080,
+          4538,
+          11350
+        ]
+      },
+      "derivedPoints": "8 points in derived/points.json, all list_blended=0.394; SI score 175.65 (claude-opus-5-6-max-default-fallback); AA score max 65.2297 at HEAD."
+    },
+    "claude-sonnet-5.6": {
+      "listPrice": {
+        "present": true,
+        "file": "data/research/list-prices-claude56-round1-2026-12-22.json",
+        "model": "claude-sonnet-5.6",
+        "input": 2,
+        "cachedInput": 0.1,
+        "output": 10,
+        "currency": "USD",
+        "blended": 0.197
+      },
+      "subscriptionRows": {
+        "count": 7,
+        "plans": [
+          "devin_pro",
+          "openkodo_pro",
+          "command_code_goat",
+          "claude_pro",
+          "claude_max_20x",
+          "claude_max_5x",
+          "droid_max"
+        ],
+        "servedModelLineNumbersInOriginalFile": [
+          430,
+          4486,
+          6176,
+          11090,
+          11142,
+          11194,
+          11688
+        ]
+      },
+      "derivedPoints": "7 points in derived/points.json, all list_blended=0.197; SI score 171.68 (claude-sonnet-5-6-max-default-fallback)."
+    },
+    "amazon-ergo": {
+      "listPrice": {
+        "present": true,
+        "file": "data/research/list-prices-vercel-token-pass-round1-2026-12-19.json",
+        "model": "amazon-ergo",
+        "input": 1,
+        "cachedInput": 0.03,
+        "output": 3,
+        "currency": "USD",
+        "blended": 0.0691
+      },
+      "subscriptionRows": {
+        "count": 2,
+        "plans": [
+          "vercel_token_pass",
+          "vercel_token_pass_plus"
+        ],
+        "servedModelLineNumbersInOriginalFile": [
+          13638,
+          13820
+        ]
+      },
+      "derivedPoints": "2 points in derived/points.json (vercel_token_pass::amazon-ergo & vercel_token_pass_plus::amazon-ergo), list_blended=0.0691; SI score 159.24; AA row slug \"amazon-ergo\" II 35.0743 in 12-25 payload."
+    }
+  },
+  "needsHumanIntervention": [
+    "[需人工介入]（沿用既有仓库测试期望滞后，非本轮新引入）仓库 HEAD 0f444d8c 的 derived/points.json 与线上 site.json 已是 562 点（12-24 17:00 已加入 opendesign_go::kimi-k3.2-flash），但 internal/compute/compute_test.go 的 TestRun/TestSemanticParityInvariants 仍硬编码 561、TestGoldenParity 硬编码旧 sha256（该测试本就在 HEAD 失败）。本轮新增 opencode_go::kimi-k3.2-flash 后点数变 563，需 Lead/修工在提交入库前同步刷新 compute_test.go 期望点数与 golden hash（属测试期望过期，Worker 未越权改 internal/）。",
+    "[需人工介入]（沿用既有前端单测 4 项失败）在未改动 site.json 上只读运行 web/src/domain.test.ts 已有 4 项 FAIL：#8 Devin Pro SWE-2 view=price 断言、#11 DS 1214 II 期望 37.6697 实际 39.565（12-24 17:00 重算后期望未更新）、#62/#64 chatgpt_team_1seat plan_name \"ChatGPT Team 1席位\" 英文含中文。均与本轮 Worker 改动无关，但 CI web job `npm test` 会红；本轮新增行不新增任何 domain.test 失败。",
+    "[需人工介入] OpenKodo /api/public/plans 的 max_concurrency 字段当前返回 3/6/12，与官方公告、docs/billing 表格及 /pricing 页面卡片（5/15/30）不一致。本仓文案与官方文档一致（5/15/30），本轮未改；提醒人工核对 OpenKodo 后端该字段是否为内部有效并发上限。",
+    "[需人工介入] Lead Gate-1 / 构建前请将 scores-aa-round7-2026-12-25.json 插入 manifest.json::scoreFiles 紧跟 scores-aa-round7-2026-12-24.json 之后（index 69，禁止插到末尾），并跑 build-adopted（生成 563 行 adopted.csv）与完整 realplan update/check。frontier-state.json 日期为 12-24（记录 561 点、claude-opus-5.6 max 64.8221），而当前仓库 site.json 已含 12-24 16:55 AA v5.1.1 快照（opus-5.6 max 65.2297、Price 首位分 39.565 等），Lead 阶段 6 diff 时请注意区分昨日傍晚 v5.1.1 入库造成的基线追平与今日 12-25 快照变动（12-25 vs 12-24 AA scores 逐行 0 变化）。"
+  ],
+  "notes": [
+    "写作用域严格合规：只修改了 data/subscriptions.json（+26 行，纯插入新行 opencode_go::kimi-k3.2-flash），并新建本探针文件 data/research/probe-pricing-2026-12-25.json。未修改 list-prices-*.json、data/adopted.csv、derived/、manifest.json、data/i18n/、web/、charts/、/var/www/，未运行 realplan compute/build-adopted/update/plot/publish，未做任何 git merge/checkout/commit/push，未触碰定时任务。",
+    "运行期观察到 Worker-AA 在本轮期间写入了 data/research/scores-aa-round7-2026-12-25.json、data/research/or-tasktime-2026-12-25.json，并将 data/conventions.json updatedAt 改为 2026-12-25（非本 Worker 写入，属 Worker-AA 预期产出；manifest.json mtime 更新但 scoreFiles 尚未登记 12-25 快照）。",
+    "底稿备份与复核文件（均在 /tmp，不入库）：/tmp/subscriptions.json.bak-pricing-2026-12-25（修改前 data/subscriptions.json 逐字节备份）、/tmp/aa_models_raw_pricing.json（今日 AA 解析结果）、/tmp/openkodo-plans-pricing-2026-12-25.json 与 /tmp/openkodo-models-pricing-2026-12-25.json（OpenKodo 实时官方 API 原文）、/tmp/ocgo-models-pricing-2026-12-25.json（OpenCode Go 实时 models API 原文）、/tmp/proposed-openkodo-patch-2026-12-25.json（OpenKodo 32 条 zh+en 补丁演算稿）。",
+    "并发状态说明（09:40 最后复核）：Lead/Worker-Verify 在 09:30-09:31 跑过一次 compute/manifest 更新（当时 derived/points.json=562 点、AA 快照日 2026-12-24、尚未包含我 09:36 才写入的 opencode_go::kimi-k3.2-flash，也尚未收录 12-25 AA 快照）。已用 send_message 立即通知 Lead：部署前必须重跑 build-adopted（将生成 563 行 adopted.csv）+ compute，并把 scores-aa-round7-2026-12-25.json 插进 manifest.scoreFiles 紧跟 scores-aa-round7-2026-12-24.json 之后。本 Worker 自身的 git 改动严格只有 data/subscriptions.json（+26 行）与 data/research/probe-pricing-2026-12-25.json 两处；其他 M/?? 文件（data/conventions.json、data/research/manifest.json、derived/*、scores-aa-round7-2026-12-25.json、or-tasktime-2026-12-25.json、scores-singularity-index-2026-12-24.json 等）均为 Lead / Worker-AA / Worker-Search / Worker-Verify 并行写入。"
+  ]
+}
